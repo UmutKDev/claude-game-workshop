@@ -1,0 +1,21 @@
+{
+  "name": "workshop-unity",
+  "version": "0.1.0",
+  "description": "Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-unity, the plugin that holds everything about Unity. It has no content of its own.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "bundle",
+    "unity"
+  ],
+  "network": {
+    "hosts": []
+  },
+  "dependencies": [
+    "game-workshop",
+    "engine-unity"
+  ]
+}

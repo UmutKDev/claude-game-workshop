@@ -1,0 +1,70 @@
+# UX template
+
+Owner: `ux-designer`. File in the game project: `design/ux.md`. Limit: 120 lines.
+
+Copy the block below, replace every `<...>` and keep the headings in this order. Start every
+statement with one mark: `[decided]` (the user said it or a project file shows it; name the source),
+`[assumed]` (chosen to keep the slice moving) or `[open]` (a question). The marks in the block are
+placeholders: set each to what is true of the statement you write. The platform and the input
+device are never `[assumed]`.
+
+In an existing project the control map is read from the input code or the input settings and kept
+as it is: a row read from a file is `[decided]`, and a change to an existing binding is a question
+for the user, never an edit. Feedback names the events of `design/gdd.md`. An effect that can cost
+the player control or comfort, such as camera shake, has an option to turn it off, and the event
+must still read with it off. The accessibility rows other than camera shake are general practice,
+not from the source notes: keep the ones this slice can honour and delete the rest.
+
+````markdown
+# UX: <working title>
+
+Owner: ux-designer · Scope: first playable slice · Reads: design/vision.md, design/gdd.md
+
+## Control map
+Input device: [open] <keyboard, gamepad or touch: named by the user, or read from <file>>
+
+| Action | Input | Read from | Mark |
+| --- | --- | --- | --- |
+| <the one player action> | <key, button or touch> | <file and line, or "new"> | [decided] |
+| Retry | <one input> | <...> | [assumed] |
+| Pause | <...> | <...> | [assumed] |
+
+## HUD
+Only what the player needs to make the next decision.
+
+| Element | Shows | Where | Hidden when |
+| --- | --- | --- | --- |
+| [assumed] <for example progress to the goal> | <...> | <corner or edge> | <...> |
+
+## Menus and flow
+[assumed] <start> -> <play> -> <goal or fail screen> -> <retry in one input> -> <play>
+- [assumed] Pause: <what stops, what the menu offers>
+- [assumed] Fail and goal screens: <what is shown, and that retry needs one input>
+
+## Feedback
+One row per event of the GDD.
+
+| Event | Seen | Heard | Still reads with shake off |
+| --- | --- | --- | --- |
+| <name from the GDD> | [assumed] <flash, pose, number> | <see design/audio-direction.md> | <yes, because <...>> |
+
+## Accessibility options
+| Option | Default | What it changes | Mark |
+| --- | --- | --- | --- |
+| Camera shake | on | off removes the shake; the event still reads | [assumed] |
+| Volume per bus | <...> | <effects and music apart> | [assumed] |
+| Colour is not the only cue | always | <shape or motion as the second cue> | [assumed] |
+| Text size | <...> | <...> | [assumed] |
+| Rebinding | <...> | <...> | [open] |
+
+## Later
+| Screen or option | Why it waits |
+| --- | --- |
+| <settings screen, tutorial, localisation> | <not needed for one loop> |
+
+## Open questions
+1. [open] <the question whose answer changes this document the most>
+
+## Next
+<the role or specialist that acts next, and what it needs from this document>
+````

@@ -51,9 +51,11 @@ and the particles to exist first. That is one reason this pass comes last.
 9. Measure the cost of each full-screen effect on the same route. If the perf-budget plugin is
    installed, load `perf-budget:benchmark-route`; if it is not, name it as a suggestion and report
    the cost as not measured.
-10. For the switch names in the project's engine, read
-    `${CLAUDE_PLUGIN_ROOT}/skills/add-layer/references/layer-switches.md`. For pass order and
-    colour handling: if the threejs-skills plugin is installed, load
+10. For the switch names in the project's engine, use the engine plugin for it. If it is
+    installed, load `engine-godot:godot-layer-switches`, `engine-unity:unity-layer-switches`,
+    `engine-unreal:unreal-layer-switches` or `engine-web:web-layer-switches`. If it is not, name
+    it as a suggestion and find the switch in the project's own code.
+    For pass order and colour handling: if the threejs-skills plugin is installed, load
     `threejs-skills:threejs-postprocessing`; if the gamedev plugin is installed, load
     `gamedev:game-visuals`, or `gamedev:threejs-materials-lighting` when the image gets darker
     after a post-processing chain is added. If they are not installed, name them as suggestions

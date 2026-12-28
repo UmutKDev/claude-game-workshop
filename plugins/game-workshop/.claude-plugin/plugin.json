@@ -1,7 +1,7 @@
 {
   "name": "game-workshop",
   "version": "0.1.0",
-  "description": "Installs the seven core plugins of the claude-game-workshop marketplace in one step. It has no content of its own.",
+  "description": "Installs the engine-neutral core of the claude-game-workshop marketplace in one step: the two base plugins and the five disciplines. It has no content of its own and installs no engine plugin.",
   "author": {
     "name": "Umut Kızıloğlu"
   },
@@ -15,11 +15,11 @@
   },
   "dependencies": [
     "studio-core",
+    "studio-team",
     "render-pipeline",
     "hit-feel",
     "game-audio",
     "asset-pipeline",
-    "perf-budget",
-    "browser-game"
+    "perf-budget"
   ]
 }

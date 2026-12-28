@@ -15,7 +15,7 @@ The command runs four steps in order and stops at the first failure:
 | Step | Command | What it checks |
 | --- | --- | --- |
 | 1 | `npm run sync:check` | Is `hooks/lib/hook-io.mjs` in every plugin that has hooks identical to `shared/hook-io.mjs`? |
-| 2 | `npm run validate` | The marketplace, the manifests and dependency names, the READMEs, skill and agent frontmatter, the files that skills and agents point at, how action skills are mentioned, hook definitions and the presence of hook tests, the modules that scripts import, and the language of every text file |
+| 2 | `npm run validate` | The marketplace and its `renames` map, the manifests and dependency names, the READMEs, skill and agent frontmatter, the files that skills and agents point at, how action skills are mentioned, the layer rules, hook definitions and the presence of hook tests, the modules that scripts import, and the language of every text file |
 | 3 | `npm run catalog:check` | Is `docs/CATALOG.md` up to date? |
 | 4 | `npm test` | Every `*.test.mjs` file under `tests/` and `plugins/` |
 
@@ -47,9 +47,52 @@ Content from another repository does not enter this one. The `gamedev` plugin ca
 - Never have a skill tell Claude to install a plugin, package or MCP server.
 - Before you mention a new repository or site, add it to `references/registry.json`. The steps are in [references/README.md](references/README.md).
 
+## Layers
+
+A plugin belongs to exactly one layer. Content that is about one engine lives in that engine's plugin. Content that is the same in every engine lives in the base or in a discipline.
+
+| Layer | Plugins | Holds |
+| --- | --- | --- |
+| Base | `studio-core`, `studio-team` | The method, the hooks, the studio roster and its design documents |
+| Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` | Engine-neutral rules, tools and tests |
+| Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` | The editor bridge (MCP), the editor loop, and the engine-specific side of each discipline |
+| Tools | `blender-bridge`, `gen-media` | Tools outside a game engine |
+| Bundles | `game-workshop`, `game-workshop-full`, `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web` | One-step installs, no content |
+| Linked | `gamedev`, `threejs-skills` | Upstream catalogs, each pinned to a commit |
+
+`docs/CATALOG.md` lists the plugins in this order.
+
+### Where does new content go?
+
+| The content | Where it goes |
+| --- | --- |
+| A method, a check or a tool that is the same in every engine | The discipline it belongs to, or `studio-core` when every discipline needs it |
+| The form a method takes in one engine: API names, editor steps, a capture procedure, a probe | That engine's plugin, as a knowledge skill or a file in its `references/` |
+| The connection to an engine's editor (MCP) and the editor loop | That engine's plugin |
+| A role of the studio roster, or a design document that a role writes | `studio-team` |
+| A tool that runs outside a game engine | A tools plugin |
+| A new engine | A new plugin named `engine-<engine>` |
+
+### The rules
+
+- A fact lives in one place. A discipline skill does not repeat what an engine skill says, and an engine skill does not repeat the method.
+- A discipline skill works with no engine plugin installed. The engine-neutral method, the checks and the tools stay complete in it.
+- Where a discipline skill needs the engine's form, it names the engine skill conditionally: "If the `engine-unity` plugin is installed, load `engine-unity:unity-hit-triggers` for the Unity form; if it is not, name it to the user as a suggestion and apply the engine-neutral steps." When the method has a form in all four engines, the skill names all four engine plugins this way.
+- An engine plugin refers to a discipline conditionally too ("if `hit-feel` is installed ..."), never as a dependency. Every discipline and every engine plugin lists `"dependencies": ["studio-core"]`.
+- A comparison whose rows are engines may stay in a base, discipline or tools file when the file is about the comparison. Examples are the "where to look" part of the baseline schema, the audit checklist, the Blender export conventions and the test-runner table in `hit-feel:melee-hit-test`. A file or a section that is wholly about one engine moves to that engine's plugin.
+- Outside `plugins/engine-*/` no file under `skills/` is named for a single engine. That covers `godot.md`, `unity.md`, `unreal.md` and `threejs.md`, and every name that contains `-godot`, `-unity`, `-unreal` or `-threejs` before the extension, such as `capture-godot.md`. The fix is to move the file into that engine's plugin.
+- The name of a knowledge skill in an engine plugin starts with the engine's prefix, which is the plugin name without `engine-`: `godot-`, `unity-`, `unreal-`, `web-`. Action skills are outside this rule, because the user starts them by name. Three of them have a name without the prefix: `new-slice` and `playtest` in `engine-web`, and `unrealclaude-setup` in `engine-unreal`.
+- An engine skill states the engine version its snippets were written against and tells the reader to confirm against the installed version.
+- A bundle has no skill, agent, hook, script or workflow. It lists the plugins it installs in `dependencies` and holds nothing but its manifest and its README. Each engine has a bundle that installs the engine-neutral core (`game-workshop`) together with that engine's plugin: `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web`.
+- `studio-team` holds the roster: the role agents and the design documents they own. A discipline or an engine plugin adds no role. The design documents live in `design/` in the game project, and `studio-team:design-documents` is the single source for their names, owners and limits.
+
+The linter checks three of these. It reports a skill file named for one engine outside the engine plugins. It reports a knowledge skill in an `engine-<x>` plugin whose name does not start with `<x>-`. It tells a bundle by its folders, not by its name: a plugin with none of `skills/`, `agents/`, `hooks/`, `scripts/` and `workflows/` is a bundle, and every other plugin except `studio-core` must depend on `studio-core`. It also reports an entry of the `renames` map in `.claude-plugin/marketplace.json` that points at a plugin the marketplace does not offer, or that names a plugin that still exists.
+
+The linter cannot check the rest. Whether a file with a neutral name is wholly about one engine, whether a fact is written in two places and whether a discipline skill is complete without an engine plugin are yours to check.
+
 ## Adding a skill
 
-The location is `plugins/<plugin>/skills/<skill-name>/SKILL.md`. The name is written in lower case with hyphens, equals the folder name and is unique across the marketplace. The 83 names the `gamedev` plugin uses and names that start with `threejs-` cannot be used.
+The location is `plugins/<plugin>/skills/<skill-name>/SKILL.md`. The name is written in lower case with hyphens, equals the folder name and is unique across the marketplace. The 83 names the `gamedev` plugin uses and names that start with `threejs-` cannot be used. A knowledge skill in an engine plugin starts with the engine's prefix (see [Layers](#layers)).
 
 The frontmatter carries only these keys:
 
@@ -91,7 +134,7 @@ The linter reports an empty body and a missing `## Do this` or `## Verify` headi
 
 Every technique a skill teaches says three things: what the player notices, how to apply it, and which test judges it.
 
-Engine-specific or long content goes into `references/<topic>.md` in the skill folder. These files are 40 to 200 lines long. `SKILL.md` says which file to read in which case.
+Long content goes into `references/<topic>.md` in the skill folder. These files are 40 to 200 lines long. `SKILL.md` says which file to read in which case. Content about one engine does not go into a reference file of a base, discipline or tools skill. It goes into that engine's plugin (see [Layers](#layers)), and the skill points at the engine skill conditionally.
 
 Write file paths like this:
 
@@ -116,14 +159,14 @@ Claude cannot load a skill that has `disable-model-invocation: true`. Only the u
 | Adding a visual layer | `render-pipeline:staged-scene-build` |
 | Fixed test conditions | `studio-core:one-variable-iteration` |
 | Measuring a run | `perf-budget:benchmark-route` |
-| Trying the game with real input | `browser-game:real-input-playtest` |
+| Trying the game with real input | `engine-web:web-real-input-playtest` |
 | Hit feedback | `hit-feel:impact-layers` |
 
 The linter reads every `.md` file under `skills/` and `agents/`. It reports the name of an action skill that has no leading slash as an error. It works out the list of action skills from the frontmatter by itself. Plugin READMEs are outside this rule, because people read them, not Claude.
 
 ## Adding an agent
 
-The location is `plugins/<plugin>/agents/<name>.md`. Do not write an agent unless a separate context or a restricted set of tools is needed. The number of agents is not a measure of capability.
+The location is `plugins/<plugin>/agents/<name>.md`. Do not write an agent unless a separate context or a restricted set of tools is needed. The number of agents is not a measure of capability. A role of the studio roster (a director, a designer, a lead) is an agent of `studio-team` and of no other plugin.
 
 The frontmatter keys are `name`, `description`, `tools` and the optional `color` and `model`. `name` equals the file name. `tools` is required and is a single line separated by commas. Without that line the agent is not limited to the list. A read-only agent gets `Read, Grep, Glob, Bash`. The description is at most 260 characters and says what the agent is for and when to delegate to it. Write a description that contains a colon followed by a space as a folded block (`>-`). In a plain value that pair breaks the YAML.
 
@@ -170,7 +213,7 @@ Every hook has a test: `tests/<plugin>/hooks.test.mjs`. The test uses the helper
 Scripts live under `plugins/<plugin>/scripts/`. They run on Node 18 and later, have the `.mjs` extension, have no dependencies and do not use the network.
 
 - Export the logic as pure functions. Guard the command-line part with the `startedDirectly()` test the existing scripts end with. The test compares the real path of the script's own file with the real path of `process.argv[1]` (`realpathSync`). Do not compare `import.meta.url` with `process.argv[1]` directly. That comparison fails when the script is started from a folder reached through a symbolic link (symlink), and the script then exits with code 0 without printing anything.
-- Import only files of your own plugin and built-in modules written with the `node:` prefix (`node:fs`). Do not import from `shared/`, from `scripts/` at the repository root, from another plugin or from an npm package. An installed plugin sees only its own folder and has no `node_modules`. The linter checks this in every `.mjs` and `.js` file under `plugins/`. The one exception is a file that runs in a browser: it may import a module that the import map in the plugin's own `.html` file declares. `three` in the `browser-game` template is such a module.
+- Import only files of your own plugin and built-in modules written with the `node:` prefix (`node:fs`). Do not import from `shared/`, from `scripts/` at the repository root, from another plugin or from an npm package. An installed plugin sees only its own folder and has no `node_modules`. The linter checks this in every `.mjs` and `.js` file under `plugins/`. The one exception is a file that runs in a browser: it may import a module that the import map in the plugin's own `.html` file declares. `three` in the `engine-web` template is such a module.
 - Error messages are one line. A failed check or broken data exits with code 1, wrong usage with code 2.
 - Mark a known limit with a `// shortcut: <the limit>, <when to improve it>` comment.
 - A comment says only the reason the code cannot show.
@@ -197,14 +240,17 @@ Everything under `game-records/` is a record. None of it is an asset that needs 
 
 The single source for this layout is the skill `studio-core:one-variable-iteration`. Any other skill refers to it and defines no layout of its own. The one format of an `iterations.md` entry is there too: a heading that carries the number, the date and the change, with five lines below it. The lines are named `Change`, `Player should notice`, `Check`, `Result` and `Decision`. `Decision` is either `keep` or `revert`. A plugin writes its own facts (the measured loudness, the difference that was heard) into the `Check` and `Result` lines. It adds no new line and no other heading format.
 
+The design documents of `studio-team` are not records. They live in `design/` in the game project and state what is intended, while `game-records/` states what was measured and tested. The single source for the design documents is the skill `studio-team:design-documents`. It adds no record and no field to `game-records/`.
+
 ## Adding a plugin
 
-1. Write `plugins/<name>/.claude-plugin/plugin.json`. `name` equals the folder name. Names that start with `claude-`, `anthropic-`, `anthropics-` or `cc-plugin-` cannot be used.
-2. The manifest holds: `"version": "0.1.0"`, a `description` of two sentences, `"author": { "name": "Umut Kızıloğlu" }`, `"license": "MIT"`, `keywords`, `network` and `dependencies`. If the plugin reaches no network host, write `"network": { "hosts": [] }`.
-3. Write `"dependencies": ["studio-core"]` in the manifest. Most skills start with `studio-core:engine-version-check`, and the records use the format `studio-core` defines. So a plugin that is installed alone must bring `studio-core` along. Two cases are outside this rule: `studio-core` itself and the bundles. A bundle has no skill, agent, hook or script of its own and only installs other plugins (`game-workshop`, `game-workshop-full`). Every name in `dependencies` must be a plugin of this marketplace: a folder under `plugins/` or an entry in `.claude-plugin/marketplace.json`. The linter reports a name it does not know as an error, for example `render-pipline`. Write a plugin of another marketplace as `name@marketplace`. The linter cannot see the other marketplace, so it cannot check that name.
-4. When you refer to another plugin of this marketplace, word it conditionally: "If `perf-budget` is installed ...; if it is not, name it as a suggestion and continue."
-5. Do not add `homepage` or `repository`. Do not declare the paths `skills`, `agents`, `commands` or `hooks`. Claude Code finds the default folders by itself.
-6. Write `plugins/<name>/README.md` in 60 to 140 lines. The README covers:
+1. Decide which layer the plugin belongs to (see [Layers](#layers)). A plugin for one engine is named `engine-<engine>`. `docs/CATALOG.md` tells an engine by that name and a bundle by its lack of content, and it lists every other plugin as a discipline unless the name is in `BASE` or `TOOLS` in `scripts/catalog.mjs`. Add a new base or tools plugin to that list.
+2. Write `plugins/<name>/.claude-plugin/plugin.json`. `name` equals the folder name. Names that start with `claude-`, `anthropic-`, `anthropics-` or `cc-plugin-` cannot be used.
+3. The manifest holds: `"version": "0.1.0"`, a `description` of two sentences, `"author": { "name": "Umut Kızıloğlu" }`, `"license": "MIT"`, `keywords`, `network` and `dependencies`. If the plugin reaches no network host, write `"network": { "hosts": [] }`.
+4. Write `"dependencies": ["studio-core"]` in the manifest. Most skills start with `studio-core:engine-version-check`, and the records use the format `studio-core` defines. So a plugin that is installed alone must bring `studio-core` along. Two cases are outside this rule: `studio-core` itself and the bundles. A bundle has no skill, agent, hook, script or workflow of its own and only installs other plugins: its `dependencies` are the plugins it installs. Every name in `dependencies` must be a plugin of this marketplace: a folder under `plugins/` or an entry in `.claude-plugin/marketplace.json`. The linter reports a name it does not know as an error, for example `render-pipline`. Write a plugin of another marketplace as `name@marketplace`. The linter cannot see the other marketplace, so it cannot check that name.
+5. When you refer to another plugin of this marketplace, word it conditionally: "If `perf-budget` is installed ...; if it is not, name it as a suggestion and continue."
+6. Do not add `homepage` or `repository`. Do not declare the paths `skills`, `agents`, `commands` or `hooks`. Claude Code finds the default folders by itself.
+7. Write `plugins/<name>/README.md` in 60 to 140 lines. The README covers:
    - What the plugin is for
    - The skill table, and which skills the user starts
    - Agents, hooks and settings
@@ -213,13 +259,19 @@ The single source for this layout is the skill `studio-core:one-variable-iterati
 
    The install line is exactly this: `/plugin install <name> --marketplace UmutKDev/claude-game-workshop`.
 
-   The bundles (`game-workshop`, `game-workshop-full`) are outside the line limits. Their READMEs name the plugins they install and give the install line.
+   The bundles are outside the line limits. Their READMEs name the plugins they install and give the install line.
 
    The linter looks for at least 40 words and the install line in a README, and reports a Turkish section as an error. When the manifest depends on `studio-core`, it also requires the README to name `studio-core`. It does not count lines.
-7. Add the plugin to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`. The `name` of the entry equals the folder name. Every folder under `plugins/` must be listed in the marketplace.
-8. Run `npm run catalog` and then `npm run check`.
+8. Add the plugin to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`. The `name` of the entry equals the folder name. Every folder under `plugins/` must be listed in the marketplace.
+9. Run `npm run catalog` and then `npm run check`.
 
 The linter also checks the types of the values in a manifest: `version` must be text made of three numbers, and `network` must be an object that carries a `hosts` list.
+
+### Renaming or removing a plugin
+
+The name of a marketplace entry is what users installed, so a rename is recorded. Move the folder, the `name` in `plugin.json`, the marketplace entry, the folder under `tests/`, every `plugin:skill` reference and every MCP tool prefix (`mcp__plugin_<plugin>_<server>__`) to the new name. Then add the old name to the `renames` map at the top of `.claude-plugin/marketplace.json`, with the new name as its value. For a plugin that was removed the value is `null`.
+
+The linter reports a `renames` entry whose new name the marketplace does not offer, and one whose old name is still an entry or a folder under `plugins/`. It does not look for the old name in text, so search for it yourself.
 
 ## Updating a pin
 

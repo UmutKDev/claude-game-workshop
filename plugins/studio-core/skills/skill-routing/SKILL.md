@@ -34,8 +34,10 @@ Source notes: the "Choosing a task with Awesome GameDev Agent Skills" section: i
    | Fixing an existing bug | The first skill in the matching row below | Reproduce the fault, start with that one skill, and retest under the same conditions. Move to a second skill only when a separate need appears. Method here: `studio-core:symptom-triage`. |
 
 4. Split the task in two. This marketplace gives the method and the check: fixed frame, one
-   variable, measurement, licence record, hit contract, evidence report. The catalogs give engine
-   API detail. Take the method skill first, then at most one catalog skill.
+   variable, measurement, licence record, hit contract, evidence report. Its engine plugins
+   (`engine-godot`, `engine-unity`, `engine-unreal`, `engine-web`) hold the engine's own form of a
+   method, and the method skill names the one to load. The catalogs give engine API detail. Take
+   the method skill first, then at most one catalog skill.
 5. Word every upstream skill conditionally. If the plugin is installed, load the skill. If it is
    not, name it to the user as a suggestion and continue with what is reachable.
 6. Tell the user in one line which skills are in use and which are suggestions. Answer in the
@@ -49,19 +51,21 @@ The checks were written for the scenes in the posts. Adapt the scene, keep the s
 
 | Task (posts) | Upstream skills, first one first | How to check the result | Method and records here |
 | --- | --- | --- | --- |
-| 01, 04: a turn cannot be seen while driving | `gamedev:camera-systems`, `gamedev:level-design` | At the same speed, change the camera follow distance first. If the turn is still hidden, test the roadside object that blocks the view separately. | `studio-core:one-variable-iteration` against `game-records/baseline.json` (the user can run `/studio-core:baseline`); with the browser-game plugin installed, `browser-game:follow-camera-readability` |
+| 01, 04: a turn cannot be seen while driving | `gamedev:camera-systems`, `gamedev:level-design` | At the same speed, change the camera follow distance first. If the turn is still hidden, test the roadside object that blocks the view separately. | `studio-core:one-variable-iteration` against `game-records/baseline.json` (the user can run `/studio-core:baseline`); `render-pipeline:follow-camera-readability` |
 | 03: the Three.js flight scene is too dark | `gamedev:threejs-scene-setup`, `gamedev:threejs-materials-lighting` | With direction and camera fixed, change the light first, then the material. Check the jet's silhouette and the approaching rock in the same frame. | `render-pipeline:light-and-grounding`, then `render-pipeline:surface-detail` |
 | 03, 04: the forest raises frame time | `gamedev:performance-optimization`, `gamedev:procedural-gen` | Regenerate the scene with the same random seed and route. Record draw calls and frame time before and after. | `perf-budget:benchmark-route`, `perf-budget:draw-calls-and-instancing`, `game-records/perf-log.jsonl` |
 | 02, 13: model and environment do not match | `gamedev:create-game-assets`, `gamedev:game-visuals` | Inspect the scale and texture of the model at the same position. Keep camera and model fixed while changing the lighting. | `asset-pipeline:import-checklist`, `game-records/asset-ledger.json` |
 | 14, 15: sword contact feels weak | `gamedev:game-feel`, `gamedev:audio-design` | Add the hit sound alone first, then the short freeze. On a miss neither fires. | `hit-feel:hit-event-contract` first, then `hit-feel:impact-layers` and `game-audio:impact-sound-layers` |
 | 15: the command after contact is lost | `gamedev:input-systems`, `gamedev:physics-tuning` | Give the same input shortly before, during and after the freeze. Watch how many times the command is processed. | `hit-feel:input-through-freeze` |
-| 03: restarting the web build | `gamedev:web-game-playtest` | With a playable build: start with real key or touch input, fail, start again. Check score, control state and browser errors. | `browser-game:restart-and-state-reset` and `browser-game:real-input-playtest`; the user can run `/browser-game:playtest` |
+| 03: restarting the web build | `gamedev:web-game-playtest` | With a playable build: start with real key or touch input, fail, start again. Check score, control state and browser errors. | `studio-core:restart-and-state-reset`; with the engine-web plugin installed, `engine-web:web-real-input-playtest`, and the user can run `/engine-web:playtest` |
 
 **The engine changes the skill, not the method.** The document gives three different project
 examples. Damage written twice in one attack: in Godot inspect collision events with
 `gamedev:godot-physics`, in Unity with `gamedev:unity-physics`. Damage correct and only the spark in
 the wrong place: in Unreal inspect the contact point and the effect's direction with
-`gamedev:unreal-niagara`. In all three, `hit-feel:hit-event-contract` states what "once" means.
+`gamedev:unreal-niagara`. In all three, `hit-feel:hit-event-contract` states what "once" means,
+and the engine plugin holds the engine's own form of it: `engine-godot:godot-hit-signals`,
+`engine-unity:unity-hit-triggers`, `engine-unreal:unreal-hit-overlaps`.
 
 ## How this relates to the gamedev router
 

@@ -33,13 +33,32 @@ Source notes: post 14 (00:05.9 to 00:13.9), post 15 (00:08.8), and the melee hit
    many times damage is applied. Write the number down.
 3. Find every place that applies damage or plays impact feedback. If they are triggered from
    different callbacks, that is the bug: route them through one event.
-4. Apply the pattern for the engine in use. Read only the file for that engine:
-   - `references/godot.md`, `references/unity.md`, `references/unreal.md`, `references/threejs.md`
-   - Engine-neutral reference with tests: `${CLAUDE_SKILL_DIR}/kit/hit-kit.mjs`
-5. Re-run the same reproduction and compare the count.
+4. Apply the pattern. Give the weapon a per-attack set of targets already hit. Open it at the
+   first active frame of the swing and close it at the last, and wherever the attack can be
+   interrupted. On first contact (the engine's begin-overlap event, or the game's own per-frame
+   overlap test where the engine has no such event) raise the hit event only when the target is
+   not yet in the set. Count the character, not each of its colliders. Subscribe damage, contact
+   sound, sparks and the reaction to that one event; the swing sound and the trail start with the
+   swing. Engine-neutral reference with tests: `${CLAUDE_SKILL_DIR}/kit/hit-kit.mjs`.
+5. For the engine's own form of the pattern (the script, the callback to use and the checks
+   specific to that engine), use the engine plugin for the engine in use:
 
-In a JavaScript game `HitLedger` from the kit can be imported directly. In any other engine, port the
-idea, not the file: a per-attack set of already-hit targets, cleared when the attack ends.
+   | Engine | Plugin | Skill |
+   | --- | --- | --- |
+   | Godot | `engine-godot` | `engine-godot:godot-hit-signals` |
+   | Unity | `engine-unity` | `engine-unity:unity-hit-triggers` |
+   | Unreal Engine | `engine-unreal` | `engine-unreal:unreal-hit-overlaps` |
+   | three.js or plain JavaScript | `engine-web` | `engine-web:web-hit-events` |
+
+   If that plugin is installed, load the skill. If it is not, name it to the user as a suggestion
+   and apply step 4 with the engine's own events.
+6. Re-run the same reproduction and compare the count.
+
+In a JavaScript game copy `${CLAUDE_SKILL_DIR}/kit/hit-kit.mjs` into the game's source tree, for
+example `src/combat/hit-kit.mjs`, and import `HitLedger` from that copy. Do not import it from the
+plugin's install folder: that folder is replaced on plugin updates and is not part of the game's
+build. In any other engine, port the idea, not the file: a per-attack set of already-hit targets,
+cleared when the attack ends.
 
 ## Verify
 

@@ -1,0 +1,21 @@
+{
+  "name": "workshop-web",
+  "version": "0.1.0",
+  "description": "Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-web, the plugin that holds everything about three.js games in the browser. It has no content of its own.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "bundle",
+    "threejs"
+  ],
+  "network": {
+    "hosts": []
+  },
+  "dependencies": [
+    "game-workshop",
+    "engine-web"
+  ]
+}

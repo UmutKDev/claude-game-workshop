@@ -21,7 +21,7 @@ Claude loads these on its own when the situation fits.
 
 | Skill | What it does |
 | --- | --- |
-| `hit-event-contract` | One attack, one target, one damage. Everything the player perceives about a hit subscribes to one event. Engine patterns for Godot, Unity, Unreal and three.js in `references/`. |
+| `hit-event-contract` | One attack, one target, one damage. Everything the player perceives about a hit subscribes to one event. The pattern is engine-neutral; the engine's own script lives in the engine plugin (see below). |
 | `impact-layers` | Twelve layers (hit flash, reaction, knockback, impact sound, weapon trail, sparks, hit stop, camera shake, radial blur, emissive weapon, slow motion, fracture), each with what the player notices, how to apply it and how to test it. |
 | `hitstop-and-time` | One owner of the time scale. A freeze ends on real time, restart and scene change reset the scale, overlapping requests resolve to the slowest. |
 | `input-through-freeze` | Decides once what happens to a press made before, during and after a freeze, and tests that each is handled exactly once. |
@@ -34,6 +34,20 @@ You start these. Claude does not run them on its own.
 | --- | --- | --- |
 | `/hit-feel:hit-audit [path]` | Searches for every place damage is applied or hit feedback is played, every time-scale write and every input read a freeze could swallow. Reports file, line and the rule each breaks. | nothing |
 | `/hit-feel:add-juice [layer]` | Adds exactly one impact layer to a hit event that is already correct, with the same checks before and after. Refuses to start when the hit contract is not in place, and says what is missing. | game files, one entry in `game-records/iterations.md`, captures in `game-records/frames/` |
+
+## The engine side
+
+This plugin holds what is the same in every engine: the contract, the layers, the tests and the kit.
+The engine's own form of the hit pattern is a skill of the engine plugin. `hit-event-contract` loads
+it when that plugin is installed, and otherwise names it as a suggestion and applies the
+engine-neutral steps.
+
+| Engine | Skill |
+| --- | --- |
+| Godot | `engine-godot:godot-hit-signals` |
+| Unity | `engine-unity:unity-hit-triggers` |
+| Unreal Engine | `engine-unreal:unreal-hit-overlaps` |
+| three.js or plain JavaScript | `engine-web:web-hit-events` |
 
 ## The kit
 
@@ -96,9 +110,10 @@ Set it when installing with `--config key=value`. Later, pipe a JSON object to
 - The `studio-core` plugin of this marketplace, installed with this plugin as its dependency.
 - No packages and no network access.
 - Optional, from this marketplace: `game-audio` for building and comparing the impact sound,
-  `perf-budget` for measuring the cost of heavier layers, and `godot-bridge` or `unreal-bridge` for
-  counting hits through the editor. Without them Claude names their skills as suggestions,
-  continues, and reports the cost as not measured.
+  `perf-budget` for measuring the cost of heavier layers, and the engine plugin for the project's
+  engine (`engine-godot`, `engine-unity`, `engine-unreal` or `engine-web`) for the engine's own
+  hit script and for counting hits in the running game. Without them Claude names their skills as
+  suggestions, continues, and reports the cost as not measured.
 - Optional: the linked `gamedev` plugin for engine API detail (`game-feel`, `input-systems`,
   `godot-physics`, `unity-physics`, `unreal-niagara`). Without it Claude names those skills as
   suggestions and continues.

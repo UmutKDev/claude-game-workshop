@@ -61,7 +61,7 @@ One setting, `license_gate`:
 
 Both hooks stay silent outside game projects. A game project is a folder that holds `game-records/`, or an
 engine's own project file in the root or one folder below it. three.js pinned in an import map or a
-CDN URL inside an `.html` file counts (what `/browser-game:new-slice` creates). The test is repeated
+CDN URL inside an `.html` file counts (what `/engine-web:new-slice` creates). The test is repeated
 on every commit and download, so a game created in the middle of a session is seen.
 
 Both hooks read the ledger only at `game-records/asset-ledger.json` in the folder the session started in.

@@ -40,7 +40,7 @@ The facts in the registry were read from primary sources on the date in the `che
 | `link` value | What it means | Example |
 | --- | --- | --- |
 | `marketplace-entry` | The repository is an entry with a pinned commit in `.claude-plugin/marketplace.json`. The user installs it from this marketplace, and the content comes from its own repository. | `gamedev`, `threejs-skills` |
-| `bridge-plugin` | One of our plugins connects to a tool the user installed. No file of the tool is in this repository. | `godot-bridge` with Godot MCP |
+| `bridge-plugin` | One of our plugins connects to a tool the user installed. No file of the tool is in this repository. | `engine-godot` with Godot MCP |
 | `guide-only` | We only describe the source. A skill explains its limits and how it is used. The marketplace installs nothing and connects to nothing. | `gen-media` with ACE-Step 1.5 |
 
 [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) explains which way was chosen for each source and why.

@@ -31,7 +31,7 @@ Which skill holds the detail for each stage:
 
 | Stage | Read |
 | --- | --- |
-| 1 | `atmosphere-depth` for the readability tests. If the gamedev plugin is installed, also load `gamedev:level-design` and `gamedev:camera-systems`; if it is not, name them to the user as suggestions and continue. |
+| 1 | `follow-camera-readability` for the follow camera, `atmosphere-depth` for the readability tests. If the gamedev plugin is installed, also load `gamedev:level-design` and `gamedev:camera-systems`; if it is not, name them to the user as suggestions and continue. |
 | 2 | `procedural-worlds` for terrain and placement, `surface-detail` for displacement and collision |
 | 3 | `surface-detail` |
 | 4 | `light-and-grounding` |
@@ -73,6 +73,12 @@ so a weather step is often a roughness change and belongs with `surface-detail`.
    effect, on the target device with the same resolution and route. If the perf-budget plugin is
    installed, load `perf-budget:benchmark-route`; if it is not, name it to the user as a suggestion
    and write "cost not measured" in the entry.
+10. Put every layer behind a switch that can be flipped at run time, so the same frame can be
+    compared with it off and on. For where the project's engine keeps each switch, use the engine
+    plugin for it. If it is installed, load `engine-godot:godot-layer-switches`,
+    `engine-unity:unity-layer-switches`, `engine-unreal:unreal-layer-switches` or
+    `engine-web:web-layer-switches`. If it is not, name it as a suggestion and find the switch in
+    the project's own code.
 
 ## Verify
 

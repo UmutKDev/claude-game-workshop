@@ -7,7 +7,7 @@ import { tempProject } from '../helpers/run-hook.mjs'
 import { parseFrontmatter, readJson } from '../../scripts/lib/repo.mjs'
 import {
   ENGLISH_EXCEPTIONS, TAKEN_SKILL_NAMES, checkActionMentions, checkAgent, checkCrossRefs, checkDependencies, checkHooks,
-  checkImports, checkLanguage, checkMarketplace, checkPaths, checkPins, checkPluginManifest, checkReadme, checkSkill,
+  checkImports, checkLanguage, checkLayer, checkMarketplace, checkPaths, checkPins, checkPluginManifest, checkReadme, checkSkill,
   findCrossRefs, format, importMapKeys, installLine, validateRepo,
 } from '../../scripts/validate.mjs'
 
@@ -56,7 +56,7 @@ test('frontmatter: anything outside the subset is rejected with the line and the
 
 test('skill: a file that follows the rules has no findings', () => {
   assert.equal(parseFrontmatter(skill()).data.description, DESCRIPTION)
-  const body = '# Hit count\n\nRun `node "${CLAUDE_PLUGIN_ROOT}/scripts/count.mjs"` and read ${CLAUDE_SKILL_DIR}/kit/hit-kit.mjs.\nFor Godot read `references/godot.md`.\n'
+  const body = '# Hit count\n\nRun `node "${CLAUDE_PLUGIN_ROOT}/scripts/count.mjs"` and read ${CLAUDE_SKILL_DIR}/kit/hit-kit.mjs.\nFor the tables read `references/tables.md`.\n'
   assert.deepEqual(checkSkill(skill({ body }), everything), [])
   assert.deepEqual(checkSkill(skill({ body, description: ACTION_DESCRIPTION, extra: `${ACTION}argument-hint: "<scene>"\n` }), everything), [])
 })
@@ -120,6 +120,35 @@ test('skill: names taken by the linked plugins are refused', () => {
   assert.match(messages(checkSkill(skill({ name: 'threejs-water' }), { ...everything, dir: 'threejs-water' })), /"threejs-" prefix belongs to/)
 })
 
+test('skill: a knowledge skill of an engine plugin starts with the engine prefix, an action skill need not', () => {
+  const found = (name, options) => messages(checkSkill(skill({ name, ...options }), { ...everything, dir: name, prefix: 'godot-' }))
+  assert.equal(found('godot-hit-count'), '')
+  assert.equal(found('hit-count'), '"hit-count" does not start with "godot-"')
+  assert.equal(found('godotclaude-setup'), '"godotclaude-setup" does not start with "godot-"', 'the hyphen is part of the prefix')
+  assert.equal(found('new-scene', { description: ACTION_DESCRIPTION, extra: ACTION }), '', 'the user starts an action skill by name')
+  assert.match(checkSkill(skill(), { ...everything, prefix: 'web-' })[0].fix, /"web-<topic>".*belongs in the base or a discipline/)
+})
+
+test('layers: outside the engine plugins no file of a skill is named for one engine', () => {
+  const at = (name) => `plugins/hit-feel/skills/hit-event-contract/references/${name}`
+  const homes = { 'godot.md': 'engine-godot', 'unity.md': 'engine-unity', 'unreal.md': 'engine-unreal', 'threejs.md': 'engine-web', 'capture-godot.md': 'engine-godot', 'capture-unity-6.md': 'engine-unity', 'frame-probe-threejs.test.mjs': 'engine-web' }
+  for (const [name, home] of Object.entries(homes)) {
+    const found = checkLayer(at(name))
+    assert.equal(found.length, 1, name)
+    assert.equal(found[0].level, 'error')
+    assert.match(found[0].message, /^is named for one engine \((godot|unity|unreal|threejs)\) outside the engine plugins$/)
+    assert.ok(found[0].fix.startsWith(`Move it into that engine's plugin, plugins/${home},`), `${name}: ${found[0].fix}`)
+  }
+  assert.equal(checkLayer('plugins/blender-bridge/skills/blender-export-check/references/export-unreal.md').length, 1, 'the tools layer is engine-neutral too')
+  const fine = [
+    at('engines.md'), at('community.md'), at('where-to-look.md'),
+    'plugins/hit-feel/skills/hit-event-contract/SKILL.md', 'plugins/hit-feel/README.md', 'plugins/hit-feel/hooks/godot.mjs',
+    'plugins/engine-godot/skills/godot-hit-signals/references/godot.md',
+    'plugins/engine-web/skills/web-frame-capture/references/capture-threejs.md',
+  ]
+  for (const file of fine) assert.deepEqual(checkLayer(file), [], file)
+})
+
 test('skill: the folder name is kebab-case', () => {
   for (const name of ['Broken_Skill', 'hitCount', 'hit--count', '-hit', 'hit-']) {
     assert.equal(messages(checkSkill(skill({ name }), { ...everything, dir: name })), `folder name "${name}" is not kebab-case`)
@@ -141,16 +170,16 @@ test('skill: an empty body and a missing section are errors, a body outside 40 t
 })
 
 test('skill: every file the body points at must exist', () => {
-  const body = 'Run "${CLAUDE_PLUGIN_ROOT}/scripts/count.mjs" then read ${CLAUDE_SKILL_DIR}/kit/hit-kit.mjs.\nSee `references/godot.md` and references/godot.md again, and `references/<engine>.md` in general.\n'
+  const body = 'Run "${CLAUDE_PLUGIN_ROOT}/scripts/count.mjs" then read ${CLAUDE_SKILL_DIR}/kit/hit-kit.mjs.\nSee `references/tables.md` and references/tables.md again, and `references/<topic>.md` in general.\n'
   const found = checkSkill(skill({ body }), nothing)
   assert.deepEqual(found.map((f) => f.message), [
     '${CLAUDE_PLUGIN_ROOT}/scripts/count.mjs does not exist',
     '${CLAUDE_SKILL_DIR}/kit/hit-kit.mjs does not exist',
-    'references/godot.md is mentioned but does not exist',
+    'references/tables.md is mentioned but does not exist',
   ])
   const asked = []
   checkSkill(skill({ body }), { dir: 'hit-count', skillFile: (p) => asked.push(`skill:${p}`), pluginFile: (p) => asked.push(`plugin:${p}`) })
-  assert.deepEqual(asked, ['plugin:scripts/count.mjs', 'skill:kit/hit-kit.mjs', 'skill:references/godot.md'])
+  assert.deepEqual(asked, ['plugin:scripts/count.mjs', 'skill:kit/hit-kit.mjs', 'skill:references/tables.md'])
 })
 
 test('paths: a reference file or an agent may name only files inside its own plugin', () => {
@@ -360,6 +389,22 @@ test('marketplace: a local entry carries the name of its plugin folder and a sou
   assert.equal(found({ name: 'alpha', source: 'plugins/alpha' }), 'source "plugins/alpha" of "alpha" does not start with "./"')
 })
 
+test('marketplace: "renames" points at a plugin that exists and names no plugin that still exists', () => {
+  const paths = new Set(['plugins/engine-godot', 'plugins/engine-godot/.claude-plugin/plugin.json'])
+  const found = (renames, pluginDirs = ['engine-godot']) => messages(checkMarketplace(
+    { renames, plugins: [{ name: 'engine-godot', source: './plugins/engine-godot' }, { name: 'linked', source: { source: 'github', repo: 'o/r', sha: PIN } }] },
+    { pluginDirs, has: (p) => paths.has(p) || p === 'plugins/godot-bridge' || p === 'plugins/godot-bridge/.claude-plugin/plugin.json' }))
+  assert.equal(found({ 'godot-bridge': 'engine-godot', 'old-catalog': 'linked', 'removed-plugin': null }), '')
+  assert.equal(found(undefined), '')
+  assert.equal(found({ 'godot-bridge': 7 }), '"renames" sends "godot-bridge" to 7, which is not a plugin of this marketplace')
+  assert.equal(found({ 'engine-godot': null }), '"renames" lists "engine-godot", which is still a plugin', 'removed, yet still offered')
+  assert.equal(found({ 'godot-bridge': 'engine-godo' }), '"renames" sends "godot-bridge" to "engine-godo", which is not a plugin of this marketplace')
+  assert.equal(found({ linked: 'engine-godot' }), '"renames" lists "linked", which is still a plugin', 'an entry of the marketplace')
+  assert.match(found({ 'godot-bridge': 'engine-godot' }, ['engine-godot', 'godot-bridge']), /^"renames" lists "godot-bridge", which is still a plugin$/m, 'a folder that was left behind')
+  assert.equal(found({ 'godot-bridge': 'engine-godot', 'engine-godot': 'godot-engine' }), '"renames" sends "engine-godot" to "godot-engine", which is not a plugin of this marketplace\n"renames" lists "engine-godot", which is still a plugin')
+  for (const renames of [['godot-bridge'], 'godot-bridge']) assert.equal(found(renames), '"renames" is not an object', JSON.stringify(renames))
+})
+
 test('pins: a linked plugin must carry the same commit as the registry', () => {
   const market = (sha) => ({ plugins: [{ name: 'local', source: './plugins/local' }, { name: 'linked', source: { source: 'github', repo: 'Owner/Repo', sha } }] })
   const registry = { entries: [{ url: 'https://github.com/owner/repo', pin: PIN }] }
@@ -392,7 +437,7 @@ test('action skills: a text Claude reads names them as a command the user runs',
 
 const hooksJson = { description: 'd', hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'command', command: 'node', args: ['${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs'], timeout: 10 }] }] } }
 const cleanRepo = () => ({
-  '.claude-plugin/marketplace.json': { name: 'm', owner: { name: 'o' }, plugins: [{ name: 'alpha', source: './plugins/alpha' }, { name: 'pack', source: './plugins/pack' }, { name: 'linked', source: { source: 'github', repo: 'o/r', sha: PIN } }, { name: 'studio-core', source: { source: 'github', repo: 'o/r', sha: PIN } }] },
+  '.claude-plugin/marketplace.json': { name: 'm', owner: { name: 'o' }, renames: { 'godot-bridge': 'engine-godot' }, plugins: [{ name: 'alpha', source: './plugins/alpha' }, { name: 'engine-godot', source: './plugins/engine-godot' }, { name: 'pack', source: './plugins/pack' }, { name: 'linked', source: { source: 'github', repo: 'o/r', sha: PIN } }, { name: 'studio-core', source: { source: 'github', repo: 'o/r', sha: PIN } }] },
   'references/registry.json': { entries: [{ url: 'https://github.com/o/r', pin: PIN }] },
   'shared/hook-io.mjs': 'export const shared = 1\n',
   'plugins/alpha/.claude-plugin/plugin.json': { name: 'alpha', version: '0.1.0', description: 'd', author: { name: 'A' }, license: 'MIT', network: { hosts: [] }, dependencies: ['studio-core'] },
@@ -402,7 +447,7 @@ const cleanRepo = () => ({
   'LICENSE': 'Copyright (c) 2026 Umut K\u0131z\u0131lo\u011flu\n',
   'tests/studio-core/hooks.test.mjs': "export const prompt = 'vuru\u015fu epik yap'\n",
   'plugins/alpha/skills/hit-count/kit/hit.bin': 'RIFF\u0000\u00e7\u0000',
-  'plugins/alpha/skills/hit-count/SKILL.md': skill({ body: '# Hit count\n\nRun "${CLAUDE_PLUGIN_ROOT}/scripts/count.mjs", read ${CLAUDE_SKILL_DIR}/kit/tool.mjs and `references/godot.md`.\nThen ask alpha:reviewer. If installed, load gamedev:game-feel. The user can run `/alpha:count-now`.\n' }).replace('hit-feel:impact-layers', 'alpha:reviewer'),
+  'plugins/alpha/skills/hit-count/SKILL.md': skill({ body: '# Hit count\n\nRun "${CLAUDE_PLUGIN_ROOT}/scripts/count.mjs", read ${CLAUDE_SKILL_DIR}/kit/tool.mjs and `references/counting.md`.\nThen ask alpha:reviewer. If installed, load gamedev:game-feel. The user can run `/alpha:count-now`.\n' }).replace('hit-feel:impact-layers', 'alpha:reviewer'),
   'plugins/alpha/skills/count-now/SKILL.md': skill({ name: 'count-now', description: ACTION_DESCRIPTION, extra: ACTION }),
   // A bundle has no content of its own, so it does not have to depend on studio-core.
   'plugins/pack/.claude-plugin/plugin.json': { name: 'pack', version: '0.1.0', description: 'd', author: { name: 'A' }, license: 'MIT', network: { hosts: [] }, dependencies: ['alpha'] },
@@ -410,15 +455,21 @@ const cleanRepo = () => ({
   // A browser file: the import map of the page next to it declares the module it imports.
   'plugins/alpha/skills/hit-count/kit/tool.mjs': "import * as THREE from 'three'\nexport {}\n",
   'plugins/alpha/skills/hit-count/kit/index.html': '<script type="importmap">{ "imports": { "three": "https://cdn.example/three.module.js" } }</script>\n',
-  'plugins/alpha/skills/godot-side/SKILL.md': skill({ name: 'godot-side', body: '# Godot side\n\nLoad `alpha:hit-count` and read its `references/godot.md`. For a full pass run /alpha:deep-audit.\n' }).replace('hit-feel:impact-layers', 'alpha:hit-count'),
+  'plugins/alpha/skills/godot-side/SKILL.md': skill({ name: 'godot-side', body: '# Godot side\n\nLoad `alpha:hit-count` and read its `references/counting.md`. For a full pass run /alpha:deep-audit.\n' }).replace('hit-feel:impact-layers', 'alpha:hit-count'),
   'plugins/alpha/workflows/deep-audit.js': 'export const meta = {}\n',
-  'plugins/alpha/skills/hit-count/references/godot.md': '# Godot\n\nRun `node "${CLAUDE_PLUGIN_ROOT}/scripts/count.mjs"` and read ${CLAUDE_SKILL_DIR}/kit/tool.mjs.\n',
+  'plugins/alpha/skills/hit-count/references/counting.md': '# Counting\n\nRun `node "${CLAUDE_PLUGIN_ROOT}/scripts/count.mjs"` and read ${CLAUDE_SKILL_DIR}/kit/tool.mjs.\n',
   'plugins/alpha/scripts/count.mjs': 'export {}\n',
   'plugins/alpha/agents/reviewer.md': '---\nname: reviewer\ndescription: Reviews a hit count.\ntools: Read, Grep, Glob, Bash\n---\n\nYou review. Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/count.mjs"`.\n',
   'plugins/alpha/hooks/hooks.json': hooksJson,
   'plugins/alpha/hooks/guard.mjs': "import { existsSync } from 'node:fs'\nimport { shared } from './lib/hook-io.mjs'\nexport * from '../scripts/count.mjs'\n",
   'tests/alpha/hooks.test.mjs': '',
   'plugins/alpha/hooks/lib/hook-io.mjs': 'export const shared = 1\n',
+  // An engine plugin: its knowledge skill carries the engine prefix and may keep files named for the engine; its action skill needs no prefix.
+  'plugins/engine-godot/.claude-plugin/plugin.json': { name: 'engine-godot', version: '0.1.0', description: 'd', author: { name: 'A' }, license: 'MIT', network: { hosts: [] }, dependencies: ['studio-core'] },
+  'plugins/engine-godot/README.md': `# engine-godot\n\n${'The Godot side of each method. '.repeat(10)}Installing it installs studio-core too.\n\n${installLine('engine-godot')}\n`,
+  'plugins/engine-godot/skills/godot-hit-count/SKILL.md': skill({ name: 'godot-hit-count', body: '# Godot hit count\n\nRead `references/capture-godot.md`. If alpha is installed, load alpha:hit-count.\n' }).replace('hit-feel:impact-layers', 'alpha:hit-count'),
+  'plugins/engine-godot/skills/godot-hit-count/references/capture-godot.md': '# Godot\n\nCount the signals.\n',
+  'plugins/engine-godot/skills/new-scene/SKILL.md': skill({ name: 'new-scene', description: ACTION_DESCRIPTION, extra: ACTION }),
 })
 
 test('whole repo: a small repo that follows every rule has no findings', () => {
@@ -432,8 +483,16 @@ test('whole repo: a small repo that follows every rule has no findings', () => {
 test('whole repo: each kind of mistake is reported once, on the file that has it', () => {
   const clean = cleanRepo()
   delete clean['tests/alpha/hooks.test.mjs']
+  const market = clean['.claude-plugin/marketplace.json']
   const root = tempProject({
     ...clean,
+    '.claude-plugin/marketplace.json': { ...market, renames: { 'godot-bridge': 'engine-godo', alpha: 'engine-godot' }, plugins: [...market.plugins, { name: 'flows', source: './plugins/flows' }] },
+    'plugins/alpha/skills/hit-count/references/capture-unity.md': '# Unity\n\nRead the Profiler.\n',
+    'plugins/engine-godot/skills/hit-signals/SKILL.md': skill({ name: 'hit-signals' }),
+    // A workflow is content, so this plugin is not a bundle and must bring studio-core along.
+    'plugins/flows/.claude-plugin/plugin.json': { name: 'flows', version: '0.1.0', description: 'd', author: { name: 'A' }, license: 'MIT', network: { hosts: [] }, dependencies: ['alpha'] },
+    'plugins/flows/README.md': `# flows\n\n${'A plugin that holds one workflow. '.repeat(10)}\n\n${installLine('flows')}\n`,
+    'plugins/flows/workflows/deep-pass.js': 'export const meta = {}\n',
     'plugins/alpha/README.md': clean['plugins/alpha/README.md'].replace('studio-core', 'the core plugin'),
     'plugins/alpha/hooks/guard.mjs': "import { shared } from '../../../shared/hook-io.mjs'\nimport leftPad from 'left-pad'\n",
     'plugins/pack/.claude-plugin/plugin.json': { ...clean['plugins/pack/.claude-plugin/plugin.json'], dependencies: ['alpha', 'alhpa', 'other@elsewhere'] },
@@ -441,7 +500,7 @@ test('whole repo: each kind of mistake is reported once, on the file that has it
     'plugins/alpha/skills/empty/notes.txt': 'no SKILL.md here\n',
     'plugins/alpha/data/broken.json': '{ "a": 1, }',
     'plugins/alpha/hooks/hooks.json': { description: 'd', hooks: { PreTooluse: hooksJson.hooks.PreToolUse[0].hooks } },
-    'plugins/alpha/skills/hit-count/references/godot.md': '# Godot\n\nThen load `alpha:count-now` and run ${CLAUDE_PLUGIN_ROOT}/../beta/count.mjs.\n',
+    'plugins/alpha/skills/hit-count/references/counting.md': '# Counting\n\nThen load `alpha:count-now` and run ${CLAUDE_PLUGIN_ROOT}/../beta/count.mjs.\n',
     'plugins/alpha/agents/reviewer.md': '---\nname: reviewer\ndescription: Reviews a hit count.\n---\n\nYou review. Run ${CLAUDE_PLUGIN_ROOT}/scripts/nope.mjs.\n',
     'plugins/beta/skills/hit-count/SKILL.md': skill({ body: '# Hit count\n\nThen use alpha:count-now.\n' }).replace('hit-feel:impact-layers', 'alpha:missing-skill'),
     'plugins/pack/README.md': `${clean['plugins/pack/README.md']}\n## T\u00fcrk\u00e7e\n\nAlpha eklentisini kurar.\n`,
@@ -454,6 +513,8 @@ test('whole repo: each kind of mistake is reported once, on the file that has it
     const got = findings.map((f) => `${f.file}: ${f.message}`)
     const expected = [
       /^\.claude-plugin\/marketplace\.json: plugins\/beta is not listed in the marketplace$/,
+      /^\.claude-plugin\/marketplace\.json: "renames" sends "godot-bridge" to "engine-godo", which is not a plugin of this marketplace$/,
+      /^\.claude-plugin\/marketplace\.json: "renames" lists "alpha", which is still a plugin$/,
       /^docs\/notes\.md: an old name on line 3: /,
       /^docs\/notes\.md: a timecode with a decimal comma on line 3: /,
       /^plugins\/alpha\/README\.md: the README does not mention studio-core$/,
@@ -467,13 +528,16 @@ test('whole repo: each kind of mistake is reported once, on the file that has it
       /^plugins\/alpha\/hooks\/lib\/hook-io\.mjs: is missing or differs from shared\/hook-io\.mjs$/,
       /^plugins\/alpha\/skills\/empty\/SKILL\.md: is missing$/,
       /^plugins\/alpha\/skills\/hit-count\/SKILL\.md: skill name "hit-count" is used by 2 plugins$/,
-      /^plugins\/alpha\/skills\/hit-count\/references\/godot\.md: alpha:count-now is an action skill and is named without a leading slash$/,
-      /^plugins\/alpha\/skills\/hit-count\/references\/godot\.md: \$\{CLAUDE_PLUGIN_ROOT\}\/\.\.\/beta\/count\.mjs goes through "\.\."$/,
+      /^plugins\/alpha\/skills\/hit-count\/references\/capture-unity\.md: is named for one engine \(unity\) outside the engine plugins$/,
+      /^plugins\/alpha\/skills\/hit-count\/references\/counting\.md: alpha:count-now is an action skill and is named without a leading slash$/,
+      /^plugins\/alpha\/skills\/hit-count\/references\/counting\.md: \$\{CLAUDE_PLUGIN_ROOT\}\/\.\.\/beta\/count\.mjs goes through "\.\."$/,
       /^plugins\/beta\/\.claude-plugin\/plugin\.json: is missing$/,
       /^plugins\/beta\/README\.md: is missing$/,
       /^plugins\/beta\/skills\/hit-count\/SKILL\.md: alpha:count-now is an action skill and is named without a leading slash$/,
       /^plugins\/beta\/skills\/hit-count\/SKILL\.md: alpha:missing-skill does not resolve to a skill, agent or workflow$/,
       /^plugins\/beta\/skills\/hit-count\/SKILL\.md: skill name "hit-count" is used by 2 plugins$/,
+      /^plugins\/engine-godot\/skills\/hit-signals\/SKILL\.md: "hit-signals" does not start with "godot-"$/,
+      /^plugins\/flows\/\.claude-plugin\/plugin\.json: "dependencies" does not list "studio-core"$/,
       /^plugins\/pack\/\.claude-plugin\/plugin\.json: dependency "alhpa" is not a plugin of this marketplace$/,
       /^plugins\/pack\/README\.md: the README has a Turkish section$/,
       /^plugins\/pack\/README\.md: a Turkish letter on line 7: /,
@@ -483,7 +547,7 @@ test('whole repo: each kind of mistake is reported once, on the file that has it
     assert.equal(got.length, expected.length, got.join('\n'))
     const text = format(findings)
     assert.match(text, /^\.claude-plugin\/marketplace\.json\n {2}error {4}plugins\/beta is not listed in the marketplace\n {11}fix: /)
-    assert.match(text, /\n25 errors, 0 warnings in 17 files$/)
+    assert.match(text, /\n30 errors, 0 warnings in 20 files$/)
   } finally { rmSync(root, { recursive: true }) }
 })
 

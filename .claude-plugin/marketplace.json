@@ -5,6 +5,12 @@
   "owner": {
     "name": "Umut Kızıloğlu"
   },
+  "renames": {
+    "godot-bridge": "engine-godot",
+    "unity-bridge": "engine-unity",
+    "unreal-bridge": "engine-unreal",
+    "browser-game": "engine-web"
+  },
   "plugins": [
     {
       "name": "studio-core",
@@ -15,6 +21,17 @@
         "method",
         "hooks",
         "core"
+      ]
+    },
+    {
+      "name": "studio-team",
+      "source": "./plugins/studio-team",
+      "description": "The studio roster: ten roles in three tiers, each owning one design document under design/, started with /studio-team:kickoff. An addition at the owner's request; a number of roles is not a workforce, and a task uses only the roles it needs.",
+      "category": "game-dev",
+      "tags": [
+        "team",
+        "roles",
+        "design-documents"
       ]
     },
     {
@@ -71,47 +88,48 @@
       ]
     },
     {
-      "name": "browser-game",
-      "source": "./plugins/browser-game",
-      "description": "A three.js playable slice with seeded runs and a self-test, restart correctness, follow-camera readability, and playtesting with real input.",
+      "name": "engine-godot",
+      "source": "./plugins/engine-godot",
+      "description": "Everything about Godot in one plugin: editor control through godot-mcp, wired to a server you build from the patched source, a run-and-fix loop, and the Godot side of hit events, frame capture and visual layers.",
+      "category": "game-dev",
+      "tags": [
+        "godot",
+        "engine",
+        "mcp"
+      ]
+    },
+    {
+      "name": "engine-unity",
+      "source": "./plugins/engine-unity",
+      "description": "Everything about Unity in one plugin: editor control through MCP for Unity, an existing third-party server you start from the Unity window (the plugin installs nothing), a one-change editor loop, and the Unity side of hit events, frame capture and visual layers. MCP for Unity is not in the source notes; the bridge was added at the owner's request.",
+      "category": "game-dev",
+      "tags": [
+        "unity",
+        "engine",
+        "mcp"
+      ]
+    },
+    {
+      "name": "engine-unreal",
+      "source": "./plugins/engine-unreal",
+      "description": "Everything about Unreal Engine in one plugin: editor control through your installed UnrealClaude bridge, with its version, security and attribution facts stated, a one-change editor loop, and the Unreal side of hit events, frame capture and visual layers.",
+      "category": "game-dev",
+      "tags": [
+        "unreal",
+        "engine",
+        "mcp"
+      ]
+    },
+    {
+      "name": "engine-web",
+      "source": "./plugins/engine-web",
+      "description": "Everything about three.js games in the browser in one plugin: a playable slice with seeded runs and a self-test, playtesting with real input, and the web side of hit events, frame capture and visual layers, with a frame-time probe. It has no editor bridge.",
       "category": "game-dev",
       "tags": [
         "threejs",
         "web",
+        "engine",
         "playtest"
-      ]
-    },
-    {
-      "name": "godot-bridge",
-      "source": "./plugins/godot-bridge",
-      "description": "Godot editor control through godot-mcp, wired to a server you build from the patched source, plus a run-and-fix loop and the Godot side of the hit contract.",
-      "category": "game-dev",
-      "tags": [
-        "godot",
-        "mcp",
-        "bridge"
-      ]
-    },
-    {
-      "name": "unreal-bridge",
-      "source": "./plugins/unreal-bridge",
-      "description": "Unreal Editor control through your installed UnrealClaude bridge, with its version, security and attribution facts stated, plus the Unreal side of the hit contract.",
-      "category": "game-dev",
-      "tags": [
-        "unreal",
-        "mcp",
-        "bridge"
-      ]
-    },
-    {
-      "name": "unity-bridge",
-      "source": "./plugins/unity-bridge",
-      "description": "Unity editor control through MCP for Unity, an existing third-party server: the plugin connects to the local server you start from the Unity window and installs nothing. Adds an editor loop and the Unity side of the hit contract. Not part of the source notes.",
-      "category": "game-dev",
-      "tags": [
-        "unity",
-        "mcp",
-        "bridge"
       ]
     },
     {
@@ -139,7 +157,7 @@
     {
       "name": "game-workshop",
       "source": "./plugins/game-workshop",
-      "description": "Bundle: the seven core plugins of this marketplace (studio-core, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget, browser-game).",
+      "description": "Bundle: the engine-neutral core of this marketplace, two base plugins and five disciplines (studio-core, studio-team, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget). It installs no engine plugin.",
       "category": "game-dev",
       "tags": [
         "bundle"
@@ -148,10 +166,50 @@
     {
       "name": "game-workshop-full",
       "source": "./plugins/game-workshop-full",
-      "description": "Bundle: the core plugins plus the two linked skill catalogs, gamedev (83 skills for 12 engines) and threejs-skills (18 three.js skills).",
+      "description": "Bundle: the engine-neutral core (game-workshop), engine-web and the two linked skill catalogs, gamedev (83 skills for 12 engines) and threejs-skills (18 three.js skills).",
       "category": "game-dev",
       "tags": [
         "bundle"
+      ]
+    },
+    {
+      "name": "workshop-godot",
+      "source": "./plugins/workshop-godot",
+      "description": "Bundle for Godot: the engine-neutral core (game-workshop) and engine-godot. engine-godot asks at install time for the path of a godot-mcp build that you make from source first.",
+      "category": "game-dev",
+      "tags": [
+        "bundle",
+        "godot"
+      ]
+    },
+    {
+      "name": "workshop-unity",
+      "source": "./plugins/workshop-unity",
+      "description": "Bundle for Unity: the engine-neutral core (game-workshop) and engine-unity, which connects to the MCP for Unity server that you start from the Unity window.",
+      "category": "game-dev",
+      "tags": [
+        "bundle",
+        "unity"
+      ]
+    },
+    {
+      "name": "workshop-unreal",
+      "source": "./plugins/workshop-unreal",
+      "description": "Bundle for Unreal Engine: the engine-neutral core (game-workshop) and engine-unreal. engine-unreal asks at install time for the folder of the UnrealClaude copy that you build and copy into your project first.",
+      "category": "game-dev",
+      "tags": [
+        "bundle",
+        "unreal"
+      ]
+    },
+    {
+      "name": "workshop-web",
+      "source": "./plugins/workshop-web",
+      "description": "Bundle for three.js games in the browser: the engine-neutral core (game-workshop) and engine-web. Nothing has to be built or started first.",
+      "category": "game-dev",
+      "tags": [
+        "bundle",
+        "threejs"
       ]
     },
     {

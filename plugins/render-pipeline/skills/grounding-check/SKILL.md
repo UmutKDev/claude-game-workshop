@@ -66,8 +66,11 @@ background for each step is in `light-and-grounding`.
     applied: the method is in `light-and-grounding`, and for a shadow or contact darkening layer
     the user can run `/render-pipeline:add-layer`. Do not apply it in this run, and write no entry
     to `game-records/iterations.md`: nothing was changed.
-11. For where a switch or value lives in the project's engine, read
-    `${CLAUDE_PLUGIN_ROOT}/skills/add-layer/references/layer-switches.md`.
+11. For where a switch or value lives in the project's engine, use the engine plugin for it. If
+    it is installed, load `engine-godot:godot-layer-switches`,
+    `engine-unity:unity-layer-switches`, `engine-unreal:unreal-layer-switches` or
+    `engine-web:web-layer-switches`. If it is not, name it as a suggestion and find the switch in
+    the project's own code.
 
 ## Report format
 

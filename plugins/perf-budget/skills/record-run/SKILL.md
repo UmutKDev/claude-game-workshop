@@ -38,7 +38,8 @@ Answer in the user's language.
 4. Take the target FPS from `target_fps` in the baseline. If it is `null`, ask the user. Do not use
    60 or 30 because an example did, and do not copy it from another project.
 5. Capture the run as `perf-budget:benchmark-route` describes: warm-up, then a capture of the agreed
-   length, with the engine's capture reference. If you cannot run the game on the target device
+   length, with the frame-capture skill of the engine plugin when it is installed and the
+   engine-neutral probe pattern when it is not. If you cannot run the game on the target device
    yourself, give the user the capture steps and wait for the frame-time file. Never make up frame
    times, and never reuse those of another run.
 6. Check the frame-time file: one positive number per line, decimal point, no brackets or text.

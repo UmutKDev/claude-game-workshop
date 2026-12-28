@@ -36,6 +36,43 @@ script or plugin. The points below are the ones that are easy to break.
 - `scripts/verify-references.mjs` is the only script that uses the network. Run it only when the
   user asks for it.
 
+## Layers
+
+A plugin belongs to exactly one layer. The table of what goes where is in `CONTRIBUTING.md`
+("Layers").
+
+| Layer | Plugins |
+| --- | --- |
+| Base | `studio-core`, `studio-team` |
+| Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` |
+| Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` |
+| Tools | `blender-bridge`, `gen-media` |
+| Bundles | `game-workshop`, `game-workshop-full`, `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web` |
+| Linked | `gamedev`, `threejs-skills` |
+
+- Content about one engine lives in that engine's plugin: the editor bridge (MCP), the editor loop
+  and the engine's form of each discipline's method. Content that is the same in every engine lives
+  in the base or in a discipline. A fact lives in one place.
+- A discipline skill works with no engine plugin installed. Where it needs the engine's form it
+  names the engine skill conditionally, for all four engines when all four have one: "If the
+  `engine-unity` plugin is installed, load `engine-unity:unity-hit-triggers` for the Unity form; if
+  it is not, name it to the user as a suggestion and apply the engine-neutral steps."
+- Outside `plugins/engine-*/` no file under `skills/` is named for one engine (`godot.md`,
+  `unity.md`, `unreal.md`, `threejs.md`, or a name with `-godot`, `-unity`, `-unreal` or `-threejs`
+  before the extension). `npm run validate` reports it; the fix is to move the file into that
+  engine's plugin. A comparison whose rows are engines keeps a neutral name and may stay.
+- A knowledge skill in an engine plugin starts with the engine's prefix: `godot-`, `unity-`,
+  `unreal-`, `web-`. Action skills are exempt (for example `new-slice` and `playtest` in
+  `engine-web`). `npm run validate` reports a knowledge skill without the prefix.
+- `studio-team` holds the studio roster: the role agents and the design documents they own, which
+  live in `design/` in the game project. Add a role or a design document there, not to a discipline
+  or an engine plugin. `studio-team:design-documents` is the single source for those documents.
+- A bundle has no skill, agent, hook, script or workflow; its `dependencies` are the plugins it
+  installs. `npm run validate` tells a bundle by its folders, not by its name.
+- A renamed plugin gets an entry in the `renames` map of `.claude-plugin/marketplace.json`, old
+  name to new name. `npm run validate` reports an entry that points at a plugin the marketplace does
+  not offer or that names a plugin that still exists.
+
 ## Skills, agents, hooks, scripts
 
 - Skill frontmatter: `name`, a folded `description`, plus `disable-model-invocation: true` and
@@ -71,12 +108,12 @@ script or plugin. The points below are the ones that are easy to break.
 
 ## Plugins and project records
 
-- Every plugin except `studio-core` and the bundles (`game-workshop`, `game-workshop-full`, which
-  have no skills, agents, hooks or scripts) lists `"dependencies": ["studio-core"]` in
-  `plugin.json`, and its README says that installing it installs `studio-core` too. Every name in
-  `dependencies` is a plugin of this marketplace; `npm run validate` reports one it does not know.
-  A reference to any other plugin of this marketplace stays conditional: "if `perf-budget` is
-  installed ...; if it is not, name it as a suggestion and continue".
+- Every plugin except `studio-core` and the bundles (which have no skills, agents, hooks, scripts
+  or workflows) lists `"dependencies": ["studio-core"]` in `plugin.json`, and its README says that
+  installing it installs `studio-core` too. Every name in `dependencies` is a plugin of this
+  marketplace; `npm run validate` reports one it does not know. A reference to any other plugin of
+  this marketplace stays conditional, in both directions between a discipline and an engine plugin:
+  "if `perf-budget` is installed ...; if it is not, name it as a suggestion and continue".
 - A marketplace entry carries the plugin's folder name, which is also the `name` in its
   `plugin.json`, and a source that starts with `./`.
 - Skills and tools keep their records in the user's game project, in the `game-records/` folder:
@@ -87,6 +124,8 @@ script or plugin. The points below are the ones that are easy to break.
 - `studio-core:one-variable-iteration` is the single source for this layout and for the
   `iterations.md` entry format (Change, Player should notice, Check, Result, Decision). Other
   skills refer to it; they add no fields and define no variant.
+- The design documents of `studio-team` are plans, not records: they live in `design/` in the game
+  project and add nothing to `game-records/`.
 
 ## Facts and language
 

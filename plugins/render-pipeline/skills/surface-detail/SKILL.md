@@ -65,12 +65,14 @@ something to reflect: set the environment light in `light-and-grounding` before 
    reflection should be. Test wetness by changing roughness only.
 6. Make one of these changes per step and capture the frame from the baseline view after each one,
    with the loop in `studio-core:one-variable-iteration`.
-7. For the property names in the project's engine, read
-   `${CLAUDE_PLUGIN_ROOT}/skills/add-layer/references/layer-switches.md`. For deeper API detail:
-   if the threejs-skills plugin is installed, load `threejs-skills:threejs-materials` and
-   `threejs-skills:threejs-textures`; if the gamedev plugin is installed, load
-   `gamedev:threejs-materials-lighting` or `gamedev:godot-3d-essentials` for the engine in use. If
-   they are not installed, name them to the user as suggestions and continue.
+7. For the property names in the project's engine, use the engine plugin for it. If it is
+   installed, load `engine-godot:godot-layer-switches`, `engine-unity:unity-layer-switches`,
+   `engine-unreal:unreal-layer-switches` or `engine-web:web-layer-switches`. If it is not, name
+   it as a suggestion and find the switch in the project's own code.
+   For deeper API detail: if the threejs-skills plugin is installed, load
+   `threejs-skills:threejs-materials` and `threejs-skills:threejs-textures`; if the gamedev plugin
+   is installed, load `gamedev:threejs-materials-lighting` or `gamedev:godot-3d-essentials` for
+   the engine in use. If they are not installed, name them to the user as suggestions and continue.
 
 ## Verify
 

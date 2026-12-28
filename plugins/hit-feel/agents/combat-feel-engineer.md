@@ -20,8 +20,8 @@ You cannot see the caller's conversation. The caller must pass, as text:
   impact-sound, weapon-trail, sparks, hit-stop, camera-shake, radial-blur, emissive-weapon,
   slow-motion, fracture;
 - the weapon or attack in question, and the fixed test conditions (`game-records/baseline.json` if present);
-- optional: paths to the hit-feel reference for this engine and to the kit (`hit-kit.mjs`), the
-  input policy for presses during a freeze (latest, all or drop), and the finisher's end condition.
+- optional: paths to the engine plugin's hit skill for this engine and to the kit (`hit-kit.mjs`),
+  the input policy for presses during a freeze (latest, all or drop), and the finisher's end condition.
 
 If the pass is missing or names more than one layer, return `NO INPUT: <what you need>` and stop.
 Without an engine or version, read it from `project.godot`, `ProjectSettings/ProjectVersion.txt`,
@@ -46,8 +46,8 @@ cleared when the attack begins and ends. Never deduplicate by elapsed time or cl
    continue from the code; the counts are then "not run".
 2. Find every place that applies damage or plays hit feedback, and the callback each is triggered
    from. Different callbacks for damage and feedback are the fault.
-3. If a reference path was passed, read it and follow its pattern. Otherwise apply the pattern above
-   with the engine's begin-overlap event (not its per-frame overlap query).
+3. If the path to an engine hit skill was passed, read it and follow its pattern. Otherwise apply
+   the pattern above with the engine's begin-overlap event (not its per-frame overlap query).
 4. Route damage and every existing effect through the one event. Keep every existing effect; change
    its trigger, not its look or sound.
 5. Where the project has a test runner, add tests for: one swing held inside the target gives 1,

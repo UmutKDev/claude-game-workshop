@@ -36,7 +36,18 @@ either. The order of many layers is in `staged-scene-build`.
 | Bloom, colour grading, lens streaks, radial blur | 6 | `finishing-pass` | Road edge and target silhouette are visible with the effect off and on |
 | Stacked sprite | 2D | `sprite-stacking` | Solid from four headings, no gaps |
 
-Where each layer's switch usually lives, per engine: `${CLAUDE_SKILL_DIR}/references/layer-switches.md`.
+A layer is only testable when it can be switched off and on for the same frame. Where each layer's
+switch usually lives is a skill of the engine plugin for the engine in use:
+`engine-godot:godot-layer-switches`, `engine-unity:unity-layer-switches`,
+`engine-unreal:unreal-layer-switches` or `engine-web:web-layer-switches`. If that plugin is
+installed, load the skill. If it is not, name it to the user as a suggestion and find the switch in
+the project's own code and scene files. Confirm a name against the installed version before relying
+on it and do not guess one that is not there. Looking a name up online is the user's decision: ask
+first. A missing switch is never a reason to change the engine version.
+
+When the layer has no switch, add one as part of the step: a boolean in the scene's settings
+object, an exported property, or a debug key. The switch is listed on the entry's `Change` line.
+A layer that cannot be switched off cannot be compared again later.
 
 ## Do this
 

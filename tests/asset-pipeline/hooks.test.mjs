@@ -9,7 +9,7 @@ import { isGameProject } from '../../plugins/asset-pipeline/hooks/lib/project.mj
 
 const H = (name) => `plugins/asset-pipeline/hooks/${name}.mjs`
 const GODOT = { 'project.godot': 'config_version=5\n' }
-// The shape browser-game's new-slice creates: three.js pinned in an import map, a package.json with no dependencies.
+// The shape engine-web's new-slice creates: three.js pinned in an import map, a package.json with no dependencies.
 const THREE_IMPORT_MAP = { 'index.html': '<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }</script>', 'package.json': { name: 'slice', private: true } }
 const LEDGER = 'game-records/asset-ledger.json'
 const recorded = (...paths) => ({ assets: paths.map((path) => ({ path, source: 'https://polyhaven.com/a/x', license: 'CC0-1.0', retrieved: '2026-12-28' })) })

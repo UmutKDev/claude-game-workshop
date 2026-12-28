@@ -1,17 +1,18 @@
 # game-workshop
 
-A bundle. It installs the seven core plugins of the claude-game-workshop marketplace in one step and has no
-skills, hooks or scripts of its own.
+A bundle. It installs the engine-neutral core of the claude-game-workshop marketplace in one step:
+the two base plugins and the five disciplines. It has no skills, agents, hooks or scripts of its
+own.
 
-| Installed by this bundle | What it adds |
-| --- | --- |
-| `studio-core` | the working method, engine and version facts, the verification report check |
-| `render-pipeline` | visual layers added one at a time |
-| `hit-feel` | the hit-event contract and impact layers |
-| `game-audio` | impact sound layering and loudness measurement |
-| `asset-pipeline` | the licence ledger and its commit gate |
-| `perf-budget` | frame-time records and like-for-like comparison |
-| `browser-game` | a three.js playable slice and playtesting |
+| Installed by this bundle | Layer | What it adds |
+| --- | --- | --- |
+| `studio-core` | Base | the working method, engine and version facts, the verification report check |
+| `studio-team` | Base | the studio roster and the design documents its roles keep under `design/` |
+| `render-pipeline` | Discipline | visual layers added one at a time |
+| `hit-feel` | Discipline | the hit-event contract and impact layers |
+| `game-audio` | Discipline | impact sound layering and loudness measurement |
+| `asset-pipeline` | Discipline | the licence ledger and its commit gate |
+| `perf-budget` | Discipline | frame-time records and like-for-like comparison |
 
 Install:
 
@@ -19,6 +20,14 @@ Install:
 /plugin install game-workshop --marketplace UmutKDev/claude-game-workshop
 ```
 
-The editor bridges (`godot-bridge`, `unreal-bridge`, `blender-bridge`) and `gen-media` are not part of
-this bundle, because each depends on software you install yourself. Install the ones you use.
-For the linked skill catalogs as well, install `game-workshop-full` instead.
+## What it leaves out
+
+- **Engine plugins.** Nothing in this bundle is about one engine. The disciplines work without an
+  engine plugin and hand the engine-specific form to one when it is installed. To get the core and
+  one engine in one step, install the bundle for your engine instead: `workshop-godot`,
+  `workshop-unity`, `workshop-unreal` or `workshop-web`. Each of them installs this bundle too.
+- **`engine-web`.** Before the layer restructure this bundle installed the three.js plugin, then
+  named `browser-game`. It no longer does. Install `workshop-web` or `engine-web` to keep it.
+- **Tools.** `blender-bridge` and `gen-media` depend on software you install yourself. Install the
+  ones you use, one by one.
+- **Linked catalogs.** For `gamedev` and `threejs-skills` as well, install `game-workshop-full`.

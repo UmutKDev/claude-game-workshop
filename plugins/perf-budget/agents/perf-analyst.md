@@ -23,6 +23,7 @@ Report in the language of the request you were given.
 | Target FPS (`target_fps` in the baseline) | stop and ask; never assume 60 or 30 |
 | Warm-up and capture length | take them from the notes of earlier log entries; otherwise ask |
 | Labels for the two runs | derive short names from the change and say which you used |
+| Optional: the folder of the engine plugin's frame-capture skill (`engine-godot:godot-frame-capture`, `engine-unity:unity-frame-capture`, `engine-unreal:unreal-frame-capture`, or `engine-web:web-frame-capture`, which holds `probe/frame-probe.mjs`) | build the probe from step 6 of `benchmark-route` and name that engine plugin as a suggestion |
 
 When something is missing, your whole answer is the question. Do not measure with a guess.
 
@@ -38,10 +39,9 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/perf-log.mjs" compare --before <label> --aft
 ```
 
 Run both from the project root. How to capture is in
-`${CLAUDE_PLUGIN_ROOT}/skills/benchmark-route/`: read `SKILL.md`, then the one file for the engine in
-use under `references/` (`capture-threejs.md`, `capture-godot.md`, `capture-unity.md`,
-`capture-unreal.md`). The browser probe is `probe/frame-probe.mjs` in the same folder. If these paths
-still show an unexpanded variable, ask the caller for the plugin's location; do not search the disk.
+`${CLAUDE_PLUGIN_ROOT}/skills/benchmark-route/SKILL.md`; if that path shows an unexpanded variable,
+ask the caller for the plugin's location. Its step 6 names the engine plugin's frame-capture skill:
+read `SKILL.md` in the folder the caller passed for it. Do not search the disk.
 
 ## Procedure
 

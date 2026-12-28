@@ -8,7 +8,7 @@ import { join } from 'node:path'
 const RECORDS_DIR = 'game-records'
 const SKIP_DIRS = new Set(['node_modules', 'Library', 'Temp', 'Logs', 'obj', 'Intermediate', 'Binaries', 'Saved', 'DerivedDataCache', 'dist', 'build', 'target', 'venv', '__pycache__', 'Pods'])
 const WEB_LIBS = ['three', '@react-three/fiber', 'phaser', '@babylonjs/core', 'babylonjs', 'pixi.js', 'playcanvas', 'excalibur', 'kaplay']
-// three.js pinned in an import map or a CDN URL, with no package.json: what browser-game's slice template creates.
+// three.js pinned in an import map or a CDN URL, with no package.json: what engine-web's slice template creates.
 const THREE_URL = /three(?:@v?|\/)0\.\d+\.\d+/
 
 const read = (p) => { try { return readFileSync(p, 'utf8') } catch { return '' } }

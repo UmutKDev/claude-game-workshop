@@ -22,9 +22,10 @@ Claude loads these on its own when the situation fits.
 | `technique-vocabulary` | Turns "make it realistic" into two or three named techniques, each with what the player notices, how to apply it and how to test it. |
 | `engine-version-check` | Reads engine and version from project files and reports a difference from versions named elsewhere without acting on it. |
 | `skill-routing` | Chooses the skill for a task, here or in the linked `gamedev` and `threejs-skills` catalogs, and separates skills Claude can reach from skills it only recommends. |
-| `studio-roles` | Weighs whether a task needs roles from the Claude Code Game Studios template. If it does, lists the upstream setup commands for you to run. |
+| `studio-roles` | Weighs whether a task needs roles from the upstream Claude Code Game Studios template. If it does, lists the upstream setup commands for you to run. This marketplace's own roster is the `studio-team` plugin. |
 | `one-variable-iteration` | Fixed baseline, one change per step, one entry per change. The single definition of the `game-records/` records and of the entry format. |
 | `playable-slice` | One action, one goal, one fail condition, fast retry. Controls and camera first, then two techniques one at a time. |
+| `restart-and-state-reset` | Everything a restart must return to its initial value, in any engine, and the snapshot comparison that proves it. |
 | `verification-report` | The three-part closing report that the Stop hook asks for. |
 | `claim-check` | Reads tool and marketing claims with their scope: hardware, version, shown or only said. |
 
@@ -112,8 +113,9 @@ never an asset that needs a licence entry. `one-variable-iteration` defines the 
 
 - Node 18 or newer on PATH. The hooks and the script run with `node`. No packages, no network access.
 - Claude Code 2.1.275 or newer for the one-step install line above.
-- Optional: the other plugins of this marketplace and the linked `gamedev` and `threejs-skills`
-  plugins. Without them Claude names their skills as suggestions and continues.
+- Optional: the other plugins of this marketplace (`studio-team`, the disciplines, the engine plugin
+  for your engine, the tools) and the linked `gamedev` and `threejs-skills` plugins. Without them
+  Claude names their skills as suggestions and continues.
 
 ## What it deliberately does not do
 

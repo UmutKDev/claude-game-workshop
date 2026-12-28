@@ -1,7 +1,7 @@
 {
   "name": "game-workshop-full",
   "version": "0.1.0",
-  "description": "Installs the core plugins of the claude-game-workshop marketplace together with the two linked skill catalogs, gamedev and threejs-skills. It has no content of its own.",
+  "description": "Installs the engine-neutral core of the claude-game-workshop marketplace, the engine-web plugin and the two linked skill catalogs, gamedev and threejs-skills. It has no content of its own.",
   "author": {
     "name": "Umut Kızıloğlu"
   },
@@ -15,6 +15,7 @@
   },
   "dependencies": [
     "game-workshop",
+    "engine-web",
     "gamedev",
     "threejs-skills"
   ]

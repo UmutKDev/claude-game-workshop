@@ -18,7 +18,7 @@ function hasEngineFile(dir) {
   return names.some((n) => ['project.godot', 'game.project', 'default.project.json'].includes(n) || /\.(uproject|yyp)$/.test(n))
     || existsSync(join(dir, 'ProjectSettings', 'ProjectVersion.txt'))
     || WEB_LIBS.test(text('package.json'))
-    // three.js pinned in an import map or a CDN URL, with no package.json entry: what browser-game's new-slice creates.
+    // three.js pinned in an import map or a CDN URL, with no package.json entry: what engine-web's new-slice creates.
     || names.filter((n) => n.endsWith('.html')).slice(0, 5).some((n) => /three(?:@v?|\/)0\.\d+\.\d+/.test(read(join(dir, n))))
     || /^\s*bevy\s*=/m.test(text('Cargo.toml'))
     || /\blove\./.test(text('conf.lua', 'main.lua'))

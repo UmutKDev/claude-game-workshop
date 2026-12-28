@@ -35,15 +35,26 @@ iteration entries and the frame captures) are defined in `studio-core:one-variab
 | `particles-and-water` | knowledge | Particle direction and lifetime, screen-space reflections, wave spectrum and ray-marched vapour, with the limit of each. |
 | `finishing-pass` | knowledge | Bloom, colour grading, anamorphic streaks and radial blur, applied last and kept only if the road edge and the target stay visible. |
 | `sprite-stacking` | knowledge | A rotating pixel object built from stacked slices, tuned from four directions. |
+| `follow-camera-readability` | knowledge | Follow distance, height and look-ahead tuned on plain volumes before any effect, in any engine. Judged by two camera settings on the same turn at the same speed. |
 | `/render-pipeline:add-layer [layer]` | action, user-triggered | Adds exactly one layer against `game-records/baseline.json`, saves `NN-<change>-before.png` and `NN-<change>-after.png` under `game-records/frames/`, keeps or reverts, and appends the entry to `game-records/iterations.md`. |
 | `/render-pipeline:grounding-check [object]` | action, user-triggered | Runs the three-step floating-object diagnosis on one object and reports the first step that failed. Changes nothing in the game; saves the capture of the failing step to `game-records/frames/` as `NN-<change>-before.png`, the "before" frame of the fix it proposes. |
 
 Knowledge skills load when the conversation calls for them. The two actions run only when you type
 them; Claude cannot start them.
 
-`skills/add-layer/references/layer-switches.md` lists where each layer's on and off switch usually
-lives in three.js, Godot 4, Unity and Unreal Engine 5. Its three.js rows say which pass names stop
-at r187: r188 removed `SSAOPass`, `GTAOPass` and `SSRPass`.
+## The engine side
+
+This plugin holds what is the same in every engine: the stages, the checks and the rule that every
+layer sits behind a switch. Where each layer's on and off switch usually lives is a skill of the
+engine plugin. The skills here load it when that plugin is installed, and otherwise name it as a
+suggestion and find the switch in the project's own code.
+
+| Engine | Skill |
+| --- | --- |
+| Godot | `engine-godot:godot-layer-switches` |
+| Unity | `engine-unity:unity-layer-switches` |
+| Unreal Engine | `engine-unreal:unreal-layer-switches` |
+| three.js | `engine-web:web-layer-switches` |
 
 ## Agents
 
@@ -88,8 +99,9 @@ the game. It ignores documents (`.md`,
   `studio-core` (installed with this plugin) describes and creates.
 - A way to capture a frame: the engine's own screenshot call, a browser playtest, or an editor
   bridge. Without one, the skills ask you to take the screenshots and say that they did not see them.
-- Optional: `perf-budget` for frame time, `hit-feel`, `asset-pipeline`, `browser-game` and
-  `blender-bridge` from this marketplace, and the linked `gamedev` and `threejs-skills` plugins. The
+- Optional, from this marketplace: `perf-budget` for frame time, `hit-feel`, `asset-pipeline`,
+  `blender-bridge`, and the engine plugin for the project's engine (`engine-godot`, `engine-unity`,
+  `engine-unreal` or `engine-web`). Also the linked `gamedev` and `threejs-skills` plugins. The
   skills use them when they are installed and only name them as suggestions when they are not.
 
 ## What it deliberately does not do
@@ -112,6 +124,5 @@ the game. It ignores documents (`.md`,
 node --test tests/render-pipeline/hooks.test.mjs
 ```
 
-The tests cover the hook. The engine names in `layer-switches.md` and the Canvas 2D sketch in
-`sprite-stacking` were written from general knowledge and were not run in any engine. Each file
-says what to confirm against the installed version.
+The tests cover the hook. The Canvas 2D sketch in `sprite-stacking` was written from general
+knowledge and was not run; the skill says what to confirm against the installed version.

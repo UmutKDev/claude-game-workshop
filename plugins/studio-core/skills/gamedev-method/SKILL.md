@@ -36,7 +36,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 
 | Situation | Start with | Then |
 | --- | --- | --- |
-| New prototype from an idea | `studio-core:playable-slice` | for a three.js build in the browser the user can run `/browser-game:new-slice` |
+| New prototype from an idea | `studio-core:playable-slice` | for a three.js build in the browser the user can run `/engine-web:new-slice` |
 | Existing game, "improve it" with no named problem | ask the user to run `/studio-core:fix-one-thing`, or use the `studio-core:triage-lead` agent | `studio-core:symptom-triage` |
 | A read-only review of the whole project | the user can run `/studio-core:audit-game` | |
 | One bug or one symptom | `studio-core:symptom-triage` | the skill named in its row; reproduce first, retest under the same conditions |
@@ -44,8 +44,9 @@ step; post 03's prompt, which checks a screenshot at every step.
 | Performance | `perf-budget:frame-budget` | `perf-budget:benchmark-route`, then `perf-budget:draw-calls-and-instancing` when draw calls are the cost |
 | Which skill fits, here or upstream | `studio-core:skill-routing` | |
 | A promise made by a tool, repository or video | `studio-core:claim-check` | |
-| Work inside an editor | `godot-bridge:godot-run-fix-loop`, `unreal-bridge:unreal-editor-loop` or `blender-bridge:blender-export-check` | |
-| Which roles a task needs | `studio-core:studio-roles` | |
+| Work inside an editor | `engine-godot:godot-run-fix-loop`, `engine-unity:unity-editor-loop`, `engine-unreal:unreal-editor-loop` or `blender-bridge:blender-export-check` | |
+| The engine's own form of a hit, a frame capture or a layer switch | the discipline skill: `hit-feel:hit-event-contract`, `perf-budget:benchmark-route` or `render-pipeline:staged-scene-build` | the skill it names in the engine plugin for the project's engine (`engine-godot`, `engine-unity`, `engine-unreal`, `engine-web`) |
+| Which roles a task needs, or who writes a design document (vision, GDD, TDD) | `studio-team:team-roster`, then `studio-team:design-documents` | `studio-core:studio-roles` for the upstream 49-agent template |
 
 Separate what you can reach from what you only recommend. Look at your available skill list. If the
 gamedev plugin is installed, also load the upstream skill a row or a skill names (`gamedev:router`

@@ -23,7 +23,7 @@ Path or focus given by the user, if any: `$ARGUMENTS`
 | --- | --- | --- |
 | `hit-contract` | One attack damages one target once. Damage and impact feedback come from one hit event. | `hit-feel:hit-event-contract` |
 | `time-scale` | A freeze or slow motion ends on real time and is reset on restart and scene change. | `hit-feel:hitstop-and-time` |
-| `restart-state` | A restart equals a fresh start: score, timers, input state and listeners. | `browser-game:restart-and-state-reset` in a web game |
+| `restart-state` | A restart equals a fresh start: score, timers, input state and listeners. | `studio-core:restart-and-state-reset` |
 | `asset-records` | Every asset file is covered by `game-records/asset-ledger.json`. | `asset-pipeline:license-ledger`; the user runs `/asset-pipeline:ledger-check` |
 | `perf-claims` | A speed-up claim has entries in `game-records/perf-log.jsonl` taken under the same conditions. | `perf-budget:benchmark-route`; the user runs `/perf-budget:record-run` and `/perf-budget:compare-runs` |
 | `version-pins` | Versions named in comments and docs agree with the version the project files pin. | `studio-core:engine-version-check` |

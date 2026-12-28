@@ -71,12 +71,15 @@ light is changed, and tries environment light as the lighting change after it.
 8. Make one change per step and capture the frame after each, with the loop in
    `studio-core:one-variable-iteration`. To run steps 3 to 5 as a recorded diagnosis on one object,
    the user can start `/render-pipeline:grounding-check`.
-9. For the switch names in the project's engine, read
-   `${CLAUDE_PLUGIN_ROOT}/skills/add-layer/references/layer-switches.md`. For shadow artefacts and
-   light set-up: if the threejs-skills plugin is installed, load `threejs-skills:threejs-lighting`;
-   if the gamedev plugin is installed, load `gamedev:threejs-materials-lighting`,
-   `gamedev:godot-3d-essentials` or `gamedev:game-visuals` for the engine in use. If they are not
-   installed, name them to the user as suggestions and continue.
+9. For the switch names in the project's engine, use the engine plugin for it. If it is
+   installed, load `engine-godot:godot-layer-switches`, `engine-unity:unity-layer-switches`,
+   `engine-unreal:unreal-layer-switches` or `engine-web:web-layer-switches`. If it is not, name
+   it as a suggestion and find the switch in the project's own code.
+   For shadow artefacts and light set-up: if the threejs-skills plugin is installed, load
+   `threejs-skills:threejs-lighting`; if the gamedev plugin is installed, load
+   `gamedev:threejs-materials-lighting`, `gamedev:godot-3d-essentials` or `gamedev:game-visuals`
+   for the engine in use. If they are not installed, name them to the user as suggestions and
+   continue.
 
 ## Verify
 

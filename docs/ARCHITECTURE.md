@@ -1,16 +1,60 @@
 # Architecture and design decisions
 
-This marketplace turns the working method in the source notes into a structure that Claude Code applies on its own. It does not rewrite broad engine knowledge; it links the repositories that carry that knowledge. It spends its own effort on the parts the linked repositories do not have: hooks that enforce the method, runnable measurement and test tools, the licence record, the hit contract and the editor bridges.
+This marketplace turns the working method in the source notes into a structure that Claude Code applies on its own. It does not rewrite broad engine knowledge; it links the repositories that carry that knowledge. It spends its own effort on the parts the linked repositories do not have: hooks that enforce the method, runnable measurement and test tools, the licence record, the hit contract, the editor bridges and a studio roster with its design documents.
 
 The source notes are in [docs/source/source-notes.md](source/source-notes.md). They are an English translation of a Turkish original that is not in this repository. [SOURCE-MAP.md](SOURCE-MAP.md) shows which section of the notes became which component. The full list of components is in [CATALOG.md](CATALOG.md), which a script generates.
 
-## Three layers
+## Six layers
 
-| Layer | Contents | Where does it live? |
-| --- | --- | --- |
-| Our own plugins | The method, hooks, scripts, agents, bridges | Under `plugins/`, in this repository |
-| Linked catalogs | `gamedev` and `threejs-skills` | In their own repositories. The marketplace points at them with a pinned commit. |
-| Reference repositories | The servers the engine bridges rely on, generation tools, templates, asset sites | In the `references/registry.json` record |
+A plugin belongs to exactly one layer. The marketplace manifest lists the plugins in this order.
+
+| Layer | Plugins | Holds | Where does it live? |
+| --- | --- | --- | --- |
+| Base | `studio-core`, `studio-team` | The method, the hooks that enforce it, the studio roster and its design documents | Under `plugins/`, in this repository |
+| Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` | Engine-neutral rules, tools and tests | Under `plugins/` |
+| Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` | The editor bridge (an MCP server the user installs), the editor loop, and the engine-specific side of each discipline. `engine-web` has no editor bridge: it holds the three.js starter slice and the playtest instead. | Under `plugins/` |
+| Tools | `blender-bridge`, `gen-media` | Tools outside a game engine | Under `plugins/` |
+| Bundles | `game-workshop`, `game-workshop-full`, `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web` | One-step installs. A bundle has a manifest and a README and no content. | Under `plugins/` |
+| Linked | `gamedev`, `threejs-skills` | Upstream skill catalogs | In their own repositories. The marketplace points at them with a pinned commit. |
+
+Outside the layers are the reference repositories: the servers the engine plugins connect to, generation tools, templates and asset sites. They are not plugins. They are recorded in `references/registry.json`.
+
+Before this layout the engine plugins were named `godot-bridge`, `unity-bridge`, `unreal-bridge` and `browser-game`, and the engine-specific files on hit events, frame capture and visual layers sat in the disciplines. The `renames` map in the marketplace manifest carries the old plugin names.
+
+## Where does content go?
+
+1. Content that is about one engine lives in that engine's plugin. Content that is the same in every engine lives in the base or in a discipline.
+2. A fact lives in one place. A discipline skill gives the engine-neutral method, the checks and the tools. For the form a rule takes in one engine it points at the engine plugin, conditionally: "If the `engine-unity` plugin is installed, load `engine-unity:unity-hit-triggers` for the Unity form; if it is not, name it to the user as a suggestion and apply the engine-neutral steps."
+3. A discipline works with no engine plugin installed. Its method, its checks and its tools stay complete.
+4. A comparison table whose rows are engines may stay in a base or discipline file when the file is about the comparison: the "where to look" part of the baseline schema, the audit checklist, the Blender export conventions, the test-runner table in `hit-feel:melee-hit-test`. A file or section that is wholly about one engine moves to that engine's plugin.
+5. An engine skill states the engine version its snippets were written against and tells the reader to confirm against the installed version.
+6. The name of a knowledge skill in an engine plugin starts with the engine's prefix: `godot-`, `unity-`, `unreal-` or `web-`. Action skills are outside this rule, because the user starts them by name. Three of them have a name without the prefix: `new-slice` and `playtest` in `engine-web`, and `unrealclaude-setup` in `engine-unreal`.
+7. Every plugin except `studio-core` and the bundles depends on `studio-core` and on nothing else. An engine plugin refers to a discipline conditionally ("if `hit-feel` is installed ..."), never as a dependency. Only a bundle depends on other plugins.
+
+`npm run validate` enforces three of these rules. It reports a knowledge skill of an engine plugin that lacks the prefix, a file under `skills/` outside the engine plugins that is named for one engine, such as `godot.md` or `capture-unity.md`, and a plugin with content, other than `studio-core`, that does not list `studio-core` in `dependencies`. The rules for contributors are in [CONTRIBUTING.md](../CONTRIBUTING.md) under "Layers".
+
+The engine side of each discipline:
+
+| Topic | Engine-neutral home | Godot | Unity | Unreal | three.js in the browser |
+| --- | --- | --- | --- | --- | --- |
+| Hit events | `hit-feel:hit-event-contract` | `engine-godot:godot-hit-signals` | `engine-unity:unity-hit-triggers` | `engine-unreal:unreal-hit-overlaps` | `engine-web:web-hit-events` |
+| Frame capture | `perf-budget:benchmark-route` | `engine-godot:godot-frame-capture` | `engine-unity:unity-frame-capture` | `engine-unreal:unreal-frame-capture` | `engine-web:web-frame-capture`, which holds the frame probe |
+| Switching one visual layer on or off | `render-pipeline:staged-scene-build` | `engine-godot:godot-layer-switches` | `engine-unity:unity-layer-switches` | `engine-unreal:unreal-layer-switches` | `engine-web:web-layer-switches` |
+
+Two skills that sat in the web plugin were engine-neutral and moved the other way: `follow-camera-readability` to `render-pipeline` and `restart-and-state-reset` to `studio-core`. The web specifics of a restart stay in the web plugin's playtest skill, which took the engine prefix and is now `engine-web:web-real-input-playtest`.
+
+## Bundles
+
+| Bundle | Installs |
+| --- | --- |
+| `game-workshop` | The engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` |
+| `workshop-godot` | `game-workshop`, `engine-godot` |
+| `workshop-unity` | `game-workshop`, `engine-unity` |
+| `workshop-unreal` | `game-workshop`, `engine-unreal` |
+| `workshop-web` | `game-workshop`, `engine-web` |
+| `game-workshop-full` | `game-workshop`, `engine-web`, `gamedev`, `threejs-skills` |
+
+`game-workshop` used to install the web plugin. It no longer does, so that the core stays engine-neutral. The tools (`blender-bridge`, `gen-media`) are in no bundle, because each depends on software the user installs.
 
 ## Why do we link instead of copying?
 
@@ -24,10 +68,10 @@ Linking has a cost too. Linked content is not under our control. For that reason
 | --- | --- | --- |
 | gamedev-skills/awesome-gamedev-agent-skills | Marketplace entry, `github` source, pinned commit | The repository is already in the form of a Claude Code plugin. Upstream's own session-start hook was left out of the entry, because it runs in every session, even where there is no game project. |
 | CloudAI-X/threejs-skills | Marketplace entry, `github` source, pinned commit | The repository has only a `skills/` directory. Claude Code recognises this layout on its own. In an isolated installation 18 skills were loaded. |
-| Coding-Solo/godot-mcp | The `godot-bridge` plugin | An MCP server. The published npm version still carries a vulnerability that was fixed in the repository. For that reason the bridge does not start it with `npx`; it asks the user for the path of the file built from source. |
-| Natfii/UnrealClaude | The `unreal-bridge` plugin | An Unreal editor plugin and a Node bridge attached to it. The plugin points at the user's own installation and carries none of its files. |
-| CoplayDev/unity-mcp | The `unity-bridge` plugin | An existing MCP server for the Unity editor. The source notes do not name it; it was added at the owner's request. The plugin connects to the local server the user starts from the Unity window, and installs and starts nothing. |
-| Donchitos/Claude-Code-Game-Studios | Reference only, the `studio-core:studio-roles` skill | Not a plugin but a project template that is cloned. Its skills and hooks are written relative to the project root and do not work in the plugin cache. |
+| Coding-Solo/godot-mcp | The editor bridge of the `engine-godot` plugin | An MCP server. The published npm version still carries a vulnerability that was fixed in the repository. For that reason the plugin does not start it with `npx`; it asks the user for the path of the file built from source. |
+| Natfii/UnrealClaude | The editor bridge of the `engine-unreal` plugin | An Unreal editor plugin and a Node bridge attached to it. The plugin points at the user's own installation and carries none of its files. |
+| CoplayDev/unity-mcp | The editor bridge of the `engine-unity` plugin | An existing MCP server for the Unity editor. The source notes do not name it; it was added at the owner's request. The plugin connects to the local server the user starts from the Unity window, and installs and starts nothing. |
+| Donchitos/Claude-Code-Game-Studios | Reference only, the `studio-core:studio-roles` skill | Not a plugin but a project template that is cloned. Its skills and hooks are written relative to the project root and do not work in the plugin cache. The three tiers of the `studio-team` roster follow common studio practice and this template; no file of it is copied. |
 | NVlabs/motionbricks, ACE-Music/ACE-Step-1.5 | Reference only, the `gen-media` plugin | Standalone tools that need a graphics card. The plugin installs neither of them; it explains their limits and how they are used. |
 | Blender MCP servers | Reference only, the `blender-bridge` plugin | The notes give no repository name. There are two separate servers, and both use the same name and port. The user makes the choice. |
 
@@ -41,6 +85,7 @@ plugins/<name>/
   README.md                    what the plugin does and how to install and use it
   skills/<skill>/SKILL.md      the instructions; long detail goes under references/
   agents/<agent>.md            work that needs a separate context or restricted tools
+  workflows/<name>.js          a multi-agent run that starts only when the user asks (studio-core, studio-team)
   hooks/hooks.json             which script runs on which event
   hooks/*.mjs                  the hook scripts
   hooks/lib/hook-io.mjs        an exact copy of shared/hook-io.mjs
@@ -70,6 +115,8 @@ The hooks share one rule: when they have nothing specific to say, they print not
 
 The Stop hook makes Claude continue at most once. Each group of edits is questioned only once, so the hook cannot put the session into a loop.
 
+All the hooks are in `studio-core` and in four of the five disciplines. `studio-team`, `game-audio`, the four engine plugins, the two tools and the bundles have no hook.
+
 ## Project records: the `game-records/` folder
 
 The tools keep their records in the game project, in the `game-records/` folder. Commit these files together with the project. The licence checker does not count the files in this folder as assets.
@@ -82,18 +129,58 @@ The tools keep their records in the game project, in the `game-records/` folder.
 | `game-records/perf-log.jsonl` | Frame-time and draw-call measurements, with their conditions | `perf-log.mjs` |
 | `game-records/asset-ledger.json` | The source and licence of every asset | `/asset-pipeline:record-asset` |
 
+## The studio team and the `design/` folder
+
+`studio-team` is the second base plugin. It holds a roster of ten roles in three tiers. Each role is an agent of the plugin, owns one document under `design/` at the root of the game project, and owns one kind of decision.
+
+| Tier | Role | Document | Limit | Holds |
+| --- | --- | --- | --- | --- |
+| Directors | `studio-team:game-director` | `design/vision.md` | 60 lines | Player fantasy, three pillars, audience, what the game is not, the first playable slice |
+| Directors | `studio-team:producer` | `design/production-plan.md` | 120 lines | Milestones from the slice onward, cut list, risks, dependencies between roles |
+| Directors | `studio-team:technical-director` | `design/tdd.md` | 180 lines | The technical design document, also called a software design document or SDD |
+| Directors | `studio-team:art-director` | `design/art-bible.md` | 120 lines | Style, palette, shape language, material rules, layer order, references with licences |
+| Directors | `studio-team:audio-director` | `design/audio-direction.md` | 120 lines | Sonic palette, events mapped to sounds, music needs, sources, the loudness check |
+| Designers | `studio-team:game-designer` | `design/gdd.md` | 180 lines | The game design document: core loop, mechanics, tunable values, what is left for later |
+| Designers | `studio-team:level-designer` | `design/levels.md` | 120 lines | Blockout plan, readability goals, the repeatable test route |
+| Designers | `studio-team:narrative-designer` | `design/narrative.md` | 60 lines | Premise, characters, how the story reaches the player; only for a game with a story |
+| Designers | `studio-team:ux-designer` | `design/ux.md` | 120 lines | Control map, HUD, menus, feedback, accessibility options |
+| Quality | `studio-team:qa-lead` | `design/test-plan.md` | 120 lines | What "works" means per feature, test tables, playtest protocol, exit criteria, evidence rules |
+
+The rules the roster follows:
+
+- A role writes its own document and no other file, and it writes no game code. The agents of the other plugins change or inspect the game.
+- Every statement in a document carries one of three marks: `[decided]`, `[assumed]` or `[open]`. The engine, the platform, the genre and the target frame rate are never assumed. They are decided by the user or the project, or they are open.
+- Each document is scoped to the first playable slice and has a line limit, so that it is short enough to be read before every change.
+- `studio-team:team-roster` maps a task to the smallest set of roles. Zero roles is a valid answer: a single bug goes to `studio-core:symptom-triage`, not to the roster.
+- `/studio-team:kickoff` takes a game idea through seven of the documents in a fixed order (vision, GDD, TDD, art bible, audio direction, production plan, test plan) in one context, and stops before any game code is written. The workflow `studio-team:preproduction` is the multi-agent version: the game director writes the vision, the game designer writes the GDD from it, then the technical director, the art director and the audio director work in parallel, and the producer and the QA lead list where two documents disagree. It runs only when the user asks for it.
+
+The roster is not from the source notes. It was added at the owner's request. The notes name one role template, Claude Code Game Studios, and attach two cautions to it, which the roster is held to: a number of roles does not measure work done, and a task uses only the roles it needs. Ten roles are an inventory. They are not ten workers and not ten jobs running at the same time.
+
+### `design/` is not `game-records/`
+
+| | `design/` | `game-records/` |
+| --- | --- | --- |
+| Holds | Plans: intent stated before something is built | Records: the fixed test conditions, each change and its result, measurements, licence entries |
+| Written by | The roles of `studio-team` | The commands and tools in the table of the section above |
+| Defined in | `studio-team:design-documents` | `studio-core:one-variable-iteration` |
+
+A document never holds a result; it names the record that does. `studio-team` adds no record and no field to a record. When a document and a record disagree about what was measured, the record is right and the document is updated. A baseline value is never copied from an assumed or open statement of a document.
+
 ## Runnable tools
 
-All of them are Node scripts with no dependencies, and all of them have tests.
+All of them are scripts with no dependencies, and all of them have tests. They run on Node, except the frame probe, which is a module the user copies into the game's page.
 
-| Script | What does it do? |
-| --- | --- |
-| `studio-core/scripts/engine-detect.mjs` | Reads the engine and the installed version from the project files and the lock files. |
-| `hit-feel/skills/hit-event-contract/kit/hit-kit.mjs` | The reference code of the hit contract: one swing, one damage; ownership of the time scale; the input buffer. |
-| `game-audio/scripts/audio-measure.mjs` | Measures loudness, high-band energy and sudden level jumps with FFmpeg. |
-| `asset-pipeline/scripts/asset-ledger.mjs` | Finds assets that have no record and records with missing licence information, and produces the credits list. |
-| `perf-budget/scripts/perf-log.mjs` | Records a measurement. Refuses to compare two measurements whose device, resolution, route, seed or scene content differs. Judges the budget with a 3% tolerance. |
-| `gen-media/scripts/gpu-preflight.mjs` | Reads the graphics card and its memory and compares them with the documented requirements of the two tools. |
+| Script | Layer | What does it do? |
+| --- | --- | --- |
+| `studio-core/scripts/engine-detect.mjs` | Base | Reads the engine and the installed version from the project files and the lock files. |
+| `hit-feel/skills/hit-event-contract/kit/hit-kit.mjs` | Discipline | The reference code of the hit contract: one swing, one damage; ownership of the time scale; the input buffer. |
+| `game-audio/scripts/audio-measure.mjs` | Discipline | Measures loudness, high-band energy and sudden level jumps with FFmpeg. |
+| `asset-pipeline/scripts/asset-ledger.mjs` | Discipline | Finds assets that have no record and records with missing licence information, and produces the credits list. |
+| `perf-budget/scripts/perf-log.mjs` | Discipline | Records a measurement. Refuses to compare two measurements whose device, resolution, route, seed or scene content differs. Judges the budget with a 3% tolerance. |
+| `engine-web/skills/web-frame-capture/probe/frame-probe.mjs` | Engine | Times the gap between animation frames in a browser game and, when it is given the three.js renderer, counts draw calls and triangles per frame. Its frame times go to `perf-log.mjs`. It lived in `perf-budget` before the layer restructure; its test moved to `tests/engine-web/`. |
+| `gen-media/scripts/gpu-preflight.mjs` | Tool | Reads the graphics card and its memory and compares them with the documented requirements of the two tools. |
+
+The three.js starter template of `engine-web` (`engine-web/skills/new-slice/template/`) carries its own tests and a self-test that runs in the page.
 
 ## The language decision
 
@@ -107,6 +194,8 @@ This section describes the state on 28 December 2026.
 
 The rename to claude-game-workshop and the translation of the repository into English ran after the two review rounds. After that pass these were run again, under the new names: the repository checks, the manifest validation, the isolated installation (with the description-token estimate in the README measured again) and the template self-test in a real browser. The workflow run and the two review rounds were not repeated, so the translated text has been through the repository's own checks only.
 
+The layer restructure came after every other row of the table, and its row is the last one. The counts in the earlier rows describe the repository as it was when each row was written. Those rows name the engine plugins by their present names; at the time they were `godot-bridge`, `unity-bridge`, `unreal-bridge` and `browser-game`.
+
 | What was tested? | How? | Result |
 | --- | --- | --- |
 | The scripts, the hooks and the repository linter | `npm run check`: 264 tests, shared-file sync, manifest and skill rules, catalog freshness | All passed |
@@ -118,14 +207,16 @@ The rename to claude-game-workshop and the translation of the repository into En
 | The content | Two review rounds. A second agent verified every finding again. | 155 findings in the first round and 66 in the second were confirmed and fixed. |
 | Continuous integration | GitHub Actions ran `npm run check` on Node 18, 20 and 22 after the first push | All three passed |
 | The published marketplace | Added straight from GitHub in an isolated configuration, then `game-workshop` installed | The bundle resolved its 7 dependencies. 56 skills and 10 hooks were recognised. |
-| The `unity-bridge` plugin, added after the rows above | Written from the pinned upstream commit, reviewed once against it (10 findings, all fixed), then `npm run check`, `claude plugin validate --strict` and an isolated installation | Installed with `studio-core`. 3 skills and 1 MCP server were recognised. The repository now holds 14 plugins and 72 skills. No Unity editor and no MCP for Unity server was started. |
+| The `engine-unity` plugin, added after the rows above | Written from the pinned upstream commit, reviewed once against it (10 findings, all fixed), then `npm run check`, `claude plugin validate --strict` and an isolated installation | Installed with `studio-core`. 3 skills and 1 MCP server were recognised. The repository now holds 14 plugins and 72 skills. No Unity editor and no MCP for Unity server was started. |
+| The layer restructure, after the rows above: the four engine plugins renamed and filled with the engine side of each discipline, `studio-team` added, four engine bundles added. The repository now holds COUNT_PLUGINS plugins, COUNT_SKILLS skills, COUNT_AGENTS agents and COUNT_HOOKS hooks. | `npm run check` and `claude plugin validate --strict` for every plugin | `npm run check` passed with 275 tests, and `claude plugin validate --strict` passed for 19 plugins and the marketplace. One review of the moved content, the studio team and the layout confirmed 28 findings, none of high severity, and they were fixed. An isolated installation of `workshop-web` resolved its 9 dependencies; `studio-team` showed 3 skills and 10 agents, `engine-web` 7 skills and 1 agent, `engine-unity` 5 skills and 1 MCP server. The `preproduction` workflow was run once on a small browser-game idea in an empty folder: all 7 roles wrote their documents inside their page limits and none chose an engine for the user. The repository now holds 19 plugins, 84 skills, 20 agents and 10 hooks. Not done: no role or skill was run in a live session with the plugin installed, and the engine snippets that moved were not run in an engine. |
 
 ## What was not tested?
 
 - No skill, agent or hook was run in a real Claude Code session. The hooks passed unit tests that use the documented input format. Whether the skills are triggered by their descriptions was not observed.
 - The fixes of the second round passed the tests and the linters, but they did not go through a third review.
 - The engine code snippets were not run inside Godot, Unity or Unreal. Each one states the version it was written against and asks to be confirmed against the installed version.
-- The MCP servers of the Godot and Unreal bridges were not started. The tool names were read from the source code.
+- The MCP servers that `engine-godot`, `engine-unreal` and `engine-unity` connect to were not started. The tool names were read from the source code.
+- How Claude Code asks for a required setting when `engine-godot` or `engine-unreal` is installed as a dependency of an engine bundle (`workshop-godot`, `workshop-unreal`) was not observed.
 - In the template, the failure and win paths were tested only by the self-test, that is, with synthetic input. Touch input was not tested at all.
 - On a developer machine the tests ran only on Node 24. Node 18, 20 and 22 are covered by CI alone.
 
@@ -135,6 +226,6 @@ The rename to claude-game-workshop and the translation of the repository into En
 - The hooks read the records only from the `game-records/` folder in the folder where the session started. If the engine is in a subfolder, keep the `game-records/` folder in the session folder.
 - The game-project test lives separately in four plugins, because plugins cannot take files from one another. Of those files, `scripts/sync-shared.mjs` syncs only `hook-io.mjs`.
 - The linked catalogs stay at a pinned commit. To update them, `references/registry.json` and `.claude-plugin/marketplace.json` are changed together.
-- `godot-bridge` and `unreal-bridge` cannot start the MCP server until the user gives the required path.
+- `engine-godot` and `engine-unreal` cannot start the MCP server until the user gives the required path.
 - The licence checker checks that a record exists and is complete. It cannot check that the record is correct.
 - The version-information filter narrows the text that can enter the context from a project file. A value that passes the filter is still not treated as trusted.

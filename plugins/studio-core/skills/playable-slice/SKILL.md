@@ -31,15 +31,16 @@ screenshot at every step.
    project keep its engine, version and controls. With no project yet, the engine is the user's
    choice: ask that one question. Do not take it from an example.
 2. Write the four parts in four lines. If the idea needs two actions, keep the one the game cannot
-   exist without and park the other. For a new three.js build in the browser, with the browser-game
-   plugin installed, the user can run `/browser-game:new-slice`, which starts from the same four parts.
+   exist without and park the other. For a new three.js build in the browser, with the engine-web
+   plugin installed, the user can run `/engine-web:new-slice`, which starts from the same four parts.
 3. Controls first. Driving: accelerate, brake, steer, reset. Flight: direction, altitude, camera,
    return to the route. One track piece is enough to start.
 4. Camera next. The player must see what the next decision needs, for example the next turn before the
    point where the driver has to decide.
 5. Build goal, fail and retry with plain volumes. No materials and no effects yet.
 6. Play the loop: start, succeed once, fail once, retry. In a browser build use real key or touch
-   input; with the browser-game plugin installed the user can run `/browser-game:playtest` for that.
+   input; with the engine-web plugin installed the user can run `/engine-web:playtest` for that.
+   A retry that carries a value over is fixed with `studio-core:restart-and-state-reset`.
 7. Fix the frame. Record start position, light, camera distance and the seed of anything random
    (`studio-core:one-variable-iteration`; the user can run `/studio-core:baseline`).
 8. Choose two techniques that serve the goal (`studio-core:technique-vocabulary`). For each, write

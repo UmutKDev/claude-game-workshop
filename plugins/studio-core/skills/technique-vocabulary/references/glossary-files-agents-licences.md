@@ -50,12 +50,13 @@ the document's own corrections to what the posts say.
 | --- | --- |
 | Three.js version, any engine version | `studio-core:engine-version-check` |
 | Skill, plugin, bundle choice | `studio-core:skill-routing` |
-| Agent roles, Game Studios template | `studio-core:studio-roles` |
+| Agent roles and their design documents | `studio-team:team-roster`, `studio-team:design-documents` |
+| The Game Studios template | `studio-core:studio-roles` |
 | Claims about speed, hardware or head counts | `studio-core:claim-check` |
 | Asset, CC0 / CC BY, credits | `asset-pipeline:license-ledger` (`game-records/asset-ledger.json`) |
 | FPS and frame budgets | `perf-budget:frame-budget` (`game-records/perf-log.jsonl`) |
 | GPU requirements for generation | `gen-media:music-with-ace-step`, `gen-media:motion-with-motionbricks`; the user runs `/gen-media:gpu-preflight` |
-| MCP editor bridges | `godot-bridge:godot-run-fix-loop`, `unreal-bridge:unreal-editor-loop`, `blender-bridge:blender-mcp-options`; for setup the user runs `/godot-bridge:godot-mcp-setup` or `/unreal-bridge:unrealclaude-setup` |
+| MCP editor bridges | `engine-godot:godot-run-fix-loop`, `engine-unity:unity-editor-loop`, `engine-unreal:unreal-editor-loop`, `blender-bridge:blender-mcp-options`; for setup the user runs `/engine-godot:godot-mcp-setup`, `/engine-unity:unity-mcp-setup` or `/engine-unreal:unrealclaude-setup` |
 
 A skill of another plugin is loaded only when it is in this session's skill list; otherwise name it
 as a suggestion. A name with a leading slash is a command the user runs.

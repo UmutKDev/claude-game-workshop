@@ -4,7 +4,7 @@ description: >-
   Adds depth with air (scattering, haze, fog, volumetric clouds, god rays) and tests after each
   layer that the route still reads. Use when distance or speed cannot be felt in flight or driving,
   or fog or cloud hides the next turn. Not for a turn that is hard to read before any fog exists
-  (browser-game:follow-camera-readability).
+  (follow-camera-readability).
 ---
 
 # Atmosphere and depth
@@ -42,10 +42,10 @@ depth cannot be felt.
 2. Layout before air. For driving, get the road width and the follow camera right with plain
    volumes first. Fog and particles come afterwards. If the turn cannot be read in the blockout, no
    atmosphere setting will fix it: at the same speed change the follow distance first, and if the
-   turn is still hidden, test the roadside object that blocks the view on its own. If the
-   browser-game plugin is installed, load `browser-game:follow-camera-readability` for that work;
-   if the gamedev plugin is installed, `gamedev:camera-systems` and `gamedev:level-design`. If
-   they are not installed, name them to the user as suggestions and continue.
+   turn is still hidden, test the roadside object that blocks the view on its own. Load
+   `render-pipeline:follow-camera-readability` for that work. If the gamedev plugin is installed,
+   also load `gamedev:camera-systems` and `gamedev:level-design`; if it is not, name them to the
+   user as suggestions and continue.
 3. Mark the decision point on the baseline route: the place where the driver must brake or turn,
    or where the pilot must steer around the obstacle. Capture the frame there before adding anything.
 4. Add one cue per step, in this order: sky and scattering, aerial perspective or haze, fog, cloud
@@ -60,11 +60,14 @@ depth cannot be felt.
    gives no cost figures). Measure before and after on the same route. If the perf-budget plugin is
    installed, load `perf-budget:benchmark-route`; if it is not, name it as a suggestion and report
    the cost as not measured.
-9. For the switch names in the project's engine, read
-   `${CLAUDE_PLUGIN_ROOT}/skills/add-layer/references/layer-switches.md`. For choosing an engine's
-   atmosphere features: if the gamedev plugin is installed, load `gamedev:game-visuals`; for
-   volumetric shader work, `gamedev:shader-programming` or, with the threejs-skills plugin,
-   `threejs-skills:threejs-shaders`. If they are not installed, name them as suggestions and continue.
+9. For the switch names in the project's engine, use the engine plugin for it. If it is
+   installed, load `engine-godot:godot-layer-switches`, `engine-unity:unity-layer-switches`,
+   `engine-unreal:unreal-layer-switches` or `engine-web:web-layer-switches`. If it is not, name
+   it as a suggestion and find the switch in the project's own code.
+   For choosing an engine's atmosphere features: if the gamedev plugin is installed, load
+   `gamedev:game-visuals`; for volumetric shader work, `gamedev:shader-programming` or, with the
+   threejs-skills plugin, `threejs-skills:threejs-shaders`. If they are not installed, name them
+   as suggestions and continue.
 
 ## Verify
 

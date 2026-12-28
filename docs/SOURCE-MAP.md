@@ -11,19 +11,19 @@ Skill names have the form `plugin:skill`. The ones in italics are actions that t
 | The user's goal and the existing project come first. Do not derive the engine, the genre, the platform or the frame rate from an example. | `studio-core:gamedev-method` | The SessionStart hook reads the engine and its version from the files and reports them. |
 | If project information is missing, ask only about the point that changes the solution. | `studio-core:gamedev-method` | none |
 | Pick two or three techniques that fit the goal. For each one: what the player will notice, how to apply it, how to test it. | `studio-core:technique-vocabulary` | The UserPromptSubmit hook reminds Claude of this on a general request. |
-| First set up a small slice that can be tried from start to finish. Keep the existing controls. | `studio-core:playable-slice`, *`browser-game:new-slice`* | The template's own test and the `?selftest=1` check |
+| First set up a small slice that can be tried from start to finish. Keep the existing controls. | `studio-core:playable-slice`, *`engine-web:new-slice`* | The template's own test and the `?selftest=1` check |
 | Report the tests you ran and the checks you could not try, separately. | `studio-core:verification-report` | The Stop hook, the `studio-core` agent `evidence-auditor` |
 | Use the catalog when you choose a skill. Separate the ones you can reach from the ones you suggest. | `studio-core:skill-routing` | *`studio-core:doctor`* lists the ones that can be reached. |
 | Do not combine the examples in one game unless the user chooses to. | `studio-core:technique-vocabulary`, `studio-core:one-variable-iteration` | The `render-pipeline` hook warns Claude when effects pile up in a single edit. |
-| This file contains no request to install anything or to send data to an outside service. | All skills: Claude installs nothing on the user's behalf. | The bridge plugins do not download the server themselves. The `asset-pipeline` agent and the `asset-sourcing` skill do not search online unless the user approves that search. |
+| This file contains no request to install anything or to send data to an outside service. | All skills: Claude installs nothing on the user's behalf. | The engine plugins do not download the server they connect to. The `asset-pipeline` agent and the `asset-sourcing` skill do not search online unless the user approves that search. |
 
 ## Starting point by goal
 
 | The player's problem | Skill | Tool |
 | --- | --- | --- |
 | The car looks like it floats above the ground | `render-pipeline:light-and-grounding`, *`render-pipeline:grounding-check`* | none |
-| The corners are hard to read | `browser-game:follow-camera-readability`, `render-pipeline:atmosphere-depth` | none |
-| The forest is sparse or slow | `render-pipeline:procedural-worlds`, `perf-budget:draw-calls-and-instancing` | `perf-log.mjs`, `frame-probe.mjs` |
+| The corners are hard to read | `render-pipeline:follow-camera-readability`, `render-pipeline:atmosphere-depth` | none |
+| The forest is sparse or slow | `render-pipeline:procedural-worlds`, `perf-budget:draw-calls-and-instancing` | `perf-log.mjs`; in the browser, `frame-probe.mjs` of `engine-web` |
 | Speed and depth cannot be read in flight | `render-pipeline:atmosphere-depth` | none |
 | It is unclear whether a hit landed | `hit-feel:hit-event-contract` | `hit-kit.mjs` and its test, the `hit-feel` hook |
 | The impact is strong but control breaks down | `hit-feel:hitstop-and-time`, `hit-feel:input-through-freeze` | `TimeScale` and `InputBuffer` in `hit-kit.mjs` |
@@ -35,7 +35,7 @@ The whole table is in the `studio-core:symptom-triage` skill.
 
 | Example in the notes | Skill | Tool |
 | --- | --- | --- |
-| The driving and flight test route, step 1: set up the controls | `studio-core:playable-slice` | The `browser-game` template |
+| The driving and flight test route, step 1: set up the controls | `studio-core:playable-slice`, `studio-core:restart-and-state-reset` | The `engine-web` template |
 | Step 2: fix the frame | `studio-core:one-variable-iteration`, *`studio-core:baseline`* | `game-records/baseline.json` |
 | Step 3: separate shape from material | `render-pipeline:surface-detail` | none |
 | Step 4: check visibility | `render-pipeline:finishing-pass` | The `render-pipeline` agent `frame-reviewer` |
@@ -48,14 +48,25 @@ The whole table is in the `studio-core:symptom-triage` skill.
 | Source in the notes | How it is linked | Skill |
 | --- | --- | --- |
 | Awesome GameDev Agent Skills | Marketplace entry `gamedev` | `studio-core:skill-routing` |
-| Three.js Skills | Marketplace entry `threejs-skills` | `browser-game:web-version-facts` |
-| Godot MCP | The `godot-bridge` plugin | *`godot-bridge:godot-mcp-setup`*, `godot-bridge:godot-run-fix-loop` |
-| UnrealClaude | The `unreal-bridge` plugin | *`unreal-bridge:unrealclaude-setup`*, `unreal-bridge:unreal-editor-loop` |
+| Three.js Skills | Marketplace entry `threejs-skills` | `engine-web:web-version-facts` |
+| Godot MCP | The editor bridge of the `engine-godot` plugin | *`engine-godot:godot-mcp-setup`*, `engine-godot:godot-run-fix-loop` |
+| UnrealClaude | The editor bridge of the `engine-unreal` plugin | *`engine-unreal:unrealclaude-setup`*, `engine-unreal:unreal-editor-loop` |
 | Poly Haven, Freesound, itch.io | Reference | `asset-pipeline:asset-sourcing`, `asset-pipeline:license-ledger` |
 | MotionBricks | Reference | `gen-media:motion-with-motionbricks` |
 | ACE-Step 1.5 | Reference | `gen-media:music-with-ace-step` |
-| Claude Code Game Studios | Reference | `studio-core:studio-roles` |
+| Claude Code Game Studios | Reference | `studio-core:studio-roles`. Its two cautions about role counts also bind `studio-team:team-roster`, a roster the notes do not have. |
 | Watch for a version mismatch | none | `studio-core:engine-version-check`, `engine-detect.mjs`, the version guard hook |
+
+## The engine side of a section
+
+A section of the notes that is the same in every engine became a discipline skill. Where one engine has its own form of it, that form lives in the engine's plugin. The discipline skill points at it when the plugin is installed and names it as a suggestion when it is not.
+
+| Section in the notes | Engine-neutral skill | Godot | Unity | Unreal | three.js in the browser |
+| --- | --- | --- | --- | --- | --- |
+| It is unclear whether a hit landed; the melee hit test; "The effect of the engine choice" | `hit-feel:hit-event-contract` | `engine-godot:godot-hit-signals` | `engine-unity:unity-hit-triggers` | `engine-unreal:unreal-hit-overlaps` | `engine-web:web-hit-events` |
+| The test route, step 5: measure the cost | `perf-budget:benchmark-route` | `engine-godot:godot-frame-capture` | `engine-unity:unity-frame-capture` | `engine-unreal:unreal-frame-capture` | `engine-web:web-frame-capture`, with `frame-probe.mjs` |
+| The same technique, two separate paths: layers added one at a time | `render-pipeline:staged-scene-build`, *`render-pipeline:add-layer`* | `engine-godot:godot-layer-switches` | `engine-unity:unity-layer-switches` | `engine-unreal:unreal-layer-switches` | `engine-web:web-layer-switches` |
+| Restarting in the web version | `studio-core:restart-and-state-reset` | none | none | none | `engine-web:web-real-input-playtest`, *`engine-web:playtest`* |
 
 ## Other sections
 
@@ -80,4 +91,7 @@ During the research, sources turned up that the notes do not name but that do th
 - Natfii/ue5-mcp-bridge, the MCP bridge of UnrealClaude
 - The official Claude Code plugins of Epic Games and Unity Technologies
 
-One source outside the notes was added later at the owner's request and does have a plugin: CoplayDev/unity-mcp (MCP for Unity), through the `unity-bridge` plugin. That plugin connects to the existing server and ships none of its code.
+Two things outside the notes were added later at the owner's request.
+
+- CoplayDev/unity-mcp (MCP for Unity) is the editor bridge of the `engine-unity` plugin. The plugin connects to the existing server and ships none of its code. The bridge and its setup rest on nothing in the notes.
+- The studio roster of the `studio-team` plugin: ten roles in three tiers (five directors, four designers and a QA lead), each an agent that owns one document under `design/`. `studio-team:team-roster` maps a task to the smallest set of roles, `studio-team:design-documents` defines the ten documents, and *`studio-team:kickoff`* takes a game idea through seven of them. The notes have no roster. They name one role template, Claude Code Game Studios in post 16, and attach two cautions to it: the number of roles in a template does not measure workforce, and only the roles a real task needs are considered. The roster is held to both. Its documents also apply two rules of use from the notes: ask only about the point that changes the solution, and do not derive the engine, the genre, the platform or the frame rate from an example. `studio-core:studio-roles` still covers the template itself.

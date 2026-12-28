@@ -1,10 +1,10 @@
 ---
 name: studio-roles
 description: >-
-  Weighs whether a task needs roles from the Claude Code Game Studios template and, if it does,
-  gives the user the upstream setup commands to run, with what each overwrites. Use when the user
-  mentions a 49-agent studio or wants producer, designer or QA agents. Not for choosing catalog
-  skills (skill-routing).
+  Weighs whether a task needs roles from the upstream Claude Code Game Studios template and, if it
+  does, gives the user the setup commands to run, with what each overwrites. Use when the user
+  mentions a 49-agent studio or asks to adopt that template. Not for this marketplace's own roster
+  of roles and design documents (studio-team:team-roster).
 ---
 
 # Studio roles
@@ -55,8 +55,10 @@ The roster, the skill groups and what each wired hook does are in `references/ro
    one visual layer (`render-pipeline:technical-artist`, `render-pipeline:frame-reviewer`), hit code
    (`hit-feel:combat-feel-engineer`, `hit-feel:hit-contract-auditor`), impact sound
    (`game-audio:sound-designer`), measurement (`perf-budget:perf-analyst`), asset search
-   (`asset-pipeline:asset-librarian`), browser playtest (`browser-game:web-playtester`). An agent is
-   available only when its plugin is installed; name the others as suggestions.
+   (`asset-pipeline:asset-librarian`), browser playtest (`engine-web:web-playtester`). For studio
+   roles (direction, production, design, art, audio, QA) and the design document each owns: if the
+   `studio-team` plugin is installed, load `studio-team:team-roster`. An agent is available only
+   when its plugin is installed; name the others as suggestions.
 4. If roles from the template are still wanted, choose the least invasive way to use it:
 
    | Way | What happens | Risk |

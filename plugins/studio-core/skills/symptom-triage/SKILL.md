@@ -21,7 +21,7 @@ Source notes: post 01 (00:18.3; 00:26.5), post 02 (00:05.4), post 03 (00:15.8; 0
 | # | Symptom the player meets | First attempt | It worked when | Source | Next step in this marketplace | Engine detail upstream |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | The car seems to float above the ground | Check wheel contact, then the directional shadow. Add contact darkening at the base of rocks and kerbs. | From the same camera angle the vehicle sits on the ground both in shade and in sun. | post 01 (00:18.3), post 04 (00:20.6) | `render-pipeline:light-and-grounding` | `gamedev:game-visuals`; in three.js `gamedev:threejs-materials-lighting` |
-| 2 | Corners are hard to read | Fix road width and the follow camera with plain volumes first. Add fog and particles afterwards. | The next turn is visible before the point where the driver has to decide. | post 02 (00:05.4), post 04 (00:23.1) | `render-pipeline:staged-scene-build` for the blockout stage; with the browser-game plugin installed, `browser-game:follow-camera-readability` for the camera | `gamedev:camera-systems`, `gamedev:level-design` |
+| 2 | Corners are hard to read | Fix road width and the follow camera with plain volumes first. Add fog and particles afterwards. | The next turn is visible before the point where the driver has to decide. | post 02 (00:05.4), post 04 (00:23.1) | `render-pipeline:staged-scene-build` for the blockout stage, `render-pipeline:follow-camera-readability` for the camera | `gamedev:camera-systems`, `gamedev:level-design` |
 | 3 | The forest is sparse or slow | Decide where plants grow with slope and scatter rules. Try instancing for similar models. | On the same route with the same tree count, frame time and draw calls can be compared. | post 03 (00:15.8), post 04 (00:31.1) | sparse: `render-pipeline:procedural-worlds`; slow: `perf-budget:draw-calls-and-instancing`, measured with `perf-budget:benchmark-route` | `gamedev:performance-optimization`, `gamedev:procedural-gen` |
 | 4 | In flight, speed and depth cannot be read | Try rocks nearby that give scale, haze in the distance, a cloud layer on the pass-through. | Flight direction and the approaching obstacle stay readable inside the cloud pass. | post 01 (00:26.5), post 03 (00:37.6) | `render-pipeline:atmosphere-depth` | `gamedev:game-visuals` |
 | 5 | It is unclear whether a hit landed | Bind damage, the target's reaction and the contact sound to the same hit event. | A miss plays no contact sound. One hit applies damage once. | post 14 (00:05.9 to 00:13.9), post 15 (00:08.8) | `hit-feel:hit-event-contract` | `gamedev:game-feel`, `gamedev:audio-design` |
@@ -49,12 +49,14 @@ Three cases from the same part of the document that have no symptom row:
   the material. Check the jet's silhouette and the approaching rock in the same frame. Upstream:
   `gamedev:threejs-scene-setup`, `gamedev:threejs-materials-lighting`.
 - A web build must restart cleanly: start, fail and restart with real key or touch input. Check score,
-  control state and browser errors. Here: `browser-game:restart-and-state-reset`; the user can run
-  `/browser-game:playtest`. Upstream: `gamedev:web-game-playtest`.
+  control state and browser errors. Here: `studio-core:restart-and-state-reset`; with the engine-web
+  plugin installed, `engine-web:web-real-input-playtest`, and the user can run `/engine-web:playtest`.
+  Upstream: `gamedev:web-game-playtest`.
 - The engine changes the upstream skill. Damage written twice in one attack: `gamedev:godot-physics`
   in Godot, `gamedev:unity-physics` in Unity, to inspect collision events. Damage correct but the spark
   in the wrong place in Unreal: `gamedev:unreal-niagara`, for the contact point and effect direction.
-  The document gives these as three separate project examples.
+  The document gives these as three separate project examples. Here the engine plugin holds the
+  engine's own hit pattern, and `hit-feel:hit-event-contract` names the one to load.
 
 ## Do this
 

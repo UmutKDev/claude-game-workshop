@@ -52,14 +52,24 @@ last row: keep those settings equal yourself and write them into `--notes`.
    are not sampled. Then sample for a fixed time. Use the same two lengths in every run. Earlier log
    entries carry them in `notes`. If there are none, take the capture length from the duration that
    `route_steps` states, or agree both lengths with the user once.
-6. Capture with the engine's method. Read only the file for the engine in use:
-   - three.js or another browser renderer: `references/capture-threejs.md`, with the probe
-     `${CLAUDE_SKILL_DIR}/probe/frame-probe.mjs`
-   - Godot: `references/capture-godot.md`
-   - Unity: `references/capture-unity.md`
-   - Unreal Engine: `references/capture-unreal.md`
-   - Any other engine: the same pattern. Take the wall-clock gap between frames, not a delta scaled
-     by the game's time scale, and read draw calls from the renderer's own counter.
+6. Capture with a probe that samples every frame once the warm-up is over. The pattern is the same
+   in every engine:
+   - Frame time: the wall-clock gap between two frames, not a delta scaled by the game's time scale.
+   - Draw calls, and triangles where the engine counts them: the renderer's own counter, as the
+     mean per frame over the capture.
+   - The probe is test code. Keep it out of release builds.
+
+   For the engine's own probe, counters and limits, use the engine plugin for the engine in use:
+
+   | Engine | Skill |
+   | --- | --- |
+   | Godot | `engine-godot:godot-frame-capture` |
+   | Unity | `engine-unity:unity-frame-capture` |
+   | Unreal Engine | `engine-unreal:unreal-frame-capture` |
+   | three.js or another browser renderer | `engine-web:web-frame-capture`, which holds the browser probe |
+
+   If that plugin is installed, load the skill. If it is not, name it to the user as a suggestion
+   and build the probe from the three points above with the engine's own clock and counter.
 7. Write the frame times to a temporary file: milliseconds, one value per line, decimal point.
 8. Record the run from the project root. The user triggers `/perf-budget:record-run <label>`, or run:
 
@@ -81,6 +91,7 @@ last row: keep those settings equal yourself and write them into `--notes`.
 | --- | --- |
 | Two runs back to back with nothing changed, then `perf-log.mjs compare` | `no measurable change`. A larger difference means the route is not repeatable yet; fix that before measuring any change. |
 | Draw calls of those two runs | equal or nearly equal. A clear difference means the seed or the path is not fixed. |
+| Hide one visible mesh and capture again | draw calls fall. If the count does not move or reads 0, the counter does not mean what the capture assumes: do not quote it. |
 | Render resolution during capture | equals baseline `resolution` |
 | The frame-time file | one positive number per line, decimal points, no brackets or text |
 | `frames` in the recorded line | close to capture seconds times the frame rate, and at least 20 |

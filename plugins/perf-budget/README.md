@@ -23,7 +23,7 @@ Installing this plugin installs `studio-core` too: every skill here starts from
 | Skill | Kind | What it does |
 | --- | --- | --- |
 | `frame-budget` | knowledge | Turns the project's target FPS into a budget per frame and judges a run on the 95th percentile, not the average. |
-| `benchmark-route` | knowledge | Fixes start, route, camera, seed, resolution and device, then captures frame times and draw calls after a warm-up. One capture reference each for three.js, Godot, Unity and Unreal. |
+| `benchmark-route` | knowledge | Fixes start, route, camera, seed, resolution and device, then captures frame times and draw calls after a warm-up. The probe pattern is engine-neutral; the engine's own probe is a skill of the engine plugin (see below). |
 | `draw-calls-and-instancing` | knowledge | Decides when many copies of one geometry and material justify instancing, and what instancing does not fix. |
 | `/perf-budget:record-run <label>` | action, user-triggered | Captures a run under the baseline conditions and appends it to the log. Refuses to invent a missing condition or a target FPS. |
 | `/perf-budget:compare-runs [before] [after]` | action, user-triggered | Compares two entries and explains the verdict. When conditions differ, names the field and says which run to repeat. |
@@ -74,15 +74,27 @@ Write frame times in milliseconds with a decimal point. This is how the tool rea
 | `16,7,16,6` on one line | four frames: 16, 7, 16 and 6, with no error |
 | a lone `16,7`; `16,7 16.6`; several lines that each hold `16,7,16,6` | refused as ambiguous, exit 1 |
 
-The browser probe `skills/benchmark-route/probe/frame-probe.mjs` is a module without dependencies.
-Copy it into a web game's dev build to capture frame times, and draw calls and triangles from a
-three.js renderer.
+## The engine side
+
+This plugin holds what is the same in every engine: the budget, the fixed run, the probe pattern,
+the log and the comparison. The engine's own probe, counters and limits are a skill of the engine
+plugin. `benchmark-route` loads it when that plugin is installed, and otherwise names it as a
+suggestion and builds the probe from the engine-neutral pattern.
+
+| Engine | Skill |
+| --- | --- |
+| Godot | `engine-godot:godot-frame-capture` |
+| Unity | `engine-unity:unity-frame-capture` |
+| Unreal Engine | `engine-unreal:unreal-frame-capture` |
+| three.js or another browser renderer | `engine-web:web-frame-capture`, which holds the browser probe `frame-probe.mjs` |
 
 ## What it needs
 
 - Node 18 or later on the machine that runs Claude Code.
 - A game project. Conditions are read from `game-records/baseline.json`, which the `studio-core` plugin
   describes and creates.
+- Optional: the engine plugin of this marketplace for the project's engine (`engine-godot`,
+  `engine-unity`, `engine-unreal` or `engine-web`), for the capture skill in the table above.
 - Optional: the linked `gamedev` and `threejs-skills` plugins. The skills point to
   `gamedev:performance-optimization` and `threejs-skills:threejs-performance` for engine detail and
   only name them as suggestions when they are not installed.
@@ -107,8 +119,8 @@ plugin). `npm test` runs every test of the repository; the second line runs this
 
 ```
 npm test
-node --test tests/perf-budget/hooks.test.mjs tests/perf-budget/perf-log.test.mjs tests/perf-budget/frame-probe.test.mjs
+node --test tests/perf-budget/hooks.test.mjs tests/perf-budget/perf-log.test.mjs
 ```
 
-The engine snippets in the capture references for Godot, Unity and Unreal were not run in those
-engines. Each reference lists what to confirm against the installed version.
+The tests cover the hook and the log tool. The browser probe and its test live in `engine-web`
+(`tests/engine-web/`).

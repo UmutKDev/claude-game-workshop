@@ -36,7 +36,7 @@ name (`godot:`, `disciplines:`, `workflows:` and so on) when a smaller upstream 
 | --- | --- |
 | `game-feel` | `hit-feel:hit-event-contract` holds and the question is how to build shake, hit-stop, tweens, squash and stretch or knockback. |
 | `audio-design` | `game-audio:loudness-measurement` has given numbers and the question is bus layout, loudness, ducking or sound variation. |
-| `camera-systems` | The frame is fixed in `game-records/baseline.json` and the question is follow, deadzone, look-ahead, orbit or bounds. |
+| `camera-systems` | The frame is fixed in `game-records/baseline.json` and the question is follow, deadzone, look-ahead, orbit or bounds. Here first: `render-pipeline:follow-camera-readability`. |
 | `level-design` | A layout needs blocking out, player metrics, gating or pacing. Second skill of the "turn cannot be seen" row. |
 | `performance-optimization` | A run measured with `perf-budget:benchmark-route` shows a miss and the engine is Godot, Unity, Unreal or Roblox. It carries no browser tooling. |
 | `procedural-gen` | Generated content must come out the same for the same seed, so a before and after can be compared. |
@@ -72,7 +72,7 @@ routed by discipline, not by genre.
 
 | Skill | Hand over when |
 | --- | --- |
-| `godot-physics` | Damage is applied twice or `body_entered` never fires: body and Area types, layers and masks, Area signals for hurtboxes. Here first: `godot-bridge:godot-hit-signals`. |
+| `godot-physics` | Damage is applied twice or `body_entered` never fires: body and Area types, layers and masks, Area signals for hurtboxes. Here first: `engine-godot:godot-hit-signals`. |
 | `godot-nodes-scenes` | The scene tree or a hand-edited `.tscn` is in question. Named by `godot-physics`, which uses its project check script. |
 | `godot-2d-movement` | CharacterBody movement. Named by `godot-physics`. |
 | `godot-tilemap` | Painting tiles. Named by `level-design`. |
@@ -93,7 +93,7 @@ routed by discipline, not by genre.
 
 | Skill | Hand over when |
 | --- | --- |
-| `unity-physics` | Damage is applied twice or `OnTriggerEnter` never fires: Rigidbody forces, the layer collision matrix, raycasts, in 3D and 2D. |
+| `unity-physics` | Damage is applied twice or `OnTriggerEnter` never fires: Rigidbody forces, the layer collision matrix, raycasts, in 3D and 2D. Here first: `engine-unity:unity-hit-triggers`. |
 | `unity-tilemap-2d` | Tilemaps, including a TilemapCollider2D problem. Named by `unity-physics`. |
 | `unity-navmesh` | Pathfinding. Named by `unity-physics`. |
 | `unity-input-system` | Unity input assets. Named by `input-systems`. |
@@ -107,7 +107,7 @@ routed by discipline, not by genre.
 
 | Skill | Hand over when |
 | --- | --- |
-| `unreal-niagara` | Damage is right and the spark is in the wrong place: contact point, effect direction, User parameters, spawning, bounds. Here first: `unreal-bridge:unreal-hit-overlaps`. |
+| `unreal-niagara` | Damage is right and the spark is in the wrong place: contact point, effect direction, User parameters, spawning, bounds. Here first: `engine-unreal:unreal-hit-overlaps`. |
 | `unreal-enhanced-input` | Unreal input assets. Named by `input-systems`. |
 | `unreal-blueprints` | Blueprint logic. **(name)** |
 | `unreal-cpp-gameplay` | Gameplay code in C++. **(name)** |
@@ -118,7 +118,7 @@ routed by discipline, not by genre.
 
 | Skill | Hand over when |
 | --- | --- |
-| `web-game-playtest` | A browser build must be driven by real keys, clicks or taps and judged by state, screenshots and browser errors. The restart row. |
+| `web-game-playtest` | A browser build must be driven by real keys, clicks or taps and judged by state, screenshots and browser errors. The restart row. Here first: `studio-core:restart-and-state-reset`, then `engine-web:web-real-input-playtest`. |
 | `threejs-scene-setup` | A plain three.js scene shows a black canvas, nothing animates or a module specifier fails. Targets r188. |
 | `threejs-materials-lighting` | A mesh renders black or washed out, shadows are missing, or the composer darkens the image. Targets r188. |
 | `threejs-gltf-loading` | Loading a GLB or glTF model. Named by `threejs-scene-setup`. |
@@ -157,7 +157,7 @@ All eighteen state that they target three.js r188. They are a separate plugin fr
 | `threejs-lighting` | Light types, shadow maps, HDR environment lighting, shadow acne. After `render-pipeline:light-and-grounding`. |
 | `threejs-postprocessing` | Bloom, depth of field, ambient occlusion, colour grading, custom screen effects. After `render-pipeline:finishing-pass`. |
 | `threejs-performance` | Render statistics, draw calls, level of detail, memory. After a run measured with `perf-budget:benchmark-route` shows a miss. |
-| `threejs-physics` | Rapier bodies, colliders, fixed-step loop, collision events. After `hit-feel:hit-event-contract`. |
+| `threejs-physics` | Rapier bodies, colliders, fixed-step loop, collision events. After `hit-feel:hit-event-contract` and `engine-web:web-hit-events`. |
 | `threejs-interaction` | Raycast picking, camera controls, mouse, touch and keyboard input. |
 | `threejs-animation` | Keyframe, skeletal and morph-target animation, clip blending. |
 | `threejs-audio` | Music, positional audio, the browser autoplay rule, overlapping effects. After `game-audio:impact-sound-layers`. |

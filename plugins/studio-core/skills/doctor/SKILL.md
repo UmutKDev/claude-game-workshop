@@ -30,7 +30,7 @@ The run ends with this one table. Use these status words only: `ok`, `missing`, 
 | Skills: claude-game-workshop | | plugins with at least one listed skill; plugins with none |
 | Skills: gamedev | | count, or not reachable in this session |
 | Skills: threejs-skills | | count, or not reachable in this session |
-| Editor tools (MCP) | | godot, unreal, blender: present or not |
+| Editor tools (MCP) | | godot, unity, unreal, blender: present or not |
 | ffmpeg | | first line of the version output |
 | git | | first line of the version output |
 
@@ -52,16 +52,17 @@ not a reason to stop.
    and count the fields that are `null`; say whether `target_fps` is set. For the others give the
    number of entries, captures or lines.
 4. Skills of this marketplace: look at your own available skill list. For each plugin report whether
-   any of its skills is listed: `studio-core`, `render-pipeline`, `hit-feel`, `game-audio`,
-   `asset-pipeline`, `perf-budget`, `browser-game`, `godot-bridge`, `unreal-bridge`, `blender-bridge`,
-   `gen-media`.
+   any of its skills is listed: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`,
+   `game-audio`, `asset-pipeline`, `perf-budget`, `engine-godot`, `engine-unity`, `engine-unreal`,
+   `engine-web`, `blender-bridge`, `gen-media`. A discipline without the engine plugin for the
+   project's engine still works; say that the engine's own form of its skills is not reachable.
 5. Upstream skills: in the same list look for names that start with `gamedev:` and `threejs-skills:`.
    Report each as "reachable" with a count, or "not reachable in this session". The upstream
    marketplace also offers smaller bundles under their own prefixes (`godot:`, `unity:`, `unreal:`,
    `web-engines:`, `disciplines:`, `workflows:` and others); count those in the gamedev row and name
    the prefix. A skill is not reachable because a README or another skill names it.
 6. Editor tools: look at your tool names for MCP tools (`mcp__...`) whose name contains `godot`,
-   `unreal` or `blender`. Report which are present. Do not call them: a call can open an editor or
+   `unity`, `unreal` or `blender`. Report which are present. Do not call them: a call can open an editor or
    change a scene.
 7. Optional tools: `ffmpeg -version` and `git --version`. Report the first line of each, or "not on
    PATH". ffmpeg is needed for the sound measurements of `game-audio`. git is used for the commit id

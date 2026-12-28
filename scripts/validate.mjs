@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, statSync, realpathSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ROOT, MARKETPLACE, REGISTRY, listDirs, parseFrontmatter, readJson, registryEntryFor, walk } from './lib/repo.mjs'
+import { ROOT, MARKETPLACE, REGISTRY, CONTENT_DIRS, listDirs, parseFrontmatter, readJson, registryEntryFor, walk } from './lib/repo.mjs'
 import { SHARED, copyOf, staleCopies } from './sync-shared.mjs'
 
 export const MARKETPLACE_REPO = 'UmutKDev/claude-game-workshop'
@@ -54,6 +54,10 @@ const BODY_SECTIONS = ['## Do this', '## Verify']
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const VERSION = /^\d+\.\d+\.\d+$/
 const CORE = 'studio-core'
+// Layers: content about one engine lives in that engine's plugin, plugins/engine-<name>. The keys are
+// the words a file name carries, the values the plugin that holds that engine's side of a method.
+const ENGINE_PREFIX = 'engine-'
+const ENGINE_HOMES = { godot: 'engine-godot', unity: 'engine-unity', unreal: 'engine-unreal', threejs: 'engine-web' }
 const FORBIDDEN_MANIFEST_KEYS = {
   homepage: 'Remove it; this repo does not declare it.',
   repository: 'Remove it; this repo does not declare it.',
@@ -103,6 +107,14 @@ export function checkMarketplace(market, { pluginDirs, has }) {
   for (const dir of pluginDirs) {
     if (!listed.has(`plugins/${dir}`)) out.push(error(`plugins/${dir} is not listed in the marketplace`, `Add an entry with "source": "./plugins/${dir}", or delete the folder.`))
   }
+  // "renames" maps the name a plugin had to the name it has now, or to null when the plugin was
+  // removed. A rename is finished when the old name is gone and the new one is offered.
+  const renames = market.renames ?? {}
+  if (typeof renames !== 'object' || Array.isArray(renames)) out.push(error('"renames" is not an object', 'Write { "<old plugin name>": "<new plugin name>" }.'))
+  else for (const [old, now] of Object.entries(renames)) {
+    if (now !== null && !seen.has(now)) out.push(error(`"renames" sends "${old}" to ${JSON.stringify(now)}, which is not a plugin of this marketplace`, 'Point at the name the plugin has now, or write null when the plugin was removed.'))
+    if (seen.has(old) || pluginDirs.includes(old)) out.push(error(`"renames" lists "${old}", which is still a plugin`, 'Remove the entry, or finish the rename: move the folder and the marketplace entry to the new name.'))
+  }
   return out
 }
 
@@ -118,7 +130,7 @@ export function checkPins(market, registry) {
   return out
 }
 
-// bundle: the plugin has no skills, agents, hooks or scripts of its own and only installs other plugins.
+// bundle: the plugin has no skills, agents, hooks, scripts or workflows of its own and only installs other plugins.
 export function checkPluginManifest(manifest, dir, { bundle = false } = {}) {
   if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) return [error('is not a JSON object', 'Write the manifest as an object with "name", "version" and the other fields.')]
   const out = []
@@ -188,7 +200,8 @@ export function checkPaths(text, { skillFile, pluginFile }) {
 
 // referenceFile(path) answers the same for a bare "references/x.md" mention, which may also name a
 // file of another skill the body tells Claude to load ("load hit-feel:x and read its references/y.md").
-export function checkSkill(text, { dir, skillFile, pluginFile, referenceFile = skillFile }) {
+// prefix: set for a skill of an engine plugin, whose knowledge skills carry the engine's name ("godot-").
+export function checkSkill(text, { dir, skillFile, pluginFile, referenceFile = skillFile, prefix }) {
   let parsed
   try { parsed = parseFrontmatter(text) } catch (e) {
     return [error(`frontmatter: ${e.message}`, 'Start the file with "---", give one "key: value" per line, and close with "---".')]
@@ -205,6 +218,8 @@ export function checkSkill(text, { dir, skillFile, pluginFile, referenceFile = s
   else if (name.startsWith('threejs-')) out.push(error('the "threejs-" prefix belongs to the linked threejs-skills plugin', 'Choose a name without that prefix.'))
 
   const action = data['disable-model-invocation'] === true
+  // Claude picks a knowledge skill by its name and description, so the name says which engine it is for. The user picks an action skill.
+  if (prefix && !action && !name.startsWith(prefix)) out.push(error(`"${name}" does not start with "${prefix}"`, `Name a knowledge skill of an engine plugin "${prefix}<topic>". A skill that is the same in every engine belongs in the base or a discipline.`))
   const { min, max, parts, without = [] } = action ? ACTION_DESCRIPTION : KNOWLEDGE_DESCRIPTION
   const order = 'Order: what it does, "Use when ...", "Not for ...".'
   const description = typeof data.description === 'string' ? data.description.trim() : ''
@@ -338,6 +353,17 @@ export function checkActionMentions(text, actions) {
   return bare.map((ref) => error(`${ref} is an action skill and is named without a leading slash`, `Claude cannot load it. Write "the user can run /${ref}", or point at the knowledge skill that carries the method.`))
 }
 
+// file: a path that starts with "plugins/<plugin>/". Outside the engine plugins a skill is the same in
+// every engine, so one of its files named for a single engine (godot.md, capture-unity.md) is in the wrong plugin.
+export function checkLayer(file) {
+  const [, plugin, folder, ...rest] = file.split('/')
+  if (plugin.startsWith(ENGINE_PREFIX) || folder !== 'skills') return []
+  const stem = rest.at(-1).replace(/\..*$/, '')
+  const engine = Object.keys(ENGINE_HOMES).find((e) => stem === e || stem.includes(`-${e}`))
+  if (!engine) return []
+  return [error(`is named for one engine (${engine}) outside the engine plugins`, `Move it into that engine's plugin, plugins/${ENGINE_HOMES[engine]}, and point at the skill there conditionally. A comparison of engines keeps a neutral name.`)]
+}
+
 // One finding per rule and file: the first line that breaks the rule and how many more do.
 export function checkLanguage(text) {
   const lines = text.replaceAll(AUTHOR, '').split('\n')
@@ -392,7 +418,7 @@ export function validateRepo(root) {
     const manifest = `${base}/.claude-plugin/plugin.json`
     if (!parsed.has(manifest)) report(manifest, [error('is missing', 'Add the plugin manifest.')])
     else if (parsed.get(manifest)) {
-      report(manifest, checkPluginManifest(parsed.get(manifest), plugin, { bundle: !['skills', 'agents', 'hooks', 'scripts'].some((d) => has(`${base}/${d}`)) }))
+      report(manifest, checkPluginManifest(parsed.get(manifest), plugin, { bundle: !CONTENT_DIRS.some((d) => has(`${base}/${d}`)) }))
       report(manifest, checkDependencies(parsed.get(manifest), offered))
     }
 
@@ -405,7 +431,8 @@ export function validateRepo(root) {
       const text = read(file)
       const skillFile = (p) => has(`${base}/skills/${dir}/${p}`)
       const named = findCrossRefs(text, pluginDirs).map(([plugin, name]) => `plugins/${plugin}/skills/${name}`)
-      report(file, checkSkill(text, { dir, skillFile, pluginFile: (p) => has(`${base}/${p}`), referenceFile: (p) => skillFile(p) || named.some((other) => has(`${other}/${p}`)) }))
+      const prefix = plugin.startsWith(ENGINE_PREFIX) ? `${plugin.slice(ENGINE_PREFIX.length)}-` : undefined
+      report(file, checkSkill(text, { dir, skillFile, pluginFile: (p) => has(`${base}/${p}`), referenceFile: (p) => skillFile(p) || named.some((other) => has(`${other}/${p}`)), prefix }))
       skillFiles.set(dir, [...(skillFiles.get(dir) ?? []), file])
       // Claude reads a skill's other .md files too, so the paths they name must exist as well.
       for (const other of walk(at(`${base}/skills/${dir}`)).filter((f) => f.endsWith('.md') && f !== 'SKILL.md')) {
@@ -424,6 +451,7 @@ export function validateRepo(root) {
     if (has(hooks) && !isFile(hookTests)) report(hookTests, [error('is missing', `Test every hook of ${plugin} there with tests/helpers/run-hook.mjs.`)])
 
     const inPlugin = files.filter((f) => f.startsWith(`${base}/`))
+    for (const file of inPlugin) report(file, checkLayer(file))
     const mapped = inPlugin.filter((f) => f.endsWith('.html')).flatMap((f) => importMapKeys(read(f)))
     for (const file of inPlugin.filter((f) => /\.(mjs|js)$/.test(f))) report(file, checkImports(read(file), file.slice(base.length + 1), mapped))
 

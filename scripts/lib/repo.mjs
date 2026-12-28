@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url'
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 export const MARKETPLACE = '.claude-plugin/marketplace.json'
 export const REGISTRY = 'references/registry.json'
+// A plugin with none of these folders is a bundle: it only installs other plugins.
+export const CONTENT_DIRS = ['skills', 'agents', 'hooks', 'scripts', 'workflows']
 
 export const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'))
 

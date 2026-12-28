@@ -45,6 +45,7 @@ claude plugin install game-workshop@claude-game-workshop
 | `browser-game` | A three.js starter template, restart, playtesting with real input | none | the template and its self-test |
 | `godot-bridge` | The Godot editor, through godot-mcp | none | none |
 | `unreal-bridge` | The Unreal editor, through UnrealClaude | none | none |
+| `unity-bridge` | The Unity editor, through MCP for Unity | none | none |
 | `blender-bridge` | Export checks from Blender to a game engine | none | none |
 | `gen-media` | Music with ACE-Step, motion with MotionBricks, a hardware preflight | none | `gpu-preflight` |
 | `game-workshop` | Bundle: the seven core plugins | none | none |
@@ -60,6 +61,7 @@ The list of each plugin's skills, agents and settings is in [docs/CATALOG.md](do
 | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | Marketplace entry `threejs-skills`, pinned commit | MIT |
 | [Coding-Solo/godot-mcp](https://github.com/Coding-Solo/godot-mcp) | The `godot-bridge` plugin | MIT |
 | [Natfii/UnrealClaude](https://github.com/Natfii/UnrealClaude) | The `unreal-bridge` plugin | MIT; its bridge has an attribution condition |
+| [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) | The `unity-bridge` plugin. Not in the source notes; added on request. | MIT |
 | [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | Reference. A project template, not a plugin. | MIT |
 | [NVlabs/motionbricks](https://github.com/NVlabs/motionbricks) | Reference, `gen-media` | Code Apache-2.0; models and sample clips under separate terms |
 | [ACE-Music/ACE-Step-1.5](https://github.com/ACE-Music/ACE-Step-1.5) | Reference, `gen-media` | MIT |

@@ -79,4 +79,5 @@ During the research, sources turned up that the notes do not name but that do th
 - Blender Lab's official MCP server and the community-developed mcp-for-blender
 - Natfii/ue5-mcp-bridge, the MCP bridge of UnrealClaude
 - The official Claude Code plugins of Epic Games and Unity Technologies
-- CoplayDev/unity-mcp
+
+One source outside the notes was added later at the owner's request and does have a plugin: CoplayDev/unity-mcp (MCP for Unity), through the `unity-bridge` plugin. That plugin connects to the existing server and ships none of its code.

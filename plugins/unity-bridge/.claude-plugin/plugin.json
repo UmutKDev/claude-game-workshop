@@ -1,0 +1,39 @@
+{
+  "name": "unity-bridge",
+  "version": "0.1.0",
+  "description": "Connects Claude Code to the Unity editor through the local HTTP server of MCP for Unity (CoplayDev/unity-mcp) that you start from its Unity window, and adds a one-change editor loop and the Unity side of the hit contract. It installs and starts nothing, and it is an addition made at the owner's request: MCP for Unity is not in the source notes this marketplace was distilled from.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "unity",
+    "mcp",
+    "editor-bridge",
+    "game-development"
+  ],
+  "userConfig": {
+    "unity_mcp_url": {
+      "type": "string",
+      "title": "MCP for Unity address",
+      "description": "Address of the MCP endpoint of the local HTTP server of MCP for Unity: the HTTP URL shown under Window > MCP for Unity with /mcp appended. You start that server yourself in that window. Change this only when you changed the HTTP URL there, keep the /mcp ending, and keep it on a loopback address (localhost or 127.0.0.1).",
+      "default": "http://127.0.0.1:8080/mcp"
+    }
+  },
+  "mcpServers": {
+    "unity": {
+      "type": "http",
+      "url": "${user_config.unity_mcp_url}"
+    }
+  },
+  "network": {
+    "hosts": [
+      "127.0.0.1",
+      "localhost"
+    ]
+  },
+  "dependencies": [
+    "studio-core"
+  ]
+}

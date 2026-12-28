@@ -26,6 +26,7 @@ Linking has a cost too. Linked content is not under our control. For that reason
 | CloudAI-X/threejs-skills | Marketplace entry, `github` source, pinned commit | The repository has only a `skills/` directory. Claude Code recognises this layout on its own. In an isolated installation 18 skills were loaded. |
 | Coding-Solo/godot-mcp | The `godot-bridge` plugin | An MCP server. The published npm version still carries a vulnerability that was fixed in the repository. For that reason the bridge does not start it with `npx`; it asks the user for the path of the file built from source. |
 | Natfii/UnrealClaude | The `unreal-bridge` plugin | An Unreal editor plugin and a Node bridge attached to it. The plugin points at the user's own installation and carries none of its files. |
+| CoplayDev/unity-mcp | The `unity-bridge` plugin | An existing MCP server for the Unity editor. The source notes do not name it; it was added at the owner's request. The plugin connects to the local server the user starts from the Unity window, and installs and starts nothing. |
 | Donchitos/Claude-Code-Game-Studios | Reference only, the `studio-core:studio-roles` skill | Not a plugin but a project template that is cloned. Its skills and hooks are written relative to the project root and do not work in the plugin cache. |
 | NVlabs/motionbricks, ACE-Music/ACE-Step-1.5 | Reference only, the `gen-media` plugin | Standalone tools that need a graphics card. The plugin installs neither of them; it explains their limits and how they are used. |
 | Blender MCP servers | Reference only, the `blender-bridge` plugin | The notes give no repository name. There are two separate servers, and both use the same name and port. The user makes the choice. |
@@ -117,6 +118,7 @@ The rename to claude-game-workshop and the translation of the repository into En
 | The content | Two review rounds. A second agent verified every finding again. | 155 findings in the first round and 66 in the second were confirmed and fixed. |
 | Continuous integration | GitHub Actions ran `npm run check` on Node 18, 20 and 22 after the first push | All three passed |
 | The published marketplace | Added straight from GitHub in an isolated configuration, then `game-workshop` installed | The bundle resolved its 7 dependencies. 56 skills and 10 hooks were recognised. |
+| The `unity-bridge` plugin, added after the rows above | Written from the pinned upstream commit, reviewed once against it (10 findings, all fixed), then `npm run check`, `claude plugin validate --strict` and an isolated installation | Installed with `studio-core`. 3 skills and 1 MCP server were recognised. The repository now holds 14 plugins and 72 skills. No Unity editor and no MCP for Unity server was started. |
 
 ## What was not tested?
 

@@ -104,6 +104,17 @@
       ]
     },
     {
+      "name": "unity-bridge",
+      "source": "./plugins/unity-bridge",
+      "description": "Unity editor control through MCP for Unity, an existing third-party server: the plugin connects to the local server you start from the Unity window and installs nothing. Adds an editor loop and the Unity side of the hit contract. Not part of the source notes.",
+      "category": "game-dev",
+      "tags": [
+        "unity",
+        "mcp",
+        "bridge"
+      ]
+    },
+    {
       "name": "blender-bridge",
       "source": "./plugins/blender-bridge",
       "description": "Blender to game engine: choosing between the two Blender MCP servers, staged modelling, export checks for scale, axis, pivot and materials. Ships no server of its own.",

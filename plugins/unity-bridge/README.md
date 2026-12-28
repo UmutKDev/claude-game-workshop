@@ -1,0 +1,137 @@
+# unity-bridge
+
+Connects Claude Code to the Unity editor through [MCP for Unity](https://github.com/CoplayDev/unity-mcp)
+(CoplayDev/unity-mcp), over the local HTTP server that you start from its Unity window. On top of
+the connection it adds a one-change editor loop and the Unity side of the hit contract. It installs
+nothing and starts nothing.
+
+## Where this plugin comes from
+
+MCP for Unity is not in the source notes this marketplace was distilled from
+(`docs/source/source-notes.md`). This plugin is an addition made at the owner's request. The notes
+name Unity in one place, the engine-choice paragraph, which sends a double-damage fault to the
+`unity-physics` skill. `unity-hit-triggers` rests on the notes: post 14 (00:05.9 to 00:13.9),
+post 15 (00:08.8 and 00:14.2) and the melee hit test table. `unity-editor-loop` takes two rules
+from them: one thing per step, from post 02 (00:10), and keeping the installed version, from the
+"Watch for version mismatch" paragraph. The bridge and `unity-mcp-setup` rest on nothing in the
+notes.
+
+## Setup
+
+You do every step. The plugin never downloads or launches anything.
+
+1. In Unity: Window > Package Manager, `+`, "Add package from git URL...", with
+   `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#v10.4.0`. Upstream prints the
+   address with `#main`; `v10.4.0` is the release that was read for this plugin.
+2. Upstream's setup wizard opens and checks Python and `uv`. Leave Claude Code out of the clients
+   it offers to configure (see "Duplicate registration").
+3. Window > MCP for Unity, transport HTTP Local (not HTTP Remote), Start Server. The package then
+   runs `uvx`, which fetches the Python server `mcpforunityserver` from PyPI.
+4. Install the plugin:
+
+```
+/plugin install unity-bridge --marketplace UmutKDev/claude-game-workshop
+```
+
+From a terminal: `claude plugin marketplace add UmutKDev/claude-game-workshop`, then
+`claude plugin install unity-bridge@claude-game-workshop`. After the install,
+`/unity-bridge:unity-mcp-setup` repeats these steps with the facts and the checks.
+
+Installing this plugin installs `studio-core` too. Every skill here starts from
+`studio-core:engine-version-check`, and the editor loop logs its changes in the format
+`studio-core` gives.
+
+## What it needs
+
+- Unity. Upstream's README states "Unity 2021.3 LTS → 6.x". If your project is older, that is not
+  a reason to upgrade it.
+- Python 3.10 or later with `uv`, and `git` on PATH for the git URL install.
+- The Unity editor open on your project with the server started. With the editor closed or the
+  server stopped no tool is listed; how Claude Code shows that was not observed.
+
+## Skills
+
+| Skill | Triggered by | What it does |
+| --- | --- | --- |
+| `unity-mcp-setup` | you (`/unity-bridge:unity-mcp-setup`) | States what MCP for Unity sends and can do, lists the steps for you to perform, checks the connection and the duplicate registration. |
+| `unity-editor-loop` | Claude or you | Confirms which editor answers and that it is idle, reads the console, makes one change, runs tests or play mode, reads the result and records it. |
+| `unity-hit-triggers` | Claude or you | The Unity side of the hit contract: a trigger hitbox enabled only during active frames, a per-swing set of targets, one event with the hit data. |
+
+`unity-hit-triggers` hands over to `hit-feel:hit-event-contract` for the contract and its Unity
+reference file, and to `gamedev:unity-physics` for engine detail, when those plugins are installed.
+When one is not, the skill names it as a suggestion and continues. Agents: none. Hooks: none.
+
+## Setting
+
+| Option | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `unity_mcp_url` | string | no, default `http://127.0.0.1:8080/mcp` | Address of the MCP endpoint of the local server: the HTTP URL shown in the Unity window (`http://127.0.0.1:8080` by default in upstream's code) with `/mcp` appended. Change it only when you changed that URL, and keep the `/mcp` ending. |
+
+To change it, pipe a JSON object to `claude plugin configure unity-bridge --values-stdin` (without
+the flag the command only lists the options), or use the configure step under `/plugin`.
+
+## MCP server
+
+One server, `unity`, of type `http` at `unity_mcp_url`. Its tools appear as
+`mcp__plugin_unity-bridge_unity__<tool>`. Upstream lists 50 tools in 10 groups, and only the `core`
+group (30 tools) is enabled by default; the tool `manage_tools` activates another group for the
+session. The list was read from the repository at the pinned commit, not from a running server.
+The plugin declares two network hosts, `127.0.0.1` and `localhost`.
+
+## Security and telemetry
+
+- This plugin collects and sends nothing itself. It only connects to the server on your machine.
+  What that server sends is described in upstream's telemetry page:
+  [MCP for Unity Telemetry](https://github.com/CoplayDev/unity-mcp/blob/a2918e7255010d5dfa7ce0dfc149f4411635f228/website/docs/architecture/telemetry.md).
+- MCP for Unity is a community project. Its README says it "is not affiliated with Unity
+  Technologies".
+- It sends anonymous telemetry by default, to `https://api-prod.coplay.dev/telemetry/events`. Its
+  telemetry page lists tool names, durations, success or failure, Unity version and platform, and
+  says code, project names, file names and paths are not collected. It is off when
+  `DISABLE_TELEMETRY`, `UNITY_MCP_DISABLE_TELEMETRY` or `MCP_DISABLE_TELEMETRY` is `true`. Unity
+  starts the server, so set the variable where the Unity editor gets its environment, not in the
+  Claude Code session. That it reaches the server this way was read in the source, not observed.
+- `execute_code` runs arbitrary C# in the editor, and upstream calls its safety checks "not a full
+  sandbox". `manage_packages` installs and removes packages, and `manage_build` triggers builds.
+  The editor loop asks you before each such call.
+- Upstream's SECURITY.md says the local HTTP server "binds to loopback only by default". Leave its
+  Allow LAN Bind setting off. It names API key authentication for remote-hosted mode only; whether
+  a local process can call the local server without a key was not checked.
+
+## Duplicate registration
+
+Upstream's own configurator (Configure Selected in its wizard, Configure All Detected Clients in
+its window) can register a server for Claude Code under another name, `UnityMCP`, with
+`claude mcp add --scope local`. With that entry and this plugin both active, the same server is
+registered twice and every tool would be listed twice, once under `mcp__UnityMCP__` and once under
+this plugin's prefix. Keep one: run `claude mcp remove --scope local UnityMCP` in the project
+folder, or switch this plugin's `unity` server off under `/mcp`.
+
+## What it deliberately does not do
+
+- It does not install Unity, Python, `uv` or the MCP for Unity package, and it does not start the
+  server. There is no `uvx` and no stdio launch in this plugin.
+- It does not upgrade the project's Unity version or change its packages.
+- It does not call `execute_code` or a package or build tool without your yes for that call.
+- It does not replace the Unity skills of the linked `gamedev` plugin; it points to them.
+
+## Not verified
+
+Nothing here was installed, started or run. Tool names, groups and behaviour come from upstream's
+text, and the C# that `unity-hit-triggers` describes was not compiled. Not checked: how Claude Code
+treats the `http` server while the Unity server is down, how it lists the tools when upstream's
+`UnityMCP` entry and this plugin are both active. The default address uses `127.0.0.1` because
+upstream's code binds the server to that address, IPv4 only; `localhost` can resolve to IPv6
+first and then fail to connect.
+
+## Another plugin you may prefer
+
+A fact from outside the source notes: the official marketplace `claude-plugins-official` lists a
+plugin by Unity Technologies, `unity`. You may prefer it to this community bridge. Its repository
+was not read here, so what it does, which Unity versions it supports and its licence are not stated.
+
+## Upstream
+
+MCP for Unity by CoplayDev, MIT licence, https://github.com/CoplayDev/unity-mcp, read on 2026-12-28
+at commit `a2918e7255010d5dfa7ce0dfc149f4411635f228` (tag `v10.4.0`). Source notes basis: none for
+the bridge; for the two knowledge skills see "Where this plugin comes from".

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duskway</title>
+  <!--
+    No build step. Serve this folder with any static file server and open it over http:
+    module scripts do not load from a file:// address. README.md has the commands.
+
+    Options in the address, parsed in src/options.js:
+      ?stage=<1 to 6>            the stages switched on, as 1 to n: 1 blockout, 2 light and grounding,
+                                 3 surface, 4 atmosphere, 5 hit feel and sound, 6 finishing. Default 6.
+                                 The keys 1 to 6 switch it while the game runs.
+      ?off=<layer ids>           layers switched off alone, separated by commas: a row number of the
+                                 layer table in design/art-bible.md ("2" to "16"), "hit-stop", or a
+                                 sound layer ("sound", "body", "attack", "tail", "fall", "ambience").
+      ?demo=1                    plays the scripted demo list in place of the swing and steer keys.
+                                 The run starts on load. It is synthetic input, not a playtest.
+      ?selftest=1                plays the demo before the first frame and shows the counted events
+                                 against the expected ones, with a digest of the event list.
+      ?shake=0                   camera shake off. Without it the browser's reduced-motion setting decides.
+      ?sound=0                   all sound off. The M key switches it while the game runs.
+      ?shadows=0, ?instancing=0  plain flags, read by the stage that owns that layer.
+      ?capture=<width>x<height>  fixes the canvas to that size at pixel ratio 1 and hides the plates,
+                                 the stage label and the touch buttons, so a frame does not depend on
+                                 the window.
+      ?record=<set>&post=<origin of tools/capture-server.mjs>
+                                 record mode: plays the demo in ticks of 1/60 s and sends every frame
+                                 to the capture server as a PNG. At the end the page title becomes
+                                 "recorded <set> <frames>". Without ?capture= the frame is 1280x720.
+      ?fromStep=<s>              record mode: no frame is drawn or sent before step s has run.
+      ?frames=<n>                record mode: the number of frames to send. Without it the recording
+                                 ends with the first frame that shows the ended run.
+      ?every=<n>                 record mode: a frame is sent every nth tick (3 gives 20 a second).
+      ?caption=<text>            record mode: a label drawn into each frame by the game.
+    Example: ?stage=1&demo=1&capture=1280x720
+
+    three.js is pinned to one exact version, and the addons come from the same version.
+  -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #14121c; }
+    [hidden] { display: none !important; } /* #touch and #plate set display, which would otherwise win over the hidden attribute */
+    canvas { display: block; touch-action: none; }
+    /* Interface colours of design/art-bible.md: light text on a dark plate, a system font, the same in every stage. */
+    #hud, #selftest, #touch { position: fixed; font: 1rem/1.4 system-ui, sans-serif; color: #f4efe6; }
+    #hud { inset: 0; pointer-events: none; }
+    #stage-label, #plate, #selftest { background: rgba(20, 18, 28, 0.75); }
+    #stage-label { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.2rem 0.6rem; }
+    /* In the upper third, so the runner, the road ahead and whatever ended the run stay in view. */
+    #plate { position: absolute; top: 12%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 0.8rem 1.4rem; text-align: center; white-space: nowrap; }
+    #plate strong { font-size: 1.5rem; }
+    #selftest { top: 0.5rem; right: 0.5rem; margin: 0; padding: 0.4rem 0.6rem; max-width: 46vw; max-height: 80vh; overflow: auto; white-space: pre-wrap; font: 0.75rem/1.4 ui-monospace, Menlo, Consolas, monospace; }
+    #touch { left: 0; right: 0; bottom: 0.75rem; display: flex; justify-content: space-between; padding: 0 0.75rem; pointer-events: none; }
+    #touch button {
+      min-width: 3.5rem; height: 3.5rem; margin: 0 0.2rem; padding: 0 0.75rem; border: 1px solid rgba(244, 239, 230, 0.7); border-radius: 0.5rem;
+      font: inherit; color: #f4efe6; background: rgba(20, 18, 28, 0.75);
+      pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud">
+    <div id="stage-label"></div>
+    <div id="plate" role="status" hidden></div>
+  </div>
+  <pre id="selftest" hidden></pre>
+  <!-- Each button gives the action named in data-input. Steering is held: it acts for as long as the button is down. -->
+  <div id="touch">
+    <span>
+      <button type="button" data-input="left" aria-label="Steer left">&larr;</button>
+      <button type="button" data-input="right" aria-label="Steer right">&rarr;</button>
+    </span>
+    <span>
+      <button type="button" data-input="restart">Start / retry</button>
+      <button type="button" data-input="swing">Swing</button>
+    </span>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

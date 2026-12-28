@@ -2,7 +2,7 @@
 
 A Claude Code plugin marketplace for making games. It gives Claude the method to follow when it turns a game idea into a playable prototype or solves one specific problem in an existing game. It also contains the hooks that enforce the method and the tools that measure the result.
 
-[Architecture](docs/ARCHITECTURE.md) · [Catalog](docs/CATALOG.md) · [Source map](docs/SOURCE-MAP.md) · [Source notes](docs/source/source-notes.md)
+[Architecture](docs/ARCHITECTURE.md) · [Catalog](docs/CATALOG.md) · [Source map](docs/SOURCE-MAP.md) · [Source notes](docs/source/source-notes.md) · [Worked example](examples/duskway/README.md)
 
 ## What does it provide?
 
@@ -12,6 +12,33 @@ A Claude Code plugin marketplace for making games. It gives Claude the method to
 - **A studio roster.** Ten roles in three tiers, each keeping one design document in the game project.
 - **Runnable tools.** Reference code that tests that one swing deals damage once, a frame-time log, audio measurement, a licence checker, and a three.js starter template that runs in the browser.
 - **Linked catalogs.** It does not rewrite broad engine knowledge. It links the `gamedev` plugin, which carries 83 skills for 12 engines, and the `threejs-skills` plugin, which carries 18 three.js skills, each at a pinned commit.
+
+## A worked example: Duskway
+
+![The same frame of Duskway at its six stages, from a gray blockout to the finished dusk scene](docs/media/duskway/stages.gif)
+
+[Duskway](examples/duskway/README.md) is a small three.js game in `examples/duskway/`: a warden runs by itself along a road at dusk. The player steers it round stone blocks and swings its staff at the husks, the dark figures on the road. The run is won when the keeper, the large figure before the gate, has fallen to its third hit and the runner passes the gate. The game exists to show the method, and the method is the product here. The keys 1 to 6 switch the same game through six stages: blockout, light, surface, atmosphere, hit feel with sound, and finishing. Every layer above the gray blockout has its own switch, and every recorded frame can be made again from an address such as `?stage=4&record=p2&post=http://127.0.0.1:8766&fromStep=1487&frames=1` while the capture server of the example runs. A stage changes how the run looks and sounds, never what happens: the scripted demo raises the same events at the same steps at all six. The six stills are also [one sheet](docs/media/duskway/stages.jpg).
+
+![The final blow on the keeper twice, side by side: at stage 4 the keeper only falls, at stage 5 it flashes, sparks fly and time slows](docs/media/duskway/final-blow.gif)
+
+The final blow on the keeper, without stage 5 on the left and with it on the right. The rules raise the same hit event on both sides. On the right that event also starts the flash, the sparks, the hit stop (the run stands still for a few frames) and the slow motion.
+
+![A stretch of the finished run at stage 6: the runner steers round stone blocks and strikes husks](docs/media/duskway/run.gif)
+
+| Plugin | What it did in this build | Shown in `examples/duskway/` |
+| --- | --- | --- |
+| `studio-team` | Nine role documents that the builders worked from, revised after the build, and the owner's answers to what they left open | [design/production-plan.md](examples/duskway/design/production-plan.md) |
+| `studio-core` | The smallest playable loop first, then one change per entry: 51 entries with their check, result and decision, and a baseline of fixed test conditions | [game-records/iterations.md](examples/duskway/game-records/iterations.md) |
+| `engine-web` | The page started from the `new-slice` template, three.js stays pinned at 0.188.0 in the import map, and every layer has an enter and an exit switch | [index.html](examples/duskway/index.html), [src/stages.js](examples/duskway/src/stages.js) |
+| `render-pipeline` | The scene as layers added one step at a time, each step compared on the same frame, and the follow camera set one constant at a time | [src/stages/](examples/duskway/src/stages), [src/scene.js](examples/duskway/src/scene.js) |
+| `hit-feel` | One swing gives one hit event, and damage, flash, sparks, shake, hit stop and sound all read it. One module owns the time scale, the freeze and the input buffer | [src/state.js](examples/duskway/src/state.js), [src/run.js](examples/duskway/src/run.js), [src/stages/5-feel.js](examples/duskway/src/stages/5-feel.js) |
+| `game-audio` | The contact sound in layers (body, attack, tail, fall), each behind a switch and started by the hit event alone. It is synthesised, so there is no sound file | [src/audio.js](examples/duskway/src/audio.js) |
+| `perf-budget` | Repeated pieces drawn as instanced batches, with `?instancing=0` to count the difference: by the builder's count, 79 draw calls against 224 on the same frame at stage 4. No frame time was measured | [src/visual/kit.js](examples/duskway/src/visual/kit.js) |
+| `asset-pipeline` | The licence ledger, which is empty: no asset comes from outside the project | [game-records/asset-ledger.json](examples/duskway/game-records/asset-ledger.json) |
+
+- **Checked.** `npm run check` passes with the example's 155 tests in it. In one browser on one machine the scripted demo wins and raises the same events at the same steps at all six stages, sets of frames recorded twice are the same files byte for byte, and real key events start, retry, strike, steer, fail on a husk, a block and the road edge, and switch stages. For steering, the block and the edge a script moved the time on.
+- **Not checked.** No person played the game, no run was won with real keys in real time, nobody listened to the sound, and no frame time was measured.  The full lists are in the [example's README](examples/duskway/README.md#what-was-verified-and-what-was-not).
+- **Findings.** Building it produced [30 findings about the plugins](examples/duskway/plugin-findings.md): gaps and unclear lines in skills, the template and the hit kit. They are findings, not fixes: no plugin was changed.
 
 ## Installation
 
@@ -158,7 +185,7 @@ Only you can start the commands in the table. You can also work without typing a
 npm run check
 ```
 
-This command checks that the shared files are in sync, that the manifests and skills follow the rules, that the catalog is up to date, and that the tests pass. The rules for adding a new skill, hook or plugin are in [CONTRIBUTING.md](CONTRIBUTING.md).
+This command checks that the shared files are in sync, that the manifests and skills follow the rules, that the catalog is up to date, and that the tests pass, the tests of the worked example under `examples/` included. The rules for adding a new skill, hook, plugin or example are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence and attribution
 

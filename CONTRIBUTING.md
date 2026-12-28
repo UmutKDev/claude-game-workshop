@@ -1,6 +1,6 @@
 # Contributing
 
-Every skill, agent, hook, script and plugin added to this repository follows the rules below. `npm run check` checks most of them. This document says which ones it cannot check.
+Every skill, agent, hook, script, plugin and worked example added to this repository follows the rules below. `npm run check` checks most of them. This document says which ones it cannot check.
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) describes how the repository is built and why. [references/README.md](references/README.md) explains the registry of linked repositories.
 
@@ -17,7 +17,7 @@ The command runs four steps in order and stops at the first failure:
 | 1 | `npm run sync:check` | Is `hooks/lib/hook-io.mjs` in every plugin that has hooks identical to `shared/hook-io.mjs`? |
 | 2 | `npm run validate` | The marketplace and its `renames` map, the manifests and dependency names, the READMEs, skill and agent frontmatter, the files that skills and agents point at, how action skills are mentioned, the layer rules, hook definitions and the presence of hook tests, the modules that scripts import, and the language of every text file |
 | 3 | `npm run catalog:check` | Is `docs/CATALOG.md` up to date? |
-| 4 | `npm test` | Every `*.test.mjs` file under `tests/` and `plugins/` |
+| 4 | `npm test` | Every `*.test.mjs` file under `tests/`, `plugins/` and `examples/` |
 
 Also run this for each plugin you changed:
 
@@ -241,6 +241,18 @@ Everything under `game-records/` is a record. None of it is an asset that needs 
 The single source for this layout is the skill `studio-core:one-variable-iteration`. Any other skill refers to it and defines no layout of its own. The one format of an `iterations.md` entry is there too: a heading that carries the number, the date and the change, with five lines below it. The lines are named `Change`, `Player should notice`, `Check`, `Result` and `Decision`. `Decision` is either `keep` or `revert`. A plugin writes its own facts (the measured loudness, the difference that was heard) into the `Check` and `Result` lines. It adds no new line and no other heading format.
 
 The design documents of `studio-team` are not records. They live in `design/` in the game project and state what is intended, while `game-records/` states what was measured and tested. The single source for the design documents is the skill `studio-team:design-documents`. It adds no record and no field to `game-records/`.
+
+## Worked examples
+
+`examples/` holds worked examples: game projects built with the method and kept in the repository to show it. `examples/duskway/` is the first. An example is not a plugin: it is not in the marketplace and no plugin depends on it. What building one shows about a plugin is written into the example's `plugin-findings.md` as a finding; changing the plugin is a separate change.
+
+- Its tests are `*.test.mjs` files in the example's own folder. `npm test`, the fourth step of `npm run check`, runs them with the rest. Like every other test they need no dependency and must run on Node 18 or later.
+- It copies nothing from a linked repository. "Link, do not copy" holds here as it does in a plugin. A library such as three.js is loaded at one pinned version and is not stored in the example.
+- It adds no asset without a ledger entry. Every asset file the example holds (a model, a texture or other image, a sound, a font) has an entry in the example's own `game-records/asset-ledger.json`. Check it with `node plugins/asset-pipeline/scripts/asset-ledger.mjs check --root examples/<name>`. Duskway holds no such file, so its ledger is an empty list.
+- It keeps its plans in `design/` and its records in `game-records/`, as any game project does (see [Project records](#project-records)), and its README says what was run and what was not.
+- The stills and clips that a README shows live in `docs/media/<name>/`. They are made from the example's own recorded frames, and a README beside them gives the commands that remake them.
+
+The linter reads an example's text files for language only. The other rules above are yours to check.
 
 ## Adding a plugin
 

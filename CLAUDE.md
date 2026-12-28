@@ -114,6 +114,9 @@ A plugin belongs to exactly one layer. The table of what goes where is in `CONTR
   marketplace; `npm run validate` reports one it does not know. A reference to any other plugin of
   this marketplace stays conditional, in both directions between a discipline and an engine plugin:
   "if `perf-budget` is installed ...; if it is not, name it as a suggestion and continue".
+- Raise `version` in `plugin.json` in every change to a plugin's files or its `dependencies`, a
+  bundle included. With the version unchanged, `claude plugin update` leaves installed copies as
+  they are. `npm run validate` cannot see a missing raise.
 - A marketplace entry carries the plugin's folder name, which is also the `name` in its
   `plugin.json`, and a source that starts with `./`.
 - Skills and tools keep their records in the user's game project, in the `game-records/` folder:

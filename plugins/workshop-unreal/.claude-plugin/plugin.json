@@ -1,6 +1,6 @@
 {
   "name": "workshop-unreal",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-unreal, the plugin that holds everything about Unreal Engine. It has no content of its own.",
   "author": {
     "name": "Umut Kızıloğlu"

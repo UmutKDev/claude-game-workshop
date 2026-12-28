@@ -273,6 +273,10 @@ The name of a marketplace entry is what users installed, so a rename is recorded
 
 The linter reports a `renames` entry whose new name the marketplace does not offer, and one whose old name is still an entry or a folder under `plugins/`. It does not look for the old name in text, so search for it yourself.
 
+### Raising the version
+
+Claude Code keeps one installed copy of a plugin per `version`. With the version unchanged, `claude plugin update` answers that the plugin is at the latest version, and the user keeps the old files and the old dependency list. Raise `version` in `plugin.json` in every change to a plugin's files or to its `dependencies`, a bundle included: the third number for a correction, the second for new, moved or removed content. The linter does not read the history, so it cannot report a missing raise.
+
 ## Updating a pin
 
 The commit id of a linked repository is written in two places: `references/registry.json` and, for a marketplace entry, `.claude-plugin/marketplace.json`. Change both together. All the steps are in [references/README.md](references/README.md). Do not change the id before you have read the new commit.

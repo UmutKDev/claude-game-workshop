@@ -1,6 +1,6 @@
 {
   "name": "hit-feel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Makes a hit read: one swing deals damage once, and damage, contact sound, sparks and the reaction pose all come from one hit event. Adds impact layers one at a time, keeps hit stop and slow motion from leaking, and keeps the next command through a freeze, each with a test.",
   "author": {
     "name": "Umut Kızıloğlu"

@@ -1,6 +1,6 @@
 {
   "name": "game-workshop",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Installs the engine-neutral core of the claude-game-workshop marketplace in one step: the two base plugins and the five disciplines. It has no content of its own and installs no engine plugin.",
   "author": {
     "name": "Umut Kızıloğlu"

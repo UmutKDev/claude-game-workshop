@@ -30,7 +30,7 @@ skill is the single source for the records under `game-records/` and for the ent
 | `impact-sound` | Hit event | `impact-layers` | Silent on a miss; sound and contact coincide |
 | `weapon-trail` | Swing start and end | `impact-layers` | Plays on a miss too; nothing reads it as contact |
 | `sparks` | Hit event | `impact-layers` | At the contact point, flying the way the blade travels, in both swing directions |
-| `hit-stop` | Hit event | `hitstop-and-time`, `input-through-freeze` | Ends on real time; the next command is handled once |
+| `hit-stop` | Hit event | `hitstop-and-time`, `input-through-freeze` | Ends on a clock that goes on during the freeze; the next command is handled once |
 | `camera-shake` | Hit event | `impact-layers` | With shake off, the hit still reads |
 | `radial-blur` | Hit event | `impact-layers` | The next threat stays readable; cost measured |
 | `emissive-weapon` | Weapon state | `impact-layers` | Not confused with the target's hit flash |

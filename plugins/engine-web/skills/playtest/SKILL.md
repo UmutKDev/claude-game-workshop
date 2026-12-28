@@ -19,7 +19,7 @@ Build to test: $ARGUMENTS
 
 ## Do this
 
-1. Load `engine-web:web-real-input-playtest`. It holds the three kinds of evidence, the nine rows,
+1. Load `engine-web:web-real-input-playtest`. It holds the kinds of evidence, the nine rows,
    the URL parameters and the report format. The steps below only settle the inputs of this run.
 2. Read the engine and version from the project (`studio-core:engine-version-check`) and keep the
    existing controls.
@@ -39,7 +39,7 @@ Build to test: $ARGUMENTS
 
 - The report names the URL, the seed and the tool that sent the input.
 - Every row has an observed value, or "not run" with the reason.
-- Real input, synthetic and not run are three separate groups.
+- Real input, synthetic and not run are separate groups, and so is the script-driven fallback if used.
 - No file in the project was changed by this run.
 
 Report which of these you checked and which you could not.

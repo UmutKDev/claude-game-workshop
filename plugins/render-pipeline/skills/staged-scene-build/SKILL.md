@@ -74,7 +74,9 @@ so a weather step is often a roughness change and belongs with `surface-detail`.
    installed, load `perf-budget:benchmark-route`; if it is not, name it to the user as a suggestion
    and write "cost not measured" in the entry.
 10. Put every layer behind a switch that can be flipped at run time, so the same frame can be
-    compared with it off and on. For where the project's engine keeps each switch, use the engine
+    compared with it off and on. Switching a layer off puts back every value that switching it on
+    changed. When a later layer changed the same thing, switch layers off in reverse order. For
+    where the project's engine keeps each switch, use the engine
     plugin for it. If it is installed, load `engine-godot:godot-layer-switches`,
     `engine-unity:unity-layer-switches`, `engine-unreal:unreal-layer-switches` or
     `engine-web:web-layer-switches`. If it is not, name it as a suggestion and find the switch in

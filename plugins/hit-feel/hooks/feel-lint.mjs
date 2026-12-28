@@ -40,7 +40,7 @@ function addedText(input) {
 
 const timeNote = (what, name) => [
   `claude-game-workshop: this edit writes a time scale (${what}) in ${name}. Three leaks to close before moving on:`,
-  '(1) expiry: a freeze or slow motion must end on real (unscaled) time, because a timer that runs on scaled time never fires at scale 0;',
+  '(1) expiry: a freeze or slow motion must end on real (unscaled) time or on a count of main-loop ticks, because a timer that runs on scaled time never fires at scale 0;',
   '(2) reset: restart and scene change must put the scale back to 1;',
   '(3) overlap: when hit stop and slow motion overlap, the slowest applies and each ends on its own, through one owner of the scale.',
   'Method and tests: hit-feel:hitstop-and-time. If this line sets the speed of one animation, tween or sprite and not the clock the game runs on, say so and leave it.',

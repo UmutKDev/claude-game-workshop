@@ -193,7 +193,7 @@ The pure modules import no three.js and touch no DOM, no clock and no `Math.rand
 | `game-records/iterations.md` | 51 entries, one for each change: Change, Player should notice, Check, Result, Decision. 46 are kept and 5 reverted |
 | `game-records/frames/` | 25 before and after pairs, for the stage steps and for the drawn layers. The header of `iterations.md` says where each comes from |
 | `game-records/asset-ledger.json` | an empty list: no asset comes from outside the project |
-| [plugin-findings.md](plugin-findings.md) | 30 findings about the plugins that building this game produced. No plugin was changed |
+| [plugin-findings.md](plugin-findings.md) | 30 findings about the plugins that building this game produced, and what was changed in the plugins afterwards |
 | `docs/media/duskway/` of the repository | the stills and clips the READMEs show |
 
 There is no `game-records/perf-log.jsonl`: no frame time was measured.

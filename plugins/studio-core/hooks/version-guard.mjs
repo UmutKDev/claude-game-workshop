@@ -16,7 +16,8 @@ function versionsIn(file, text) {
   const name = basename(file)
   if (name === 'package.json') for (const lib of WEB_LIBS) grab(lib, new RegExp(`"${esc(lib)}"\\s*:\\s*"([^"]+)"`))
   // A project with no build step pins three.js in an import map or a CDN URL, not in package.json.
-  else if (name.endsWith('.html')) grab('three (import map or CDN)', /three(?:@v?|\/)(0\.\d+\.\d+)/)
+  // The three/addons/ entry has its own URL: moving only that one mixes two versions on one page.
+  else if (name.endsWith('.html')) { grab('three (import map or CDN)', /three(?:@v?|\/)(0\.\d+\.\d+)(?!\d|\/examples\/)/); grab('three addons (import map or CDN)', /three(?:@v?|\/)(0\.\d+\.\d+)\/examples\//) }
   else if (name.endsWith('.uproject')) grab('Unreal EngineAssociation', /"EngineAssociation"\s*:\s*"([^"]*)"/)
   else if (name === 'ProjectVersion.txt') grab('Unity editor', /m_EditorVersion:\s*(\S+)/)
   // Only the version token: the same list also names the renderer, and switching that is not an upgrade.

@@ -1,9 +1,9 @@
 # Plugin findings from the Duskway build
 
-These are findings, not fixes. No plugin was changed: nothing under `plugins/` differs from the
-commit this example was built on. Each entry is something a builder of this game met in a skill, a
+The findings were written down before any plugin was changed. What was done about each one
+afterwards is at the end, under [What became of them](#what-became-of-them). Each entry is something a builder of this game met in a skill, a
 template or a kit while following it: a gap, an unclear line, a case the skill does not cover, or in
-one case a line that held as written. Whether and how a plugin changes is a decision for later.
+one case a line that held as written.
 
 The four builders (core-1, core-2, visual, feel) reported 30 findings on 2026-12-28: 8, 7, 8 and 7.
 No two are exact duplicates, so all 30 are kept. Where two builders met the same gap, the entries
@@ -358,3 +358,29 @@ No finding names `studio-team`, `asset-pipeline` or `perf-budget` alone; finding
   files captures when the builder and the record keeper are different agents.
 - Did instead: So my pairs sit in a scratch folder. Pairs were filed under `game-records/frames/`
   afterwards; the header of `game-records/iterations.md` says where each one comes from.
+
+## What became of them
+
+Decided and written on 2026-12-29, for the plugin versions named here: `hit-feel`, `engine-web` and
+`render-pipeline` 0.3.0; `studio-core`, `game-audio`, `perf-budget`, `engine-godot`, `engine-unity`
+and `engine-unreal` 0.2.1. Duskway itself was not changed: it keeps what its builders did instead.
+
+| Finding | Outcome |
+| --- | --- |
+| 1 | `TimeScale` and `InputBuffer` have a `toJSON()` that shows their live state as plain data. |
+| 2, 5, 6 | No new class. The two classes only compare the numbers they are handed, so a count of ticks works as well as milliseconds. The kit, `hitstop-and-time` and `input-through-freeze` now say so, and a kit test runs a freeze on ticks. |
+| 3 | No new method. A press is kept while `consume` is told that the character cannot act, and a buffer that is given the count of game steps does not age in a freeze. Both are said and tested. |
+| 4 | The row depends on the game's rule, in every skill that has it: the two named here, `melee-hit-test` and the Godot, Unity and Unreal hit skills. |
+| 7, 8, 9 | Said in the three skills. |
+| 10 | The template's import map has a `three/addons/` entry, and the version guard of `studio-core` watches it. The template's test names stay: `node --test` finds them, and `.test.mjs` is only this repository's habit. |
+| 11 | `web-layer-switches` and `staged-scene-build` say what a switch puts back and in which order. The template stays one file. |
+| 12 | Nothing to change: the entry confirms the skill. |
+| 13 | Said where the server is named. |
+| 14, 15 | `web-real-input-playtest` has a fallback for a tool that cannot hold a key and for a hidden pane, reported under its own heading. |
+| 16, 18 | Said in `web-frame-capture`, and 16 in `draw-calls-and-instancing` too. |
+| 17 | New `draw-count.mjs`, which counts at the WebGL context. |
+| 19, 20, 21 | Rows and a short section in `web-layer-switches`. |
+| 22, 23, 24, 25 | `follow-camera-readability` tests what the followed body covers, has the field of view as a fourth value and asks for a margin. |
+| 26, 30 | `one-variable-iteration` says what a builder hands over when someone else keeps the records. |
+| 27 | `finishing-pass` says how to set bloom when a lit surface is brighter than the emitter. |
+| 28, 29 | New skill `engine-web:web-audio`, with a WAV encoder that `audio-measure.mjs` can read. The two `game-audio` skills point to it. |

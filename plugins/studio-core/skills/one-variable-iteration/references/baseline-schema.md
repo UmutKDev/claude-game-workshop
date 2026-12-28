@@ -34,6 +34,7 @@ In a game project the studio-core session start hook tells Claude whether this f
 | `camera.mode` | string | The project's own name for the camera rig: `follow`, `first-person`, `fixed`, `orbit` or another | camera code or scene |
 | `camera.distance` | number | Distance from the target, in engine units | camera code or scene |
 | `camera.height` | number | Height above the target, in engine units | camera code or scene |
+| `camera.look_ahead` | number | How far in front of the target the camera aims, in engine units; `null` when it aims at the target | camera code or scene |
 | `camera.fov` | number | Field of view in degrees, as the engine stores it | camera code or scene |
 | `light` | string | The fixed light state: a time of day when the project has a day cycle, otherwise which light setup is used | scene, or the user |
 | `seed` | number or string | Random seed for everything scattered or generated | code; `null` when randomness is not seeded |
@@ -55,7 +56,7 @@ The values are illustrative. They are not defaults for any project.
 {
   "scene": "levels/ridge_road.tscn",
   "start": { "position": [12.0, 0.5, -40.0], "heading_deg": 90 },
-  "camera": { "mode": "follow", "distance": 6.0, "height": 2.2, "fov": 70 },
+  "camera": { "mode": "follow", "distance": 6.0, "height": 2.2, "look_ahead": 4.0, "fov": 70 },
   "light": "time of day 17:30, day cycle paused",
   "seed": 1337,
   "route": "ridge-loop",

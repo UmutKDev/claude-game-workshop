@@ -4,13 +4,14 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import module from 'node:module'
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, rmSync } from 'node:fs'
+import { runHook, tempProject } from '../helpers/run-hook.mjs'
 
 const plugin = new URL('../../plugins/engine-web/', import.meta.url)
 const template = new URL('skills/new-slice/template/', plugin)
 const read = (file, base = template) => readFileSync(new URL(file, base), 'utf8')
 const html = read('index.html')
-const PIN = 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js'
+const PIN = 'https://cdn.jsdelivr.net/npm/three@0.188.0/'
 const FRAME = 1000 / 60
 
 const canBoot = typeof module.registerHooks === 'function'
@@ -69,10 +70,21 @@ async function boot(search = '') {
   return page
 }
 
-test('the import map pins three.js to 0.188.0 and comes before the module script', () => {
+test('the import map pins three.js and its addons to 0.188.0 and comes before the module script', () => {
   const map = JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1])
-  assert.deepEqual(map, { imports: { three: PIN } })
+  assert.deepEqual(map, { imports: { three: `${PIN}build/three.module.js`, 'three/addons/': `${PIN}examples/jsm/` } })
   assert.ok(html.indexOf('type="importmap"') < html.indexOf('type="module"'))
+})
+
+test('the version guard of studio-core asks when the pin of the template changes, in both entries or in one', (t) => {
+  const cwd = tempProject({ 'index.html': html })
+  t.after(() => rmSync(cwd, { recursive: true, force: true }))
+  const guard = (old_string, new_string, replace_all = false) => runHook('plugins/studio-core/hooks/version-guard.mjs', { tool_name: 'Edit', cwd, tool_input: { file_path: 'index.html', old_string, new_string, replace_all } }).json?.hookSpecificOutput
+  for (const answer of [guard('three@0.188.0', 'three@0.186.0', true), guard('three@0.188.0/build', 'three@0.186.0/build'), guard('three@0.188.0/examples', 'three@0.186.0/examples')]) {
+    assert.equal(answer?.permissionDecision, 'ask')
+    assert.match(answer.permissionDecisionReason, /0\.188\.0 -> 0\.186\.0/)
+  }
+  assert.equal(guard('Playable slice', 'My slice'), undefined, 'another edit of the page is not a version change')
 })
 
 test('the manifest declares exactly the hosts the template reaches at run time', () => {

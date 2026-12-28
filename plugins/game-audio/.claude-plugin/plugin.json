@@ -1,6 +1,6 @@
 {
   "name": "game-audio",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Impact sound for games: build a contact sound from layers, bind it to the hit event, and decide by level-matched A/B listening. Measures recordings with FFmpeg (loudness, level above 1.8 kHz, level jumps) and states what those numbers cannot tell.",
   "author": {
     "name": "Umut Kızıloğlu"

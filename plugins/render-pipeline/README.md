@@ -35,7 +35,7 @@ iteration entries and the frame captures) are defined in `studio-core:one-variab
 | `particles-and-water` | knowledge | Particle direction and lifetime, screen-space reflections, wave spectrum and ray-marched vapour, with the limit of each. |
 | `finishing-pass` | knowledge | Bloom, colour grading, anamorphic streaks and radial blur, applied last and kept only if the road edge and the target stay visible. |
 | `sprite-stacking` | knowledge | A rotating pixel object built from stacked slices, tuned from four directions. |
-| `follow-camera-readability` | knowledge | Follow distance, height and look-ahead tuned on plain volumes before any effect, in any engine. Judged by two camera settings on the same turn at the same speed. |
+| `follow-camera-readability` | knowledge | Follow distance, height, look-ahead and field of view tuned on plain volumes before any effect, in any engine. Judged by two camera settings on the same turn at the same speed. |
 | `/render-pipeline:add-layer [layer]` | action, user-triggered | Adds exactly one layer against `game-records/baseline.json`, saves `NN-<change>-before.png` and `NN-<change>-after.png` under `game-records/frames/`, keeps or reverts, and appends the entry to `game-records/iterations.md`. |
 | `/render-pipeline:grounding-check [object]` | action, user-triggered | Runs the three-step floating-object diagnosis on one object and reports the first step that failed. Changes nothing in the game; saves the capture of the failing step to `game-records/frames/` as `NN-<change>-before.png`, the "before" frame of the fix it proposes. |
 

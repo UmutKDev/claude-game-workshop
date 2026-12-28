@@ -63,7 +63,7 @@ hit test table, and the engine-choice paragraph (Unreal, `unreal-niagara`).
 | One swing, target stays inside for several frames | 1 broadcast |
 | Two separate swings | 2 |
 | A swing that misses | 0, and no contact sound |
-| One swing through two targets | 1 each |
+| One swing through two targets | The game's rule decides: 1 each when a swing may strike several, 1 in all when it may strike one |
 | One swing touching the target's capsule and its mesh | 1 |
 | A swing that starts with the blade already inside the target | 1. If the count is 0, report it. |
 | Hit on the target's left side, then on its right side | sparks start at each contact and leave the surface both times |

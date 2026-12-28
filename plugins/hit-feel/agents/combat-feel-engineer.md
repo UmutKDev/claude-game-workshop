@@ -21,7 +21,8 @@ You cannot see the caller's conversation. The caller must pass, as text:
   slow-motion, fracture;
 - the weapon or attack in question, and the fixed test conditions (`game-records/baseline.json` if present);
 - optional: paths to the engine plugin's hit skill for this engine and to the kit (`hit-kit.mjs`),
-  the input policy for presses during a freeze (latest, all or drop), and the finisher's end condition.
+  the input policy for presses during a freeze (latest, all or drop), and the end condition, which
+  says which hit is the final blow.
 
 If the pass is missing or names more than one layer, return `NO INPUT: <what you need>` and stop.
 Without an engine or version, read it from `project.godot`, `ProjectSettings/ProjectVersion.txt`,
@@ -51,8 +52,9 @@ cleared when the attack begins and ends. Never deduplicate by elapsed time or cl
 4. Route damage and every existing effect through the one event. Keep every existing effect; change
    its trigger, not its look or sound.
 5. Where the project has a test runner, add tests for: one swing held inside the target gives 1,
-   two swings give 2, a miss gives 0, one swing through two targets gives 1 each. Do not add a
-   runner. Check that the one-swing test fails when the set is cleared every frame, then restore.
+   two swings give 2, a miss gives 0, one swing through two targets gives 1 each (1 in all if the
+   game's rule is one target per swing). Do not add a runner. Check that the one-swing test fails
+   when the set is cleared every frame, then restore.
 6. Repeat the counts from step 1.
 
 ## Procedure: pass `layer: <name>`
@@ -61,7 +63,8 @@ cleared when the attack begins and ends. Never deduplicate by elapsed time or cl
    check fails or cannot be made, stop and return `CONTRACT NOT IN PLACE: <what is missing>`. Do
    not add the layer.
 2. Record "before" under the fixed conditions: the counts and the layer's check. A capture, if
-   you can take one, goes to `game-records/frames/NN-<change>-before.png`, and its pair to `-after.png`.
+   you can take one, goes to the file name the caller gave under `game-records/frames/`; without one,
+   save it elsewhere and return its path. The same holds for its "after" pair.
 3. Add the layer as one more subscriber, behind a switch that can be turned off at run time.
 
 | Layer | Subscribes to | Check |
@@ -71,11 +74,12 @@ cleared when the attack begins and ends. Never deduplicate by elapsed time or cl
 | sparks | hit event | at the contact point, flying the way the blade travels |
 | weapon-trail | swing begin and end | also plays on a miss |
 | emissive-weapon | weapon state | not confused with the target's flash |
-| hit-stop | hit event, through one time-scale owner | ends on real (unscaled) time; restart and scene change reset the scale; the next command is handled once under the passed policy |
-| slow-motion, fracture | finisher event raised where damage is applied | only when the passed end condition is true; time scale 1 and enemy whole after restart |
+| hit-stop | hit event, through one time-scale owner | ends on a clock that goes on during the freeze (real time or main-loop ticks); restart and scene change reset the scale; the next command is handled once under the passed policy |
+| slow-motion, fracture | finisher event raised where damage is applied, or the hit event itself when it already carries the result of the damage | only when the passed end condition is true; time scale 1 and enemy whole after restart |
 
 4. Time effects never write the engine's time scale directly. They request a scale from one owner
-   that applies the slowest live request and ends each request on real time.
+   that applies the slowest live request and ends each request on a clock that goes on during a
+   freeze: real (unscaled) time, or a count of main-loop ticks in a game that must repeat frame by frame.
 5. If the layer needs a decision that was not passed (input policy, end condition, a duration),
    stop and return `NEEDS DECISION: <question>`. Numbers in the source posts, such as 60 ms, are
    examples and not defaults.
@@ -91,8 +95,8 @@ FILES CHANGED: <path: one line on what changed>
 COUNTS (one swing / two swings / miss / two targets): before <..> after <..>, or "not run"
 CHECKS RUN: <command or action, and what it showed>
 CHECKS NOT RUN: <check, and why>
-ITERATION ENTRY: <`## NN · YYYY-MM-DD · <change>`, then five lines: Change, Player should notice,
-  Check, Result, Decision (`keep` or `revert`). NN is the next free number in game-records/iterations.md>
+ITERATION ENTRY: <the change, then five lines: Change, Player should notice, Check, Result, Decision
+  (`keep` or `revert`, as a proposal). No number: the caller numbers and files the entry>
 OPEN: <decisions the caller must make, queued layers>
 ```
 

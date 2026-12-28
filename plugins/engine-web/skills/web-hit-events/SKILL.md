@@ -122,12 +122,13 @@ tests in the `hit-feel` plugin.
 | One swing, target stays in the hitbox for several frames | 1 |
 | Two separate swings | 2 |
 | A swing that misses | 0, and no contact sound |
-| One swing through two targets | 1 each |
+| One swing through two targets | The game's rule decides: 1 each when a swing may strike several, 1 in all when it may strike one |
 
 If hit-feel is installed, the kit's own tests assert these four with `HitLedger` alone, and
-`hit-feel:hit-event-contract` gives the command that runs them. Then assert the same four in the
-game. At low frame rates a fast blade can pass through a thin target between two frames: test the
-swing at the lowest frame rate the game supports before trusting a zero.
+`hit-feel:hit-event-contract` gives the command that runs them. The ledger alone counts 1 each: for a
+one-target rule call `endSwing()` on the first hit event. Then assert the same four in the game. At
+low frame rates a fast blade can pass through a thin target between two frames: test the swing at the
+lowest frame rate the game supports before trusting a zero.
 
 Report which of the four you ran and which you could not. A count you did not observe is not a
 result.

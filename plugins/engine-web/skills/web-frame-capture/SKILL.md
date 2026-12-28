@@ -42,6 +42,27 @@ the value left after a frame describes only the last pass. While capturing, the 
 `autoReset` off, lets the counters add up over the whole frame, and resets them itself once per
 frame. `drawCalls` and `triangles` in the report are the mean per frame over the capture, rounded.
 
+The count includes the shadow passes (seen on 0.188.0). A mesh or an instanced batch that casts a
+shadow is counted once in the main pass and once more for each directional light that casts shadows.
+A point light has six shadow passes and can add up to six.
+
+## When the renderer is not reachable
+
+A build may expose no renderer, and then the probe cannot switch `autoReset` off. Count on the WebGL
+context instead: `${CLAUDE_SKILL_DIR}/probe/draw-count.mjs` wraps every draw function of a WebGL2
+context, counts the calls of a few animation frames and puts the functions back. Copy it as in step 3.
+
+```js
+const { countDraws } = await import('./draw-count.mjs')
+const gl = document.querySelector('canvas').getContext('webgl2') // the game's own canvas, once it has drawn
+await countDraws(gl) // one number per frame, every pass included
+```
+
+`null` for `gl` means that the canvas does not draw through WebGL2. The count waits for animation
+frames, so it needs a visible tab. The method was used in a browser on 0.188.0; this file was tested
+in node only. Take any count from a later frame: a first drawn frame can carry one-time draws. On
+0.188.0 one was counted at 85 draws where `renderer.info` read 79; the cause was not confirmed.
+
 ## Do this
 
 1. Read the installed revision from `package.json` and the lockfile
@@ -97,7 +118,7 @@ Run these against the installed revision before trusting a number.
 | --- | --- |
 | `typeof renderer.info.reset` | `'function'` |
 | `renderer.info.autoReset` before `start` and after `stop` | the same value |
-| Hide one mesh (`mesh.visible = false`) and capture again | `drawCalls` falls by that mesh's draws. If it does not move, the counter does not mean what this skill assumes. |
+| Hide one mesh (`mesh.visible = false`) and capture again | `drawCalls` falls by that mesh's draws: two for a mesh with one material that casts a shadow from one directional light. If it does not move, the counter does not mean what this skill assumes. |
 | A scene with a post-processing chain | `drawCalls` is larger than the count of the last pass alone |
 
 `WebGPURenderer` keeps its statistics under different names in some revisions. The probe reads

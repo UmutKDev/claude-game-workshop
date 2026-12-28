@@ -28,6 +28,12 @@ the comparison table row Color grading, and step 4 of the driving and flight tes
 Bloom only acts on pixels that are already very bright. It needs the light, the emissive surfaces
 and the particles to exist first. That is one reason this pass comes last.
 
+The threshold compares brightness, not whether a surface emits light. A saturated ember can be darker
+than sunlit stone, and then no threshold picks the ember alone. In that case set the threshold just
+above the brightest lit surface, raise the emitters over it (emission above 1 in a floating-point
+image) for as long as bloom is on, and bring their hue back after the bloom, in the grading step,
+or they clip towards white or yellow.
+
 ## Do this
 
 1. Read the engine and version from the project (`studio-core:engine-version-check`). Keep the
@@ -71,6 +77,7 @@ and the target's silhouette disappear? Switch the effect off and compare with th
 | Effect off and on, same frame | The road edge can be traced in both |
 | Effect off and on, same frame | The target's silhouette separates from the background in both |
 | Bloom, brightest moment on the route (exhaust flame, sun on a wet road) | The halo does not join the road reflection into one bright area over the lane |
+| Bloom, a lit pale surface with no emitter near it | No halo on it |
 | Grading, darkest area on the route | Shapes in the shadow can still be told apart |
 | Streaks and bands | Nothing the player steers by lies under a band or a streak |
 | Radial blur | After it ends the frame is as sharp as before it started |

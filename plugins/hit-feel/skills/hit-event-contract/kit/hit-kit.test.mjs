@@ -94,6 +94,36 @@ test('restart clears a finisher that is still running', () => {
   assert.equal(time.value(5001), 1)
 })
 
+test('the same freeze and slow motion run on a whole count of ticks, with no clock read', () => {
+  const run = (from) => {
+    const time = new TimeScale()
+    const scales = []
+    for (let tick = 0; tick < 12; tick++) {
+      scales.push(time.value(tick))
+      if (tick === 1) { time.request('finisher', 0.25, from, 8); time.request('hit-stop', 0, from, 3) }
+    }
+    return scales
+  }
+  // The hit lands in tick 1, whose scale is already read: counted from tick 2, all 3 ticks of the stop are frozen.
+  assert.deepEqual(run(2), [1, 1, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.25, 1, 1])
+  assert.deepEqual(run(1), [1, 1, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.25, 1, 1, 1], 'counted from tick 1 it is one tick shorter')
+})
+
+test('a live request shows in the JSON of the scale, also one held until it is released', () => {
+  const fresh = JSON.stringify(new TimeScale())
+  const time = new TimeScale()
+  time.request('hit-stop', 0, 1000, 60)
+  time.request('menu', 0.5, 1000)
+  assert.notEqual(JSON.stringify(time), fresh)
+  assert.deepEqual(JSON.parse(JSON.stringify(time)), { requests: [{ owner: 'hit-stop', scale: 0, until: 1060 }, { owner: 'menu', scale: 0.5, until: 'Infinity' }] })
+  const copy = time.toJSON()
+  copy.requests[0].scale = 1
+  copy.requests.length = 0
+  assert.equal(time.value(1030), 0, 'changing the copy changes nothing')
+  time.reset()
+  assert.equal(JSON.stringify(time), fresh, 'after a restart it equals a fresh one')
+})
+
 test('time scale outside 0..1 is rejected', () => {
   assert.throws(() => new TimeScale().request('x', 1.5, 0), RangeError)
   assert.throws(() => new TimeScale().request('x', NaN, 0), RangeError)
@@ -147,6 +177,58 @@ test('a press older than the buffer window is not replayed', () => {
   const input = new InputBuffer({ windowMs: 150 })
   input.press('attack', 0, true)
   assert.deepEqual(input.consume(400, false), [])
+})
+
+test('a press waits while consume is told the character cannot act, and is handled once in the first step that can', () => {
+  // An attack is in progress until step 8. The press comes in step 2.
+  const run = (windowMs, told) => {
+    const input = new InputBuffer({ windowMs })
+    const handled = []
+    for (let step = 0; step < 12; step++) {
+      const cannotAct = step < 8
+      if (step === 2) input.press('attack', step)
+      const ready = input.consume(step, told && cannotAct)
+      if (!cannotAct) handled.push(...ready.map((command) => [command, step]))
+    }
+    return handled
+  }
+  assert.deepEqual(run(6, true), [['attack', 8]])
+  assert.deepEqual(run(5, true), [], 'the attack in progress outlasts the window: the press lapses')
+  assert.deepEqual(run(6, false), [], 'not told, consume hands the press out in step 2, where nothing can use it')
+})
+
+test('a window counted in game steps does not run during a freeze', () => {
+  // A freeze of 20 ticks, a window of 9, a press in tick 5. The steps stop during the freeze, the ticks do not.
+  const run = (unit) => {
+    const time = new TimeScale()
+    const input = new InputBuffer({ windowMs: 9 })
+    const handled = []
+    time.request('hit-stop', 0, 0, 20)
+    let step = 0
+    for (let tick = 0; tick < 30; tick++) {
+      const frozen = time.value(tick) === 0
+      const now = unit === 'steps' ? step : tick
+      if (tick === 5) input.press('attack', now, frozen)
+      handled.push(...input.consume(now, frozen))
+      if (!frozen) step++
+    }
+    return handled
+  }
+  assert.deepEqual(run('steps'), ['attack'])
+  assert.deepEqual(run('ticks'), [], 'on the clock that ends the freeze the press is 15 old, past the window of 9')
+})
+
+test('a held press shows in the JSON of the buffer', () => {
+  const fresh = JSON.stringify(new InputBuffer())
+  const input = new InputBuffer()
+  input.press('attack', 20, true)
+  assert.notEqual(JSON.stringify(input), fresh)
+  assert.deepEqual(JSON.parse(JSON.stringify(input)), { pending: [{ command: 'attack', at: 20 }] })
+  const copy = input.toJSON()
+  copy.pending[0].command = 'jump'
+  copy.pending.length = 0
+  assert.deepEqual(input.consume(30), ['attack'], 'changing the copy changes nothing')
+  assert.equal(JSON.stringify(input), fresh, 'handled, it equals a fresh one')
 })
 
 test('clearing the buffer on restart drops a press from the previous run', () => {

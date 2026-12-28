@@ -74,7 +74,9 @@ every level measured there.
    This is pseudo-code. For the audio API of the engine in use: if the gamedev plugin is installed,
    also load `gamedev:audio-design` (and `gamedev:godot-audio` in a Godot project); in a three.js
    project, if the threejs-skills plugin is installed, load `threejs-skills:threejs-audio`. If they
-   are not installed, name them to the user as suggestions and continue.
+   are not installed, name them to the user as suggestions and continue. For sound that a browser game
+   synthesises, if `engine-web` is installed, load `engine-web:web-audio`; if it is not, name it as a
+   suggestion, and render the sound to a file first wherever a check below measures one.
 5. Begin with the body layer alone and check it on a hit and on a miss.
 6. Add one layer. Compare the state before and after with `game-audio:ab-listening`. Keep the layer
    or revert it, and record the outcome as one entry in `game-records/iterations.md`, in the format that

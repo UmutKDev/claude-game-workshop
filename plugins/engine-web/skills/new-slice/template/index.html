@@ -21,13 +21,14 @@
     Example: ?seed=1&shadows=0&capture=1280x720
 
     three.js is pinned to one exact version. If the project already uses three.js, keep the version
-    it has and point this map (or the project's bundler) at that one. Do not change the project to
-    match this file.
+    it has and point both entries of this map (or the project's bundler) at that one. Do not change
+    the project to match this file.
   -->
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
       }
     }
   </script>

@@ -29,6 +29,12 @@ that layout. The other skills of this marketplace refer to it and define no vari
 | `game-records/perf-log.jsonl` | measurements | the perf-budget plugin |
 | `game-records/asset-ledger.json` | source and licence per asset | the asset-pipeline plugin |
 
+One person or agent keeps these records. A builder who is not that one writes no entry and no
+baseline: they return the entry's five lines without a number (`Decision` as a proposal), the baseline
+values they read, and the paths of the before and after captures. They save a capture under
+`game-records/frames/` only with a file name the keeper gave. The keeper numbers the entry, files the
+captures and decides.
+
 Everything under `game-records/` is a record. It is never an asset that needs a licence entry.
 
 Field table, rules and a JSON example for the baseline: `${CLAUDE_SKILL_DIR}/references/baseline-schema.md`.

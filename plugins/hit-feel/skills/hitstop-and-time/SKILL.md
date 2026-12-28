@@ -1,16 +1,16 @@
 ---
 name: hitstop-and-time
 description: >-
-  Gives hit stop and slow motion one owner of the time scale, so a freeze ends on real time and a
-  restart or scene change puts the scale back. Use when adding or tuning hit stop, or when the game
+  Gives hit stop and slow motion one owner of the time scale, so a freeze always ends and a restart or
+  scene change puts the scale back. Use when adding or tuning hit stop, or when the game
   stays frozen or slow after a hit or a restart. Not for input during the freeze
   (input-through-freeze).
 ---
 
 # Hit stop and time
 
-Every change to the speed of time goes through one owner. A freeze ends when its real-time duration
-is over, a restart or scene change always returns to full speed, and two effects that overlap never
+Every change to the speed of time goes through one owner. A freeze ends when its duration is over on a
+clock that goes on during the freeze, a restart or scene change always returns to full speed, and two effects that overlap never
 leave the game stuck at the slower one.
 
 Source notes: post 14 (00:19, 00:26.8), post 15 (00:21.9), the melee hit test table, and the note under the impact-sound measurements.
@@ -19,7 +19,7 @@ Source notes: post 14 (00:19, 00:26.8), post 15 (00:21.9), the melee hit test ta
 
 | Leak | What the player sees | Rule |
 | --- | --- | --- |
-| Expiry on scaled time | The game freezes and never resumes | A freeze is timed on real (unscaled) time. Scaled time stops at scale 0, so a timer running on it never fires |
+| Expiry on scaled time | The game freezes and never resumes | A freeze is timed on a clock that goes on during it: real (unscaled) time, or a count of main-loop ticks (step 4). Scaled time stops at scale 0, so a timer running on it never fires |
 | No reset | After a restart or a new scene the game is still slow | Restart and scene change clear every request and return to scale 1 |
 | Overlapping writers | Slow motion ends early, or the game stays slow after a hit stop | Each effect makes a request. The slowest live request applies. Each request ends on its own |
 
@@ -37,17 +37,18 @@ Source notes: post 14 (00:19, 00:26.8), post 15 (00:21.9), the melee hit test ta
 
    | Call | Effect |
    | --- | --- |
-   | `request(owner, scale, realNowMs, durationMs)` | Asks for a scale from 0 to 1 until `realNowMs + durationMs`. Without a duration it holds until released. Throws a `RangeError` for a scale outside 0 to 1, a time that is not a finite number, or a duration that is not a number of 0 or more |
+   | `request(owner, scale, now, duration)` | Asks for a scale from 0 to 1 until `now + duration`. Without a duration it holds until released. Throws a `RangeError` for a scale outside 0 to 1, a time that is not a finite number, or a duration that is not a number of 0 or more |
    | `release(owner)` | Ends that owner's request early |
    | `reset()` | Clears every request. Call on restart and on scene change |
-   | `value(realNowMs)` | The slowest live request, or 1. Expired requests are dropped here. Throws a `RangeError` for a time that is not a finite number |
+   | `value(now)` | The slowest live request, or 1. Expired requests are dropped here. Throws a `RangeError` for a time that is not a finite number |
+   | `toJSON()` | The stored requests as plain data, so a test can compare it after a restart with that of a fresh object. A request that is over stays listed until `value(now)` drops it. A comparison of the objects themselves skips their private fields |
 
    In a JavaScript game import the class. In another engine, port the idea: a map from owner to
-   scale and real-time deadline, and one place that writes the engine's time scale from
-   `value(realNowMs)`. Port both refusals too: a deadline computed from a missing time or a text
-   duration never passes, and no deadline passes when it is compared with a missing time. Either
-   one is the freeze that never ends.
-4. Feed it a real clock. The table names the usual sources; confirm each in the installed version.
+   scale and deadline, and one place that writes the engine's time scale from `value(now)`. Port
+   both refusals too: a deadline computed from a missing time or a text duration never passes, and no
+   deadline passes when it is compared with a missing time. Either one is the freeze that never ends.
+4. Feed it a clock that goes on during a freeze, the same one in every call. The table names the
+   usual sources; confirm each in the installed version.
 
    | Engine | Scale that gets written | Clock that ignores the scale |
    | --- | --- | --- |
@@ -58,7 +59,13 @@ Source notes: post 14 (00:19, 00:26.8), post 15 (00:21.9), the melee hit test ta
 
    Unreal clamps global time dilation to a minimum set in World Settings, so read back the value
    that was applied instead of assuming 0.
-5. Request hit stop from the hit event, as one more listener: `request('hit-stop', 0, now, ms)`.
+
+   A game that must repeat frame by frame (a fixed-tick record mode, a replay) reads no wall clock.
+   It passes its own count of main-loop ticks, which goes on during a freeze while the simulation
+   steps stop, and gives durations as whole ticks, so the end is a comparison of integers. A freeze
+   asked for in a tick whose scale was already read counts from the next one: pass `tick + 1`, or it
+   is one tick short.
+5. Request hit stop from the hit event, as one more listener: `request('hit-stop', 0, now, duration)`.
    Never from the animation timeline, or it freezes on a miss.
 6. Compare 0, 30 and 60 ms on the same attack, same target, same camera. A freeze is only visible
    in whole frames, so compute what each value means at the game's frame rate:

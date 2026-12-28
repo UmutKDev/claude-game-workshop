@@ -38,7 +38,7 @@ The final blow on the keeper, without stage 5 on the left and with it on the rig
 
 - **Checked.** `npm run check` passes with the example's 155 tests in it. In one browser on one machine the scripted demo wins and raises the same events at the same steps at all six stages, sets of frames recorded twice are the same files byte for byte, and real key events start, retry, strike, steer, fail on a husk, a block and the road edge, and switch stages. For steering, the block and the edge a script moved the time on.
 - **Not checked.** No person played the game, no run was won with real keys in real time, nobody listened to the sound, and no frame time was measured.  The full lists are in the [example's README](examples/duskway/README.md#what-was-verified-and-what-was-not).
-- **Findings.** Building it produced [30 findings about the plugins](examples/duskway/plugin-findings.md): gaps and unclear lines in skills, the template and the hit kit. They are findings, not fixes: no plugin was changed.
+- **Findings.** Building it produced [30 findings about the plugins](examples/duskway/plugin-findings.md): gaps and unclear lines in skills, the template and the hit kit. The page also says what was changed in the plugins afterwards.
 
 ## Installation
 
@@ -96,7 +96,7 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Engines | `engine-godot` | Everything about Godot: the editor through godot-mcp, the run-and-fix loop, and the Godot side of hit events, frame capture and visual layers | none | none |
 | Engines | `engine-unity` | Everything about Unity: the editor through MCP for Unity, the editor loop, and the Unity side of hit events, frame capture and visual layers | none | none |
 | Engines | `engine-unreal` | Everything about Unreal: the editor through UnrealClaude, the editor loop, and the Unreal side of hit events, frame capture and visual layers | none | none |
-| Engines | `engine-web` | Everything about three.js in the browser: a starter template, playtesting with real input, and the web side of hit events, frame capture and visual layers | none | the template and its self-test, `frame-probe` |
+| Engines | `engine-web` | Everything about three.js in the browser: a starter template, playtesting with real input, and the web side of hit events, frame capture, visual layers and sound | none | the template and its self-test, `frame-probe`, `draw-count`, `wav` |
 | Tools | `blender-bridge` | Export checks from Blender to a game engine | none | none |
 | Tools | `gen-media` | Music with ACE-Step, motion with MotionBricks, a hardware preflight | none | `gpu-preflight` |
 | Bundles | `game-workshop` | The engine-neutral core: the two base plugins and the five disciplines | none | none |

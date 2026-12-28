@@ -123,7 +123,7 @@
     {
       "name": "engine-web",
       "source": "./plugins/engine-web",
-      "description": "Everything about three.js games in the browser in one plugin: a playable slice with seeded runs and a self-test, playtesting with real input, and the web side of hit events, frame capture and visual layers, with a frame-time probe. It has no editor bridge.",
+      "description": "Everything about three.js games in the browser in one plugin: a playable slice with seeded runs and a self-test, playtesting with real input, and the web side of hit events, frame capture, visual layers and sound, with a frame-time probe. It has no editor bridge.",
       "category": "game-dev",
       "tags": [
         "threejs",

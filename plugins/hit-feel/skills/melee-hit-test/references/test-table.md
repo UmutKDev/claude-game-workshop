@@ -19,7 +19,7 @@ project has a runner, and as a manual test plan when it does not.
 | One swing, target stays in the hitbox for several frames | 1 | Source notes, second example task |
 | Two separate swings | 2 | Source notes, second example task |
 | A swing that misses | 0, and no contact sound | Source notes, second example task and first table row |
-| One swing through two targets | 1 each | Added by this marketplace's hit contract |
+| One swing through two targets | 1 each, or 1 in all when the game's rule is one target per swing | Added by this marketplace's hit contract |
 
 ## Row by row
 
@@ -47,7 +47,7 @@ engine.
 - Kit tests: `one swing that overlaps the target for several frames deals damage once`,
   `every subscriber receives the same frozen event`.
 - Repeat with two swings and expect two hits. Kit test: `two separate swings deal damage twice`.
-- Repeat with two targets in one swing and expect one hit each.
+- Repeat with two targets in one swing and expect the count of the game's rule. For one hit each:
   Kit test: `one swing can hit two different targets once each`.
 
 ### 3. The target goes back

@@ -56,7 +56,7 @@ installed, name it to the user as a suggestion and continue. For a browser game,
 | Swing starts | With no target: zero hit events, zero damage, no contact sound requested | Whether trail and swing sound look and sound right |
 | Valid contact | Several frames of overlap give one hit event; all listeners get the same event | Whether sound and contact coincide to the eye and ear |
 | Target goes back | Next to a wall, the target's position never crosses the wall | Whether pose and push look right together |
-| Hit stop ends | The freeze ends on real time for 0, 30 and 60 ms; the next command is handled once | Which of the three durations feels right |
+| Hit stop ends | The freeze ends on its own clock (`hitstop-and-time`) after 0, 30 and 60 ms; the next command is handled once | Which of the three durations feels right |
 | Finishing blow | Normal hit: no finisher. Final hit: one. After restart: time scale 1 | Whether the finisher reads well |
 
 The wall row needs the project's physics, so it is an in-engine test, not a kit-style logic test.
@@ -67,7 +67,7 @@ The wall row needs the project's physics, so it is an in-engine test, not a kit-
 | Check | Expected |
 | --- | --- |
 | Each of the five rows | At least one automated assertion, or listed as manual with the reason |
-| The four counts | One swing 1, two swings 2, a miss 0, one swing through two targets 1 each |
+| The four counts | One swing 1, two swings 2, a miss 0, one swing through two targets 1 each, or 1 in all when the game's rule is one target per swing |
 | Each test with its protection removed | Fails |
 | Suite run | Command, pass and fail counts, and the engine version it ran on, recorded |
 

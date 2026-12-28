@@ -58,7 +58,8 @@ The idea: $ARGUMENTS
    downloads three.js from `cdn.jsdelivr.net` every time it loads. Say so, and wait for the user's
    yes before you open the page with a browser tool. In an empty project leave the pin. If the
    project already has three.js, keep the project's version (`engine-web:web-version-facts`):
-   - loaded from an import map or CDN: put the project's version into the slice's import map URL;
+   - loaded from an import map or CDN: put the project's version into both URLs of the slice's
+     import map, `three` and `three/addons/`;
    - installed from npm with a bundler: delete the import map block, the bare `three` import then
      resolves through the bundler.
    `src/main.js` uses only `WebGLRenderer`, `Scene`, `Color`, `PerspectiveCamera`, `HemisphereLight`,
@@ -79,16 +80,19 @@ The idea: $ARGUMENTS
 8. Tell the user how to serve it. Any static file server works; a `file://` address does not load
    module scripts. Say which command you would run and ask before running it, for example
    `python3 -m http.server 8000 --bind 127.0.0.1` in the slice folder, then
-   `http://127.0.0.1:8000/?seed=1`. If the project has its own dev server, name that instead.
+   `http://127.0.0.1:8000/?seed=1`. That server sends no `Cache-Control` header, so a browser may
+   reuse a module after an edit: if an edit does not show, reload past the cache. If the project has
+   its own dev server, name that instead.
 9. Stop before visuals. No fog, particles, post-processing or models in this step. Tell the user
    the next two steps, which they start themselves:
    - `/studio-core:baseline` records the fixed frame (the seed, `index.html` as the scene, follow
-     distance and height as `camera.distance` and `camera.height`, the capture size as
-     `resolution`). Ask for `LOOK_AHEAD` and the test URL to be put in `notes`, since the baseline
-     has no field for them.
+     distance, height and `LOOK_AHEAD` as `camera.distance`, `camera.height` and `camera.look_ahead`,
+     the capture size as `resolution`). Ask for the test URL to be put in `notes`, since the
+     baseline has no field for it.
    - One visual technique at a time (`studio-core:one-variable-iteration`). If `render-pipeline` is
      installed, the user can run `/render-pipeline:add-layer`; if it is not, name that plugin as a
-     suggestion and continue.
+     suggestion and continue. What a three.js layer's switch must put back is in
+     `engine-web:web-layer-switches`.
 
 ## URL parameters
 

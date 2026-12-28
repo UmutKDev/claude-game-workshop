@@ -23,9 +23,9 @@ Claude loads these on its own when the situation fits.
 | --- | --- |
 | `hit-event-contract` | One attack, one target, one damage. Everything the player perceives about a hit subscribes to one event. The pattern is engine-neutral; the engine's own script lives in the engine plugin (see below). |
 | `impact-layers` | Twelve layers (hit flash, reaction, knockback, impact sound, weapon trail, sparks, hit stop, camera shake, radial blur, emissive weapon, slow motion, fracture), each with what the player notices, how to apply it and how to test it. |
-| `hitstop-and-time` | One owner of the time scale. A freeze ends on real time, restart and scene change reset the scale, overlapping requests resolve to the slowest. |
+| `hitstop-and-time` | One owner of the time scale. A freeze ends on a clock that goes on during it, restart and scene change reset the scale, overlapping requests resolve to the slowest. |
 | `input-through-freeze` | Decides once what happens to a press made before, during and after a freeze, and tests that each is handled exactly once. |
-| `finisher-conditions` | Slow motion, fracture and combo finishers fire only on the chosen end condition, and leave nothing behind after a restart. |
+| `finisher-conditions` | Slow motion, fracture and combo finishers fire only on the chosen end condition, which says which hit is the final blow, and leave nothing behind after a restart. |
 | `melee-hit-test` | Turns the five-row melee hit table into automated tests in the project's own runner. `references/test-table.md` holds the table with assertions. |
 
 You start these. Claude does not run them on its own.
@@ -52,13 +52,14 @@ engine-neutral steps.
 ## The kit
 
 `skills/hit-event-contract/kit/hit-kit.mjs` is an engine-neutral reference with no dependencies.
-It reads no clock: the caller passes time in, so every behaviour can be tested frame by frame.
+It reads no clock: the caller passes time in, in real milliseconds or in its own count of ticks, so
+every behaviour can be tested frame by frame.
 
 | Export | What it models |
 | --- | --- |
 | `HitLedger` | A per-attack set of targets already hit, and the one hit event |
-| `TimeScale` | Named requests that expire on real time; the slowest live request applies. `request` throws a `RangeError` for a scale outside 0 to 1, a time that is not a finite number, or a duration that is not a number of 0 or more. `value` throws one for a time that is not a finite number |
-| `InputBuffer` | The policy for presses around a freeze: `latest`, `all` or `drop`. `clear()` drops pending presses on death, pause, restart and scene change |
+| `TimeScale` | Named requests that expire on a clock that goes on during a freeze; the slowest live request applies. `request` throws a `RangeError` for a scale outside 0 to 1, a time that is not a finite number, or a duration that is not a number of 0 or more. `value` throws one for a time that is not a finite number. `toJSON()` returns the stored requests as plain data; one that is over stays listed until `value` drops it |
+| `InputBuffer` | The policy for presses around a freeze: `latest`, `all` or `drop`. `clear()` drops pending presses on death, pause, restart and scene change. `toJSON()` returns the pending presses as plain data |
 | `framesFor` | How many frames a duration lasts at a frame rate |
 
 A JavaScript game can copy the file into its source tree and import it. Other engines port the idea.

@@ -229,3 +229,24 @@ test('passive Turkish reports pass, and installing a test runner is not a check'
     assert.match(s.hook('evidence-gate', { last_assistant_message: 'Done.' }).json.reason, /No test, playtest or measurement command was seen/)
   } finally { s.done() }
 })
+
+test('version guard sees a change of the three/addons/ entry alone', () => {
+  const page = (core, addons) => `<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@${core}/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@${addons}/examples/jsm/"}}</script>`
+  const s = scenario({ 'index.html': page('0.188.0', '0.188.0') })
+  try {
+    const guard = (tool_name, tool_input) => s.hook('version-guard', { tool_name, tool_input: { file_path: 'index.html', ...tool_input } })
+    const reason = /three addons \(import map or CDN\): 0\.188\.0 -> 0\.186\.0/
+    assert.match(guard('Edit', { old_string: '0.188.0/examples', new_string: '0.186.0/examples' }).json.hookSpecificOutput.permissionDecisionReason, reason)
+    assert.match(guard('Write', { content: page('0.188.0', '0.186.0') }).json.hookSpecificOutput.permissionDecisionReason, reason)
+    assert.equal(guard('Write', { content: page('0.188.0', '0.188.0') + '<p>new</p>' }).stdout, '', 'the same two versions')
+    // The order of the two entries is the project's own.
+    const addonsFirst = (core, addons) => `<script type="importmap">{"imports":{"three/addons/":"https://cdn.jsdelivr.net/npm/three@${addons}/examples/jsm/","three":"https://cdn.jsdelivr.net/npm/three@${core}/build/three.module.js"}}</script>`
+    s.write('index.html', addonsFirst('0.188.0', '0.188.0'))
+    const core = guard('Write', { content: addonsFirst('0.186.0', '0.188.0') }).json.hookSpecificOutput.permissionDecisionReason
+    assert.match(core, /three \(import map or CDN\): 0\.188\.0 -> 0\.186\.0/)
+    assert.doesNotMatch(core, /three addons/)
+    const addons = guard('Write', { content: addonsFirst('0.188.0', '0.186.0') }).json.hookSpecificOutput.permissionDecisionReason
+    assert.match(addons, reason)
+    assert.doesNotMatch(addons, /three \(import map/)
+  } finally { s.done() }
+})

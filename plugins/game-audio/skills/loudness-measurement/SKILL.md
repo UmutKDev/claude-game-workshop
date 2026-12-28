@@ -43,7 +43,9 @@ span, so it is positive.
 ## Do this
 
 1. Write down what the file is before measuring it: a single sound file, a capture of the game, or
-   a published video. Note what is mixed into it: music, speech, interface sounds.
+   a published video. Note what is mixed into it: music, speech, interface sounds. A sound synthesised
+   in code is no file yet: render it to one first. In a browser game, if `engine-web` is installed,
+   `engine-web:web-audio` shows how; if it is not, name it to the user as a suggestion.
 2. Measure it:
    `node "${CLAUDE_PLUGIN_ROOT}/scripts/audio-measure.mjs" measure <file> --segments 2-5.8,6-11.25`.
    It needs FFmpeg. If FFmpeg is missing, say so and stop; do not estimate. Write decimals with a

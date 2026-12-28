@@ -60,6 +60,15 @@ report the cost as not measured.
 | Slow motion (14, 00:26.8) | The final blow lasts longer. Motion continues, unlike a freeze | `finisher-conditions`, through the time-scale owner in `hitstop-and-time` | Not on a normal hit. Time scale is 1 after restart |
 | Fracture (14, 00:30.9) | The enemy breaks into pieces | Only on the finisher. Either a prepared break animation or simulated pieces | The enemy is whole again after restart. Measure its cost |
 
+Three cautions for the weapon trail, met in a three.js 0.188.0 game with a fixed step and a follow
+camera behind the character:
+
+- A strip in the plane of the swing is seen edge on from there. Give the strip its width across the
+  view.
+- A strike that takes one fixed step gives two poses, which draw a straight chord. Interpolate the
+  weapon's pose between them, along its turn, to get the curve.
+- A slow follow-through leaves a stub on the weapon's tip. Stop the trace where the strike ends.
+
 ## Cautions from the source notes
 
 - Reaction pose and physical push are tuned separately. Post 14 shows them as two steps; post 15 asks

@@ -1,6 +1,6 @@
 {
   "name": "perf-budget",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Frame budgets, a repeatable benchmark run, and a before/after comparison of frame time and draw calls that is refused when device, resolution, route, seed or stated scene content differ. Records every run in the game project's game-records/perf-log.jsonl.",
   "author": {
     "name": "Umut Kızıloğlu"

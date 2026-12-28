@@ -1,7 +1,7 @@
 ---
 name: finisher-conditions
 description: >-
-  Ties slow motion, fracture and combo finishers to one explicit end condition, raised once from the
+  Ties slow motion, fracture and combo finishers to one final-blow condition, raised once from the
   hit event and undone on restart. Use when the final blow should get slow motion or fracture, a
   finisher fires on ordinary hits or more than once, or the game stays slow or the enemy stays
   broken after a restart. Not for time-scale mechanics (hitstop-and-time).
@@ -9,9 +9,10 @@ description: >-
 
 # Finisher conditions
 
-A finisher fires when its end condition is true and at no other time. The condition is written down,
-evaluated in one place, and raised once per target. After a restart the time scale is 1 and the
-enemy is whole.
+A finisher fires when its end condition is true and at no other time. The end condition says which
+hit is the final blow. It does not end the slow motion: that ends with its duration or a restart. The
+condition is written down, evaluated in one place, and raised once per target. After a restart the
+time scale is 1 and the enemy is whole.
 
 Source notes: post 14 (00:26.8, 00:30.9) and its prompt, post 15 (00:26.9), and the finishing-blow row of the melee hit test table.
 
@@ -31,15 +32,18 @@ None of these gives a number to copy. The condition is the project's own design 
    existing controls and effects.
 2. Confirm the hit contract (`hit-event-contract`). A finisher hangs off the hit event; if hits
    double up, finishers do too.
-3. Write the end condition as one sentence that code can test. Examples of the form:
+3. Write the condition of the final blow as one sentence that code can test. Examples of the form:
    "this hit brings the target's health to zero", or "the target's health is below the project's
    threshold when the hit lands". If the project does not define it, ask the user for it. This is
    the one question whose answer changes the solution. Do not take a threshold from a video.
 4. Evaluate it in exactly one place: the damage listener of the hit event, right after damage is
    applied, because that is where health after the hit is known. When it is true, raise one
-   `finisher` event carrying the same contact point and direction.
+   `finisher` event carrying the same contact point and direction. A hit event that already carries
+   the result of the damage (the health left, or that the target fell) is itself that one place:
+   write one function that reads the condition from it, use it in every finisher effect, and raise
+   no second event.
 5. Subscribe the finisher effects to that event, one at a time (`impact-layers`):
-   - Slow motion: a named request to the time-scale owner with a real-time duration
+   - Slow motion: a named request to the time-scale owner with a duration on that owner's clock
      (`hitstop-and-time`). Motion continues during it; that is what separates it from a freeze.
    - Fracture: decide between a prepared break animation and simulated pieces. The footage does not
      show which one post 14 used. Measure the cost of the choice under the same conditions: if
@@ -59,7 +63,7 @@ The comparison the source notes ask for:
 | Case | Slow motion | Fracture | Time scale afterwards |
 | --- | --- | --- | --- |
 | Normal hit, condition false | None | None | 1 once any hit stop has ended |
-| Final hit, condition true | Once | Once | 1 after the slow motion's real-time duration |
+| Final hit, condition true | Once | Once | 1 after the slow motion's duration |
 | Restart during the finisher | Cancelled | Enemy is whole again | 1 in the first frame of the new run |
 
 Further checks:

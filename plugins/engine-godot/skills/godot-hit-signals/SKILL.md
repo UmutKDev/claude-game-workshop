@@ -57,7 +57,7 @@ table, and the engine-choice paragraph (Godot, `godot-physics`).
 | Two separate swings | 2 |
 | A swing that misses | 0, and no contact sound |
 | Idle weapon pushed into the target, no swing | 0 |
-| One swing through two targets | 1 each |
+| One swing through two targets | The game's rule decides: 1 each when a swing may strike several, 1 in all when it may strike one |
 | A swing that starts with the target already inside the hitbox | 1 |
 
 The last row depends on the engine reporting an overlap that already exists when monitoring turns

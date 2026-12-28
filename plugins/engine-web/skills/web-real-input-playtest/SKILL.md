@@ -10,21 +10,22 @@ description: >-
 # Real-input playtest
 
 Produces evidence that a web build can be started, failed and started again with the inputs a player
-has. Every check in the report is labelled as real input, synthetic, or not run, and nothing in the
-game is changed. Answer in the user's language.
+has. Every check in the report is labelled with its kind of evidence, and nothing in the game is
+changed. Answer in the user's language.
 
 Source notes: post 03, the task table row for post 03 (restart in the web version), and the usage rule to report tests really run and checks not yet tried separately.
 
-## Three kinds of evidence
+## Kinds of evidence
 
 | Kind | What it is | What it shows |
 | --- | --- | --- |
 | Real input | key, pointer or touch events delivered to the page, by a person or by a browser tool | the page's own listeners, focus and loop work together |
+| Real key events, script-driven time | the fallback in step 5: real keys, while a script runs the game's own fixed step | listeners, key bindings and rules work together; nothing about timing, feel or frame time |
 | Synthetic | `?selftest=1`, `node --test`, any script that writes the input object or the state | the rules hold; nothing about keys or touch |
 | Not run | a check nobody performed | nothing |
 
 Reading state from the page is allowed. Writing state or calling game functions from script to
-reach a phase is not: reach `failed` by playing into it.
+reach a phase is not: reach `failed` by playing into it. Step 5 names the one exception.
 
 ## URL parameters of a slice made from this plugin's template
 
@@ -37,9 +38,8 @@ reach a phase is not: reach `failed` by playing into it.
 
 `?capture=` is for before and after frames. Load `?seed=<n>&capture=<width>x<height>` for both, and
 add `shadows=0` to the "before" when shadows are the layer being judged. Save the canvas element
-(`#game`), by hand with the browser's command for saving an image or with a tool that captures one
-element, while the state is `ready`: nothing moves there, so two loads give the same picture, and a
-frame taken mid-run depends on input timing. Record the capture size as `resolution` in
+(`#game`), by hand or with a tool that captures one element, while the state is `ready`: nothing
+moves there, so two loads give the same picture. Record the capture size as `resolution` in
 `game-records/baseline.json`, and save the pair as `game-records/frames/NN-<change>-before.png` and
 `NN-<change>-after.png` (`studio-core:one-variable-iteration`). Check that each saved image has
 exactly the capture size. A screenshot of the window has the window's size instead.
@@ -52,7 +52,8 @@ exactly the capture size. A screenshot of the window has the window's size inste
 2. Find the build. Use the URL the user gave, or a dev server the user names. If nothing is being
    served, say which command you would run and ask before running it (for example
    `python3 -m http.server 8000 --bind 127.0.0.1` in the build folder). A `file://` address does not
-   load module scripts.
+   load module scripts. That server sends no `Cache-Control` header, so a browser may reuse a module
+   after an edit: if an edit does not show, reload past the cache.
 3. Write down four facts before touching the page: how to start, how to fail on purpose, how to
    restart, and where score and state can be read. For a slice made from this plugin's template:
    Enter or Space, touch an obstacle, R, and `window.__game` (`phase`, `score`, `total`, `time`,
@@ -63,9 +64,10 @@ exactly the capture size. A screenshot of the window has the window's size inste
    tools. It must send key and pointer events to the page and read the console. If the session has
    none, go to "Without a browser tool".
 5. Keep the tab visible and in front for the whole sequence. A browser slows or stops animation
-   frames in a tab that is hidden or in the background, and a browser pane that is not displayed
-   counts as hidden. The game then runs slow or stands still, and the `frame` figure in the debug
-   panel is wrong. A timed row that fails there goes under "not run" with that reason.
+   frames in a hidden or background tab and in a browser pane that is not displayed: the game runs
+   slow or stands still, and the `frame` figure is wrong. A timed row that fails there goes under
+   "not run" with that reason. If the tool cannot hold a key, or you cannot bring the pane on screen,
+   read `${CLAUDE_SKILL_DIR}/references/script-driven-time.md` for the fallback and its limits.
 6. Run the sequence in order on one fixed `?seed=<n>`. Record the observed value for each row.
 
    | # | Input | Expected |
@@ -131,11 +133,12 @@ how to prove it in any engine. In a web build, look here:
   two animation frames, read in a visible tab at best. If `perf-budget` is installed,
   `perf-budget:benchmark-route` measures frame time; if it is not, name it as a suggestion.
 
-Report in this shape, and keep the three groups apart:
+Report in this shape, and keep the groups apart:
 
 ```
 Playtest: <url>, seed <n>, tool <name>
 Real input, run:   <row>: <observed>
+Real key events, script-driven time (fallback, not a playtest):   <row>: <observed>
 Synthetic, run:    selftest ok=<true|false> (<n>/8 steps); node --test <passed>/<total>
 Not run:           <check>: <reason>
 Console:           <errors, or "none">

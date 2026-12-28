@@ -81,7 +81,7 @@ counting, MCP for Unity, is not in the source notes; this plugin was added at th
 | One swing, target stays in the hitbox for several frames | 1 |
 | Two separate swings | 2 |
 | A swing that misses | 0, and no contact sound |
-| One swing through two targets | 1 each |
+| One swing through two targets | The game's rule decides: 1 each when a swing may strike several, 1 in all when it may strike one |
 | Idle weapon pushed into the target, no swing | 0 |
 | One swing into a target with two colliders under one Rigidbody | 1 |
 | A swing that starts with the blade already inside the target | 1 |

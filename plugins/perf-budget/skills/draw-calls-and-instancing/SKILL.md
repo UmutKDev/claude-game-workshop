@@ -72,7 +72,9 @@ this project.
 8. Compare. The user triggers `/perf-budget:compare-runs trees-individual trees-instanced`, or run
    `node "${CLAUDE_PLUGIN_ROOT}/scripts/perf-log.mjs" compare --before trees-individual --after trees-instanced`.
    The script takes labels only after `--before` and `--after`; without the flags it exits with 2.
-9. Read both numbers, then keep or revert the change:
+9. Find out whether the draw-call counter includes the shadow pass: switch shadows off for one frame
+   and see whether it falls. If it does, an object that casts a shadow is counted in both passes, and
+   a batch saves its draws twice. Then read both numbers and keep or revert the change:
 
    | Draw calls | Frame time | Reading |
    | --- | --- | --- |

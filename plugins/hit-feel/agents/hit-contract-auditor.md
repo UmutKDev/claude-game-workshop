@@ -30,7 +30,7 @@ Without a scope, use the working directory and say so. Without an engine, read i
 | C3 | One hit event; damage, sound, sparks and reaction subscribe to it |
 | C4 | No hit event, no contact feedback and no damage |
 | C5 | Nothing fires outside a swing |
-| T1 | A freeze or slow motion ends on real (unscaled) time |
+| T1 | A freeze or slow motion ends on a clock that goes on during a freeze: real (unscaled) time or a count of main-loop ticks |
 | T2 | Restart and scene change put the time scale back |
 | T3 | One owner writes the time scale; overlapping requests resolve to the slowest and end on their own |
 | I1 | A command given around a freeze is handled once, by a policy decided in one place |

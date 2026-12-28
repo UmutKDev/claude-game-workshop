@@ -25,7 +25,7 @@ Path given by the user, if any: `$ARGUMENTS`
 | C3 | One hit event; damage, sound, sparks and reaction subscribe to it | `hit-event-contract` |
 | C4 | No hit event, no contact feedback and no damage | `hit-event-contract` |
 | C5 | Nothing fires outside a swing | `hit-event-contract` |
-| T1 | A freeze or slow motion ends on real (unscaled) time | `hitstop-and-time` |
+| T1 | A freeze or slow motion ends on a clock that goes on during a freeze: real (unscaled) time or a count of main-loop ticks | `hitstop-and-time` |
 | T2 | Restart and scene change put the time scale back | `hitstop-and-time` |
 | T3 | One owner writes the time scale; overlapping requests resolve to the slowest and end on their own | `hitstop-and-time` |
 | I1 | A command given around a freeze is handled once, by a policy decided in one place | `input-through-freeze` |

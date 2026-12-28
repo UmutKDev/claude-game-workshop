@@ -69,7 +69,7 @@ Expected counts. The first three are the source notes' example task; the fourth 
 | One swing, target stays in the hitbox for several frames | 1 |
 | Two separate swings | 2 |
 | A swing that misses | 0, and no contact sound |
-| One swing through two targets | 1 each |
+| One swing through two targets | The game's rule decides: 1 each when a swing may strike several, 1 in all when it may strike one |
 
 Write these as automated tests where the project has a test runner (`melee-hit-test`). The kit's own
 tests show the shape: `node --test "${CLAUDE_SKILL_DIR}/kit/hit-kit.test.mjs"`.

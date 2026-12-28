@@ -16,10 +16,11 @@ before anyone relies on it.
 Source notes: post 02 (00:10), one thing per step, which is why each layer needs its own switch,
 and the paragraph on version mismatch. The API names below are not in the source notes.
 
-The names were written from general knowledge, against the `WebGLRenderer` API and the
-post-processing passes shipped in the three.js addons folder as they were up to r187. They were not
-run against any project. A project that renders with `WebGPURenderer` does not use
-`EffectComposer`; it uses a node-based pipeline instead, and the pass names below do not apply to it.
+What is marked "0.188.0" below was used in a browser game at that version. The other names were
+written from general knowledge, against the `WebGLRenderer` API and the post-processing passes shipped
+in the three.js addons folder as they were up to r187, and were not run against any project. A project
+that renders with `WebGPURenderer` does not use `EffectComposer`; it uses a node-based pipeline
+instead, and the pass names below do not apply to it.
 
 ## Do this
 
@@ -36,7 +37,9 @@ run against any project. A project that renders with `WebGPURenderer` does not u
    | Layer | Switch |
    | --- | --- |
    | Directional shadow | `renderer.shadowMap.enabled`; on the light `castShadow`; on each mesh `castShadow` and `receiveShadow` |
-   | Contact darkening | A baked map on the material as `aoMap`. Up to r187 only: an ambient occlusion pass in the composer (`SSAOPass` or `GTAOPass`), switched with the pass's `enabled`. r188 removed both passes; do not import them on r188 or later. |
+   | Contact darkening | A baked map on the material as `aoMap`. Up to r187 only: an ambient occlusion pass in the composer (`SSAOPass` or `GTAOPass`), switched with the pass's `enabled`. r188 removed both passes; do not import them on r188 or later. With no baked map: a contact patch, see below (0.188.0). |
+   | Background or sky | `scene.background`: a `Color` or a texture; a panorama texture also needs `mapping = THREE.EquirectangularReflectionMapping` (0.188.0) |
+   | Fill or hemisphere light | `visible` on the light, for example a `HemisphereLight` (0.188.0) |
    | Environment light | `scene.environment` |
    | Fog | `scene.fog = new THREE.Fog(color, near, far)` or `new THREE.FogExp2(color, density)`; `scene.fog = null` turns it off |
    | Normal map | `normalMap` and `normalScale` on `MeshStandardMaterial` |
@@ -44,30 +47,71 @@ run against any project. A project that renders with `WebGPURenderer` does not u
    | Displacement | `displacementMap` and `displacementScale` on the material. It moves vertices of the drawn mesh only; collision is a separate object. |
    | Instancing | `THREE.InstancedMesh(geometry, material, count)`. Draw calls for the last frame: `renderer.info.render.calls` |
    | Screen-space reflections | Up to r187 only: `SSRPass` in the composer. r188 removed it. On r188 or later take the current way from the installed revision and the upstream skill; do not propose a replacement from memory. |
-   | Bloom | `UnrealBloomPass` in the composer (reported as still present in r188) |
+   | Composer chain | `EffectComposer`, `RenderPass`, `UnrealBloomPass`, `ShaderPass` and `OutputPass`, each from `three/addons/postprocessing/<name>.js`. All five are present at 0.188.0. Without the chain, `renderer.render(scene, camera)` draws the frame. |
+   | Bloom | `UnrealBloomPass` in the composer (0.188.0) |
    | Tone mapping and grading | `renderer.toneMapping` and `renderer.toneMappingExposure`; a lookup-table pass (`LUTPass`) in the composer. `LUTPass` was written against r187; confirm it in the installed revision. |
    | Depth of field | `BokehPass` in the composer. Written against r187; confirm it in the installed revision. |
    | Particles | No built-in particle system. Look for `THREE.Points`, instanced quads, or a particle library already listed in `package.json`. |
 
-   Every composer pass has an `enabled` property; that is the toggle for the off and on captures.
+   Every composer pass has an `enabled` property; that is the toggle for the off and on captures. At
+   0.188.0 `EffectComposer` updates a timer of its own on each render and hands the passes the time it
+   measured, unless a delta is passed. A project whose frames must repeat passes a fixed one, so the
+   clock reaches no pass: `composer.render(0)` when no pass uses time.
+
+   After a map (`map`, `normalMap`, `aoMap`) is switched on or off at run time, set
+   `material.needsUpdate = true`: three.js compiles the shader for the maps a material has.
 4. Confirm the name against the installed revision before relying on it. Look for the class in the
    installed package (`node_modules/three/examples/jsm/postprocessing/`, or the revision in the
    import map) and search the project for it. If it is not there, do not guess a replacement: take
-   the current name from the upstream skill named in step 6, or ask the user. Looking a name up
+   the current name from the upstream skill named in step 7, or ask the user. Looking a name up
    online is the user's decision; ask before doing it.
-5. Flip the switch off and on for the same frame and capture both. In a slice made from this
+5. When you write the switch, make off undo on. Switching a layer on records every property it
+   changes. Switching it off puts each one back, last change first, and removes and disposes what the
+   layer made (geometry, material, texture, render target). Nested layers are switched off in the
+   reverse order: to switch one off in the middle, the later ones leave first and enter again. The
+   proof is a frame after off and on again, or after going down to an earlier layer, that equals a
+   fresh one.
+6. Flip the switch off and on for the same frame and capture both. In a slice made from this
    plugin's template, `?shadows=0` is the shadow switch and `?capture=<width>x<height>` fixes the
    frame; `engine-web:web-real-input-playtest` has the capture steps. If the `render-pipeline` plugin
    is installed, load `render-pipeline:staged-scene-build` for adding one layer, judging it, and
    what to do when a layer has no switch; if it is not, name it to the user as a suggestion and
    continue.
-6. For current API detail: if the threejs-skills plugin is installed, load
+7. For current API detail: if the threejs-skills plugin is installed, load
    `threejs-skills:threejs-postprocessing` for any composer pass, and
    `threejs-skills:threejs-lighting`, `threejs-skills:threejs-materials` or
    `threejs-skills:threejs-geometry` for the layer in hand. If the gamedev plugin is installed,
    `gamedev:threejs-materials-lighting` covers lights, shadows, environment light and tone mapping.
    If neither is installed, name them to the user as suggestions and continue with what the
    project's code shows.
+
+## Contact patches
+
+For primitives with no baked map, contact darkening is a mesh of its own: one soft dark patch on the
+ground under each body. Its switch is adding it to the scene and removing it.
+
+```js
+// Black, opaque over the inner half and gone just inside the rim, so the square shows no edge.
+const canvas = Object.assign(document.createElement('canvas'), { width: 64, height: 64 })
+const paint = canvas.getContext('2d')
+const falloff = paint.createRadialGradient(32, 32, 16, 32, 32, 29)
+falloff.addColorStop(0, 'rgba(0, 0, 0, 1)')
+falloff.addColorStop(1, 'rgba(0, 0, 0, 0)')
+paint.fillStyle = falloff
+paint.fillRect(0, 0, 64, 64)
+const material = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, opacity: 0.6, depthWrite: false })
+const patch = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), material)
+patch.scale.set(bodyWidth, 1, bodyDepth + 0.5) // metres; z is the direction the camera looks along
+patch.position.set(x, groundY + 0.01, z)
+```
+
+- The body hides the middle of the patch. A patch no larger than the body does not show, so let it
+  reach past the body on the side the camera sees.
+- Lift it by a small height. A polygon offset instead drew the patch over the foot of the body.
+- Place the patch of a moving body again on every step. Many patches can be one `InstancedMesh`.
+
+The material, the sizes and the lift are as used in a game on 0.188.0, where the falloff was painted
+pixel by pixel; this shorter gradient was seen on 0.188.0 under one box in a test scene. Compare in a crop at the foot of a body, not in a small frame.
 
 ## Verify
 
@@ -77,6 +121,7 @@ run against any project. A project that renders with `WebGPURenderer` does not u
 - With the switch off the layer is gone from the frame, and with it on the layer is back. Both
   frames have the same seed, view and size.
 - Nothing but that one switch changed between the two frames.
+- The frame after off and on again equals the first "on" frame, at the same seed and moment.
 
 Report which of these you checked and which you could not. A frame nobody saw is "not seen".
 

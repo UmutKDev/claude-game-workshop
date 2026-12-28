@@ -115,6 +115,8 @@ The rename to claude-game-workshop and the translation of the repository into En
 | The three.js template | Opened in a real browser | The eight steps of the self-test passed. Starting with a real key press, movement and restart worked. The `shadows` and `capture` parameters worked. |
 | The multi-agent audit workflow | A real run on the template | Seven readers and refuters ran and produced a report. |
 | The content | Two review rounds. A second agent verified every finding again. | 155 findings in the first round and 66 in the second were confirmed and fixed. |
+| Continuous integration | GitHub Actions ran `npm run check` on Node 18, 20 and 22 after the first push | All three passed |
+| The published marketplace | Added straight from GitHub in an isolated configuration, then `game-workshop` installed | The bundle resolved its 7 dependencies. 56 skills and 10 hooks were recognised. |
 
 ## What was not tested?
 
@@ -123,7 +125,7 @@ The rename to claude-game-workshop and the translation of the repository into En
 - The engine code snippets were not run inside Godot, Unity or Unreal. Each one states the version it was written against and asks to be confirmed against the installed version.
 - The MCP servers of the Godot and Unreal bridges were not started. The tool names were read from the source code.
 - In the template, the failure and win paths were tested only by the self-test, that is, with synthetic input. Touch input was not tested at all.
-- The tests ran only on Node 24. There is a CI definition for Node 18, 20 and 22, but CI has never run.
+- On a developer machine the tests ran only on Node 24. Node 18, 20 and 22 are covered by CI alone.
 
 ## Known limits
 

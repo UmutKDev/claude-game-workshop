@@ -1,0 +1,25 @@
+{
+  "name": "atolye",
+  "version": "0.1.0",
+  "description": "Installs the seven core plugins of the oyun-atolyesi marketplace in one step. It has no content of its own.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "bundle"
+  ],
+  "network": {
+    "hosts": []
+  },
+  "dependencies": [
+    "studio-core",
+    "render-pipeline",
+    "hit-feel",
+    "game-audio",
+    "asset-pipeline",
+    "perf-budget",
+    "browser-game"
+  ]
+}

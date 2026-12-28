@@ -1,0 +1,46 @@
+{
+  "name": "studio-core",
+  "version": "0.1.0",
+  "description": "The working method for making games with Claude: start from the player's problem, name two or three techniques, change one thing at a time against a fixed frame, and report what was actually verified. Reads engine and version from project files and guards them.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "game-development",
+    "method",
+    "playtest",
+    "verification",
+    "oyun-gelistirme"
+  ],
+  "userConfig": {
+    "prompt_coach": {
+      "type": "boolean",
+      "title": "Vague-request coach",
+      "description": "When a request in a game project uses a general quality word such as \"realistic\" or \"gerçekçi\", remind Claude to turn it into named techniques first.",
+      "default": true
+    },
+    "version_guard": {
+      "type": "string",
+      "title": "Engine version guard",
+      "description": "What to do before a change to the engine or library version: ask you, warn Claude only, deny the change, or do nothing.",
+      "default": "ask",
+      "options": [
+        "ask",
+        "warn",
+        "deny",
+        "off"
+      ]
+    },
+    "evidence_gate": {
+      "type": "boolean",
+      "title": "Verification report check",
+      "description": "After game files are edited, require the final reply to say which checks were actually run and which were not.",
+      "default": true
+    }
+  },
+  "network": {
+    "hosts": []
+  }
+}

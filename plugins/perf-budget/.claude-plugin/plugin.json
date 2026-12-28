@@ -1,0 +1,24 @@
+{
+  "name": "perf-budget",
+  "version": "0.1.0",
+  "description": "Frame budgets, a repeatable benchmark run, and a before/after comparison of frame time and draw calls that is refused when device, resolution, route, seed or stated scene content differ. Records every run in the game project's atolye/perf-log.jsonl.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "performance",
+    "frame-time",
+    "benchmark",
+    "draw-calls",
+    "instancing",
+    "oyun-gelistirme"
+  ],
+  "network": {
+    "hosts": []
+  },
+  "dependencies": [
+    "studio-core"
+  ]
+}

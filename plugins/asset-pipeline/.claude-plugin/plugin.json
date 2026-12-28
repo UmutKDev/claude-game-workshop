@@ -1,0 +1,41 @@
+{
+  "name": "asset-pipeline",
+  "version": "0.1.0",
+  "description": "Source and licence for every model, texture, sound and font in a game project: a licence ledger with a checker, a credits generator and an import checklist for the first sample. Asks before a commit adds asset files that have no record.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "game-development",
+    "assets",
+    "licence",
+    "license",
+    "attribution",
+    "credits",
+    "oyun-gelistirme"
+  ],
+  "userConfig": {
+    "license_gate": {
+      "type": "string",
+      "title": "Unrecorded asset gate",
+      "description": "What to do when a commit adds asset files that have no source and licence record: ask you, warn Claude only, deny the commit, or do nothing. If git cannot list the staged files, deny asks you too. Off also silences the reminder after a download or copy.",
+      "default": "ask",
+      "options": [
+        "ask",
+        "warn",
+        "deny",
+        "off"
+      ]
+    }
+  },
+  "network": {
+    "hosts": [
+      "api.polyhaven.com"
+    ]
+  },
+  "dependencies": [
+    "studio-core"
+  ]
+}

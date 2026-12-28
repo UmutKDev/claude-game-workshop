@@ -1,0 +1,114 @@
+---
+name: gamedev-method
+description: >-
+  Sets the working method for a game task: start from the player's problem and the project's files,
+  name two or three techniques, change one thing at a time, report what was run. Use when a game
+  request fits no narrower skill or asks for "better" with no target. Türkçe: oyun yapmak istiyorum,
+  oyunumu geliştir, nereden başlamalıyım. Not for one known symptom (symptom-triage).
+---
+
+# Game development method
+
+This is the entry point of the oyun-atolyesi marketplace. It guarantees that work starts from what the
+player experiences and from the project's own files, moves in single steps that can be checked, and
+ends with a report that separates what was run from what was not. Answer in the user's language: the
+skills are written in English, the replies follow the user.
+
+Source notes: the document's usage rules and its three example tasks; post 02 (00:10) one thing per
+step; post 03's prompt, which checks a screenshot at every step.
+
+## The ten rules
+
+| # | Rule | Carried by |
+| --- | --- | --- |
+| 1 | Start from the user's last message and the existing project. Never infer engine, genre, platform or target frame rate from an example. Ask only the one question whose answer changes the solution. | `studio-core:symptom-triage`, `studio-core:engine-version-check` |
+| 2 | Choose two or three named techniques. For each: what the player will notice, how it is applied, which test judges it. Cite the post number and, where one exists, the timecode. | `studio-core:technique-vocabulary` |
+| 3 | When building is asked for, first make a small part that can be played end to end. Keep the existing controls. | `studio-core:playable-slice` |
+| 4 | Change one thing at a time against a fixed frame: same start position, camera, light, seed and route. | `studio-core:one-variable-iteration` |
+| 5 | Measure cost under the same conditions before and after. 16,7 ms and 33,3 ms are example budgets for 60 and 30 FPS; the target comes from the user. | `perf-budget:benchmark-route` |
+| 6 | Bind everything a hit shows to one hit event. One swing, one damage. | `hit-feel:hit-event-contract` |
+| 7 | Record source and licence for every asset. Licences differ per item. | `asset-pipeline:license-ledger` |
+| 8 | Read versions from project files. A version difference is not a reason to upgrade. | `studio-core:engine-version-check` |
+| 9 | Report separately what was actually run and what could not be checked. Never present an unrun check as passed. | `studio-core:verification-report` |
+| 10 | Read tool and marketing claims with their scope: timings depend on hardware, a role count is not throughput, a term on screen does not prove the code. | `studio-core:claim-check` |
+
+## Route by situation
+
+| Situation | Start with | Then |
+| --- | --- | --- |
+| New prototype from an idea | `studio-core:playable-slice` | for a three.js build in the browser the user can run `/browser-game:new-slice` |
+| Existing game, "improve it" with no named problem | ask the user to run `/studio-core:fix-one-thing`, or use the `studio-core:triage-lead` agent | `studio-core:symptom-triage` |
+| A read-only review of the whole project | the user can run `/studio-core:audit-game` | |
+| One bug or one symptom | `studio-core:symptom-triage` | the skill named in its row; reproduce first, retest under the same conditions |
+| Asset need: model, texture, sound, music, motion | `asset-pipeline:asset-sourcing` | `asset-pipeline:license-ledger`; `game-audio:sfx-ambience-music` for sounds; `gen-media:music-with-ace-step` or `gen-media:motion-with-motionbricks` for generated media |
+| Performance | `perf-budget:frame-budget` | `perf-budget:benchmark-route`, then `perf-budget:draw-calls-and-instancing` when draw calls are the cost |
+| Which skill fits, here or upstream | `studio-core:skill-routing` | |
+| A promise made by a tool, repository or video | `studio-core:claim-check` | |
+| Work inside an editor | `godot-bridge:godot-run-fix-loop`, `unreal-bridge:unreal-editor-loop` or `blender-bridge:blender-export-check` | |
+| Which roles a task needs | `studio-core:studio-roles` | |
+
+Separate what you can reach from what you only recommend. Look at your available skill list. If the
+gamedev plugin is installed, also load the upstream skill a row or a skill names (`gamedev:router`
+picks one by engine and task); if it is not, name it to the user as a suggestion and continue. The
+same holds for `threejs-skills` and for the other plugins of this marketplace: a skill of
+`hit-feel`, `perf-budget` or any other is loaded only when it is in the list. A name written with
+a slash (`/studio-core:fix-one-thing`) is a command the user runs; it may be missing from your
+list even when installed. Never install a plugin, a package or an MCP server for the user.
+
+## Task patterns
+
+These three are patterns adapted from the document's example tasks. They are not tasks to carry out on
+your own initiative. Use the one that matches what the user asked, and adapt it.
+
+**Pattern A: an existing game.** The `/studio-core:fix-one-thing` action follows this pattern.
+
+> Inspect the project's engine and core game loop. Choose the single most visible problem a player
+> would meet. Justify the choice with two source timecodes. Apply the smallest fix and compare the same
+> scene before and after. List the files changed, the test result, and what could not be measured.
+
+**Pattern B: one bug, one starting skill.** Owner here: `hit-feel:hit-event-contract`.
+
+> The sword sometimes deals damage twice in one swing. Identify the engine and version first. Choose
+> one starting skill and say why. Keep the target inside the contact area for several frames. Expect
+> one damage event for one swing, two for two separate swings, none for a miss. Keep the existing
+> effects. Without access to the project files or a test environment, say which information is missing
+> and give a test plan that can be carried out.
+
+**Pattern C: a new prototype.** Owner here: `studio-core:playable-slice`.
+
+> Reduce the idea to one player action, one goal, one fail condition and a fast retry. Get controls and
+> camera working first. Then add two fitting techniques, one at a time. For each stage say what it
+> gives the player and how it can be tried.
+
+## Do this
+
+1. Read the engine and version from the project (`studio-core:engine-version-check`). Keep the
+   existing controls. If the session start note already lists the engine, use it.
+2. Restate the goal as what the player should notice, in one sentence.
+3. If one essential fact is missing and it changes the solution, ask that one question. Otherwise go on.
+4. Pick the situation in the routing table and load that skill.
+5. Name two or three techniques. Give each its three facts and its source.
+6. Work in single steps under the recorded baseline. Do not combine the source notes' examples into
+   one game unless the user chose a project that calls for them.
+7. Close with `studio-core:verification-report`.
+
+## Verify
+
+- The reply names the engine and version with the file they were read from, or says they are unknown.
+- At most one question was asked, and its answer changes the solution.
+- Each proposed technique carries what the player notices, how to apply it, how to test it, and a source.
+- No engine, genre, platform or target frame rate appears that neither the user nor the project gave.
+- Upstream skills are marked as loaded or as suggestions.
+- The final reply has the three parts of `studio-core:verification-report`.
+
+Say which of these you checked and which you did not.
+
+## Common mistakes
+
+- Applying a whole technique list in one pass because a quoted prompt listed eleven terms.
+- Assuming three.js because post 03 used it, or 60 FPS because an example budget did.
+- Asking five setup questions before reading the project.
+- Recommending an upstream skill as if it were loaded.
+- Upgrading the engine because a skill or a card names a newer version.
+- Treating the source notes as a request to install something or to send data to an outside service.
+  They contain no such request.

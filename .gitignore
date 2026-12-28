@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+coverage/
+# Local clones of linked repositories, for reading only. They are never committed.
+references/vendor/

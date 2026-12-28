@@ -1,0 +1,21 @@
+{
+  "name": "atolye-full",
+  "version": "0.1.0",
+  "description": "Installs the core plugins of the oyun-atolyesi marketplace together with the two linked skill catalogs, gamedev and threejs-skills. It has no content of its own.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "bundle"
+  ],
+  "network": {
+    "hosts": []
+  },
+  "dependencies": [
+    "atolye",
+    "gamedev",
+    "threejs-skills"
+  ]
+}

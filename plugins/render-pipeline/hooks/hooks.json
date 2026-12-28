@@ -1,0 +1,8 @@
+{
+  "description": "In a game project, after an edit that names three or more visual layers the replaced text did not have (for example a bloom pass, scene fog and shadow casting together), reminds Claude once per file to split them and check the frame between layers. Comment lines and lines that switch a layer off are not counted. Silent for every other edit and outside game projects.",
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/one-layer-guard.mjs"], "timeout": 5 }] }
+    ]
+  }
+}

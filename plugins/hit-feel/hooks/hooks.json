@@ -1,0 +1,8 @@
+{
+  "description": "After an edit to game source, reminds Claude once per file of the time-scale leaks (expiry on real time, reset on restart and scene change, overlapping requests) and of the once-per-swing damage rule. Judges only the text the edit adds, never blocks, and stays silent outside game projects.",
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/feel-lint.mjs"], "timeout": 10 }] }
+    ]
+  }
+}

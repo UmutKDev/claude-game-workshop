@@ -1,0 +1,274 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "oyun-atolyesi",
+  "description": "A game-making workshop for Claude Code: a tested working method with hooks, measurement tools, a licence ledger and editor bridges, linked to the reference skill catalogs it builds on.",
+  "owner": {
+    "name": "Umut Kızıloğlu"
+  },
+  "plugins": [
+    {
+      "name": "studio-core",
+      "source": "./plugins/studio-core",
+      "description": "The working method: start from the player's problem, name two or three techniques, change one thing at a time against a fixed frame, report what was actually verified. Reads engine and version from project files and guards them.",
+      "category": "game-dev",
+      "tags": [
+        "method",
+        "hooks",
+        "core"
+      ]
+    },
+    {
+      "name": "render-pipeline",
+      "source": "./plugins/render-pipeline",
+      "description": "Visual layers added one at a time: blockout, surface detail, light and grounding, atmosphere, procedural worlds, particles and water, finishing pass. Warns when one edit stacks several effects.",
+      "category": "game-dev",
+      "tags": [
+        "visuals",
+        "hooks"
+      ]
+    },
+    {
+      "name": "hit-feel",
+      "source": "./plugins/hit-feel",
+      "description": "One swing, one damage. A tested hit-event contract, impact layers added one at a time, and safe handling of hit stop, slow motion and input around a freeze.",
+      "category": "game-dev",
+      "tags": [
+        "combat",
+        "game-feel",
+        "hooks"
+      ]
+    },
+    {
+      "name": "game-audio",
+      "source": "./plugins/game-audio",
+      "description": "Impact sound layering, loudness and high-band measurement with FFmpeg, level-matched A/B listening, and a check that the contact sound lands on the contact frame.",
+      "category": "game-dev",
+      "tags": [
+        "audio",
+        "measurement"
+      ]
+    },
+    {
+      "name": "asset-pipeline",
+      "source": "./plugins/asset-pipeline",
+      "description": "Source and licence for every model, texture and sound: a licence ledger with a checker, a credits generator, an import checklist, and a gate before commits that add unrecorded assets.",
+      "category": "game-dev",
+      "tags": [
+        "assets",
+        "licences",
+        "hooks"
+      ]
+    },
+    {
+      "name": "perf-budget",
+      "source": "./plugins/perf-budget",
+      "description": "Frame budgets measured, not assumed: repeatable benchmark runs, a frame-time and draw-call log, and a comparison that refuses to compare runs taken under different conditions.",
+      "category": "game-dev",
+      "tags": [
+        "performance",
+        "measurement",
+        "hooks"
+      ]
+    },
+    {
+      "name": "browser-game",
+      "source": "./plugins/browser-game",
+      "description": "A three.js playable slice with seeded runs and a self-test, restart correctness, follow-camera readability, and playtesting with real input.",
+      "category": "game-dev",
+      "tags": [
+        "threejs",
+        "web",
+        "playtest"
+      ]
+    },
+    {
+      "name": "godot-bridge",
+      "source": "./plugins/godot-bridge",
+      "description": "Godot editor control through godot-mcp, wired to a server you build from the patched source, plus a run-and-fix loop and the Godot side of the hit contract.",
+      "category": "game-dev",
+      "tags": [
+        "godot",
+        "mcp",
+        "bridge"
+      ]
+    },
+    {
+      "name": "unreal-bridge",
+      "source": "./plugins/unreal-bridge",
+      "description": "Unreal Editor control through your installed UnrealClaude bridge, with its version, security and attribution facts stated, plus the Unreal side of the hit contract.",
+      "category": "game-dev",
+      "tags": [
+        "unreal",
+        "mcp",
+        "bridge"
+      ]
+    },
+    {
+      "name": "blender-bridge",
+      "source": "./plugins/blender-bridge",
+      "description": "Blender to game engine: choosing between the two Blender MCP servers, staged modelling, export checks for scale, axis, pivot and materials. Ships no server of its own.",
+      "category": "game-dev",
+      "tags": [
+        "blender",
+        "assets",
+        "bridge"
+      ]
+    },
+    {
+      "name": "gen-media",
+      "source": "./plugins/gen-media",
+      "description": "ACE-Step music and MotionBricks motion used with their real limits: hardware preflight, what each tool does and does not produce, and how to record generated assets. Installs nothing.",
+      "category": "game-dev",
+      "tags": [
+        "music",
+        "animation",
+        "gpu"
+      ]
+    },
+    {
+      "name": "atolye",
+      "source": "./plugins/atolye",
+      "description": "Bundle: the seven core plugins of this marketplace (studio-core, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget, browser-game).",
+      "category": "game-dev",
+      "tags": [
+        "bundle"
+      ]
+    },
+    {
+      "name": "atolye-full",
+      "source": "./plugins/atolye-full",
+      "description": "Bundle: the core plugins plus the two linked skill catalogs, gamedev (83 skills for 12 engines) and threejs-skills (18 three.js skills).",
+      "category": "game-dev",
+      "tags": [
+        "bundle"
+      ]
+    },
+    {
+      "name": "gamedev",
+      "description": "Linked from gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0): the master router and 82 game-development skills for Godot, Unity, Unreal, Bevy, Phaser, three.js, Roblox and more. Pinned to a reviewed commit; upstream's session-start hook is not included.",
+      "source": {
+        "source": "github",
+        "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+        "ref": "main",
+        "sha": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1"
+      },
+      "strict": false,
+      "author": {
+        "name": "gamedev-skills"
+      },
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "category": "game-dev",
+      "tags": [
+        "linked",
+        "skills"
+      ],
+      "skills": [
+        "./router",
+        "./skills/godot/godot-gdscript",
+        "./skills/godot/godot-nodes-scenes",
+        "./skills/godot/godot-signals-groups",
+        "./skills/godot/godot-2d-movement",
+        "./skills/godot/godot-tilemap",
+        "./skills/godot/godot-physics",
+        "./skills/godot/godot-ui-control",
+        "./skills/godot/godot-animation",
+        "./skills/godot/godot-shaders",
+        "./skills/godot/godot-3d-essentials",
+        "./skills/godot/godot-resources",
+        "./skills/godot/godot-audio",
+        "./skills/godot/godot-multiplayer",
+        "./skills/godot/godot-export",
+        "./skills/godot/godot-csharp",
+        "./skills/godot/godot-gdscript-headless-testing",
+        "./skills/unity/unity-csharp-scripting",
+        "./skills/unity/unity-input-system",
+        "./skills/unity/unity-physics",
+        "./skills/unity/unity-animation",
+        "./skills/unity/unity-scriptableobjects",
+        "./skills/unity/unity-tilemap-2d",
+        "./skills/unity/unity-navmesh",
+        "./skills/unity/unity-build-pipeline",
+        "./skills/unity/unity-build-size",
+        "./skills/unreal/unreal-blueprints",
+        "./skills/unreal/unreal-cpp-gameplay",
+        "./skills/unreal/unreal-enhanced-input",
+        "./skills/unreal/unreal-behavior-trees",
+        "./skills/unreal/unreal-niagara",
+        "./skills/unreal/unreal-packaging",
+        "./skills/ebitengine/ebitengine-game",
+        "./skills/web-engines/web-game-playtest",
+        "./skills/web-engines/phaser-core",
+        "./skills/web-engines/phaser-arcade-physics",
+        "./skills/web-engines/pixijs-rendering",
+        "./skills/web-engines/threejs-scene-setup",
+        "./skills/web-engines/threejs-gltf-loading",
+        "./skills/web-engines/threejs-materials-lighting",
+        "./skills/other-engines/bevy-ecs",
+        "./skills/other-engines/pygame-core",
+        "./skills/other-engines/love2d-core",
+        "./skills/other-engines/defold-core",
+        "./skills/other-engines/roblox-luau",
+        "./skills/other-engines/roblox-datastores",
+        "./skills/other-engines/roblox-ui",
+        "./skills/other-engines/roblox-networking",
+        "./skills/other-engines/roblox-characters",
+        "./skills/other-engines/roblox-physics",
+        "./skills/other-engines/roblox-studio-workflow",
+        "./skills/other-engines/roblox-simulator-economy",
+        "./skills/disciplines/create-game-assets",
+        "./skills/disciplines/game-visuals",
+        "./skills/disciplines/game-ai",
+        "./skills/disciplines/procedural-gen",
+        "./skills/disciplines/dialogue-systems",
+        "./skills/disciplines/save-systems",
+        "./skills/disciplines/audio-design",
+        "./skills/disciplines/shader-programming",
+        "./skills/disciplines/physics-tuning",
+        "./skills/disciplines/level-design",
+        "./skills/disciplines/input-systems",
+        "./skills/disciplines/game-feel",
+        "./skills/disciplines/game-ui-ux",
+        "./skills/disciplines/camera-systems",
+        "./skills/disciplines/performance-optimization",
+        "./skills/disciplines/ai-behavior-trees-utility-ai",
+        "./skills/genres/platformer",
+        "./skills/genres/roguelike",
+        "./skills/genres/rpg",
+        "./skills/genres/fps-shooter",
+        "./skills/genres/tower-defense",
+        "./skills/genres/card-game",
+        "./skills/genres/visual-novel",
+        "./skills/genres/survival-crafting",
+        "./skills/genres/puzzle",
+        "./skills/workflows/game-loop",
+        "./skills/workflows/game-jam",
+        "./skills/workflows/prototype-fast",
+        "./skills/workflows/steam-publish",
+        "./skills/workflows/itch-publish",
+        "./skills/workflows/game-docs"
+      ]
+    },
+    {
+      "name": "threejs-skills",
+      "description": "Linked from CloudAI-X/threejs-skills (MIT): 18 three.js skills written for r188. Pinned to a reviewed commit. Check your project's three.js revision before applying an API it names.",
+      "source": {
+        "source": "github",
+        "repo": "CloudAI-X/threejs-skills",
+        "ref": "main",
+        "sha": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6"
+      },
+      "author": {
+        "name": "CloudAI-X"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/CloudAI-X/threejs-skills",
+      "category": "game-dev",
+      "tags": [
+        "linked",
+        "skills",
+        "threejs"
+      ]
+    }
+  ]
+}

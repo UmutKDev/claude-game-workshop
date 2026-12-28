@@ -1,0 +1,95 @@
+---
+name: symptom-triage
+description: >-
+  Maps a symptom the player meets to the first thing to try, the sign that it worked and the skill
+  that owns the next step. Use when a problem is described by how it looks or feels: a car that
+  floats, corners that cannot be read, a slow forest, a hit that may not have landed. Türkçe: araba
+  zeminde yüzüyor, virajlar okunmuyor, vuruş belirsiz. Not for a wish with no symptom
+  (technique-vocabulary).
+---
+
+# Symptom triage
+
+One symptom gets one first attempt and one sign of success. A second skill is opened only when a
+separate need appears.
+
+Source notes: post 01 (00:18,3; 00:26,5), post 02 (00:05,4), post 03 (00:15,8; 00:37,6), post 04
+(00:20,6; 00:23,1; 00:31,1), post 13, post 14 (00:05,9 to 00:13,9; 00:19 to 00:30,9), post 15 (00:08,8;
+00:21,9), post 16; the document's starting-point table and its task table.
+
+## The table
+
+| # | Symptom the player meets | First attempt | It worked when | Source | Next step in this marketplace | Engine detail upstream |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | The car seems to float above the ground | Check wheel contact, then the directional shadow. Add contact darkening at the base of rocks and kerbs. | From the same camera angle the vehicle sits on the ground both in shade and in sun. | post 01 (00:18,3), post 04 (00:20,6) | `render-pipeline:light-and-grounding` | `gamedev:game-visuals`; in three.js `gamedev:threejs-materials-lighting` |
+| 2 | Corners are hard to read | Fix road width and the follow camera with plain volumes first. Add fog and particles afterwards. | The next turn is visible before the point where the driver has to decide. | post 02 (00:05,4), post 04 (00:23,1) | `render-pipeline:staged-scene-build` for the blockout stage; with the browser-game plugin installed, `browser-game:follow-camera-readability` for the camera | `gamedev:camera-systems`, `gamedev:level-design` |
+| 3 | The forest is sparse or slow | Decide where plants grow with slope and scatter rules. Try instancing for similar models. | On the same route with the same tree count, frame time and draw calls can be compared. | post 03 (00:15,8), post 04 (00:31,1) | sparse: `render-pipeline:procedural-worlds`; slow: `perf-budget:draw-calls-and-instancing`, measured with `perf-budget:benchmark-route` | `gamedev:performance-optimization`, `gamedev:procedural-gen` |
+| 4 | In flight, speed and depth cannot be read | Try rocks nearby that give scale, haze in the distance, a cloud layer on the pass-through. | Flight direction and the approaching obstacle stay readable inside the cloud pass. | post 01 (00:26,5), post 03 (00:37,6) | `render-pipeline:atmosphere-depth` | `gamedev:game-visuals` |
+| 5 | It is unclear whether a hit landed | Bind damage, the target's reaction and the contact sound to the same hit event. | A miss plays no contact sound. One hit applies damage once. | post 14 (00:05,9 to 00:13,9), post 15 (00:08,8) | `hit-feel:hit-event-contract` | `gamedev:game-feel`, `gamedev:audio-design` |
+| 6 | The impact is strong but control breaks | Try the short stop, the camera shake and the slow-down on the finishing blow one by one. | The next command is not lost. The hit is still noticeable with shake turned off. | post 14 (00:19 to 00:30,9), post 15 (00:21,9) | `hit-feel:impact-layers`, then `hit-feel:hitstop-and-time` and `hit-feel:input-through-freeze` | `gamedev:input-systems`, `gamedev:physics-tuning` |
+| 7 | A model, texture or sound is missing | Choose the file type and the licence that are needed. Try one sample in the current engine first. | Scale, orientation, sound level and terms of use are on record. | post 13, post 16 | `asset-pipeline:asset-sourcing`, then `asset-pipeline:import-checklist` and `asset-pipeline:license-ledger`; sounds: `game-audio:sfx-ambience-music` | `gamedev:create-game-assets`, `gamedev:game-visuals` |
+
+Rows 2, 3, 5 and 6 match rows of the document's task table. Row 7 borrows the row for a model that
+does not fit its environment (posts 02 and 13). Rows 1 and 4 have no row there: the upstream skill
+shown is the nearest match by its own description. Offer it as a suggestion and say that it is the
+nearest match.
+
+## Checks from the task table
+
+| Row | How the document checks the result |
+| --- | --- |
+| 2 | At the same speed, change the camera follow distance first. If the turn is still hidden, test the roadside object that blocks the view on its own. |
+| 3 | Regenerate the scene with the same seed and route. Record draw calls and frame time before and after. |
+| 5 | Add the hit sound alone first, then the hit stop. Neither may fire on a miss. |
+| 6 | Give the same input shortly before, during and after the stop. Watch how many times the command is processed. |
+| 7, when a sourced model does not fit the scene | Inspect the scale and texture of the model at the same position. Keep camera and model fixed while the lighting changes. |
+
+Three cases from the same part of the document that have no symptom row:
+
+- A three.js flight scene is too dark: with direction and camera fixed, change the light first, then
+  the material. Check the jet's silhouette and the approaching rock in the same frame. Upstream:
+  `gamedev:threejs-scene-setup`, `gamedev:threejs-materials-lighting`.
+- A web build must restart cleanly: start, fail and restart with real key or touch input. Check score,
+  control state and browser errors. Here: `browser-game:restart-and-state-reset`; the user can run
+  `/browser-game:playtest`. Upstream: `gamedev:web-game-playtest`.
+- The engine changes the upstream skill. Damage written twice in one attack: `gamedev:godot-physics`
+  in Godot, `gamedev:unity-physics` in Unity, to inspect collision events. Damage correct but the spark
+  in the wrong place in Unreal: `gamedev:unreal-niagara`, for the contact point and effect direction.
+  The document gives these as three separate project examples.
+
+## Do this
+
+1. Read the engine and version from the project (`studio-core:engine-version-check`). Keep the
+   existing controls.
+2. Reproduce the symptom before changing anything. Note the scene, position and camera where it shows.
+   Use `atolye/baseline.json` when it exists (`studio-core:one-variable-iteration`).
+3. Find the row in the table above. If the user's words match none, restate the problem as what the
+   player sees or feels and look again. If it still matches none, say so and use
+   `studio-core:skill-routing`. Do not force a row.
+4. Make the row's first attempt as one change.
+5. Check the row's sign of success under the same conditions as the reproduction.
+6. Start with the first skill of the row. Move to a second skill only when a separate need appears.
+   Example: the hit now counts once, but its sound arrives late. That is a new need. A skill from
+   another plugin of this marketplace is loaded only when it is in this session's skill list; if
+   it is not, name it as a suggestion and continue with the row's first attempt.
+7. For engine detail: if the gamedev plugin is installed, load the upstream skill named in the row. If
+   it is not, name it to the user as a suggestion and continue.
+
+## Verify
+
+- The symptom was reproduced before the change, at a recorded scene and position.
+- The row's sign of success was observed under the same camera, light and seed.
+- One change was made. If more were needed, each has its own entry in `atolye/iterations.md`.
+- Only one skill was in play, unless a separate need was stated in words.
+
+Report which of these you observed and which you could not check.
+
+## Common mistakes
+
+- Adding fog and particles to a road whose width and camera are still wrong.
+- Reading a normal-mapped tyre track as a real rut. Visible relief does not prove a hollow, and the
+  vehicle's physics is a separate problem.
+- Opening the game-feel, audio, input and physics skills together for one sword bug.
+- Calling the forest optimised without the same route and the same tree count.
+- Treating a wet road as metal. Wetness is tuned with roughness; a wet road shines without being metal.
+- Using a number from the row's sources as a target. They are examples.

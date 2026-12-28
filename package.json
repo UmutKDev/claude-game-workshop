@@ -1,0 +1,21 @@
+{
+  "name": "oyun-atolyesi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Claude Code plugin marketplace for making games: a working method enforced by hooks, measurement tools, a licence ledger and editor bridges.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node scripts/run-tests.mjs",
+    "validate": "node scripts/validate.mjs",
+    "catalog": "node scripts/catalog.mjs",
+    "catalog:check": "node scripts/catalog.mjs --check",
+    "sync": "node scripts/sync-shared.mjs",
+    "sync:check": "node scripts/sync-shared.mjs --check",
+    "check": "npm run sync:check && npm run validate && npm run catalog:check && npm test",
+    "verify-references": "node scripts/verify-references.mjs"
+  }
+}

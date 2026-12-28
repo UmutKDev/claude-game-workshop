@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playable slice</title>
+  <!--
+    No build step. Serve this folder with any static file server and open it over http:
+    module scripts do not load from a file:// address.
+
+    URL parameters, parsed in src/params.js:
+      ?seed=<n>                  picks the level. The same seed gives the same level on every load.
+      ?selftest=1                runs the scripted check with synthetic input. It is not a playtest.
+      ?shadows=0                 turns shadow mapping off. It is on by default, so a frame taken
+                                 without this parameter already contains the shadow layer.
+      ?capture=<width>x<height>  for before and after frames. Fixes the canvas to that size at pixel
+                                 ratio 1 and hides the message, the debug panel and the touch buttons,
+                                 so the frame does not depend on the window. Record the size as
+                                 "resolution" in atolye/baseline.json and use it for every frame.
+                                 Leave ?selftest=1 out: its report is drawn over the canvas.
+    Example: ?seed=1&shadows=0&capture=1280x720
+
+    three.js is pinned to one exact version. If the project already uses three.js, keep the version
+    it has and point this map (or the project's bundler) at that one. Do not change the project to
+    match this file.
+  -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #8fa3b5; }
+    [hidden] { display: none !important; } /* #touch sets display, which would otherwise win over the hidden attribute */
+    canvas { display: block; touch-action: none; }
+    #message, #debug, #selftest, #touch { position: fixed; font: 14px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+    #message { top: 30%; left: 0; right: 0; text-align: center; font-size: 22px; color: #fff; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    #debug, #selftest { margin: 0; padding: 6px 8px; color: #e8e8e8; background: rgba(0, 0, 0, 0.6); }
+    #debug { top: 8px; left: 8px; pointer-events: none; }
+    #selftest { top: 8px; right: 8px; max-width: 46vw; max-height: 60vh; overflow: auto; white-space: pre-wrap; font-size: 12px; }
+    #touch { left: 0; right: 0; bottom: 12px; display: flex; justify-content: space-between; padding: 0 12px; pointer-events: none; }
+    #touch button {
+      width: 56px; height: 56px; margin: 0 3px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 8px;
+      font: inherit; font-size: 18px; color: #fff; background: rgba(0, 0, 0, 0.45);
+      pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none;
+    }
+    #touch button.wide { width: auto; padding: 0 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="message" role="status"></div>
+  <pre id="debug"></pre>
+  <pre id="selftest" hidden></pre>
+  <!-- Each button holds the input channel named in data-input while it is pressed. -->
+  <div id="touch">
+    <span>
+      <button type="button" data-input="left" aria-label="Move left">&larr;</button>
+      <button type="button" data-input="right" aria-label="Move right">&rarr;</button>
+    </span>
+    <span>
+      <button type="button" class="wide" data-input="start">Start</button>
+      <button type="button" class="wide" data-input="restart">Restart</button>
+    </span>
+    <span>
+      <button type="button" data-input="down" aria-label="Move back">&darr;</button>
+      <button type="button" data-input="up" aria-label="Move forward">&uarr;</button>
+    </span>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

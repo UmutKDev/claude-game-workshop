@@ -1,0 +1,33 @@
+{
+  "name": "render-pipeline",
+  "version": "0.1.0",
+  "description": "Builds a game's look one visual layer at a time, from blockout to finishing, and checks each layer against the same fixed frame before the next is added. Covers surface detail, light and grounding, atmosphere, procedural worlds, particles and water, finishing effects and sprite stacking.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "game-development",
+    "rendering",
+    "lighting",
+    "materials",
+    "post-processing",
+    "procedural",
+    "oyun-gelistirme"
+  ],
+  "userConfig": {
+    "layer_guard": {
+      "type": "boolean",
+      "title": "One-layer guard",
+      "description": "In a game project, when a single edit names three or more visual layers that were not in the text it replaced (for example a bloom pass, scene fog and shadow casting together), remind Claude once per file to split them and check the frame between layers.",
+      "default": true
+    }
+  },
+  "network": {
+    "hosts": []
+  },
+  "dependencies": [
+    "studio-core"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "browser-game",
+  "version": "0.1.0",
+  "description": "Starts a three.js playable slice with no build step, where game rules are pure state that node can test and a restart leaves nothing behind. Adds a playtest procedure that uses real key or touch input and reports run and unrun checks separately.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "game-development",
+    "threejs",
+    "browser-game",
+    "playtest",
+    "prototype",
+    "oyun-gelistirme"
+  ],
+  "dependencies": [
+    "studio-core"
+  ],
+  "network": {
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ]
+  }
+}

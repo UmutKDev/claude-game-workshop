@@ -1,0 +1,32 @@
+{
+  "name": "hit-feel",
+  "version": "0.1.0",
+  "description": "Makes a hit read: one swing deals damage once, and damage, contact sound, sparks and the reaction pose all come from one hit event. Adds impact layers one at a time, keeps hit stop and slow motion from leaking, and keeps the next command through a freeze, each with a test.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "game-feel",
+    "combat",
+    "hit-stop",
+    "melee",
+    "juice",
+    "oyun-gelistirme"
+  ],
+  "dependencies": [
+    "studio-core"
+  ],
+  "userConfig": {
+    "feel_lint": {
+      "type": "boolean",
+      "title": "Hit-feel reminders",
+      "description": "In a game project, after an edit that writes a time scale, or that applies damage next to a per-frame overlap check, remind Claude once per file of the rule it may break.",
+      "default": true
+    }
+  },
+  "network": {
+    "hosts": []
+  }
+}

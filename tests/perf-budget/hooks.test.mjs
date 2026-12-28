@@ -5,7 +5,7 @@ import { runHook, tempProject } from '../helpers/run-hook.mjs'
 import { makeEntry } from '../../plugins/perf-budget/scripts/perf-log.mjs'
 
 const HOOK = 'plugins/perf-budget/hooks/perf-status.mjs'
-const LOG = 'atolye/perf-log.jsonl'
+const LOG = 'game-records/perf-log.jsonl'
 const base = { device: 'M2 Air', resolution: '1920x1080', route: 'forest-loop', seed: 42, targetFps: 60 }
 const line = (label, frameMs, extra = {}) => JSON.stringify(makeEntry({ ...base, label, frameMs, ...extra })) + '\n'
 
@@ -44,7 +44,7 @@ test('a last run that states its scene content shows it as a condition to match'
 })
 
 test('silent without a performance log: other records only, or not a game project at all', () => {
-  for (const files of [{ 'atolye/baseline.json': { seed: 42 } }, { 'README.md': 'a web service' }]) {
+  for (const files of [{ 'game-records/baseline.json': { seed: 42 } }, { 'README.md': 'a web service' }]) {
     const r = status(files)
     assert.equal(r.status, 0)
     assert.equal(r.stdout, '')

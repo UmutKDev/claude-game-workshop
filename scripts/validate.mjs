@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { ROOT, MARKETPLACE, REGISTRY, listDirs, parseFrontmatter, readJson, registryEntryFor, walk } from './lib/repo.mjs'
 import { SHARED, copyOf, staleCopies } from './sync-shared.mjs'
 
-export const MARKETPLACE_REPO = 'UmutKDev/oyun-atolyesi'
+export const MARKETPLACE_REPO = 'UmutKDev/claude-game-workshop'
 
 // Skill names the linked gamedev plugin already uses. A second skill with one of these names would
 // collide when a user installs skills flat. Update this list together with the gamedev pin.
@@ -30,12 +30,26 @@ game-docs`.trim().split(/\s+/))
 const RESERVED_PREFIXES = ['claude-', 'anthropic-', 'anthropics-', 'cc-plugin-']
 const SKILL_KEYS = ['name', 'description', 'disable-model-invocation', 'argument-hint']
 const AGENT_KEYS = ['name', 'description', 'tools', 'color', 'model']
-const DESCRIPTION_PARTS = ['Use when', 'Türkçe:', 'Not for']
 // Every skill description is loaded into every session, so the limits are tight. An action skill
 // (disable-model-invocation: true) is started by the user and needs no "Use when" or "Not for".
-const KNOWLEDGE_DESCRIPTION = { min: 200, max: 420, parts: DESCRIPTION_PARTS }
-const ACTION_DESCRIPTION = { min: 90, max: 240, parts: ['Türkçe:'], without: ['Use when', 'Not for'] }
-const MAX_AGENT_DESCRIPTION = 300
+const KNOWLEDGE_DESCRIPTION = { min: 160, max: 360, parts: ['Use when', 'Not for'] }
+const ACTION_DESCRIPTION = { min: 60, max: 200, parts: [], without: ['Use when', 'Not for'] }
+const MAX_AGENT_DESCRIPTION = 260
+// The repository is English only. The letters are written as escapes and each old name with a
+// one-letter class, so this file passes its own rules.
+const TURKISH_LABEL = /T[u\u00fc]rk[c\u00e7]e\s*:/i
+const TURKISH_HEADING = /^#+\s*T[u\u00fc]rk[c\u00e7]e\s*$/im
+const AUTHOR = 'Umut K\u0131z\u0131lo\u011flu'
+const LANGUAGE_RULES = [
+  { what: 'a Turkish letter', re: /[\u00e7\u011f\u0131\u0130\u00f6\u015f\u00fc\u00c7\u011e\u00d6\u015e\u00dc]/, fix: 'Write the text in English. Only the author\'s name and the files in ENGLISH_EXCEPTIONS (scripts/validate.mjs) keep Turkish letters.' },
+  { what: 'an old name', re: /[a]tolye|MIMAR[I]|KAYNAK-ESLEM[E]|KATALO[G]|docs\/kayna[k]/i, fix: 'Use the new name: claude-game-workshop, game-workshop, game-workshop-full, game-records/, docs/ARCHITECTURE.md, docs/SOURCE-MAP.md, docs/CATALOG.md, docs/source/source-notes.md.' },
+  { what: 'a timecode with a decimal comma', re: /(?<!\d)\d{2}:\d{2},\d/, fix: 'Write mm:ss.t with a decimal point, for example 00:18.3.' },
+]
+// Files that hold input in another language on purpose. Keep the list as short as it can be.
+export const ENGLISH_EXCEPTIONS = [
+  /^plugins\/studio-core\/hooks\/(vague-prompt|evidence-gate)\.mjs$/, // the Turkish wording these two hooks recognise
+  /^tests\/studio-core\/[^/]+\.test\.mjs$/, // the prompts and reports that test that wording
+]
 const BODY_SECTIONS = ['## Do this', '## Verify']
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const VERSION = /^\d+\.\d+\.\d+$/
@@ -151,7 +165,7 @@ export function checkReadme(text, plugin, { dependsOnCore = false } = {}) {
   const words = text.split(/\s+/).filter(Boolean).length
   if (words < 40) out.push(error(`README has ${words} words`, 'Write at least 40 words.'))
   if (!new RegExp(`^[\\s>*\`-]*${escapeRe(installLine(plugin))}[\\s\`]*$`, 'm').test(text)) out.push(error('the install line is missing', `Add this line: ${installLine(plugin)}`))
-  if (!/^## Türkçe\s*$/m.test(text)) out.push(error('there is no "## Türkçe" section', 'End the README with a "## Türkçe" section.'))
+  if (TURKISH_HEADING.test(text)) out.push(error('the README has a Turkish section', 'Remove the section. Nothing replaces it.'))
   if (dependsOnCore && !text.includes(CORE)) out.push(error(`the README does not mention ${CORE}`, `Say that installing this plugin installs ${CORE} too.`))
   return out
 }
@@ -192,7 +206,7 @@ export function checkSkill(text, { dir, skillFile, pluginFile, referenceFile = s
 
   const action = data['disable-model-invocation'] === true
   const { min, max, parts, without = [] } = action ? ACTION_DESCRIPTION : KNOWLEDGE_DESCRIPTION
-  const order = action ? 'Order: what it does and what it writes, then "Türkçe: ...".' : 'Order: what it does, "Use when ...", "Türkçe: ...", "Not for ...".'
+  const order = 'Order: what it does, "Use when ...", "Not for ...".'
   const description = typeof data.description === 'string' ? data.description.trim() : ''
   if (!description) out.push(error('"description" is missing', `Add a folded (>-) description of ${min} to ${max} characters.`))
   else {
@@ -202,6 +216,7 @@ export function checkSkill(text, { dir, skillFile, pluginFile, referenceFile = s
     parts.forEach((part, i) => { if (at[i] < 0) out.push(error(`description has no "${part}" part`, order)) })
     if (at.every((i) => i >= 0) && at.some((i, n) => n && i < at[n - 1])) out.push(error('description parts are in the wrong order', order))
     for (const part of without) if (description.includes(part)) out.push(error(`an action description has a "${part}" part`, 'Remove it. The user starts an action skill; Claude never chooses it.'))
+    if (TURKISH_LABEL.test(description)) out.push(error('description has a Turkish part', 'Remove it. Descriptions are English only.'))
   }
   if ('disable-model-invocation' in data && typeof data['disable-model-invocation'] !== 'boolean') {
     out.push(error('"disable-model-invocation" is not true or false', 'Write true for an action skill, or remove the key.'))
@@ -239,6 +254,7 @@ export function checkAgent(text, fileName) {
   const description = typeof data.description === 'string' ? data.description.trim() : ''
   if (!description) out.push(error('"description" is missing', 'Say what the agent is for and when to delegate to it.'))
   else if (description.length > MAX_AGENT_DESCRIPTION) out.push(error(`description is ${description.length} characters`, `Keep it at ${MAX_AGENT_DESCRIPTION} or fewer.`))
+  if (TURKISH_LABEL.test(description)) out.push(error('description has a Turkish part', 'Remove it. Descriptions are English only.'))
   // Without "tools" a plugin agent inherits every tool, so a read-only reviewer would lose its limit unnoticed.
   if (typeof data.tools !== 'string' || !data.tools.trim()) out.push(error('"tools" is missing', 'List the tools on one line; a read-only agent gets: Read, Grep, Glob, Bash.'))
   return out
@@ -322,6 +338,17 @@ export function checkActionMentions(text, actions) {
   return bare.map((ref) => error(`${ref} is an action skill and is named without a leading slash`, `Claude cannot load it. Write "the user can run /${ref}", or point at the knowledge skill that carries the method.`))
 }
 
+// One finding per rule and file: the first line that breaks the rule and how many more do.
+export function checkLanguage(text) {
+  const lines = text.replaceAll(AUTHOR, '').split('\n')
+  return LANGUAGE_RULES.flatMap(({ what, re, fix }) => {
+    const hits = lines.flatMap((line, i) => (re.test(line) ? [i + 1] : []))
+    if (!hits.length) return []
+    const more = hits.length > 1 ? ` (and ${hits.length - 1} more ${hits.length > 2 ? 'lines' : 'line'})` : ''
+    return [error(`${what} on line ${hits[0]}: ${lines[hits[0] - 1].match(re)[0]}${more}`, fix)]
+  })
+}
+
 export function validateRepo(root) {
   const findings = []
   const report = (file, list) => { for (const f of list) findings.push({ file, ...f }) }
@@ -370,7 +397,7 @@ export function validateRepo(root) {
     }
 
     const readme = `${base}/README.md`
-    report(readme, has(readme) ? checkReadme(read(readme), plugin, { dependsOnCore: dependsOn(parsed.get(manifest), CORE) }) : [error('is missing', 'Write a README with at least 40 words, the install line and a "## Türkçe" section.')])
+    report(readme, has(readme) ? checkReadme(read(readme), plugin, { dependsOnCore: dependsOn(parsed.get(manifest), CORE) }) : [error('is missing', 'Write a README with at least 40 words and the install line.')])
 
     for (const dir of listDirs(at(`${base}/skills`))) {
       const file = `${base}/skills/${dir}/SKILL.md`
@@ -410,6 +437,14 @@ export function validateRepo(root) {
 
   for (const [name, where] of skillFiles) {
     if (where.length > 1) for (const file of where) report(file, [error(`skill name "${name}" is used by ${where.length} plugins`, 'Skill names are unique across the marketplace; rename one.')])
+  }
+
+  // shortcut: reads every file under the root except the folders .gitignore names, not the list git tracks. Ask git if untracked text ever has to be left alone.
+  const ignored = has('.gitignore') ? read('.gitignore').split(/\r?\n/).filter((line) => line.endsWith('/')) : []
+  for (const file of walk(root)) {
+    if (ignored.some((dir) => file.startsWith(dir)) || ENGLISH_EXCEPTIONS.some((re) => re.test(file)) || !isFile(file)) continue
+    const bytes = readFileSync(at(file))
+    if (!bytes.includes(0)) report(file, checkLanguage(bytes.toString('utf8')))
   }
 
   if (!has(SHARED)) report(SHARED, [error('is missing', 'Restore the shared hook helper.')])

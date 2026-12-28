@@ -3,9 +3,8 @@ name: benchmark-route
 description: >-
   Sets up a repeatable performance run and records it: same device, resolution, route and seed, a
   warm-up, then a fixed-length capture of frame times and draw calls. Use when a before/after
-  performance claim needs numbers, or when two runs disagree. Türkçe: performansı ölç, kare süresini
-  ölç, aynı rotada tekrar test et. Not for choosing the target and its budget
-  (perf-budget:frame-budget).
+  performance claim needs numbers, or when two runs disagree. Not for choosing the target and its
+  budget (perf-budget:frame-budget).
 ---
 
 # Benchmark route
@@ -24,7 +23,7 @@ same way every time, and the test of a route is that two unchanged runs agree.
 
 | Condition | Comes from | Passed to the tool as |
 | --- | --- | --- |
-| Device | `atolye/baseline.json` `device` | `--device` |
+| Device | `game-records/baseline.json` `device` | `--device` |
 | Render resolution | baseline `resolution` | `--resolution` |
 | Route: start position, path, camera, light | baseline `route`, `route_steps`, `start`, `camera`, `light` | `--route` |
 | Seed of everything scattered or generated | baseline `seed` | `--seed` |
@@ -41,7 +40,7 @@ last row: keep those settings equal yourself and write them into `--notes`.
 
 1. Read the engine and version from the project (`studio-core:engine-version-check`). Keep the
    existing controls: the route is driven with them.
-2. Read `atolye/baseline.json`. If the file is missing, or `device`, `resolution`, `route` or `seed`
+2. Read `game-records/baseline.json`. If the file is missing, or `device`, `resolution`, `route` or `seed`
    is `null`, stop and get the value: the user runs `/studio-core:baseline`, or you follow
    `studio-core:one-variable-iteration`. Never fill a condition with a guess.
 3. Pick the stretch the player complains about. One track section is enough, but it must pass
@@ -71,7 +70,7 @@ last row: keep those settings equal yourself and write them into `--notes`.
      [--notes "<warm-up, capture, vsync, build type>"]
    ```
 
-   The entry is appended to `atolye/perf-log.jsonl`. The printed line gives the share of frames over
+   The entry is appended to `game-records/perf-log.jsonl`. The printed line gives the share of frames over
    the budget; a frame counts as over when it exceeds the budget by more than 3 percent.
    `--draw-calls` and `--triangles` take whole numbers without separators (`1200`, not `1.200`):
    round a mean first. The tool refuses a fraction with exit 1 and records nothing.

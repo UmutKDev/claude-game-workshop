@@ -65,7 +65,7 @@ run((input) => {
   state.save()
 
   addContext('PostToolUse', [
-    `oyun-atolyesi: this edit to ${basename(file)} names ${named.length} visual layers that were not in the text it replaced (${named.join(', ')}). If they all reach the frame in one step, no single one of them can be judged.`,
+    `claude-game-workshop: this edit to ${basename(file)} names ${named.length} visual layers that were not in the text it replaced (${named.join(', ')}). If they all reach the frame in one step, no single one of them can be judged.`,
     'Split them: keep one layer, check the frame from the fixed baseline view (same camera, light and seed), then add the next one. The method is in render-pipeline:staged-scene-build. The user can run /render-pipeline:add-layer to add and record a single layer.',
     'If the user asked for all of them in one step, keep the work and say in the report that the layers were not checked one at a time. If the edit only lists the names and switches nothing on, say so and continue.',
   ].join('\n'))

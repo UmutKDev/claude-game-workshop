@@ -2,10 +2,9 @@
 name: light-and-grounding
 description: >-
   Fixes objects that seem to float, in a fixed order (contact, directional shadow, contact
-  darkening), and sets environment light. Use when a car or character hovers, a shadow is missing
-  or starts away from the object, the scene is dark or flat, or a model does not match its
-  surroundings. Türkçe: araba zeminde yüzüyor, gölge yok, model çevreyle uyumsuz. Not for fog, haze
-  and clouds (atmosphere-depth).
+  darkening), and sets environment light. Use when a car or character hovers, a shadow is missing or
+  starts away from the object, the scene is dark or flat, or a model does not match its
+  surroundings. Not for fog, haze and clouds (atmosphere-depth).
 ---
 
 # Light and grounding
@@ -14,7 +13,7 @@ An object reads as standing on the ground when three things agree: it touches th
 a shadow in the light's direction, and the place where it meets the ground is darker. This skill
 fixes the three in that order and proves the result from one camera angle, in sun and in shade.
 
-Source notes: post 01 (00:13,6, 00:18,3, 00:20,5), post 04 (00:18,1, 00:20,6), post 13 (00:02,6),
+Source notes: post 01 (00:13.6, 00:18.3, 00:20.5), post 04 (00:18.1, 00:20.6), post 13 (00:02.6),
 the symptom table row for the car that floats above the ground, the comparison table rows Shadow
 map and Ambient occlusion, and the skill selection table rows for the dark flight scene and for
 the model that does not match its surroundings.
@@ -27,7 +26,7 @@ the model that does not match its surroundings.
 | 2 | Directional shadow (shadow map) | Depth recorded from the light's point of view decides which points are in shadow | Where the light comes from, and how high the body is above the surface | Under and beside the vehicle. The shadow appears on the side where the light is cut off. |
 | 3 | Contact darkening (ambient occlusion) | An approximation of the ambient light lost where surfaces come close to each other | That two surfaces touch | The base of rocks and kerbs, tight corners |
 
-A directional shadow and contact darkening are two different cues (post 01, 00:20,5). One does not
+A directional shadow and contact darkening are two different cues (post 01, 00:20.5). One does not
 replace the other. The order matters because a correct shadow shows a real gap more clearly, so the
 gap has to be closed first.
 
@@ -44,7 +43,7 @@ light is changed, and tries environment light as the lighting change after it.
 
 1. Read the engine and version from the project (`studio-core:engine-version-check`). Keep the
    existing controls.
-2. Fix the view. Use the camera from `atolye/baseline.json` and pick two spots on the route: one in
+2. Fix the view. Use the camera from `game-records/baseline.json` and pick two spots on the route: one in
    direct sun and one in shade. The camera angle is the same at both.
 3. Contact first. Compare the lowest visible point of the wheel with the ground under it, at rest
    and again after a reset. Read the numbers where the project has them: visible wheel radius
@@ -88,8 +87,8 @@ both shade and sun.
 | --- | --- |
 | Sun spot, baseline camera | The shadow falls on the side away from the light and touches the wheels |
 | Shade spot, same camera angle | No directional shadow is visible, and the join between tyre and ground is still darker. Contact darkening carries the cue here. |
-| Shadow switched off, same frame | The height of the body above the ground becomes harder to read (post 04, 00:18,1) |
-| Contact darkening switched off, same frame | The dark join at the base of the rocks disappears (post 04, 00:20,6) |
+| Shadow switched off, same frame | The height of the body above the ground becomes harder to read (post 04, 00:18.1) |
+| Contact darkening switched off, same frame | The dark join at the base of the rocks disappears (post 04, 00:20.6) |
 | After a reset | The vehicle comes to rest on the surface, with no gap and no sinking |
 | Model that does not match, same position | Its scale and texture were inspected before any light was changed |
 | Light changed while camera and model stay fixed | The model's shading moves towards the scene's; silhouette and obstacle are still readable |
@@ -102,6 +101,6 @@ Report which of these you ran and which you could not. If you did not see the fr
 - Treating shadow and ambient occlusion as one effect and adding only one of them.
 - Judging grounding in sun only. In shade the directional shadow gives no cue.
 - Tuning materials before any shadow exists and calling the scene done. Post 01 notes at its PBR
-  step that the metal looks right but there is no shadow (00:13,6).
+  step that the metal looks right but there is no shadow (00:13.6).
 - Changing light and material in the same step in a dark scene.
 - Moving the camera between the sun and shade captures. The test needs the same angle.

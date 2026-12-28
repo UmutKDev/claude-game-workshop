@@ -3,9 +3,8 @@ name: symptom-triage
 description: >-
   Maps a symptom the player meets to the first thing to try, the sign that it worked and the skill
   that owns the next step. Use when a problem is described by how it looks or feels: a car that
-  floats, corners that cannot be read, a slow forest, a hit that may not have landed. Türkçe: araba
-  zeminde yüzüyor, virajlar okunmuyor, vuruş belirsiz. Not for a wish with no symptom
-  (technique-vocabulary).
+  floats, corners that cannot be read, a slow forest, a hit that may not have landed. Not for a wish
+  with no symptom (technique-vocabulary).
 ---
 
 # Symptom triage
@@ -13,20 +12,20 @@ description: >-
 One symptom gets one first attempt and one sign of success. A second skill is opened only when a
 separate need appears.
 
-Source notes: post 01 (00:18,3; 00:26,5), post 02 (00:05,4), post 03 (00:15,8; 00:37,6), post 04
-(00:20,6; 00:23,1; 00:31,1), post 13, post 14 (00:05,9 to 00:13,9; 00:19 to 00:30,9), post 15 (00:08,8;
-00:21,9), post 16; the document's starting-point table and its task table.
+Source notes: post 01 (00:18.3; 00:26.5), post 02 (00:05.4), post 03 (00:15.8; 00:37.6), post 04
+(00:20.6; 00:23.1; 00:31.1), post 13, post 14 (00:05.9 to 00:13.9; 00:19 to 00:30.9), post 15 (00:08.8;
+00:21.9), post 16; the document's starting-point table and its task table.
 
 ## The table
 
 | # | Symptom the player meets | First attempt | It worked when | Source | Next step in this marketplace | Engine detail upstream |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | The car seems to float above the ground | Check wheel contact, then the directional shadow. Add contact darkening at the base of rocks and kerbs. | From the same camera angle the vehicle sits on the ground both in shade and in sun. | post 01 (00:18,3), post 04 (00:20,6) | `render-pipeline:light-and-grounding` | `gamedev:game-visuals`; in three.js `gamedev:threejs-materials-lighting` |
-| 2 | Corners are hard to read | Fix road width and the follow camera with plain volumes first. Add fog and particles afterwards. | The next turn is visible before the point where the driver has to decide. | post 02 (00:05,4), post 04 (00:23,1) | `render-pipeline:staged-scene-build` for the blockout stage; with the browser-game plugin installed, `browser-game:follow-camera-readability` for the camera | `gamedev:camera-systems`, `gamedev:level-design` |
-| 3 | The forest is sparse or slow | Decide where plants grow with slope and scatter rules. Try instancing for similar models. | On the same route with the same tree count, frame time and draw calls can be compared. | post 03 (00:15,8), post 04 (00:31,1) | sparse: `render-pipeline:procedural-worlds`; slow: `perf-budget:draw-calls-and-instancing`, measured with `perf-budget:benchmark-route` | `gamedev:performance-optimization`, `gamedev:procedural-gen` |
-| 4 | In flight, speed and depth cannot be read | Try rocks nearby that give scale, haze in the distance, a cloud layer on the pass-through. | Flight direction and the approaching obstacle stay readable inside the cloud pass. | post 01 (00:26,5), post 03 (00:37,6) | `render-pipeline:atmosphere-depth` | `gamedev:game-visuals` |
-| 5 | It is unclear whether a hit landed | Bind damage, the target's reaction and the contact sound to the same hit event. | A miss plays no contact sound. One hit applies damage once. | post 14 (00:05,9 to 00:13,9), post 15 (00:08,8) | `hit-feel:hit-event-contract` | `gamedev:game-feel`, `gamedev:audio-design` |
-| 6 | The impact is strong but control breaks | Try the short stop, the camera shake and the slow-down on the finishing blow one by one. | The next command is not lost. The hit is still noticeable with shake turned off. | post 14 (00:19 to 00:30,9), post 15 (00:21,9) | `hit-feel:impact-layers`, then `hit-feel:hitstop-and-time` and `hit-feel:input-through-freeze` | `gamedev:input-systems`, `gamedev:physics-tuning` |
+| 1 | The car seems to float above the ground | Check wheel contact, then the directional shadow. Add contact darkening at the base of rocks and kerbs. | From the same camera angle the vehicle sits on the ground both in shade and in sun. | post 01 (00:18.3), post 04 (00:20.6) | `render-pipeline:light-and-grounding` | `gamedev:game-visuals`; in three.js `gamedev:threejs-materials-lighting` |
+| 2 | Corners are hard to read | Fix road width and the follow camera with plain volumes first. Add fog and particles afterwards. | The next turn is visible before the point where the driver has to decide. | post 02 (00:05.4), post 04 (00:23.1) | `render-pipeline:staged-scene-build` for the blockout stage; with the browser-game plugin installed, `browser-game:follow-camera-readability` for the camera | `gamedev:camera-systems`, `gamedev:level-design` |
+| 3 | The forest is sparse or slow | Decide where plants grow with slope and scatter rules. Try instancing for similar models. | On the same route with the same tree count, frame time and draw calls can be compared. | post 03 (00:15.8), post 04 (00:31.1) | sparse: `render-pipeline:procedural-worlds`; slow: `perf-budget:draw-calls-and-instancing`, measured with `perf-budget:benchmark-route` | `gamedev:performance-optimization`, `gamedev:procedural-gen` |
+| 4 | In flight, speed and depth cannot be read | Try rocks nearby that give scale, haze in the distance, a cloud layer on the pass-through. | Flight direction and the approaching obstacle stay readable inside the cloud pass. | post 01 (00:26.5), post 03 (00:37.6) | `render-pipeline:atmosphere-depth` | `gamedev:game-visuals` |
+| 5 | It is unclear whether a hit landed | Bind damage, the target's reaction and the contact sound to the same hit event. | A miss plays no contact sound. One hit applies damage once. | post 14 (00:05.9 to 00:13.9), post 15 (00:08.8) | `hit-feel:hit-event-contract` | `gamedev:game-feel`, `gamedev:audio-design` |
+| 6 | The impact is strong but control breaks | Try the short stop, the camera shake and the slow-down on the finishing blow one by one. | The next command is not lost. The hit is still noticeable with shake turned off. | post 14 (00:19 to 00:30.9), post 15 (00:21.9) | `hit-feel:impact-layers`, then `hit-feel:hitstop-and-time` and `hit-feel:input-through-freeze` | `gamedev:input-systems`, `gamedev:physics-tuning` |
 | 7 | A model, texture or sound is missing | Choose the file type and the licence that are needed. Try one sample in the current engine first. | Scale, orientation, sound level and terms of use are on record. | post 13, post 16 | `asset-pipeline:asset-sourcing`, then `asset-pipeline:import-checklist` and `asset-pipeline:license-ledger`; sounds: `game-audio:sfx-ambience-music` | `gamedev:create-game-assets`, `gamedev:game-visuals` |
 
 Rows 2, 3, 5 and 6 match rows of the document's task table. Row 7 borrows the row for a model that
@@ -62,7 +61,7 @@ Three cases from the same part of the document that have no symptom row:
 1. Read the engine and version from the project (`studio-core:engine-version-check`). Keep the
    existing controls.
 2. Reproduce the symptom before changing anything. Note the scene, position and camera where it shows.
-   Use `atolye/baseline.json` when it exists (`studio-core:one-variable-iteration`).
+   Use `game-records/baseline.json` when it exists (`studio-core:one-variable-iteration`).
 3. Find the row in the table above. If the user's words match none, restate the problem as what the
    player sees or feels and look again. If it still matches none, say so and use
    `studio-core:skill-routing`. Do not force a row.
@@ -79,7 +78,7 @@ Three cases from the same part of the document that have no symptom row:
 
 - The symptom was reproduced before the change, at a recorded scene and position.
 - The row's sign of success was observed under the same camera, light and seed.
-- One change was made. If more were needed, each has its own entry in `atolye/iterations.md`.
+- One change was made. If more were needed, each has its own entry in `game-records/iterations.md`.
 - Only one skill was in play, unless a separate need was stated in words.
 
 Report which of these you observed and which you could not check.

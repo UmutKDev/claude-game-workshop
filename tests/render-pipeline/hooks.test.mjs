@@ -100,7 +100,7 @@ test('plain words that are not engine identifiers stay silent, also inside a gam
     assert.equal(s.create('photo/filters.py', 'def tone_mapping(img): ...\ndef motion_blur(img): ...\ndef lens_flare(img): ...\n').stdout, '', 'photo filters')
     assert.equal(s.create('charts/series.js', 'const bloom = d3.scaleLinear()\nconst fog = 0.4 // opacity of the area fill\nconst particle = points.map(toDot)\n').stdout, '', 'a charting file')
     assert.equal(s.create('src/menu.js', "export const LABELS = { bloom: 'Bloom', fog: 'Fog', shadows: 'Shadow map', particles: 'Particles' }\n").stdout, '', 'settings-menu labels')
-    assert.equal(s.create('locales/tr.json', '{ "bloom": "Parlama", "fog": "Sis", "particles": "Parçacıklar", "shadow_map": "Gölge haritası" }\n').stdout, '', 'a locale file')
+    assert.equal(s.create('locales/en.json', '{ "bloom": "Bloom", "fog": "Fog", "particles": "Particles", "shadow_map": "Shadow map" }\n').stdout, '', 'a locale file')
   } finally { s.done() }
 })
 
@@ -135,7 +135,7 @@ test('technique lists in documents stay silent', () => {
   const s = scenario()
   try {
     assert.equal(s.edit('docs/plan.md', '', THREE_LAYERS).stdout, '')
-    assert.equal(s.edit('atolye/iterations.md', '', THREE_LAYERS).stdout, '')
+    assert.equal(s.edit('game-records/iterations.md', '', THREE_LAYERS).stdout, '')
     assert.equal(s.edit('NOTES.TXT', '', THREE_LAYERS).stdout, '')
   } finally { s.done() }
 })
@@ -143,7 +143,7 @@ test('technique lists in documents stay silent', () => {
 test('outside a game project the hook is silent, even for real engine identifiers', () => {
   const s = scenario({})
   try {
-    assert.equal(s.edit('viewer/scene.js', '', THREE_LAYERS).stdout, '', 'no engine and no atolye/ folder')
+    assert.equal(s.edit('viewer/scene.js', '', THREE_LAYERS).stdout, '', 'no engine and no game-records/ folder')
     assert.equal(s.create('sim/weather.py', 'class Particle:\n    pass\nfog_density = 0.2\nalgal_bloom_rate = 3\n').stdout, '')
     assert.equal(s.create('photo/filters.py', 'tone_mapping = 1\nmotion_blur = 1\nlens_flare = 1\n').stdout, '')
   } finally { s.done() }
@@ -153,9 +153,9 @@ test('outside a game project the hook is silent, even for real engine identifier
   } finally { deep.done() }
 })
 
-test('a game project is recognised by atolye/, an engine file one folder down, or three.js pinned in an HTML file', () => {
+test('a game project is recognised by game-records/, an engine file one folder down, or three.js pinned in an HTML file', () => {
   for (const files of [
-    { 'atolye/baseline.json': {} },
+    { 'game-records/baseline.json': {} },
     { 'game/project.godot': 'config_version=5\n' },
     { 'index.html': '<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }</script>' },
     { 'web/index.html': '<script type="module" src="https://unpkg.com/three@0.160.0/build/three.module.js"></script>' },
@@ -169,9 +169,9 @@ test('a "no" is asked again in the same session, and a "yes" is remembered', () 
   const s = scenario({})
   try {
     assert.equal(s.edit('src/scene.js', '', THREE_LAYERS).stdout, '', 'not a game project yet')
-    mkdirSync(join(s.cwd, 'atolye'))
+    mkdirSync(join(s.cwd, 'game-records'))
     assert.match(s.edit('src/scene.js', '', THREE_LAYERS).context, NAMES_3, 'the session created the game; the earlier silence did not use up the reminder')
-    rmSync(join(s.cwd, 'atolye'), { recursive: true })
+    rmSync(join(s.cwd, 'game-records'), { recursive: true })
     assert.match(s.edit('src/water.js', '', THREE_LAYERS).context, NAMES_3, 'the yes is kept for the session')
   } finally { s.done() }
 })

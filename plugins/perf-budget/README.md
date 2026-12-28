@@ -5,14 +5,14 @@ two runs were not taken under the same conditions.
 
 The source document asks for one thing whenever a change can cost frame time: measure before and
 after on the target device, at the same resolution, on the same route, with the same seed. This
-plugin turns that into a record (`atolye/perf-log.jsonl` in the game project) and a tool that
+plugin turns that into a record (`game-records/perf-log.jsonl` in the game project) and a tool that
 compares two entries only when device, resolution, route and seed match, and the scene content too
 when a run states it.
 
 ## Install
 
 ```
-/plugin install perf-budget --marketplace UmutKDev/oyun-atolyesi
+/plugin install perf-budget --marketplace UmutKDev/claude-game-workshop
 ```
 
 Installing this plugin installs `studio-core` too: every skill here starts from
@@ -41,7 +41,7 @@ them.
 
 | Event | Script | Behaviour |
 | --- | --- | --- |
-| SessionStart | `hooks/perf-status.mjs` | When `atolye/perf-log.jsonl` exists, adds two lines of context: the last run's label, its average and 95th percentile against its budget, its conditions, and the reminder that a new number is comparable only under the same device, resolution, route and seed. When the last run states `content`, both lines name it as a fifth condition. |
+| SessionStart | `hooks/perf-status.mjs` | When `game-records/perf-log.jsonl` exists, adds two lines of context: the last run's label, its average and 95th percentile against its budget, its conditions, and the reminder that a new number is comparable only under the same device, resolution, route and seed. When the last run states `content`, both lines name it as a fifth condition. |
 
 The hook prints nothing in a project without that file, and nothing when the file is malformed. It
 has no settings.
@@ -81,7 +81,7 @@ three.js renderer.
 ## What it needs
 
 - Node 18 or later on the machine that runs Claude Code.
-- A game project. Conditions are read from `atolye/baseline.json`, which the `studio-core` plugin
+- A game project. Conditions are read from `game-records/baseline.json`, which the `studio-core` plugin
   describes and creates.
 - Optional: the linked `gamedev` and `threejs-skills` plugins. The skills point to
   `gamedev:performance-optimization` and `threejs-skills:threejs-performance` for engine detail and
@@ -112,29 +112,3 @@ node --test tests/perf-budget/hooks.test.mjs tests/perf-budget/perf-log.test.mjs
 
 The engine snippets in the capture references for Godot, Unity and Unreal were not run in those
 engines. Each reference lists what to confirm against the installed version.
-
-## Türkçe
-
-perf-budget, bir değişikliğin kare süresine etkisini ölçer ve kaydeder. Kaynak belgenin kuralı şudur:
-Ölçümü hedef cihazda, aynı çözünürlükte, aynı rotada ve aynı rastgelelik tohumuyla, değişiklikten
-önce ve sonra yapın. Eklenti her ölçümü oyun projesindeki `atolye/perf-log.jsonl` dosyasına yazar.
-Koşulları farklı olan iki ölçümü karşılaştırmaz. Bu eklentiyi kurduğunuzda `studio-core` da kurulur.
-
-- `frame-budget`: Hedef FPS'i kare başına süre bütçesine çevirir. Sonucu ortalamaya değil, 95.
-  yüzdeliğe göre değerlendirir.
-- `benchmark-route`: Tekrarlanabilir bir ölçüm kurar. three.js, Godot, Unity ve Unreal için kare
-  süresinin ve çizim çağrılarının nasıl ölçüleceğini anlatır.
-- `draw-calls-and-instancing`: Instancing'in ne zaman işe yaradığını ve neyi çözmediğini açıklar.
-- `/perf-budget:record-run <etiket>`: Bir ölçümü kaydeder. Eksik koşulu ya da hedef FPS'i uydurmaz, sorar.
-- `/perf-budget:compare-runs [önce] [sonra]`: İki kaydı karşılaştırır. Koşullar farklıysa farklı alanı söyler.
-- `perf-analyst` ajanı tek bir değişikliği önce ve sonra ölçer, sonucu sınırlarıyla birlikte raporlar.
-- Hook, oturum başında son kaydı ve karşılaştırma koşullarını hatırlatır. Kayıt dosyası yoksa susar.
-
-16,7 ms ve 33,3 ms, kaynak belgenin 60 ve 30 FPS için verdiği örnek bütçelerdir. Hedefi hedef
-cihazınıza göre siz belirlersiniz. Bir videonun kare hızı oyunun çalışma hızını göstermez. Bir kare,
-bütçeyi %3'ten fazla aştığında bütçe dışı sayılır. Sahnedeki nesne sayısını sabit tutuyorsanız
-bu sayıyı `--content "trees=5000"` ile kaydedin. Bu değer iki ölçümde farklıysa ya da yalnız birinde
-yazıyorsa araç karşılaştırmayı reddeder. Araca sayıları ondalık noktayla verin: `16.7`. Tek başına
-`16,7` yazarsanız araç girdiyi belirsiz bulur ve kaydı reddeder.
-
-Kurulum: `/plugin install perf-budget --marketplace UmutKDev/oyun-atolyesi`

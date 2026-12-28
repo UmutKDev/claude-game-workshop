@@ -3,9 +3,8 @@ name: unreal-editor-loop
 description: >-
   Drives the Unreal Editor through the UnrealClaude tools one change at a time, with a viewport
   capture before and after and a read of the output log. Use when placing or moving actors, opening
-  a level, or inspecting assets or a Blueprint from Claude Code. Türkçe: Unreal sahnesine nesne
-  yerleştir, editörde aktörü taşı, viewport görüntüsü al. Not for double damage or misplaced sparks
-  (unreal-hit-overlaps).
+  a level, capturing the viewport, or inspecting assets or a Blueprint from Claude Code. Not for
+  double damage or misplaced sparks (unreal-hit-overlaps).
 ---
 
 # Unreal editor loop
@@ -13,7 +12,7 @@ description: >-
 Every editor change is one edit between two viewport captures taken from the same view, followed by
 a look at the output log. The reply says which captures and log reads really happened.
 
-Source notes: post 16 (00:16,8), post 02 (00:10), and the tools-table row for UnrealClaude.
+Source notes: post 16 (00:16.8), post 02 (00:10), and the tools-table row for UnrealClaude.
 
 ## Tools
 
@@ -49,15 +48,15 @@ action in this conversation.
    yourself.
 3. Read before writing: `unreal_get_project_context`, then `unreal_get_level_actors`. Name the
    actors you will touch.
-4. Fix the frame. Use the view recorded in `atolye/baseline.json` when that file exists. Otherwise
+4. Fix the frame. Use the view recorded in `game-records/baseline.json` when that file exists. Otherwise
    ask the user to set the viewport and leave it alone until the pass is over.
 5. Capture before: `unreal_capture_viewport`.
 6. Make one change: one spawn, one move, one property, or one router call. For a request with
    several parts, split it and run this loop once per part.
 7. Capture after from the same view, then read `unreal_get_output_log` for new warnings and errors.
-8. Compare the two captures and say what changed where. Add one entry to `atolye/iterations.md` in
+8. Compare the two captures and say what changed where. Add one entry to `game-records/iterations.md` in
    the format `studio-core:one-variable-iteration` gives; the two captures go under Check and
-   Result. Captures saved as files go in `atolye/frames/` under the names that skill gives.
+   Result. Captures saved as files go in `game-records/frames/` under the names that skill gives.
 9. Ask before these: `unreal_delete_actors` on anything this session did not spawn, and
    `unreal_open_level`, because this skill does not know how the tool treats unsaved changes in the
    level that is open.
@@ -73,7 +72,7 @@ action in this conversation.
 | --- | --- |
 | `unreal_status` before the first edit | connected |
 | Captures | one before and one after each change, same view |
-| `atolye/iterations.md` | one entry per change, in the format of `studio-core:one-variable-iteration` |
+| `game-records/iterations.md` | one entry per change, in the format of `studio-core:one-variable-iteration` |
 | `unreal_get_level_actors` after a spawn, move or delete | the actor list matches the intended change, nothing else differs |
 | `unreal_get_output_log` after the change | no new error; new warnings are quoted |
 | Blueprint edit | `unreal_blueprint_query` shows the edit |

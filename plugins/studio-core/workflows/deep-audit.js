@@ -1,6 +1,6 @@
 export const meta = {
   name: 'deep-audit',
-  description: 'Read-only audit of a game project against the oyun-atolyesi contracts: one reader per dimension, then an independent attempt to refute each finding',
+  description: 'Read-only audit of a game project against the claude-game-workshop contracts: one reader per dimension, then an independent attempt to refute each finding',
   whenToUse: 'When the user asks for a thorough or multi-agent audit of a game project. For a quick single-agent pass the user can run /studio-core:audit-game instead.',
   phases: [
     { title: 'Read', detail: 'one reader per contract, read-only' },
@@ -41,12 +41,12 @@ Find the restart or retry path. List state that it does not reset: score, timers
   {
     key: 'asset-records',
     ask: `Dimension: every third-party model, texture, sound and font needs a recorded source and licence.
-Look for asset files (glb, gltf, fbx, obj, blend, png, jpg, webp, exr, hdr, wav, ogg, mp3, flac, ttf, otf, woff2). Leave out everything under atolye/ in the project root: the captures in atolye/frames/ and the logs there are records, not assets, and need no licence entry. The record that counts is atolye/asset-ledger.json: an assets array whose entries have a path (a file, or a folder that covers everything under it) and a license. Report asset files or folders that no ledger entry covers, and entries with no license. A CREDITS or LICENSES file beside the assets is not a ledger record: mention it once in notChecked as "recorded elsewhere, not in the ledger". Do not guess a licence from a file name.`,
+Look for asset files (glb, gltf, fbx, obj, blend, png, jpg, webp, exr, hdr, wav, ogg, mp3, flac, ttf, otf, woff2). Leave out everything under game-records/ in the project root: the captures in game-records/frames/ and the logs there are records, not assets, and need no licence entry. The record that counts is game-records/asset-ledger.json: an assets array whose entries have a path (a file, or a folder that covers everything under it) and a license. Report asset files or folders that no ledger entry covers, and entries with no license. A CREDITS or LICENSES file beside the assets is not a ledger record: mention it once in notChecked as "recorded elsewhere, not in the ledger". Do not guess a licence from a file name.`,
   },
   {
     key: 'perf-claims',
     ask: `Dimension: performance statements must rest on a measurement taken under stated conditions.
-Look in commit messages (git log), README, docs and code comments for claims such as faster, optimised, 60 FPS, or a named technique introduced "for performance" (instancing, pooling, LOD, culling). For each, check whether a measurement exists: atolye/perf-log.jsonl entries before and after, a benchmark script, or numbers with device, resolution and route. Report claims with no measurement, and comparisons whose two sides were measured under different conditions.`,
+Look in commit messages (git log), README, docs and code comments for claims such as faster, optimised, 60 FPS, or a named technique introduced "for performance" (instancing, pooling, LOD, culling). For each, check whether a measurement exists: game-records/perf-log.jsonl entries before and after, a benchmark script, or numbers with device, resolution and route. Report claims with no measurement, and comparisons whose two sides were measured under different conditions.`,
   },
   {
     key: 'version-pins',
@@ -56,7 +56,7 @@ Read the installed version from project files and the lockfile. Then look for si
   {
     key: 'stacked-effects',
     ask: `Dimension: visual effects should be added one at a time against a fixed frame, so each can be judged.
-Look for a fixed test setup: atolye/baseline.json, a debug or test scene, a seed parameter, a fixed camera for comparison. Then look at how effects arrived: a single commit or a single function that turns on many of bloom, screen-space reflections, ambient occlusion, god rays, colour grading, fog, shadow maps, particles, depth of field and lens effects at once, with no way to toggle each. Report missing baselines and effects that cannot be toggled individually.`,
+Look for a fixed test setup: game-records/baseline.json, a debug or test scene, a seed parameter, a fixed camera for comparison. Then look at how effects arrived: a single commit or a single function that turns on many of bloom, screen-space reflections, ambient occlusion, god rays, colour grading, fog, shadow maps, particles, depth of field and lens effects at once, with no way to toggle each. Report missing baselines and effects that cannot be toggled individually.`,
   },
 ]
 

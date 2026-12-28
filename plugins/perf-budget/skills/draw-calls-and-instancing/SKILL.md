@@ -3,9 +3,8 @@ name: draw-calls-and-instancing
 description: >-
   Decides whether many copies of one geometry and material justify instancing, and proves the effect
   with draw calls and frame time recorded before and after on the same route, object count and seed.
-  Use when a forest, crowd or field of props raises frame time or draw calls. Türkçe: orman yavaş,
-  ağaçlar oyunu kasıyor, çizim çağrıları çok yüksek. Not for profiling a whole frame
-  (gamedev:performance-optimization).
+  Use when a forest, crowd or field of props raises frame time or draw calls. Not for profiling a
+  whole frame (gamedev:performance-optimization).
 ---
 
 # Draw calls and instancing
@@ -15,8 +14,9 @@ calls for similar objects. This skill decides when it is worth trying and requir
 the same object count and the same seed before and after, so the effect is a recorded number and
 not an impression.
 
-Source notes: post 04 (00:31,1) and its limits note; post 03 (00:15,8); the symptom table row
-"Orman seyrek veya yavaş"; the task table row for posts 03 and 04; the glossary row "Instancing".
+Source notes: post 04 (00:31.1) and its limits note; post 03 (00:15.8); the symptom table row
+for the forest that is sparse or slow; the task table row for posts 03 and 04; the glossary row
+"Instancing".
 
 ## What the source shows, and what it does not
 
@@ -81,7 +81,7 @@ this project.
    | fell | rose | Check triangles: the batch is probably drawn in full. Split it by area. |
    | unchanged | any | The objects are not drawn as one batch, or the counter does not see the change. |
 
-10. Log the step as one entry in `atolye/iterations.md` (`studio-core:one-variable-iteration`).
+10. Log the step as one entry in `game-records/iterations.md` (`studio-core:one-variable-iteration`).
 
 ## Verify
 

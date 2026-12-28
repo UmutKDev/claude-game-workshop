@@ -172,8 +172,10 @@ test('version guard speaks outside a game project, as the README says, while the
 test('every report verb the verification-report skill recommends passes the gate', () => {
   const skill = readFileSync(new URL('../../plugins/studio-core/skills/verification-report/SKILL.md', import.meta.url), 'utf8')
   const step = skill.match(/^5\. Use plain verbs[\s\S]*?(?=^6\. )/m)?.[0] ?? ''
-  const verbs = [...step.matchAll(/"([^"]+)"/g)].map((m) => m[1])
-  assert.ok(verbs.length >= 10, `verbs read from the skill: ${verbs.join(', ')}`)
+  const english = [...step.matchAll(/"([^"]+)"/g)].map((m) => m[1])
+  assert.ok(english.length >= 5, `verbs read from the skill: ${english.join(', ')}`)
+  // The skill says the hook also recognises Turkish report verbs. The skill is English, so they are listed here.
+  const verbs = [...english, 'çalıştırdım', 'ölçtüm', 'test ettim', 'çalıştıramadım', 'ölçemedim', 'deneyemedim', 'doğrulayamadım']
   const s = scenario(GODOT)
   try {
     for (const verb of verbs) {

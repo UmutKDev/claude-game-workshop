@@ -3,9 +3,8 @@ name: music-with-ace-step
 description: >-
   Drives music generation on a locally running ACE-Step 1.5 through its localhost REST API: fixed
   seed, one change per try, a ledger entry per kept file. Use when a game needs a theme, level track
-  or menu music, or a "song in under 10 seconds" claim is taken as true for the user's machine.
-  Türkçe: oyuna müzik üret, ACE-Step ile şarkı yap, menü müziği lazım. Not for sound effects
-  (game-audio:sfx-ambience-music).
+  or menu music, or a "song in under 10 seconds" claim is taken as true for the user's machine. Not
+  for sound effects (game-audio:sfx-ambience-music).
 ---
 
 # Music with ACE-Step 1.5
@@ -14,7 +13,7 @@ ACE-Step 1.5 generates music on the user's own machine. This skill keeps three t
 request stays on localhost, every try can be repeated from its seed, and every kept file has a
 ledger record saying it was generated. The user installs and runs ACE-Step. Claude does not.
 
-Source notes: post 16 (00:22,6 and 00:38,7), the claims section "16" on generation time and
+Source notes: post 16 (00:22.6 and 00:38.7), the claims section "16" on generation time and
 hardware, and the tools-table row for ACE-Step 1.5.
 
 Upstream facts: read on 2026-12-28 from `ACE-Music/ACE-Step-1.5` (commit `2e59c9d`), its docs and
@@ -39,7 +38,7 @@ its model card. Nothing was installed or run.
 | "0.5s to 10s on A100 depending on think mode & diffusion steps" | NVIDIA A100 | the song's length |
 | "240-second tracks in 1 second" (paper) | NVIDIA A100, distilled model, 8 steps, without classifier-free guidance | nothing; this is the only claim with a length |
 
-Post 16 (00:22,6) repeats "under 10 seconds" with no hardware and no track length. Never quote any
+Post 16 (00:22.6) repeats "under 10 seconds" with no hardware and no track length. Never quote any
 of these as what the user's machine will do. The only figure that applies is one measured there.
 For reading the scope of a claim in general, see `studio-core:claim-check`.
 
@@ -80,9 +79,9 @@ is inference only, "significantly slower". To compare these with the machine, ru
 7. Download the file from the `GET /v1/audio?path=...` address in the result and save it in the
    project.
 8. Judge it in the game, in the fixed scene with the effects on, not in a media player.
-9. Change one field per try and keep the seed. Log each try in `atolye/iterations.md`, in the
+9. Change one field per try and keep the seed. Log each try in `game-records/iterations.md`, in the
    format `studio-core:one-variable-iteration` gives.
-10. Record every kept file in `atolye/asset-ledger.json` with `license` set to `generated`. If the
+10. Record every kept file in `game-records/asset-ledger.json` with `license` set to `generated`. If the
     asset-pipeline plugin is installed, load `asset-pipeline:license-ledger` for the entry format:
     `source` names the tool (ACE-Step 1.5), `dit_model` and `lm_model` from the result; `notes`
     hold `seed_value`, the prompt and the output terms as read above; `retrieved` is the day they
@@ -112,7 +111,7 @@ if it is not, name it to the user as a suggestion and continue.
 | Generation time on this machine | wall time, with requested duration, steps, model and hardware beside it |
 | Same seed and same fields, run twice | the same result. If it differs, say that repeatability is unproven here |
 | Track in the engine | plays; the loop was heard three times; effects stay audible over it |
-| `atolye/asset-ledger.json` | one `generated` entry per kept file, with tool, model, seed and the day the terms were read |
+| `game-records/asset-ledger.json` | one `generated` entry per kept file, with tool, model, seed and the day the terms were read |
 
 Report which of these checks you ran and which you did not. A time that was not measured on this
 machine is not reported as its time.

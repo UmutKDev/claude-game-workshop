@@ -1,10 +1,10 @@
 ---
 name: loudness-measurement
 description: >-
-  Measures a sound file or a capture with the plugin's script and explains what LUFS, LRA, dBTP
-  and RMS dBFS can and cannot tell. Use when a file needs measuring, a level figure needs
-  interpreting, or someone wants to copy a reference video's loudness. Türkçe: sesi ölç, LUFS
-  nedir, ses seviyesini yorumla. Not for contact timing (game-audio:contact-sync-check).
+  Measures a sound file or a capture with the plugin's script and explains what LUFS, LRA, dBTP and
+  RMS dBFS can and cannot tell. Use when a file needs measuring, a level figure needs interpreting,
+  or someone wants to copy a reference video's loudness. Not for contact timing
+  (game-audio:contact-sync-check).
 ---
 
 # Loudness measurement
@@ -13,7 +13,7 @@ Every figure is reported with its unit, the file and time span it covers, and wh
 A measurement of a mixed recording is never presented as the level of one sound, and never as
 evidence of engine timing.
 
-Source notes: the "Kayıtların ses ölçümleri" table and its method paragraph, the post 14 segment table with footnotes 1 and 2, post 14 "Yorum ve sınırlar".
+Source notes: the table of audio measurements of the recordings and its method paragraph, the post 14 segment table with footnotes 1 and 2, post 14 and its limits note.
 
 ## The four figures
 
@@ -52,7 +52,7 @@ span, so it is positive.
 3. Read the whole-file row first, then the segments. A change between two segments is a difference
    of two rows: subtract `all` from `all` and `above 1800 Hz` from `above 1800 Hz`.
 4. Compare like with like. Two captures are comparable when the scene, start position, camera, seed
-   and capture path are the same (`atolye/baseline.json`) and the segment boundaries are identical.
+   and capture path are the same (`game-records/baseline.json`) and the segment boundaries are identical.
 5. Say what each figure cannot tell, using the list below, in the same reply as the figure.
 6. For the command reference, the JSON fields and two worked examples from the source notes, read
    `${CLAUDE_SKILL_DIR}/references/measurement-method.md`.

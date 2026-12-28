@@ -7,13 +7,13 @@ licence is set per sound, and on itch.io per pack by its creator. This plugin ma
 a routine: choose the file type and the licence before searching, try one sample in the engine,
 record source and terms when the file lands, and stop a commit that adds an asset nobody recorded.
 
-It is the part of the oyun-atolyesi marketplace built on post 13 of the source notes ("Model, ses ve
-oyun varlığı bulmak") and on the note about moving a model into a game from post 06.
+It is the part of the claude-game-workshop marketplace built on post 13 of the source notes (finding
+models, sounds and game assets) and on the note about moving a model into a game from post 06.
 
 ## Install
 
 ```
-/plugin install asset-pipeline --marketplace UmutKDev/oyun-atolyesi
+/plugin install asset-pipeline --marketplace UmutKDev/claude-game-workshop
 ```
 
 Installing it installs `studio-core` too: the skills use its engine check and its fixed frame.
@@ -59,17 +59,17 @@ One setting, `license_gate`:
 | `deny` | the commit is refused until the files are recorded | on |
 | `off` | nothing | off |
 
-Both hooks stay silent outside game projects. A game project is a folder that holds `atolye/`, or an
+Both hooks stay silent outside game projects. A game project is a folder that holds `game-records/`, or an
 engine's own project file in the root or one folder below it. three.js pinned in an import map or a
 CDN URL inside an `.html` file counts (what `/browser-game:new-slice` creates). The test is repeated
 on every commit and download, so a game created in the middle of a session is seen.
 
-Both hooks read the ledger only at `atolye/asset-ledger.json` in the folder the session started in.
-A ledger kept inside a game subfolder (`game/atolye/`) is not read, and every staged asset is then
-reported as unrecorded: keep `atolye/` in the session folder, or start the session in the game's folder.
+Both hooks read the ledger only at `game-records/asset-ledger.json` in the folder the session started in.
+A ledger kept inside a game subfolder (`game/game-records/`) is not read, and every staged asset is then
+reported as unrecorded: keep `game-records/` in the session folder, or start the session in the game's folder.
 
-Everything under `atolye/` is a record, never an asset: the ledger, the logs and the captures in
-`atolye/frames/` need no licence entry, the scan does not read them and neither hook asks about them.
+Everything under `game-records/` is a record, never an asset: the ledger, the logs and the captures in
+`game-records/frames/` need no licence entry, the scan does not read them and neither hook asks about them.
 
 ## The script
 
@@ -113,28 +113,3 @@ node scripts/asset-ledger.mjs credits [--root <dir>] [--ledger <file>]
   A path built from a shell variable is not seen. `/asset-pipeline:ledger-check` covers the rest.
 - It adds no fields beyond the nine the ledger defines. Art production manifests stay with
   `gamedev:create-game-assets`.
-
-## Türkçe
-
-Bu eklenti, oyun projesindeki her modelin, dokunun, sesin ve yazı tipinin kaynağını ve lisansını
-kayıt altında tutar. Üç sitede aynı lisans varsayılamaz: Poly Haven kendi varlıklarını CC0 ile sunar,
-Freesound'da lisans her ses için, itch.io'da ise her paket için ayrı belirlenir.
-
-- `asset-sourcing`, `license-ledger` ve `import-checklist` skill'lerini Claude gerektiğinde kendisi
-  yükler. Bunlar kaynak seçimini, kayıt ekleme adımlarını ve ilk örneğin motorda denenmesini anlatır.
-- `/asset-pipeline:ledger-check` kayıtları denetler. Siz onaylamadan hiçbir şeyi değiştirmez.
-- `/asset-pipeline:record-asset <yol> <kaynak adresi>` lisansı kaynağından okur ve tek bir kayıt
-  ekler. Lisans okunamıyorsa tahmin yürütmez ve kaydı yazmaz.
-- `/asset-pipeline:credits` atıf listesini üretir, gösterir ve `CREDITS.md` dosyasına yazar.
-- `asset-librarian` ajanı ihtiyaca uygun adayları ve koşullarını raporlar. Siz onaylamadan çevrimiçi
-  arama yapmaz, dosya indirmez ve kaydı değiştirmez.
-- İki hook vardır. Biri, kaydı olmayan ya da kaydı eksik bir varlık commit'e eklenirken size sorar.
-  Git, commit'e eklenecek dosyaları listeleyemezse de sorar ve commit'in denetlenmediğini söyler.
-  Diğeri, bir indirme ya da kopyalamadan sonra kayıtsız dosyaları Claude'a hatırlatır. Davranışı
-  `license_gate` ayarı belirler: `ask`, `warn`, `deny` veya `off`.
-
-Bu eklentiyle birlikte `studio-core` da kurulur. Kayıt dosyası, oturumun başladığı klasörde
-`atolye/asset-ledger.json` yolunda durur. `atolye/` altındaki dosyalar kayıttır, varlık sayılmaz.
-Denetim betiği yanlış yazılmış bir seçenekte durur ve `unknown` ya da `paid` gibi sözcükleri lisans
-saymaz. Betik ve hook'lar ağa bağlanmaz. Eklenti hukuki görüş vermez: denetim, kaydın var ve
-eksiksiz olduğunu gösterir, doğru olduğunu göstermez.

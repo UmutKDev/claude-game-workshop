@@ -4,8 +4,7 @@ description: >-
   Reduces a game idea to the smallest loop that can be played from start to retry: one action, one
   goal, one fail condition and a fast restart, with controls and camera before any effect. Use when
   a new game or mechanic is requested, or a prototype has effects but cannot be lost or restarted.
-  Türkçe: prototip yap, fikrimi oyuna çevir, önce kontroller. Not for a problem in an existing game
-  (symptom-triage).
+  Not for a problem in an existing game (symptom-triage).
 ---
 
 # Playable slice
@@ -14,7 +13,7 @@ A slice is one loop the player can complete: act, reach the goal or fail, retry.
 effect is added, so every later technique is judged inside a game that already plays.
 
 Source notes: the document's third example task and its driving and flight test route (steps 1 to 5);
-post 02 (00:05,4) boxes first; post 03's prompt, which adds graphics in a fixed order and checks a
+post 02 (00:05.4) boxes first; post 03's prompt, which adds graphics in a fixed order and checks a
 screenshot at every step.
 
 ## The four parts
@@ -53,7 +52,7 @@ screenshot at every step.
     silhouette survive shadow, fog, exhaust and bloom?
 12. If a technique can cost frame time, measure before and after on the target device at the same
     resolution and route (`perf-budget:benchmark-route` if the perf-budget plugin is installed; if it
-    is not, name it as a suggestion and continue). The 16,7 ms and 33,3 ms in the source notes
+    is not, name it as a suggestion and continue). The 16.7 ms and 33.3 ms in the source notes
     are example budgets for 60 and 30 FPS. The frame rate of a source video says nothing about the game.
 13. Close with `studio-core:verification-report`.
 

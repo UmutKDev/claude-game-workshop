@@ -92,5 +92,5 @@ line. Tell the user this before they bring the file into an existing project.
 `CLAUDE.md`, `project.yaml`, `.claude/`, a code root (`src/`, `Assets/` for Unity, `Source/<Module>/`
 for Unreal), `assets/`, `design/`, `docs/`, `tests/`, `tools/`, `prototypes/`, `production/` and
 `studio-tests/`. Its skills refer to paths such as `design/gdd`, `production/qa` and
-`docs/architecture`. This marketplace keeps its own records under `atolye/`, a folder name the
+`docs/architecture`. This marketplace keeps its own records under `game-records/`, a folder name the
 template does not use.

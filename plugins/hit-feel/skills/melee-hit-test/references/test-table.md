@@ -1,6 +1,6 @@
 # The melee hit table as tests
 
-The first three columns reproduce the table in the source notes ("Yakın dövüş için isabet testi").
+The first three columns reproduce the melee hit test table in the source notes.
 The fourth column is the assertion that makes each row automatic. Use it as a test list when the
 project has a runner, and as a manual test plan when it does not.
 

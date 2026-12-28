@@ -13,8 +13,7 @@
     "lighting",
     "materials",
     "post-processing",
-    "procedural",
-    "oyun-gelistirme"
+    "procedural"
   ],
   "userConfig": {
     "layer_guard": {

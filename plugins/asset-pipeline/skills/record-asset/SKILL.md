@@ -1,20 +1,20 @@
 ---
 name: record-asset
 description: >-
-  Adds one entry to atolye/asset-ledger.json for a file or folder, after reading its licence at the
-  source, and quotes in the entry where the licence was read. Türkçe: bu dosyayı lisans kaydına ekle.
+  Adds one entry to game-records/asset-ledger.json for a file or folder, after reading its licence
+  at the source, and quotes in the entry where the licence was read.
 disable-model-invocation: true
 argument-hint: "<path> <source url>"
 ---
 
 # Record asset
 
-Adds exactly one entry to `atolye/asset-ledger.json`, built from terms that were read, not
+Adds exactly one entry to `game-records/asset-ledger.json`, built from terms that were read, not
 remembered. If the licence cannot be read, no entry is written and the user is told what is missing.
 Answer in the user's language.
 
-Source notes: post 13 (notes on limits, 00:12,1 and 00:19,1), the claims note "13 · Üç sitede aynı
-lisans varsayılamaz", the tools table rows for Poly Haven, Freesound and itch.io, and the glossary
+Source notes: post 13 (notes on limits, 00:12.1 and 00:19.1), the claims section "13" on
+licences, the tools table rows for Poly Haven, Freesound and itch.io, and the glossary
 row "CC0 / CC BY".
 
 Arguments: $ARGUMENTS
@@ -26,9 +26,9 @@ the team's own work it can be left out.
 ## Do this
 
 1. Check the path. If it is missing or nothing exists there, stop and ask. Use a folder path only
-   when every file in the folder shares source, author and licence. A path under `atolye/` is the
-   project's own record, such as a capture in `atolye/frames/`: it needs no entry, so say so and stop.
-2. Read `atolye/asset-ledger.json`. If an entry already covers the path, show it and ask whether to
+   when every file in the folder shares source, author and licence. A path under `game-records/` is the
+   project's own record, such as a capture in `game-records/frames/`: it needs no entry, so say so and stop.
+2. Read `game-records/asset-ledger.json`. If an entry already covers the path, show it and ask whether to
    update it. Do not add a second entry for the same path.
 3. Find the licence. Read every one of these that exists; do not stop at the first:
    1. The item's own page at the source URL (on itch.io the "Asset license" row, then the

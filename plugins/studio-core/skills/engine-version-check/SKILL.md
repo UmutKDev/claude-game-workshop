@@ -3,8 +3,8 @@ name: engine-version-check
 description: >-
   Reads the engine and its installed version from the project's own files and reports a difference
   from versions named elsewhere without acting on it. Use when starting a game task, before
-  proposing an engine API, or when an upgrade is suggested. Türkçe: hangi motor ve sürüm, three.js
-  sürümüm ne, sürüm yükseltmeli miyim. Not for choosing a skill (skill-routing).
+  proposing an engine API, or when the user asks which version is installed or whether to upgrade.
+  Not for choosing a skill (skill-routing).
 ---
 
 # Engine and version check
@@ -13,7 +13,7 @@ The engine and its version come from the project's files, never from an example,
 memory. A difference between the installed version and a version named somewhere else is reported
 to the user and changes nothing by itself.
 
-Source notes: the "Motor ve araç seçimi" table and the "Sürüm uyuşmazlığına dikkat" paragraph, post 16 (00:16,8), post 08 (image 10).
+Source notes: the "Choosing an engine and tools" table and the "Watch for version mismatch" paragraph, post 16 (00:16.8), post 08 (image 10).
 
 ## Do this
 
@@ -70,7 +70,7 @@ file or command appears. The plugin option `version_guard` sets it to `ask` (def
 | three.js, React Three Fiber, Phaser, Babylon.js, PixiJS, PlayCanvas, Excalibur, KAPLAY | `package.json` | nearest `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock` or `bun.lock`; three.js also as a revision (`0.186.2` is `r186`) |
 | three.js with no `package.json` | `.html` files | the version in a CDN or import-map URL |
 | Bevy | `Cargo.toml` | `Cargo.lock`, else the declared value |
-| LÖVE | `conf.lua`, `main.lua` | the `version` string in `conf.lua` |
+| Love2D | `conf.lua`, `main.lua` | the `version` string in `conf.lua` |
 | pygame, pygame-ce | `requirements.txt`, `pyproject.toml` | the declared value only |
 | Defold | `game.project` | none recorded in the project file |
 | GameMaker | `*.yyp` | `IDEVersion` |
@@ -79,7 +79,7 @@ file or command appears. The plugin option `version_guard` sets it to `ask` (def
 
 The scan goes three folder levels deep, stops after 300 folders and skips `node_modules`, build
 output and hidden folders. The session hooks are narrower: they treat a folder as a game project
-only when an engine is in the project root or one folder below it, or when `atolye/` exists.
+only when an engine is in the project root or one folder below it, or when `game-records/` exists.
 
 ## Version differences on record
 

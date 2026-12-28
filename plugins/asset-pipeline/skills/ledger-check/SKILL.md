@@ -2,8 +2,7 @@
 name: ledger-check
 description: >-
   Runs the licence ledger checker over the project and explains every line it prints: asset files
-  with no record, incomplete entries and licence warnings. Writes nothing. Türkçe: lisans kayıtlarını
-  denetle.
+  with no record, incomplete entries and licence warnings. Writes nothing.
 disable-model-invocation: true
 argument-hint: "[commercial] [staged]"
 ---
@@ -14,14 +13,14 @@ Runs the checker once, reports exactly what it printed, and explains each line i
 language. It changes nothing: no entry is added, edited or removed, and no file is deleted, until
 the user asks for it.
 
-Source notes: the claims note "13 · Üç sitede aynı lisans varsayılamaz", the starting-point row
-"Model, doku veya ses eksik" (13 and 16), and the tools table rows for Freesound and itch.io.
+Source notes: the claims section "13" on licences, the starting-point row "model, texture or sound
+missing" (13 and 16), and the tools table rows for Freesound and itch.io.
 
 Arguments: $ARGUMENTS
 
 ## Do this
 
-1. Work from the project root, the folder that holds `atolye/`. If the session is somewhere else,
+1. Work from the project root, the folder that holds `game-records/`. If the session is somewhere else,
    pass `--root <dir>` instead of changing directory.
 2. Choose the flags:
    - `--commercial` when the arguments say `commercial`, or the user has said in this conversation
@@ -69,8 +68,8 @@ An entry with an `error:` line is not a record yet: the commit gate asks about t
 until the entry is complete.
 
 What counts as an asset file is decided by extension: models, textures and images, audio, fonts and
-video. Everything under `atolye/` in the project root is a record and is never counted, the captures
-in `atolye/frames/` included. Dependency folders (`node_modules`, `venv`, any folder whose name
+video. Everything under `game-records/` in the project root is a record and is never counted, the captures
+in `game-records/frames/` included. Dependency folders (`node_modules`, `venv`, any folder whose name
 starts with a dot) are skipped everywhere. Build and cache folders such as `Library`, `obj`, `build`,
 `dist` and `target` are skipped only in the project root or beside a project file (`package.json`,
 `Cargo.toml`, a `.csproj` and the like). The same name elsewhere, as in `assets/obj/`, is read.

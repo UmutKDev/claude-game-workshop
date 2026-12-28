@@ -4,8 +4,7 @@ description: >-
   Chooses where a missing model, texture, HDRI or sound comes from: file type and acceptable
   licences first, then one sample in the engine before a pack is taken. Use when an asset is
   missing, when choosing between Poly Haven, Freesound and itch.io, or before a third-party file is
-  downloaded. Türkçe: model eksik, ses efekti nereden bulurum, lisansı uygun asset bul. Not for
-  writing the ledger entry (license-ledger).
+  downloaded. Not for writing the ledger entry (license-ledger).
 ---
 
 # Asset sourcing
@@ -14,15 +13,15 @@ Every third-party file that enters the project answers a stated need, comes unde
 can ship with, and was tried as one sample in the engine before more was taken. The licence is read
 on the item, never assumed from the site. Answer in the user's language.
 
-Source notes: post 13 (00:02,6, 00:12,1 and 00:19,1), the claims note "13 · Üç sitede aynı lisans
-varsayılamaz", the tools table rows for Poly Haven, Freesound and itch.io, and the starting-point row
-"Model, doku veya ses eksik" (13 and 16).
+Source notes: post 13 (00:02.6, 00:12.1 and 00:19.1), the claims section "13" on licences, the
+tools table rows for Poly Haven, Freesound and itch.io, and the starting-point row "model, texture
+or sound missing" (13 and 16).
 
 ## Do this
 
 1. Read the engine and version from the project (`studio-core:engine-version-check`). Keep the
    existing controls. List what the project already has: its asset folders, the file formats in use
-   and `atolye/asset-ledger.json`. An asset already recorded there may meet the need.
+   and `game-records/asset-ledger.json`. An asset already recorded there may meet the need.
 2. Write the need in one line from the player's side: what is missing and where it is seen or heard.
    "A rock near the flight path that gives scale" is a need. "Some nature assets" is not.
 3. If it is not known, ask one question: will the game be sold or monetised? The answer decides which

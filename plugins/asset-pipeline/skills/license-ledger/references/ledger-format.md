@@ -1,4 +1,4 @@
-# Ledger format: `atolye/asset-ledger.json`
+# Ledger format: `game-records/asset-ledger.json`
 
 This is the file `scripts/asset-ledger.mjs` reads. Everything below describes what that script does,
 not a wider standard. The script checks that a record exists and is complete. It cannot tell whether
@@ -6,15 +6,15 @@ the record is true.
 
 ## The file
 
-- Location: `atolye/asset-ledger.json`, relative to the project root.
+- Location: `game-records/asset-ledger.json`, relative to the project root.
 - Shape: one JSON object with one key, `assets`, holding an array of entries.
 - A missing file is an empty ledger. A file that is not valid JSON, has no `assets` array, or holds
   an entry that is not an object (`null`, a string) is an error: the check exits 1 and prints one
   line that names the file and the reason.
-- Everything under `atolye/` in the project root is a record, never an asset: the ledger itself,
-  the baseline, the logs and the captures in `atolye/frames/`. Those files need no entry and the
+- Everything under `game-records/` in the project root is a record, never an asset: the ledger itself,
+  the baseline, the logs and the captures in `game-records/frames/`. Those files need no entry and the
   scan does not look at them. A game folder with the same name deeper down, such as
-  `assets/atolye/`, is scanned like any other.
+  `assets/game-records/`, is scanned like any other.
 - The scan skips `node_modules`, `venv` and folders whose name starts with a dot wherever they are.
   It skips `Library`, `Temp`, `Logs`, `obj`, `Intermediate`, `Binaries`, `Saved`,
   `DerivedDataCache`, `dist`, `build` and `target` only in the project root or beside a project file
@@ -28,7 +28,7 @@ the record is true.
 
 | Field | What to write |
 | --- | --- |
-| `path` | A file or a folder, relative to the project root, with forward slashes. A leading `./` and a trailing `/` are ignored. A folder entry covers every file below it. It does not cover a sibling folder whose name only starts the same. Names are compared in composed Unicode form (NFC), so `çığlık.ogg` stored decomposed by an unzip tool matches the same name typed here. |
+| `path` | A file or a folder, relative to the project root, with forward slashes. A leading `./` and a trailing `/` are ignored. A folder entry covers every file below it. It does not cover a sibling folder whose name only starts the same. Names are compared in composed Unicode form (NFC), so `déjà-vu.ogg` stored decomposed by an unzip tool matches the same name typed here. |
 | `title` | The name the creator gave the work, as the source shows it. |
 | `author` | The creator's name or username, as the source shows it. For `own`, who in the project made it. |
 | `source` | The URL of the item's own page, not the site's front page. For `generated`, the tool and the model. |

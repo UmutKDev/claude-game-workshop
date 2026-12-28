@@ -1,11 +1,10 @@
 ---
 name: license-ledger
 description: >-
-  Adds and maintains entries in the licence ledger at atolye/asset-ledger.json: source, author,
-  licence id and the date the terms were read, one entry per asset file or folder. Use when an asset
-  is added, edited or replaced, or when the commit gate names unrecorded files. Türkçe: lisans kaydı
-  tut, bu dosyanın lisansı ne, CC BY atfı nasıl yazılır. Not for choosing where an asset comes from
-  (asset-sourcing).
+  Adds and maintains entries in the licence ledger at game-records/asset-ledger.json: source,
+  author, licence id and the date the terms were read, one entry per asset file or folder. Use when
+  an asset is added, edited or replaced, a CC BY credit must be worded, or the commit gate names
+  unrecorded files. Not for choosing the source (asset-sourcing).
 ---
 
 # Licence ledger
@@ -15,8 +14,8 @@ which terms, in one file that a script can check. Licences differ per item, so t
 file or per folder, never per site. The player sees the result as credits that name the right
 creators; the test is the checker's exit code. Answer in the user's language.
 
-Source notes: post 13 (notes on limits, 00:12,1 and 00:19,1), the claims note "13 · Üç sitede aynı
-lisans varsayılamaz", the tools table rows for Freesound and itch.io, and the glossary row
+Source notes: post 13 (notes on limits, 00:12.1 and 00:19.1), the claims section "13" on
+licences, the tools table rows for Freesound and itch.io, and the glossary row
 "CC0 / CC BY".
 
 ## What each licence asks
@@ -46,9 +45,9 @@ This is the whole procedure for adding one entry by hand. Other skills hand asse
 it.
 
 1. Name the path: one file, or one folder when every file in it shares source, author and licence.
-   Never cover a folder of mixed sources with one entry. Everything under `atolye/` is the project's
-   own record (the ledger, the logs, the captures in `atolye/frames/`) and gets no entry.
-2. Open `atolye/asset-ledger.json`. If it does not exist, the ledger is empty; create it as
+   Never cover a folder of mixed sources with one entry. Everything under `game-records/` is the project's
+   own record (the ledger, the logs, the captures in `game-records/frames/`) and gets no entry.
+2. Open `game-records/asset-ledger.json`. If it does not exist, the ledger is empty; create it as
    `{ "assets": [] }` when the first entry is written. If an entry already covers the path, show it
    and update that one. Do not add a second entry for the same path. Leave every other entry as it is.
 3. Establish the source: the URL of the item's own page, not the site. Take it from the user, or

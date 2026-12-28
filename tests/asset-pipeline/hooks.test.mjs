@@ -11,7 +11,7 @@ const H = (name) => `plugins/asset-pipeline/hooks/${name}.mjs`
 const GODOT = { 'project.godot': 'config_version=5\n' }
 // The shape browser-game's new-slice creates: three.js pinned in an import map, a package.json with no dependencies.
 const THREE_IMPORT_MAP = { 'index.html': '<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }</script>', 'package.json': { name: 'slice', private: true } }
-const LEDGER = 'atolye/asset-ledger.json'
+const LEDGER = 'game-records/asset-ledger.json'
 const recorded = (...paths) => ({ assets: paths.map((path) => ({ path, source: 'https://polyhaven.com/a/x', license: 'CC0-1.0', retrieved: '2026-12-28' })) })
 const hasGit = spawnSync('git', ['--version']).status === 0
 
@@ -38,7 +38,7 @@ test('commit gate asks when a staged asset has no record, and names the file', {
     assert.equal(r.status, 0)
     assert.equal(decision(r).hookEventName, 'PreToolUse')
     assert.equal(decision(r).permissionDecision, 'ask')
-    assert.match(decision(r).permissionDecisionReason, /^1 asset file\(s\) in this commit have no source and licence record in atolye\/asset-ledger\.json: assets\/car\.glb\./)
+    assert.match(decision(r).permissionDecisionReason, /^1 asset file\(s\) in this commit have no source and licence record in game-records\/asset-ledger\.json: assets\/car\.glb\./)
     assert.match(decision(r).permissionDecisionReason, /Never guess a licence/)
   } finally { s.done() }
 })
@@ -64,7 +64,7 @@ test('license_gate decides the answer: deny, warn as context only, off as nothin
     assert.equal(decision(s.commit(undefined, { license_gate: 'deny' })).permissionDecision, 'deny')
     const warned = decision(s.commit(undefined, { license_gate: 'warn' }))
     assert.equal(warned.permissionDecision, undefined)
-    assert.match(warned.additionalContext, /^oyun-atolyesi: 1 asset file\(s\) in this commit .*sfx\/hit\.wav/)
+    assert.match(warned.additionalContext, /^claude-game-workshop: 1 asset file\(s\) in this commit .*sfx\/hit\.wav/)
     assert.equal(s.commit(undefined, { license_gate: 'off' }).stdout, '')
   } finally { s.done() }
 })
@@ -115,7 +115,7 @@ test('an entry that fails its own checks is not a record: the gate asks and says
     s.write(LEDGER, { assets: [{ path: 'a.png', license: 'own', author: 'Me' }, { path: 'a.png' }, { ...byOnly, changes: 'none' }] })
     assert.equal(s.commit().stdout, '', 'one complete entry is a record, whatever a second entry for the same path lacks')
     s.write(LEDGER, { assets: [{ ...byOnly, changes: 'none' }] })
-    assert.match(decision(s.commit()).permissionDecisionReason, /^1 asset file\(s\) in this commit have no source and licence record in atolye\/asset-ledger\.json: a\.png\. Licences differ/)
+    assert.match(decision(s.commit()).permissionDecisionReason, /^1 asset file\(s\) in this commit have no source and licence record in game-records\/asset-ledger\.json: a\.png\. Licences differ/)
   } finally { s.done() }
 })
 
@@ -172,7 +172,7 @@ test('when git cannot list the staged files the gate asks and says the commit wa
     assert.equal(decision(broken.commit(undefined, { license_gate: 'deny' })).permissionDecision, 'ask', 'nothing is known to be unrecorded, so there is nothing to refuse: the user decides')
     const warned = decision(broken.commit(undefined, { license_gate: 'warn' }))
     assert.equal(warned.permissionDecision, undefined)
-    assert.match(warned.additionalContext, /^oyun-atolyesi: This commit was not checked/)
+    assert.match(warned.additionalContext, /^claude-game-workshop: This commit was not checked/)
     assert.equal(broken.commit(undefined, { license_gate: 'off' }).stdout, '')
     assert.equal(broken.commit('git status').stdout, '', 'only a commit is asked about')
 
@@ -180,17 +180,17 @@ test('when git cannot list the staged files the gate asks and says the commit wa
   } finally { broken.done(); noRepo.done() }
 })
 
-test('captures under atolye/frames/ are records: neither hook asks for a licence entry', { skip: !hasGit }, () => {
-  const s = scenario({ ...GODOT, 'atolye/frames/07-shadow-before.png': 'x', 'atolye/frames/07-shadow-after.png': 'x', 'src/main.gd': 'x' }, { git: true })
+test('captures under game-records/frames/ are records: neither hook asks for a licence entry', { skip: !hasGit }, () => {
+  const s = scenario({ ...GODOT, 'game-records/frames/07-shadow-before.png': 'x', 'game-records/frames/07-shadow-after.png': 'x', 'src/main.gd': 'x' }, { git: true })
   try {
     s.sh('add', '.')
     assert.equal(s.commit().stdout, '')
-    assert.equal(s.commit('git add atolye && git commit -m frames').stdout, '')
-    assert.equal(s.after('cp /tmp/shot.png atolye/frames/08-fog-before.png').stdout, '')
-    s.write('assets/atolye/bench.glb', 'x')
+    assert.equal(s.commit('git add game-records && git commit -m frames').stdout, '')
+    assert.equal(s.after('cp /tmp/shot.png game-records/frames/08-fog-before.png').stdout, '')
+    s.write('assets/game-records/bench.glb', 'x')
     s.sh('add', '.')
-    assert.match(decision(s.commit()).permissionDecisionReason, /^1 asset file\(s\).*: assets\/atolye\/bench\.glb\./, 'only the root folder is the records folder')
-    assert.match(s.after('cp /tmp/bench.glb assets/atolye/').context, /^oyun-atolyesi: 1 asset file\(s\).*\n {2}assets\/atolye\/bench\.glb\n/)
+    assert.match(decision(s.commit()).permissionDecisionReason, /^1 asset file\(s\).*: assets\/game-records\/bench\.glb\./, 'only the root folder is the records folder')
+    assert.match(s.after('cp /tmp/bench.glb assets/game-records/').context, /^claude-game-workshop: 1 asset file\(s\).*\n {2}assets\/game-records\/bench\.glb\n/)
   } finally { s.done() }
 })
 
@@ -225,7 +225,7 @@ test('both hooks stay silent outside a game project', { skip: !hasGit }, () => {
 
 test('a game project is the records folder or an engine project file, in the root or one folder down', () => {
   for (const files of [
-    { 'atolye/baseline.json': '{}' }, GODOT, { 'Game.uproject': '{}' }, { 'ProjectSettings/ProjectVersion.txt': 'm_EditorVersion: 6000.0.23f1' },
+    { 'game-records/baseline.json': '{}' }, GODOT, { 'Game.uproject': '{}' }, { 'ProjectSettings/ProjectVersion.txt': 'm_EditorVersion: 6000.0.23f1' },
     { 'package.json': { dependencies: { three: '^0.186.0' } } }, { 'web/package.json': { devDependencies: { phaser: '^3.90.0' } } },
     { 'Cargo.toml': '[dependencies]\nbevy = "0.15"\n' }, { 'main.lua': 'function love.draw() end' }, { 'requirements.txt': 'pygame-ce==2.5.0' },
     THREE_IMPORT_MAP, { 'web/play.html': '<script type="module" src="https://unpkg.com/three@0.160.0/build/three.module.js"></script>' },
@@ -248,7 +248,7 @@ test('after a download the watcher names the unrecorded assets once, then only n
     assert.deepEqual(Object.keys(first.json), ['hookSpecificOutput'], 'context only: no decision, never a block')
     assert.deepEqual(Object.keys(first.json.hookSpecificOutput), ['hookEventName', 'additionalContext'])
     assert.equal(first.json.hookSpecificOutput.hookEventName, 'PostToolUse')
-    assert.match(first.context, /^oyun-atolyesi: 1 asset file\(s\) have no source and licence record in atolye\/asset-ledger\.json:\n {2}assets\/rock\.glb\n/)
+    assert.match(first.context, /^claude-game-workshop: 1 asset file\(s\) have no source and licence record in game-records\/asset-ledger\.json:\n {2}assets\/rock\.glb\n/)
     assert.match(first.context, /record source and licence now/)
     assert.match(first.context, /never guess a licence/)
     assert.equal(s.after('unzip pack.zip -d assets').stdout, '', 'the same file is not named twice in a session')
@@ -272,7 +272,7 @@ test('the watcher reacts only to commands that bring files in', () => {
       'ls assets', 'npm test', 'curl -s https://api.polyhaven.com/types', 'curl -H "Accept: application/json" https://example.com/x', 'tar czf textures.tgz assets', 'git lfs ls-files', 'echo cpu', 'git commit -m "mv done"',
       'brew install wget', 'which unzip', 'apt-get install -y unzip', 'man cp', 'tar --exclude=node_modules -czf out.tgz .', 'ls pack.tar -x',
       'curl -s https://api.polyhaven.com/types 2>/dev/null', 'curl -s https://example.com/x 2> /dev/null | jq .', 'curl -s https://example.com/x >/dev/null', 'curl -s https://example.com/x > /dev/null 2>&1', 'curl -s https://example.com/x >> log.txt', 'curl -s https://example.com/x 2>&1 | jq .', 'curl -H "X-Filter: size>2 -o" https://example.com/x',
-      'curl -s -A "oyun-atolyesi-asset-librarian/0.1 (asset lookup for a game project)" "https://api.polyhaven.com/assets?type=models"',
+      'curl -s -A "claude-game-workshop-asset-librarian/0.1 (asset lookup for a game project)" "https://api.polyhaven.com/assets?type=models"',
       'curl -s -o /dev/null -w "%{http_code}" http://localhost:5173', 'curl -sI http://localhost:8080 -o /dev/null', 'curl -o- http://localhost:5173', 'curl -s -o - http://localhost:5173 | head', 'curl -o/dev/null http://localhost:5173',
       'curl --output /dev/null http://localhost:5173', 'curl --output=/dev/null http://localhost:5173', 'curl -so /dev/null http://localhost:5173 && echo up', 'curl -s http://localhost:5173 -o /dev/null; echo done', 'up=$(curl -s http://localhost:5173 -o /dev/null)',
     ]) {
@@ -296,12 +296,12 @@ test('the watcher marks as told only the files it named: the ones past the tenth
   const s = scenario({ ...GODOT, ...Object.fromEntries(names.map((n) => [n, 'x'])) })
   try {
     const first = s.after('unzip pack.zip').context
-    assert.match(first, /^oyun-atolyesi: 12 asset file\(s\)/)
+    assert.match(first, /^claude-game-workshop: 12 asset file\(s\)/)
     assert.match(first, /tex\/f10\.png\n {2}\.\.\. and 2 more\n/)
     assert.ok(!first.includes('f11.png'))
     s.write(LEDGER, recorded(...names.slice(0, 10)))
     const second = s.after('unzip pack.zip').context
-    assert.match(second, /^oyun-atolyesi: 2 asset file\(s\) have no source and licence record in atolye\/asset-ledger\.json:\n {2}tex\/f11\.png\n {2}tex\/f12\.png\n/)
+    assert.match(second, /^claude-game-workshop: 2 asset file\(s\) have no source and licence record in game-records\/asset-ledger\.json:\n {2}tex\/f11\.png\n {2}tex\/f12\.png\n/)
     assert.equal(s.after('unzip pack.zip').stdout, '', 'every file was named once')
   } finally { s.done() }
 })
@@ -309,7 +309,7 @@ test('the watcher marks as told only the files it named: the ones past the tenth
 test('the watcher sees an asset in a folder named like build output', () => {
   const s = scenario({ ...GODOT, 'assets/obj/rock.obj': 'x', 'build/out.png': 'x' })
   try {
-    assert.match(s.after('curl -L -o assets/obj/rock.obj https://example.com/rock.obj').context, /^oyun-atolyesi: 1 asset file\(s\).*\n {2}assets\/obj\/rock\.obj\n/)
+    assert.match(s.after('curl -L -o assets/obj/rock.obj https://example.com/rock.obj').context, /^claude-game-workshop: 1 asset file\(s\).*\n {2}assets\/obj\/rock\.obj\n/)
   } finally { s.done() }
 })
 
@@ -318,7 +318,7 @@ test('the watcher lists ten files and counts the rest, and is quiet when the led
   const broken = scenario({ ...GODOT, 'a.png': 'x', [LEDGER]: '{ broken' })
   try {
     const context = many.after('unzip pack.zip').context
-    assert.match(context, /^oyun-atolyesi: 13 asset file\(s\)/)
+    assert.match(context, /^claude-game-workshop: 13 asset file\(s\)/)
     assert.match(context, /\n {2}\.\.\. and 3 more\n/)
     assert.equal(context.match(/\n {2}tex\//g).length, 10)
     assert.equal(broken.after('unzip pack.zip').stdout, '')

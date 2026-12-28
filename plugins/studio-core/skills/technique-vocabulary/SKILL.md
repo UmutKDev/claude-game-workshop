@@ -1,10 +1,10 @@
 ---
 name: technique-vocabulary
 description: >-
-  Turns a general wish such as "make it realistic" into two or three named techniques, each with
-  what the player notices, how to apply it and how to test it. Use when a request names a quality
-  instead of a technique, or pastes a whole list of graphics terms. Türkçe: gerçekçi yap, daha güzel
-  görünsün, vuruşu epik yap. Not for applying the plan step by step (one-variable-iteration).
+  Turns a general wish such as "make it realistic" or "make the hit epic" into two or three named
+  techniques, each with what the player notices, how to apply it and how to test it. Use when a
+  request names a quality instead of a technique, or pastes a whole list of graphics terms. Not for
+  applying the plan step by step (one-variable-iteration).
 ---
 
 # Technique vocabulary
@@ -13,11 +13,11 @@ A general wish becomes two or three named techniques chosen for the stated goal.
 what the player notices, how to apply it and which test judges it. This skill produces the plan. It
 does not apply it.
 
-Source notes: post 01 (00:02,7), post 03 (00:04,4), post 04 (00:02,1), post 14 (00:02), post 02 (00:10).
+Source notes: post 01 (00:02.7), post 03 (00:04.4), post 04 (00:02.1), post 14 (00:02), post 02 (00:10).
 
 ## The lesson and its limit
 
-Posts 01, 03, 04 and 14 each replace a general request ("gerçekçi yap", "vuruşu epik yap") with a
+Posts 01, 03, 04 and 14 each replace a general request ("make it realistic", "make the hit epic") with a
 list of named terms. A named term tells the model what to build and tells you what to look for in
 the frame. That is the half to keep.
 
@@ -56,17 +56,17 @@ general quality word and names fewer than two techniques.
    `references/source-index.md`:
 
    ```
-   Shadow map: post 01 (00:18,3), post 04 (00:18,1)
+   Shadow map: post 01 (00:18.3), post 04 (00:18.1)
    Player notices: a dark shape under and beside the car, away from the light, so its height above the road reads.
    Apply: one directional light casts shadows; the car casts and the road receives.
    Test: same camera, once in sun and once in shade, shadow off and on.
    ```
 
 6. Order the plan: shape and layout, then materials, then light and shadow, then atmosphere and
-   particles, then screen effects. Post 02 builds in that direction (00:05,4 to 00:08,9), and
+   particles, then screen effects. Post 02 builds in that direction (00:05.4 to 00:08.9), and
    posts 01, 03 and 04 all finish with a screen-wide look step.
 7. Hand the plan to `studio-core:one-variable-iteration`: one technique per step, against the frame
-   recorded in `atolye/baseline.json` (the user can run `/studio-core:baseline`), looking at the
+   recorded in `game-records/baseline.json` (the user can run `/studio-core:baseline`), looking at the
    frame after every step.
 8. For engine API detail go through `studio-core:skill-routing`. If the gamedev plugin is
    installed, also load `gamedev:game-visuals` for a look or `gamedev:game-feel` for a hit; if it
@@ -118,7 +118,7 @@ and continue with the plan.
 - Reading a term as a guarantee. A normal map shows relief and opens no real hole. Screen-space
   reflections miss what is outside the frame. An emissive weapon may light nothing around it. The
   limit column of each glossary lists these.
-- Taking numbers from an example. 60 ms is the hit stop that post 14's prompt asked for. 16,7 ms
-  and 33,3 ms are example frame budgets for 60 and 30 FPS.
+- Taking numbers from an example. 60 ms is the hit stop that post 14's prompt asked for. 16.7 ms
+  and 33.3 ms are example frame budgets for 60 and 30 FPS.
 - Believing a label. A technique name on screen does not prove the code uses that technique.
 - Combining every example into one game before the user has chosen a project.

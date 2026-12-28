@@ -2,9 +2,9 @@
 name: hitstop-and-time
 description: >-
   Gives hit stop and slow motion one owner of the time scale, so a freeze ends on real time and a
-  restart or scene change puts the scale back. Use when adding or tuning hit stop, or when the
-  game stays frozen or slow after a hit or a restart. Türkçe: oyun donup kalıyor, vuruşta kısa
-  durma ekle, yavaş çekim bitmiyor. Not for input during the freeze (input-through-freeze).
+  restart or scene change puts the scale back. Use when adding or tuning hit stop, or when the game
+  stays frozen or slow after a hit or a restart. Not for input during the freeze
+  (input-through-freeze).
 ---
 
 # Hit stop and time
@@ -13,7 +13,7 @@ Every change to the speed of time goes through one owner. A freeze ends when its
 is over, a restart or scene change always returns to full speed, and two effects that overlap never
 leave the game stuck at the slower one.
 
-Source notes: post 14 (00:19, 00:26,8), post 15 (00:21,9), the melee hit test table, and the note under the impact-sound measurements.
+Source notes: post 14 (00:19, 00:26.8), post 15 (00:21.9), the melee hit test table, and the note under the impact-sound measurements.
 
 ## The three leaks
 

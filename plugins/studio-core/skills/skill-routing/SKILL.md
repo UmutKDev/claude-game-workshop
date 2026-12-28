@@ -3,9 +3,8 @@ name: skill-routing
 description: >-
   Chooses the smallest set of skills for a game task from this marketplace and the linked gamedev
   and threejs-skills catalogs, and separates skills reachable in this session from ones only
-  recommended. Use when a task could go to several skills or the user asks which plugin to install.
-  Türkçe: hangi skill, hangi eklentiyi kurayım. Not for reading the engine version
-  (engine-version-check).
+  recommended. Use when a task fits several skills, or the user asks which skill to use or plugin to
+  install. Not for reading the engine version (engine-version-check).
 ---
 
 # Skill routing
@@ -14,7 +13,7 @@ Scope is decided first, then one starting skill, and a second skill only for a s
 skill named to the user is marked as reachable in this session or as a suggestion. Nothing is
 installed on the user's behalf.
 
-Source notes: the "Awesome GameDev Agent Skills ile görev seçimi" section: its scope rules, its "Görev ve kaynak" table (posts 01, 02, 03, 04, 13, 14, 15) and its engine-choice paragraph.
+Source notes: the "Choosing a task with Awesome GameDev Agent Skills" section: its scope rules, its "Task and source" table (posts 01, 02, 03, 04, 13, 14, 15) and its engine-choice paragraph.
 
 ## Do this
 
@@ -50,10 +49,10 @@ The checks were written for the scenes in the posts. Adapt the scene, keep the s
 
 | Task (posts) | Upstream skills, first one first | How to check the result | Method and records here |
 | --- | --- | --- | --- |
-| 01, 04: a turn cannot be seen while driving | `gamedev:camera-systems`, `gamedev:level-design` | At the same speed, change the camera follow distance first. If the turn is still hidden, test the roadside object that blocks the view separately. | `studio-core:one-variable-iteration` against `atolye/baseline.json` (the user can run `/studio-core:baseline`); with the browser-game plugin installed, `browser-game:follow-camera-readability` |
+| 01, 04: a turn cannot be seen while driving | `gamedev:camera-systems`, `gamedev:level-design` | At the same speed, change the camera follow distance first. If the turn is still hidden, test the roadside object that blocks the view separately. | `studio-core:one-variable-iteration` against `game-records/baseline.json` (the user can run `/studio-core:baseline`); with the browser-game plugin installed, `browser-game:follow-camera-readability` |
 | 03: the Three.js flight scene is too dark | `gamedev:threejs-scene-setup`, `gamedev:threejs-materials-lighting` | With direction and camera fixed, change the light first, then the material. Check the jet's silhouette and the approaching rock in the same frame. | `render-pipeline:light-and-grounding`, then `render-pipeline:surface-detail` |
-| 03, 04: the forest raises frame time | `gamedev:performance-optimization`, `gamedev:procedural-gen` | Regenerate the scene with the same random seed and route. Record draw calls and frame time before and after. | `perf-budget:benchmark-route`, `perf-budget:draw-calls-and-instancing`, `atolye/perf-log.jsonl` |
-| 02, 13: model and environment do not match | `gamedev:create-game-assets`, `gamedev:game-visuals` | Inspect the scale and texture of the model at the same position. Keep camera and model fixed while changing the lighting. | `asset-pipeline:import-checklist`, `atolye/asset-ledger.json` |
+| 03, 04: the forest raises frame time | `gamedev:performance-optimization`, `gamedev:procedural-gen` | Regenerate the scene with the same random seed and route. Record draw calls and frame time before and after. | `perf-budget:benchmark-route`, `perf-budget:draw-calls-and-instancing`, `game-records/perf-log.jsonl` |
+| 02, 13: model and environment do not match | `gamedev:create-game-assets`, `gamedev:game-visuals` | Inspect the scale and texture of the model at the same position. Keep camera and model fixed while changing the lighting. | `asset-pipeline:import-checklist`, `game-records/asset-ledger.json` |
 | 14, 15: sword contact feels weak | `gamedev:game-feel`, `gamedev:audio-design` | Add the hit sound alone first, then the short freeze. On a miss neither fires. | `hit-feel:hit-event-contract` first, then `hit-feel:impact-layers` and `game-audio:impact-sound-layers` |
 | 15: the command after contact is lost | `gamedev:input-systems`, `gamedev:physics-tuning` | Give the same input shortly before, during and after the freeze. Watch how many times the command is processed. | `hit-feel:input-through-freeze` |
 | 03: restarting the web build | `gamedev:web-game-playtest` | With a playable build: start with real key or touch input, fail, start again. Check score, control state and browser errors. | `browser-game:restart-and-state-reset` and `browser-game:real-input-playtest`; the user can run `/browser-game:playtest` |
@@ -88,7 +87,7 @@ smaller ones come from the upstream marketplace.
 | `gamedev` | 83 | The router and all 82 skills |
 | `router` | 1 | The router alone; it routes among whatever else is installed |
 | `godot` / `unity` / `unreal` | 16 / 9 / 6 | One engine each |
-| `ebitengine` / `web-engines` / `other-engines` | 1 / 7 / 12 | Go 2D; browser playtest, Phaser, PixiJS, three.js; Bevy, pygame, LÖVE, Defold, Roblox |
+| `ebitengine` / `web-engines` / `other-engines` | 1 / 7 / 12 | Go 2D; browser playtest, Phaser, PixiJS, three.js; Bevy, pygame, Love2D, Defold, Roblox |
 | `disciplines` / `genres` / `workflows` | 16 / 9 / 6 | Cross-engine technique; genre templates; game loop, jam, prototype, publishing, docs |
 | `game-starter` | 3 | `game-loop`, `game-visuals`, `web-game-playtest` |
 

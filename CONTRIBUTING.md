@@ -1,138 +1,137 @@
-# Katkı rehberi
+# Contributing
 
-Bu depoya eklenen her skill, ajan, hook, betik ve eklenti aşağıdaki kurallara uyar. Kuralların çoğunu `npm run check` denetler. Denetleyemediklerini bu belge söyler.
+Every skill, agent, hook, script and plugin added to this repository follows the rules below. `npm run check` checks most of them. This document says which ones it cannot check.
 
-Deponun yapısını ve kararların gerekçesini [docs/MIMARI.md](docs/MIMARI.md) anlatır. Bağlı depoların kaydı [references/README.md](references/README.md) dosyasında açıklanır.
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) describes how the repository is built and why. [references/README.md](references/README.md) explains the registry of linked repositories.
 
-## Kontrolleri çalıştırmak
+## Running the checks
 
 ```bash
 npm run check
 ```
 
-Bu komut dört adımı sırayla çalıştırır ve ilk hatada durur:
+The command runs four steps in order and stops at the first failure:
 
-| Adım | Komut | Neyi denetler? |
+| Step | Command | What it checks |
 | --- | --- | --- |
-| 1 | `npm run sync:check` | Hook'u olan her eklentideki `hooks/lib/hook-io.mjs`, `shared/hook-io.mjs` ile birebir aynı mı? |
-| 2 | `npm run validate` | Pazaryeri, manifestler ve bağımlılık adları, README'ler, skill ve ajan frontmatter'ı, skill'lerin ve ajanların gösterdiği dosyalar, eylem skill'lerinin anılış biçimi, hook tanımları ve hook testlerinin varlığı, betiklerin içe aktardığı modüller |
-| 3 | `npm run catalog:check` | `docs/KATALOG.md` güncel mi? |
-| 4 | `npm test` | `tests/` ve `plugins/` altındaki bütün `*.test.mjs` dosyaları |
+| 1 | `npm run sync:check` | Is `hooks/lib/hook-io.mjs` in every plugin that has hooks identical to `shared/hook-io.mjs`? |
+| 2 | `npm run validate` | The marketplace, the manifests and dependency names, the READMEs, skill and agent frontmatter, the files that skills and agents point at, how action skills are mentioned, hook definitions and the presence of hook tests, the modules that scripts import, and the language of every text file |
+| 3 | `npm run catalog:check` | Is `docs/CATALOG.md` up to date? |
+| 4 | `npm test` | Every `*.test.mjs` file under `tests/` and `plugins/` |
 
-Değiştirdiğin her eklenti için şunu da çalıştır:
+Also run this for each plugin you changed:
 
 ```bash
-claude plugin validate "plugins/<eklenti>" --strict
+claude plugin validate "plugins/<plugin>" --strict
 ```
 
-`claude plugin validate` manifesti denetler ama frontmatter'a bakmaz. Frontmatter'daki bir yazım hatasını yalnız `npm run validate` yakalar. İkisini de çalıştır.
+`claude plugin validate` checks the manifest but does not read frontmatter. Only `npm run validate` catches a typo in frontmatter. Run both.
 
-Düzeltme komutları:
+Commands that repair:
 
-| Sorun | Komut |
+| Problem | Command |
 | --- | --- |
-| `hook-io.mjs` kopyaları farklı | `npm run sync` |
-| Katalog eski | `npm run catalog` |
+| The `hook-io.mjs` copies differ | `npm run sync` |
+| The catalog is out of date | `npm run catalog` |
 
-Node 18 ya da üstü yeterlidir. Deponun bağımlılığı yoktur, `npm install` gerekmez. Ses ölçümü testi FFmpeg ister. FFmpeg yoksa o test atlanır.
+Node 18 or later is enough. The repository has no dependencies, so `npm install` is not needed. The audio measurement test needs FFmpeg. Without FFmpeg that test is skipped.
 
-Bir değişikliği bitirdiğinde hangi kontrolü çalıştırdığını ve hangisini çalıştıramadığını ayrı ayrı yaz. Çalıştırmadığın bir kontrolü geçmiş gibi gösterme.
+When you finish a change, state separately which checks you ran and which you could not run. Do not present a check you did not run as passed.
 
-## Bağla, kopyalama
+## Link, do not copy
 
-Başka bir deponun içeriği bu depoya girmez. `gamedev` eklentisi 83, `threejs-skills` 18 skill taşıyor. Onları yeniden yazmıyoruz.
+Content from another repository does not enter this one. The `gamedev` plugin carries 83 skills and `threejs-skills` carries 18. We do not rewrite them.
 
-- Bağlı depolarda bulunan bir konuyu ele alıyorsan skill yöntemi ve kontrolü verir. Motor API'sinin ayrıntısı için bağlı katalogdaki skill'i gösterir.
-- Bağlı katalogdaki skill'i koşullu göster: "If the gamedev plugin is installed, also load `gamedev:camera-systems`; if it is not, name it to the user as a suggestion and continue."
-- Claude'a hiçbir skill'de eklenti, paket ya da MCP sunucusu kurdurma.
-- Yeni bir depo ya da site anıyorsan önce `references/registry.json` dosyasına ekle. Adımlar [references/README.md](references/README.md) dosyasındadır.
+- When you cover a topic that the linked repositories also cover, the skill gives the method and the check. For the detail of an engine API it points to the skill in the linked catalog.
+- Point to a skill of a linked catalog conditionally: "If the gamedev plugin is installed, also load `gamedev:camera-systems`; if it is not, name it to the user as a suggestion and continue."
+- Never have a skill tell Claude to install a plugin, package or MCP server.
+- Before you mention a new repository or site, add it to `references/registry.json`. The steps are in [references/README.md](references/README.md).
 
-## Skill eklemek
+## Adding a skill
 
-Konum `plugins/<eklenti>/skills/<skill-adı>/SKILL.md`. Ad küçük harfle ve tireyle yazılır, dizin adıyla aynıdır ve pazaryerinin tamamında tektir. `gamedev` eklentisinin kullandığı 83 ad ve `threejs-` ile başlayan adlar kullanılamaz.
+The location is `plugins/<plugin>/skills/<skill-name>/SKILL.md`. The name is written in lower case with hyphens, equals the folder name and is unique across the marketplace. The 83 names the `gamedev` plugin uses and names that start with `threejs-` cannot be used.
 
-Frontmatter yalnız şu anahtarları taşır:
+The frontmatter carries only these keys:
 
-| Anahtar | Kural |
+| Key | Rule |
 | --- | --- |
-| `name` | Dizin adı |
-| `description` | Katlanmış blok (`>-`). Uzunluğu skill'in türüne bağlıdır, aşağıdaki tabloya bak. |
-| `disable-model-invocation` | Yalnız eylem skill'lerinde, `true` |
-| `argument-hint` | Yalnız girdi alan eylem skill'lerinde |
+| `name` | The folder name |
+| `description` | A folded block (`>-`). Its length depends on the kind of skill; see the table below. |
+| `disable-model-invocation` | Only on action skills, `true` |
+| `argument-hint` | Only on action skills that take input |
 
-`allowed-tools`, `model`, `context`, `hooks` ve `paths` kullanılmaz.
+`allowed-tools`, `model`, `context`, `hooks` and `paths` are not used.
 
-Açıklamayı kısa tut. Claude Code her skill'in açıklamasını her oturuma yükler, bu yüzden uzun açıklama her oturumda yer kaplar. İki tür skill vardır ve kuralları farklıdır:
+Keep the description short. Claude Code loads the description of every skill into every session, so a long description takes room in every session. There are two kinds of skill and their rules differ:
 
-| Tür | Nasıl anlaşılır? | Açıklamanın uzunluğu | Açıklamanın parçaları |
+| Kind | How to tell | Description length | Parts of the description |
 | --- | --- | --- | --- |
-| Bilgi skill'i | `disable-model-invocation` taşımaz. Claude gerektiğinde kendisi yükler. | 200 ile 420 karakter | Aşağıdaki dört parça, bu sırayla |
-| Eylem skill'i | `disable-model-invocation: true` taşır. Yalnız kullanıcı başlatır. | 90 ile 240 karakter | Ne yaptığı ve ne yazdığı, sonra `Türkçe: ...` ile tek kısa ifade |
+| Knowledge skill | It has no `disable-model-invocation`. Claude loads it by itself when it is needed. | 160 to 360 characters | The three parts below, in this order |
+| Action skill | It has `disable-model-invocation: true`. Only the user starts it. | 60 to 200 characters | What it does and what it writes |
 
-Bilgi skill'inin açıklaması dört parçadan oluşur ve bu sırayla yazılır:
+The description of a knowledge skill has three parts, in this order:
 
-1. Skill'in ne yaptığını söyleyen, fiille başlayan tek cümle
-2. `Use when ...` ile başlayan, en ayırt edici belirtiler
-3. `Türkçe: ...` ile başlayan, kullanıcının yazacağı iki ya da üç kısa ifade
-4. `Not for ...` ile başlayan sınır ve doğru skill'in adı
+1. One sentence that starts with a verb and says what the skill does
+2. `Use when ...`, with the most telling symptoms
+3. `Not for ...`, with the boundary and one pointer to the right skill
 
-Eylem skill'inin açıklamasında `Use when` ve `Not for` bulunmaz. İki türde de en önemli tetikleyici ifadeleri koru. Tekrarı, her durumu sayan listeleri ve uzun yönlendirmeleri çıkar.
+The description of an action skill has no `Use when` and no `Not for`. In both kinds keep the most important trigger phrases. Remove repetition, lists that name every case and long routing notes. Do not pad a description to reach the minimum: say the same things, tighter.
 
-Denetleyici açıklamada beş şeye bakar: uzunluk, parçaların varlığı, parçaların sırası, açıklamanın katlanmış blok olması ve eylem skill'inin açıklamasında `Use when` ya da `Not for` bulunmaması. Bilgi skill'inde `argument-hint` anahtarını da hata sayar.
+The linter checks six things in a description: its length, that the parts are present, that they are in order, that the description is a folded block, that an action skill's description has no `Use when` or `Not for`, and that it has no part in Turkish, which descriptions carried before the repository became English only. It also reports `argument-hint` on a knowledge skill as an error.
 
-Gövde İngilizcedir, emir kipiyle yazılır ve 40 ile 150 satır arasındadır. Bölümlerin sırası:
+The body is written in the imperative and is 40 to 150 lines long. The order of its sections:
 
-1. `# Başlık` ve skill'in neyi güvence altına aldığını söyleyen iki ya da üç cümle
-2. `Source notes:` satırı. Gönderi numarasını ve zaman kodunu kaynak belgedeki biçimiyle yaz: `post 04 (00:20,6)`. Belgede olmayan bir zaman kodu uydurma.
-3. `## Do this` altında numaralı adımlar. İlk adım çoğu zaman motoru ve sürümü projeden okumaktır (`studio-core:engine-version-check`). Oyunun mevcut kontrolleri (tuş ve girdi düzeni) korunur.
-4. `## Verify` altında gözlenebilir kontroller ve beklenen sonuçlar. Bölüm, hangi kontrolün çalıştırıldığını ve hangisinin çalıştırılmadığını bildirme talimatıyla biter.
+1. `# Title` and two or three sentences that say what the skill guarantees
+2. A `Source notes:` line. Write the post number and the timecode in the form the source notes give them: `post 04 (00:20.6)`. Do not invent a timecode the notes do not have.
+3. Numbered steps under `## Do this`. The first step is usually to read the engine and its version from the project (`studio-core:engine-version-check`). The game's existing controls (key and input layout) are kept.
+4. Observable checks and expected results under `## Verify`. The section ends with the instruction to report which checks were run and which were not.
 5. `## Common mistakes`
 
-Denetleyici boş gövdeyi ve eksik `## Do this` ya da `## Verify` başlığını hata sayar. Gövde 40 satırdan kısa ya da 150 satırdan uzunsa uyarı verir.
+The linter reports an empty body and a missing `## Do this` or `## Verify` heading as errors. It warns when the body is shorter than 40 lines or longer than 150.
 
-Skill'in öğrettiği her teknik üç şeyi söyler: oyuncu neyi fark eder, nasıl uygulanır, hangi testle değerlendirilir.
+Every technique a skill teaches says three things: what the player notices, how to apply it, and which test judges it.
 
-Motora özgü ya da uzun içerik skill dizinindeki `references/<konu>.md` dosyasına gider. Bu dosyalar 40 ile 200 satır arasındadır. `SKILL.md` hangi durumda hangi dosyanın okunacağını söyler.
+Engine-specific or long content goes into `references/<topic>.md` in the skill folder. These files are 40 to 200 lines long. `SKILL.md` says which file to read in which case.
 
-Dosya yollarını şöyle yaz:
+Write file paths like this:
 
-- Skill'in kendi dizinindeki dosya: `${CLAUDE_SKILL_DIR}/...`
-- Eklentinin betiği: `node "${CLAUDE_PLUGIN_ROOT}/scripts/x.mjs" ...` (tırnaklarla)
-- Başka bir skill: `eklenti:skill`, örneğin `perf-budget:benchmark-route`
+- A file in the skill's own folder: `${CLAUDE_SKILL_DIR}/...`
+- A script of the plugin: `node "${CLAUDE_PLUGIN_ROOT}/scripts/x.mjs" ...` (with the quotes)
+- Another skill: `plugin:skill`, for example `perf-budget:benchmark-route`
 
-Gövdede geçen her yol ve her `references/<dosya>.md` var olmalıdır. Denetleyici, var olmayan bir dosyayı hata sayar. `${CLAUDE_SKILL_DIR}/...` ve `${CLAUDE_PLUGIN_ROOT}/...` yollarını skill dizinindeki öteki `.md` dosyalarında ve ajan dosyalarında da arar. İçinde `..` geçen bir yolu da hata sayar, çünkü kurulan bir eklenti yalnız kendi dizinini görür.
+Every path and every `references/<file>.md` the body mentions must exist. The linter reports a file that does not exist as an error. It also looks for `${CLAUDE_SKILL_DIR}/...` and `${CLAUDE_PLUGIN_ROOT}/...` paths in the other `.md` files of the skill folder and in agent files. A path that contains `..` is an error too, because an installed plugin sees only its own folder.
 
-Sayılar ve olgular kaynak belgeden gelir. Belgedeki sayılar örnektir: 60 ms, 14 numaralı gönderideki istemin istediği değerdir. 16,7 ms ve 33,3 ms örnek bütçelerdir. Bunları hedef diye sunma. Motor kod parçalarında yalnız uzun süredir değişmeyen API'leri kullan, parçanın hangi sürüme göre yazıldığını belirt ve okurdan kurulu sürüme göre doğrulamasını iste.
+Numbers and facts come from the source notes, `docs/source/source-notes.md`. The numbers in the notes are examples: 60 ms is the value the prompt in post 14 asks for, and 16.7 ms and 33.3 ms are example budgets. Do not present them as targets. In engine snippets use only APIs that have been stable for a long time, state the version the snippet was written against, and ask the reader to confirm against the installed version.
 
-### Eylem skill'lerini anmak
+### Mentioning action skills
 
-Claude, `disable-model-invocation: true` taşıyan bir skill'i yükleyemez. Onu yalnız kullanıcı başlatır. Bu yüzden bilgi skill'leri, ajan gövdeleri ve açıklamalar bir eylem skill'ini yüklenecek skill diye göstermez. Onu Claude'un uygulayacağı bir adım diye de yazmaz. İki doğru yol vardır:
+Claude cannot load a skill that has `disable-model-invocation: true`. Only the user starts it. So knowledge skills, agent bodies and descriptions do not present an action skill as a skill to load, and they do not write it as a step Claude carries out. There are two correct ways:
 
-- Eylem skill'ini kullanıcının çalıştıracağı komut olarak, başında eğik çizgiyle yaz: "the user can run `/asset-pipeline:record-asset`".
-- Aynı yöntemi taşıyan bilgi skill'ini göster:
+- Write the action skill as a command the user runs, with the leading slash: "the user can run `/asset-pipeline:record-asset`".
+- Point at the knowledge skill that carries the same method:
 
-| Konu | Gösterilecek bilgi skill'i |
+| Topic | Knowledge skill to point at |
 | --- | --- |
-| Varlık kaydı | `asset-pipeline:license-ledger` |
-| Görsel katman eklemek | `render-pipeline:staged-scene-build` |
-| Sabit test koşulları | `studio-core:one-variable-iteration` |
-| Bir koşuyu ölçmek | `perf-budget:benchmark-route` |
-| Oyunu gerçek girdiyle denemek | `browser-game:real-input-playtest` |
-| Vuruş geri bildirimi | `hit-feel:impact-layers` |
+| Recording an asset | `asset-pipeline:license-ledger` |
+| Adding a visual layer | `render-pipeline:staged-scene-build` |
+| Fixed test conditions | `studio-core:one-variable-iteration` |
+| Measuring a run | `perf-budget:benchmark-route` |
+| Trying the game with real input | `browser-game:real-input-playtest` |
+| Hit feedback | `hit-feel:impact-layers` |
 
-Denetleyici, `skills/` ve `agents/` altındaki her `.md` dosyasına bakar. Başında eğik çizgi olmayan eylem skill'i adını hata sayar. Eylem skill'lerinin listesini frontmatter'dan kendisi çıkarır. Eklenti README'leri bu kuralın dışındadır, çünkü onları Claude değil insanlar okur.
+The linter reads every `.md` file under `skills/` and `agents/`. It reports the name of an action skill that has no leading slash as an error. It works out the list of action skills from the frontmatter by itself. Plugin READMEs are outside this rule, because people read them, not Claude.
 
-## Ajan eklemek
+## Adding an agent
 
-Konum `plugins/<eklenti>/agents/<ad>.md`. Ayrı bir bağlam ya da kısıtlı bir araç kümesi gerekmiyorsa ajan yazma. Ajan sayısı bir yetenek ölçüsü değildir.
+The location is `plugins/<plugin>/agents/<name>.md`. Do not write an agent unless a separate context or a restricted set of tools is needed. The number of agents is not a measure of capability.
 
-Frontmatter anahtarları `name`, `description`, `tools` ve isteğe bağlı `color` ile `model` anahtarlarıdır. `name` dosya adıyla aynıdır. `tools` zorunludur ve virgülle ayrılmış tek satırdır. Bu satır yoksa ajan o listeyle sınırlı kalmaz. Yalnız okuyan bir ajan `Read, Grep, Glob, Bash` alır. Açıklama en çok 300 karakterdir ve iki ya da üç Türkçe tetikleyici ifade içerir. İçinde `Türkçe: ...` geçen bir açıklamayı katlanmış blok (`>-`) olarak yaz. Düz yazılan değerde iki nokta ve boşluk YAML'ı bozar.
+The frontmatter keys are `name`, `description`, `tools` and the optional `color` and `model`. `name` equals the file name. `tools` is required and is a single line separated by commas. Without that line the agent is not limited to the list. A read-only agent gets `Read, Grep, Glob, Bash`. The description is at most 260 characters and says what the agent is for and when to delegate to it. Write a description that contains a colon followed by a space as a folded block (`>-`). In a plain value that pair breaks the YAML.
 
-Gövde 40 ile 100 satırdır: iki cümleyle rol, beklenen girdiler, izlenecek yol, çıktının tam biçimi ve kesin kurallar. Kesin kurallar her ajanda şunları içerir: her seferinde tek değişiklik yap, oyunun mevcut kontrollerini (tuş ve girdi düzenini) koru, çalıştırdığın ve çalıştırmadığın kontrolleri ayrı bildir, hiçbir şey kurma.
+The body is 40 to 100 lines: the role in two sentences, the expected inputs, the path to follow, the exact form of the output, and the hard rules. In every agent the hard rules include these: make one change at a time, keep the game's existing controls (key and input layout), report the checks you ran and the checks you did not run separately, install nothing.
 
-## Hook eklemek
+## Adding a hook
 
-Hook tanımı `plugins/<eklenti>/hooks/hooks.json` dosyasındadır. Dosyanın en üstünde `description` ve `hooks` anahtarları bulunur. `hooks` altında her olay adı bir grup listesi taşır. Her grubun kendi `hooks` listesinde işleyiciler durur:
+A hook is defined in `plugins/<plugin>/hooks/hooks.json`. The file has the keys `description` and `hooks` at the top level. Under `hooks` each event name carries a list of groups. Each group holds its handlers in its own `hooks` list:
 
 ```json
 {
@@ -140,96 +139,97 @@ Hook tanımı `plugins/<eklenti>/hooks/hooks.json` dosyasındadır. Dosyanın en
   "hooks": {
     "PreToolUse": [
       { "matcher": "Bash", "hooks": [
-        { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/<dosya>.mjs"], "timeout": 10 }
+        { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/<file>.mjs"], "timeout": 10 }
       ] }
     ]
   }
 }
 ```
 
-`timeout` zorunludur, tırnaksız bir sayıdır ve 30 saniyeyi geçemez. `args` içindeki yol `${CLAUDE_PLUGIN_ROOT}/` ile başlar, eklentinin kendi dosyasını gösterir ve `..` içermez. Denetleyici bunların hepsine bakar.
+`timeout` is required, is a number without quotes and may not exceed 30 seconds. The path in `args` starts with `${CLAUDE_PLUGIN_ROOT}/`, points at a file of the plugin itself and contains no `..`. The linter checks all of these.
 
-`claude plugin validate` tanımadığı bir olay adı için yalnız uyarı verir, Claude Code da o girişi çalıştırmaz. Denetleyici bu yüzden iki durumu hata sayar: `PreTooluse` gibi yanlış yazılmış bir olay adı ve `hooks` listesi boş ya da eksik olan bir grup.
+`claude plugin validate` only warns about an event name it does not know, and Claude Code does not run that entry. So the linter reports two cases as errors: a misspelt event name such as `PreTooluse`, and a group whose `hooks` list is empty or missing.
 
-Bir hook şu kurallara uyar:
+A hook follows these rules:
 
-- Söyleyecek belirli bir şeyi yoksa hiçbir çıktı vermez. Her durumda 0 koduyla çıkar. Boş ya da bozuk girdide de çökmez.
-- Oyun projesi dışında susar. İki hook bilerek bu kuralın dışındadır. `studio-core` eklentisinin sürüm koruması, bir sürüm alanının değiştiği her yerde konuşur. `perf-budget` eklentisinin oturum notu, yalnız ölçüm kaydının (`atolye/perf-log.jsonl`) bulunduğu projede konuşur.
-- Oyun projesinde olup olmadığına karar veren bir hook, `studio-core` eklentisinin uyguladığı üç kuralı izler (`plugins/studio-core/hooks/lib/project.mjs`). Oturum boyunca yalnız "evet" cevabını hatırlar ve "hayır" cevabından sonra yeniden sorar, çünkü oyunu oluşturan oturum o olabilir. Motoru yalnız proje kökünde ya da bir alt dizinde sayar. Kütüphaneyi bir `.html` dosyasındaki import map ya da CDN adresiyle sabitleyen three.js projesini de tanır. Eklentiler birbirinden içe aktarma yapamaz. Bu yüzden gereken mantığı kendi eklentine kopyala.
-- Dosya sistemine dokunmadan önce ucuz bir metin denetimi yapar.
-- Aynı konuyu bir oturumda yalnız bir kez hatırlatır (`sessionState`).
-- Ağa çıkmaz. `git` dışında alt süreç başlatmaz.
-- Yalnız şu çıktıları kullanır: `additionalContext`, PreToolUse için `permissionDecision` (`ask` ya da `deny`), Stop için `decision: block`.
-- Kullanıcının değiştirebileceği davranış `plugin.json` içindeki `userConfig` alanına gider. Anahtarlar `snake_case` yazılır, hook değeri `option('anahtar', varsayılan)` ile okur.
+- It prints nothing unless it has something specific to say. It exits with code 0 in every case. It does not crash on empty or broken input either.
+- It stays silent outside a game project. Two hooks are outside this rule on purpose. The version guard of `studio-core` speaks wherever a version field changes. The session note of `perf-budget` speaks only in a project that has a measurement log (`game-records/perf-log.jsonl`).
+- A hook that decides whether it is in a game project follows the three rules `studio-core` applies (`plugins/studio-core/hooks/lib/project.mjs`). It remembers only a "yes" for the session and asks again after a "no", because this may be the session that creates the game. It counts an engine only in the project root or one folder below it. It also recognises a three.js project that pins the library through an import map or a CDN address in an `.html` file. Plugins cannot import from one another, so copy the logic you need into your own plugin.
+- It runs a cheap text test before it touches the file system.
+- It gives a reminder on one subject only once in a session (`sessionState`).
+- It does not use the network. It starts no child process other than `git`.
+- It uses only these outputs: `additionalContext`, `permissionDecision` (`ask` or `deny`) for PreToolUse, and `decision: block` for Stop.
+- Behaviour the user may change goes into the `userConfig` field of `plugin.json`. Keys are written in `snake_case`, and the hook reads the value with `option('key', fallback)`.
 
-Ortak yardımcılar `shared/hook-io.mjs` dosyasındadır. Kurulan bir eklenti yalnız kendi dizinini görür. Bu yüzden hook'u olan her eklenti dosyanın bir kopyasını `hooks/lib/hook-io.mjs` olarak taşır. Yalnız `shared/hook-io.mjs` dosyasını düzenle, sonra `npm run sync` çalıştır. Kopyaları elle değiştirme.
+The shared helpers are in `shared/hook-io.mjs`. An installed plugin sees only its own folder, so every plugin that has hooks carries a copy of the file as `hooks/lib/hook-io.mjs`. Edit only `shared/hook-io.mjs`, then run `npm run sync`. Do not change the copies by hand.
 
-Her hook'un testi olur: `tests/<eklenti>/hooks.test.mjs`. Test `tests/helpers/run-hook.mjs` yardımcısını kullanır ve beş durumu kapsar: hook'un konuşması gereken durum, ilgisiz bir durum, oyun projesi olmayan bir dizin, ayarın kapalı olduğu durum ve boş girdi. `hooks/hooks.json` dosyası olan bir eklentide bu test dosyası yoksa denetleyici hata verir. Dosyanın her hook'u ve beş durumu kapsadığını ise denetleyemez. Buna sen bak.
+Every hook has a test: `tests/<plugin>/hooks.test.mjs`. The test uses the helper `tests/helpers/run-hook.mjs` and covers five cases: the case in which the hook must speak, an unrelated case, a folder that is not a game project, the case in which the setting is off, and empty input. The linter reports an error when a plugin that has `hooks/hooks.json` lacks this test file. It cannot check that the file covers every hook and all five cases. That is yours to check.
 
-## Betik eklemek
+## Adding a script
 
-Betikler `plugins/<eklenti>/scripts/` altında durur. Node 18 ve üstünde çalışır, `.mjs` uzantılıdır, bağımlılığı yoktur ve ağa çıkmaz.
+Scripts live under `plugins/<plugin>/scripts/`. They run on Node 18 and later, have the `.mjs` extension, have no dependencies and do not use the network.
 
-- Mantığı saf fonksiyonlar olarak dışa aktar. Komut satırı bölümünü, mevcut betiklerin sonundaki `startedDirectly()` denetimiyle koru. Bu denetim betiğin kendi dosyasının gerçek yolunu `process.argv[1]` değerinin gerçek yoluyla karşılaştırır (`realpathSync`). `import.meta.url` ile `process.argv[1]` değerini doğrudan karşılaştırma. Betik sembolik bağlantıyla (symlink) açılan bir dizinden başlatıldığında o karşılaştırma tutmaz. Betik de hiçbir şey yazmadan 0 koduyla çıkar.
-- Yalnız kendi eklentinin dosyalarını ve `node:` ön ekiyle yazılan yerleşik modülleri içe aktar (`node:fs`). `shared/` dizininden, depo kökündeki `scripts/` dizininden, başka bir eklentiden ya da bir npm paketinden içe aktarma yapma. Kurulan eklenti yalnız kendi dizinini görür ve `node_modules` taşımaz. Denetleyici `plugins/` altındaki her `.mjs` ve `.js` dosyasında buna bakar. Tek istisna tarayıcıda çalışan dosyadır: eklentinin kendi `.html` dosyasındaki import map'in tanımladığı modülü içe aktarabilir. `browser-game` şablonundaki `three` böyledir.
-- Hata iletileri tek satırdır. Başarısız bir kontrol ya da bozuk veri 1, yanlış kullanım 2 koduyla çıkar.
-- Bilinen bir sınırı `// shortcut: <sınır>, <ne zaman geliştirilmeli>` yorumuyla işaretle.
-- Yorum yalnız kodun gösteremediği nedeni söyler.
-- Basit olmayan her mantığın `tests/<eklenti>/` altında `node:test` testi olur.
-- İşi gören en az kodu yaz. Kimsenin istemediği seçenek, sarmalayıcı ya da soyutlama ekleme.
+- Export the logic as pure functions. Guard the command-line part with the `startedDirectly()` test the existing scripts end with. The test compares the real path of the script's own file with the real path of `process.argv[1]` (`realpathSync`). Do not compare `import.meta.url` with `process.argv[1]` directly. That comparison fails when the script is started from a folder reached through a symbolic link (symlink), and the script then exits with code 0 without printing anything.
+- Import only files of your own plugin and built-in modules written with the `node:` prefix (`node:fs`). Do not import from `shared/`, from `scripts/` at the repository root, from another plugin or from an npm package. An installed plugin sees only its own folder and has no `node_modules`. The linter checks this in every `.mjs` and `.js` file under `plugins/`. The one exception is a file that runs in a browser: it may import a module that the import map in the plugin's own `.html` file declares. `three` in the `browser-game` template is such a module.
+- Error messages are one line. A failed check or broken data exits with code 1, wrong usage with code 2.
+- Mark a known limit with a `// shortcut: <the limit>, <when to improve it>` comment.
+- A comment says only the reason the code cannot show.
+- Every piece of logic that is not trivial has a `node:test` test under `tests/<plugin>/`.
+- Write the least code that does the job. Add no option, wrapper or abstraction nobody asked for.
 
-Depo araçları `scripts/` altındadır ve aynı kurallara uyar. Ağ kullanan tek betik `scripts/verify-references.mjs` betiğidir.
+The repo tools are under `scripts/` and follow the same rules. The only script that uses the network is `scripts/verify-references.mjs`.
 
-## Proje kayıtları
+## Project records
 
-Skill'ler ve araçlar kayıtlarını oyun projesinde `atolye/` dizininde tutar. Adlar sabittir:
+Skills and tools keep their records in the game project, in the `game-records/` folder. The names are fixed:
 
-| Yol | İçeriği |
+| Path | Content |
 | --- | --- |
-| `atolye/baseline.json` | Sabit test koşulları |
-| `atolye/iterations.md` | Her değişiklik için bir kayıt |
-| `atolye/perf-log.jsonl` | Ölçümler |
-| `atolye/asset-ledger.json` | Her varlığın kaynağı ve lisansı |
-| `atolye/frames/` | Değişiklik öncesi ve sonrası görüntüler |
+| `game-records/baseline.json` | The fixed test conditions |
+| `game-records/iterations.md` | One entry per change |
+| `game-records/perf-log.jsonl` | Measurements |
+| `game-records/asset-ledger.json` | The source and licence of every asset |
+| `game-records/frames/` | Captures from before and after a change |
 
-Görüntülerin adı `NN-<değişiklik>-before.png` ve `NN-<değişiklik>-after.png` biçimindedir. `NN`, `iterations.md` dosyasındaki kaydın numarasıdır.
+Captures are named `NN-<change>-before.png` and `NN-<change>-after.png`. `NN` is the number of the entry in `iterations.md`.
 
-`atolye/` altındaki her şey kayıttır. Hiçbiri lisans kaydı isteyen bir varlık değildir.
+Everything under `game-records/` is a record. None of it is an asset that needs a licence entry.
 
-Bu düzenin tek kaynağı `studio-core:one-variable-iteration` skill'idir. Başka bir skill ona gönderme yapar, kendi düzenini tanımlamaz. `iterations.md` kaydının tek biçimi de oradadır: numara, tarih ve değişikliği taşıyan bir başlık, altında beş satır. Satırlar `Change`, `Player should notice`, `Check`, `Result` ve `Decision` adlarını taşır. `Decision` ya `keep` ya da `revert` olur. Bir eklenti kendi olgularını (ölçülen ses yüksekliği, duyulan fark) `Check` ve `Result` satırlarına yazar. Yeni satır ya da başka bir başlık biçimi eklemez.
+The single source for this layout is the skill `studio-core:one-variable-iteration`. Any other skill refers to it and defines no layout of its own. The one format of an `iterations.md` entry is there too: a heading that carries the number, the date and the change, with five lines below it. The lines are named `Change`, `Player should notice`, `Check`, `Result` and `Decision`. `Decision` is either `keep` or `revert`. A plugin writes its own facts (the measured loudness, the difference that was heard) into the `Check` and `Result` lines. It adds no new line and no other heading format.
 
-## Eklenti eklemek
+## Adding a plugin
 
-1. `plugins/<ad>/.claude-plugin/plugin.json` dosyasını yaz. `name` dizin adıyla aynıdır. `claude-`, `anthropic-`, `anthropics-` ve `cc-plugin-` ile başlayan adlar kullanılamaz.
-2. Manifestte şunlar bulunur: `"version": "0.1.0"`, iki cümlelik İngilizce `description`, `"author": { "name": "Umut Kızıloğlu" }`, `"license": "MIT"`, `keywords`, `network` ve `dependencies`. Eklenti hiçbir ağ adresine ulaşmıyorsa `"network": { "hosts": [] }` yaz.
-3. Manifeste `"dependencies": ["studio-core"]` yaz. Skill'lerin çoğu `studio-core:engine-version-check` ile başlar, kayıtlar da `studio-core` eklentisinin tanımladığı biçimi kullanır. Bu yüzden tek başına kurulan bir eklenti `studio-core` eklentisini de getirmelidir. İki durum bu kuralın dışındadır: `studio-core` eklentisinin kendisi ve paket eklentiler. Paket eklentinin kendi skill'i, ajanı, hook'u ve betiği yoktur, yalnız başka eklentileri kurar (`atolye`, `atolye-full`). `dependencies` listesindeki her ad bu pazaryerinin bir eklentisi olmalıdır: `plugins/` altındaki bir dizin ya da `.claude-plugin/marketplace.json` dosyasındaki bir giriş. Denetleyici tanımadığı bir adı hata sayar, örneğin `render-pipline`. Başka bir pazaryerindeki eklentiyi `ad@pazaryeri` biçiminde yaz. Denetleyici öteki pazaryerini göremez, bu yüzden o adı denetleyemez.
-4. Bu pazaryerinin başka bir eklentisine gönderme yapıyorsan koşullu yaz: "If `perf-budget` is installed ...; if it is not, name it as a suggestion and continue."
-5. `homepage` ve `repository` ekleme. `skills`, `agents`, `commands` ve `hooks` yollarını bildirme. Claude Code varsayılan dizinleri kendisi bulur.
-6. `plugins/<ad>/README.md` dosyasını 60 ile 140 satır arasında yaz. README şunları anlatır:
-   - Eklentinin ne işe yaradığı
-   - Skill tablosu ve hangi skill'leri kullanıcının başlattığı
-   - Ajanlar, hook'lar ve ayarlar
-   - Kurulu olması gerekenler ve eklentiyi kurmanın `studio-core` eklentisini de kurduğu
-   - Eklentinin bilerek yapmadıkları
+1. Write `plugins/<name>/.claude-plugin/plugin.json`. `name` equals the folder name. Names that start with `claude-`, `anthropic-`, `anthropics-` or `cc-plugin-` cannot be used.
+2. The manifest holds: `"version": "0.1.0"`, a `description` of two sentences, `"author": { "name": "Umut Kızıloğlu" }`, `"license": "MIT"`, `keywords`, `network` and `dependencies`. If the plugin reaches no network host, write `"network": { "hosts": [] }`.
+3. Write `"dependencies": ["studio-core"]` in the manifest. Most skills start with `studio-core:engine-version-check`, and the records use the format `studio-core` defines. So a plugin that is installed alone must bring `studio-core` along. Two cases are outside this rule: `studio-core` itself and the bundles. A bundle has no skill, agent, hook or script of its own and only installs other plugins (`game-workshop`, `game-workshop-full`). Every name in `dependencies` must be a plugin of this marketplace: a folder under `plugins/` or an entry in `.claude-plugin/marketplace.json`. The linter reports a name it does not know as an error, for example `render-pipline`. Write a plugin of another marketplace as `name@marketplace`. The linter cannot see the other marketplace, so it cannot check that name.
+4. When you refer to another plugin of this marketplace, word it conditionally: "If `perf-budget` is installed ...; if it is not, name it as a suggestion and continue."
+5. Do not add `homepage` or `repository`. Do not declare the paths `skills`, `agents`, `commands` or `hooks`. Claude Code finds the default folders by itself.
+6. Write `plugins/<name>/README.md` in 60 to 140 lines. The README covers:
+   - What the plugin is for
+   - The skill table, and which skills the user starts
+   - Agents, hooks and settings
+   - What must be installed, and that installing the plugin installs `studio-core` too
+   - What the plugin deliberately does not do
 
-   Kurulum satırı tam olarak şudur: `/plugin install <ad> --marketplace UmutKDev/oyun-atolyesi`. README, aynı özeti 10 ile 20 satırda veren bir `## Türkçe` bölümüyle biter.
+   The install line is exactly this: `/plugin install <name> --marketplace UmutKDev/claude-game-workshop`.
 
-   Paket eklentiler (`atolye`, `atolye-full`) bu iki satır sınırının dışındadır. README'leri kurdukları eklentileri, kurulum satırını ve kısa bir `## Türkçe` bölümünü içerir.
+   The bundles (`game-workshop`, `game-workshop-full`) are outside the line limits. Their READMEs name the plugins they install and give the install line.
 
-   Denetleyici README'de en az 40 kelime, kurulum satırı ve `## Türkçe` başlığı arar. Manifest `studio-core` eklentisine bağımlıysa README'de `studio-core` adının geçmesini de ister. Satır sayılarına bakmaz.
-7. Eklentiyi `.claude-plugin/marketplace.json` dosyasına `"source": "./plugins/<ad>"` ile ekle. Girişin `name` değeri dizin adıyla aynıdır. `plugins/` altındaki her dizin pazaryerinde listelenmelidir.
-8. `npm run catalog` ve ardından `npm run check` çalıştır.
+   The linter looks for at least 40 words and the install line in a README, and reports a Turkish section as an error. When the manifest depends on `studio-core`, it also requires the README to name `studio-core`. It does not count lines.
+7. Add the plugin to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`. The `name` of the entry equals the folder name. Every folder under `plugins/` must be listed in the marketplace.
+8. Run `npm run catalog` and then `npm run check`.
 
-Denetleyici manifestteki değerlerin türüne de bakar: `version` üç sayıdan oluşan bir metin, `network` ise `hosts` listesi taşıyan bir nesne olmalıdır.
+The linter also checks the types of the values in a manifest: `version` must be text made of three numbers, and `network` must be an object that carries a `hosts` list.
 
-## Sabit commit güncellemek
+## Updating a pin
 
-Bağlı bir deponun commit kimliği iki yerde yazar: `references/registry.json` ve, pazaryeri girişiyse, `.claude-plugin/marketplace.json`. İkisini birlikte değiştir. Adımların tamamı [references/README.md](references/README.md) dosyasındadır. Yeni commit'i okumadan kimliği değiştirme.
+The commit id of a linked repository is written in two places: `references/registry.json` and, for a marketplace entry, `.claude-plugin/marketplace.json`. Change both together. All the steps are in [references/README.md](references/README.md). Do not change the id before you have read the new commit.
 
-## Dil ve üslup
+## Language and style
 
-- Skill, ajan ve kod metinleri İngilizcedir. Türkçe tetikleyici ifadeler açıklamalarda yer alır. Claude kullanıcıya kendi dilinde cevap verir.
-- Eklenti README'leri İngilizcedir ve Türkçe bir özetle biter. Kök README ve `docs/` Türkçedir.
-- Yalın ve somut yaz. Abartılı sözcük, emoji ve uzun tireyle zincirlenmiş cümle kullanma. Karşılaştırma için tablo kullan.
-- Türkçe metinde yüklemi sona koy ve yerleşik terimleri olduğu gibi bırak: skill, hook, commit, build.
-- Tanıtım iddialarını kapsamıyla birlikte aktar. Süre donanıma bağlıdır. Rol sayısı iş gücü değildir. Ekranda bir teknik adının geçmesi, kodun o tekniği kullandığını kanıtlamaz.
+- Everything in the repository is English: skills, descriptions, agents, reference files, READMEs, documentation, code comments, test names, and the messages that scripts and hooks print. Claude still answers the user in the user's own language.
+- Numbers use English notation: a decimal point (`16.7 ms`, `-14.7 dBFS`) and timecodes as `mm:ss.t` (`00:18.3`).
+- Handling input from another locale is behaviour, not text, and it stays. The vague-request hook and the evidence gate of `studio-core` also recognise Turkish wording, and `perf-log.mjs` also reads decimal commas such as `16,7 16,6`. Describe such behaviour in English and keep the code, its tests and the examples of that input.
+- The linter reports three things as errors in every text file: a Turkish letter, a name the repository had before it was renamed, and a timecode written with a decimal comma. The author's name is exempt everywhere. A file that holds input in another language on purpose is exempt when it is listed in `ENGLISH_EXCEPTIONS` in `scripts/validate.mjs`: the two `studio-core` hooks named above and the tests of `studio-core`. Add a file to that list only when the text is input the code must handle.
+- Write plainly and concretely. Use no hype words, no emojis and no sentences chained with em dashes. Use a table for a comparison.
+- Report promotional claims together with their scope. A duration depends on the hardware. A number of roles is not a workforce. A technique named on screen does not prove that the code uses that technique.

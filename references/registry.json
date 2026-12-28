@@ -1,7 +1,7 @@
 {
   "description": "Every repository and site the source document names, plus the extras found while checking them. Facts were read from primary sources on the checked date. Nothing listed here was run. The two marketplace entries, gamedev and threejs-skills, were installed once into an isolated configuration to confirm that they resolve to their pins: 83 and 18 skills were listed (see their caveats). Nothing else was installed.",
   "checked": "2026-12-28",
-  "source_document": "docs/kaynak/01-Claude-Oyun-Gelistirme.md",
+  "source_document": "docs/source/source-notes.md",
   "entries": [
     {
       "id": "awesome-gamedev-agent-skills",

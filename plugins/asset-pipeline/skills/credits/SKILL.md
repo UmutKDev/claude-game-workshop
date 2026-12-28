@@ -2,7 +2,7 @@
 name: credits
 description: >-
   Generates the credits list from the licence ledger, shows it, and writes it to CREDITS.md at the
-  project root: one line per third-party or generated asset. Türkçe: atıf listesini oluştur.
+  project root: one line per third-party or generated asset.
 disable-model-invocation: true
 ---
 
@@ -12,12 +12,12 @@ Turns the ledger into the attribution text that CC BY and similar licences requi
 writes it to `CREDITS.md` at the project root. The text comes from the ledger only, so it is as
 complete and as true as the ledger is. Answer in the user's language.
 
-Source notes: the claims note "13 · Üç sitede aynı lisans varsayılamaz", the glossary row
-"CC0 / CC BY", and the tools table row for Freesound.
+Source notes: the claims section "13" on licences, the glossary row "CC0 / CC BY", and the
+tools table row for Freesound.
 
 ## Do this
 
-1. Work from the project root, the folder that holds `atolye/`.
+1. Work from the project root, the folder that holds `game-records/`.
 2. Check the ledger first:
    `node "${CLAUDE_PLUGIN_ROOT}/scripts/asset-ledger.mjs" check`
    If it reports unrecorded files or errors, show them and ask whether to continue. Credits made

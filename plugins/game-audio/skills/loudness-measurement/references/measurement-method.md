@@ -4,8 +4,8 @@ Read this file when a measurement has to be run by hand, when `--json` output is
 table of figures needs reading. The script is `scripts/audio-measure.mjs` in the game-audio plugin;
 SKILL.md gives its full path. It needs FFmpeg on PATH, Node 18 or newer, and nothing else.
 
-The source document writes decimals with a comma (-21,4) and times as `00:11,3`. The script prints
-a point (-21.4) and plain seconds. The values are the same.
+The source notes write times as timecodes, minutes and seconds (`00:11.3`). The script prints plain
+seconds (`11.3`). The values are the same.
 
 ## Commands
 
@@ -110,7 +110,7 @@ audio-measure.mjs measure <video> --segments 2-5.8,6-11.25,11.4-16.3,16.5-21.5,2
 How to read it:
 
 1. **Subtract rows.** From the second row to the third, `all` rises by 1.4 dB and `above 1800 Hz`
-   by 21.0 dB. The "Impact Sound" title appears at 00:11,3. The source notes say this difference
+   by 21.0 dB. The "Impact Sound" title appears at 00:11.3. The source notes say this difference
    explains why the hard metallic crack stands out.
 2. **Compare the shape of two changes.** From the first row to the second, `all` rises by 5.4 dB
    and the high band by 7.1 dB: everything got louder together. From the second to the third, the
@@ -118,8 +118,8 @@ How to read it:
 3. **Do not assign a row to one effect.** Music is inside the same measurement, and each segment
    also keeps the effects of the segments before it.
 4. **Peak times are not contact frames.** The third row's peak, 14.75 s, falls near the sound
-   accent the timeline notes at 00:14,8, and the seventh row's 32.10 s near the crack noted at
-   00:32,2. Each is the start of a 50 ms window. The notes do not state their search step; this
+   accent the timeline notes at 00:14.8, and the seventh row's 32.10 s near the crack noted at
+   00:32.2. Each is the start of a 50 ms window. The notes do not state their search step; this
    script searches in 5 ms steps. Neither is a frame time.
 5. **Nothing here is a timing proof.** The 60 ms hit stop is a value in the post's prompt. At 30
    frames per second it is about 1.8 frames. These audio figures do not measure it.
@@ -127,21 +127,21 @@ How to read it:
 ### The same reading on post 15
 
 The source notes compare two spans of post 15: 9 to 14 s, the sound step, at -14.7 dBFS, and 28 to
-31.6 s, the combo, at -11.0 dBFS. The second is 3.7 dB higher. The narrator's raised "kombo" is
+31.6 s, the combo, at -11.0 dBFS. The second is 3.7 dB higher. The narrator's raised "combo" is
 inside that difference, so the 3.7 dB cannot be assigned to the game's effects.
 
 ## Worked example 2: loudness figures of eight recordings
 
 | Post | FPS | kHz | kb/s | LUFS | LRA (LU) | dBTP | Loudest 100 ms starts at |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 30 | 44.1 | 65.3 | -14.16 | 1.6 | -0.52 | 00:38,3 |
-| 02 | 24 | 44.1 | 59.2 | -14.27 | 2.8 | -1.00 | 00:00,5 |
-| 03 | 30 | 48.0 | 48.1 | -14.06 | 3.0 | -0.64 | 00:16,6 |
-| 04 | 30 | 44.1 | 64.0 | -14.36 | 3.6 | -0.73 | 00:34,9 |
+| 01 | 30 | 44.1 | 65.3 | -14.16 | 1.6 | -0.52 | 00:38.3 |
+| 02 | 24 | 44.1 | 59.2 | -14.27 | 2.8 | -1.00 | 00:00.5 |
+| 03 | 30 | 48.0 | 48.1 | -14.06 | 3.0 | -0.64 | 00:16.6 |
+| 04 | 30 | 44.1 | 64.0 | -14.36 | 3.6 | -0.73 | 00:34.9 |
 | 13 | 30 | 44.1 | 57.3 | -14.29 | 1.5 | -0.27 | 00:16 |
-| 14 | 30 | 44.1 | 75.0 | -14.17 | 7.6 | -1.01 | 00:37,1 |
-| 15 | 30 | 44.1 | 63.4 | -14.32 | 3.5 | -0.27 | 00:30,6 |
-| 16 | 30 | 48.0 | 58.3 | -14.19 | 2.8 | -1.80 | 00:09,2 |
+| 14 | 30 | 44.1 | 75.0 | -14.17 | 7.6 | -1.01 | 00:37.1 |
+| 15 | 30 | 44.1 | 63.4 | -14.32 | 3.5 | -0.27 | 00:30.6 |
+| 16 | 30 | 48.0 | 58.3 | -14.19 | 2.8 | -1.80 | 00:09.2 |
 
 FPS is video frames per second, kHz the audio sampling rate and kb/s the approximate bit rate of
 the audio stream. The source notes read those three with FFprobe; this script does not print them.
@@ -154,8 +154,8 @@ How to read it:
 - **LRA shows the difference.** Post 14 has 7.6 LU, the widest range. It is the video that starts
   quiet and adds a sound at each step, as the segment table shows. The others stay between 1.5
   and 3.6 LU.
-- **The loudest window points at a moment, not a cause.** For post 14 it starts at 00:37,1, inside
-  the final repeat. For post 15 it starts at 00:30,6, where the notes say music, voice and the
+- **The loudest window points at a moment, not a cause.** For post 14 it starts at 00:37.1, inside
+  the final repeat. For post 15 it starts at 00:30.6, where the notes say music, voice and the
   fiery finish come together.
 - **Every figure belongs to the merged channel.** The source notes state that these values give
   the level of neither single effects nor speech.

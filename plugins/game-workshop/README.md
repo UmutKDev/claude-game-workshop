@@ -1,6 +1,6 @@
-# atolye
+# game-workshop
 
-A bundle. It installs the seven core plugins of the oyun-atolyesi marketplace in one step and has no
+A bundle. It installs the seven core plugins of the claude-game-workshop marketplace in one step and has no
 skills, hooks or scripts of its own.
 
 | Installed by this bundle | What it adds |
@@ -16,18 +16,9 @@ skills, hooks or scripts of its own.
 Install:
 
 ```
-/plugin install atolye --marketplace UmutKDev/oyun-atolyesi
+/plugin install game-workshop --marketplace UmutKDev/claude-game-workshop
 ```
 
 The editor bridges (`godot-bridge`, `unreal-bridge`, `blender-bridge`) and `gen-media` are not part of
 this bundle, because each depends on software you install yourself. Install the ones you use.
-For the linked skill catalogs as well, install `atolye-full` instead.
-
-## Türkçe
-
-Bu bir paket eklentidir. Pazaryerinin yedi çekirdek eklentisini tek adımda kurar. Kendi skill'i,
-hook'u ya da betiği yoktur.
-
-Editör köprüleri ve `gen-media` bu pakete dâhil değildir, çünkü her biri sizin kurduğunuz bir yazılıma
-bağlıdır. Kullandığınız motorun köprüsünü ayrıca kurun. Bağlı skill kataloglarını da istiyorsanız
-`atolye-full` paketini kurun.
+For the linked skill catalogs as well, install `game-workshop-full` instead.

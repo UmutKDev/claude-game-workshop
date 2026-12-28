@@ -15,19 +15,21 @@ const CASES = [
   ['plugins/game-audio/scripts/audio-measure.mjs', [], 2],
   ['plugins/asset-pipeline/scripts/asset-ledger.mjs', [], 2],
   ['plugins/gen-media/scripts/gpu-preflight.mjs', [], 0],
-  ['scripts/validate.mjs', [], 0],
-  ['scripts/sync-shared.mjs', ['--check'], 0],
-  ['scripts/catalog.mjs', ['--check'], 0],
+  // What these three exit with depends on the state of the repo, so the linked start is compared with a direct one.
+  ['scripts/validate.mjs', []],
+  ['scripts/sync-shared.mjs', ['--check']],
+  ['scripts/catalog.mjs', ['--check']],
 ]
 
 test('every CLI runs when it is started through a symlinked folder', { skip: process.platform === 'win32' && 'symlinks need privileges on Windows' }, () => {
-  const dir = mkdtempSync(join(tmpdir(), 'atolye-link-'))
+  const dir = mkdtempSync(join(tmpdir(), 'workshop-link-'))
   try {
     const link = join(dir, 'repo-link')
     symlinkSync(repo, link, 'dir')
     for (const [script, args, status] of CASES) {
-      const r = spawnSync(process.execPath, [join(link, script), ...args], { cwd: dir, encoding: 'utf8' })
-      assert.equal(r.status, status, `${script}: ${r.stderr}`)
+      const start = (root) => spawnSync(process.execPath, [join(root, script), ...args], { cwd: dir, encoding: 'utf8' })
+      const r = start(link)
+      assert.equal(r.status, status ?? start(repo).status, `${script}: ${r.stderr}`)
       assert.ok((r.stdout + r.stderr).trim().length > 0, `${script} printed nothing`)
     }
   } finally { rmSync(dir, { recursive: true, force: true }) }

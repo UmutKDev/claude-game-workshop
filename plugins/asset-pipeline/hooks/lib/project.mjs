@@ -5,13 +5,13 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-export const RECORDS_DIR = 'atolye'
+export const RECORDS_DIR = 'game-records'
 
 const WEB_LIBS = /"(three|@react-three\/fiber|phaser|@babylonjs\/core|babylonjs|pixi\.js|playcanvas|excalibur|kaplay)"\s*:/
 const read = (p) => { try { return readFileSync(p, 'utf8') } catch { return '' } }
 const list = (d) => { try { return readdirSync(d, { withFileTypes: true }) } catch { return [] } }
 
-// shortcut: projects nested deeper than one folder are not recognised until atolye/ exists; copy more of studio-core's engine-detect.mjs if that proves too narrow.
+// shortcut: projects nested deeper than one folder are not recognised until game-records/ exists; copy more of studio-core's engine-detect.mjs if that proves too narrow.
 function hasEngineFile(dir) {
   const names = list(dir).filter((e) => e.isFile()).map((e) => e.name)
   const text = (...files) => files.filter((f) => names.includes(f)).map((f) => read(join(dir, f))).join('\n')

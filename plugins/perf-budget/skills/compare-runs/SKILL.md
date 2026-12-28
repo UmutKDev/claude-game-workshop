@@ -1,16 +1,15 @@
 ---
 name: compare-runs
 description: >-
-  Compares two recorded runs from atolye/perf-log.jsonl and explains the verdict, or names the
-  condition that differs when they cannot be compared. Writes nothing. Türkçe: iki ölçümü
-  karşılaştır.
+  Compares two recorded runs from game-records/perf-log.jsonl and explains the verdict, or names the
+  condition that differs when they cannot be compared. Writes nothing.
 disable-model-invocation: true
 argument-hint: "[before] [after]"
 ---
 
 # Compare two runs
 
-Runs the comparison tool on two entries of `atolye/perf-log.jsonl` and explains its output. Two runs
+Runs the comparison tool on two entries of `game-records/perf-log.jsonl` and explains its output. Two runs
 are compared only when device, resolution, route and seed are the same, and `content` when either
 entry states it. When they are not, the answer is which field differs and that one run must be
 repeated.

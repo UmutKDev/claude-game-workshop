@@ -39,7 +39,7 @@ function addedText(input) {
 }
 
 const timeNote = (what, name) => [
-  `oyun-atolyesi: this edit writes a time scale (${what}) in ${name}. Three leaks to close before moving on:`,
+  `claude-game-workshop: this edit writes a time scale (${what}) in ${name}. Three leaks to close before moving on:`,
   '(1) expiry: a freeze or slow motion must end on real (unscaled) time, because a timer that runs on scaled time never fires at scale 0;',
   '(2) reset: restart and scene change must put the scale back to 1;',
   '(3) overlap: when hit stop and slow motion overlap, the slowest applies and each ends on its own, through one owner of the scale.',
@@ -47,7 +47,7 @@ const timeNote = (what, name) => [
 ].join('\n')
 
 const overlapNote = (what, name) => [
-  `oyun-atolyesi: this edit changes health or applies damage next to an overlap check (${what}) in ${name}. If that code runs on every frame or physics step while the weapon is inside the target, one swing deals damage several times.`,
+  `claude-game-workshop: this edit changes health or applies damage next to an overlap check (${what}) in ${name}. If that code runs on every frame or physics step while the weapon is inside the target, one swing deals damage several times.`,
   'The rule is once per swing: give the attack an identity, keep a per-attack set of targets already hit, clear it when the attack ends, and let damage, contact sound, sparks and the reaction pose subscribe to one hit event.',
   'Pattern and expected counts: hit-feel:hit-event-contract. A deliberate damage-over-time zone is a different mechanic; if this is one, say so and leave it.',
 ].join('\n')

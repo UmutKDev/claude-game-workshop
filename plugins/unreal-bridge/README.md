@@ -52,7 +52,7 @@ npm install
 Then install this plugin and give the absolute path of `<Project>/Plugins/UnrealClaude` when asked:
 
 ```
-/plugin install unreal-bridge --marketplace UmutKDev/oyun-atolyesi
+/plugin install unreal-bridge --marketplace UmutKDev/claude-game-workshop
 ```
 
 After the install, `/unreal-bridge:unrealclaude-setup` repeats these steps with the reasons and the
@@ -110,31 +110,8 @@ commit, not from a running editor. The plugin declares one network host, `localh
 ## Not verified, and another plugin you may prefer
 
 Nothing here was built or started. The C++ in `unreal-hit-overlaps` was not compiled. Source
-document basis: post 16 (00:16,8) and the version-mismatch paragraph.
+document basis: post 16 (00:16.8) and the version-mismatch paragraph.
 
 A fact from outside the source document: the official marketplace `claude-plugins-official` lists a
 plugin by Epic Games, `unreal-engine-skills-for-claude-code`, which controls the Unreal Editor over
 MCP. You may prefer it to this community bridge. Its engine version support was not checked here.
-
-## Türkçe
-
-Bu eklenti, Claude Code'u UnrealClaude'un MCP köprüsü üzerinden Unreal editörüne bağlar.
-UnrealClaude'un hiçbir dosyasını içermez; sizin projenize kurduğunuz kopyayı çalıştırır.
-
-Atıf ve açıklama: Bu eklenti, MCP köprüsü olarak Natali Caggiano'nun (Natfii) UE5 MCP Server
-projesini kullanır: https://github.com/Natfii/unrealclaude-mcp-bridge. Köprünün lisansı atfı ve
-açıklamayı şart koşar; bu bölüm o şartı karşılar.
-
-UnrealClaude yalnızca Unreal Engine 5.7 için destek bildirir. Bir şey derlemeden önce `.uproject`
-dosyasındaki sürümü kontrol edin. Sürüm farkı, tek başına motoru yükseltme gerekçesi değildir.
-Önce yukarıdaki adımlarla UnrealClaude'u kaynak koddan derleyip projenize kurarsınız, sonra bu
-eklentiyi kurar ve `Plugins/UnrealClaude` klasörünün tam yolunu `unrealclaude_dir` ayarına
-yazarsınız. Bu eklentiyi kurduğunuzda `studio-core` da kurulur.
-
-Üç skill vardır. `unrealclaude-setup` sürüm kontrolünü, güvenlik bilgilerini ve kurulum adımlarını
-verir; yalnızca siz çağırdığınızda çalışır. `unreal-editor-loop` her seferinde tek bir değişiklik
-yapar, öncesinde ve sonrasında viewport görüntüsü alır. `unreal-hit-overlaps` isabet sözleşmesinin
-Unreal tarafını uygular.
-
-Editör içindeki HTTP sunucusunda kimlik doğrulama yoktur ve gizli betik araçları adlarıyla
-çağrılabilir. Eklentiyi yalnızca güvendiğiniz bir makinede kullanın.

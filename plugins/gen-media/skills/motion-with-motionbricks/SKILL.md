@@ -3,9 +3,8 @@ name: motion-with-motionbricks
 description: >-
   States what MotionBricks can and cannot do for a game character, with the licence of each part,
   and runs three trials: skeleton, export, hardware. Use when the user wants character motion from
-  MotionBricks, expects text-to-motion, or plans to ship motion made from its sample clips. Türkçe:
-  MotionBricks ile animasyon üret, MotionBricks Mac'te çalışır mı. Not for clip playback in an
-  engine (gamedev:godot-animation).
+  MotionBricks, expects text-to-motion, or plans to ship motion made from its sample clips. Not for
+  clip playback in an engine (gamedev:godot-animation).
 ---
 
 # Motion with MotionBricks
@@ -14,7 +13,7 @@ MotionBricks is a research release with one narrow job. Before any time goes int
 knows what that job is, which licence covers which part, and how much work lies between its output
 and their game character. The user installs and runs it. Claude does not.
 
-Source notes: post 16 (00:33 and 00:38,7), the tools-table row for MotionBricks, and the note on
+Source notes: post 16 (00:33 and 00:38.7), the tools-table row for MotionBricks, and the note on
 post 08 about MotionClone.
 
 Upstream facts: read on 2026-12-28 from `NVlabs/motionbricks` (tag `v0.2.0`, commit `54fc563`).
@@ -32,7 +31,7 @@ Nothing was installed or run. The export row comes from reading the repository's
 | What hardware? | "The runtime uses TensorRT, which requires an NVIDIA GPU." Upstream tested on Windows and Linux (x86-64) with an RTX 4090. No VRAM minimum is documented. No macOS path is documented. Python 3.12 or newer |
 | How fast? | Upstream reports 2.50 ms for one SOMA inference in FP32 on an RTX 4090, timing the TensorRT plan alone. That figure belongs to that card |
 
-Post 16 (00:33) says it lets you create your character's movements. The same post (00:38,7) adds
+Post 16 (00:33) says it lets you create your character's movements. The same post (00:38.7) adds
 that it is not an AI plugin but a tool that needs a graphics card. Upstream is narrower than both.
 
 ## Four licences
@@ -72,7 +71,7 @@ licence terms.
    one camera.
 7. Decide only after all three trials passed on one clip. Tell the user the cost that was found:
    the exporter, the retargeting, and the licence of the source poses.
-8. Record every clip that is kept in `atolye/asset-ledger.json` with `license` set to `generated`.
+8. Record every clip that is kept in `game-records/asset-ledger.json` with `license` set to `generated`.
    If the asset-pipeline plugin is installed, load `asset-pipeline:license-ledger` for the entry
    format: `source` names the tool, its commit and the model (`MotionBricks-SOMA-RP-v1`); `notes`
    say where each starting and target pose came from and which terms apply; `retrieved` is the day
@@ -99,7 +98,7 @@ if that plugin is installed. If they are not installed, name them as suggestions
 | --- | --- |
 | Each of the three trials | marked run or not run, with what was seen |
 | Any speed figure in the report | measured on the user's machine, with its hardware named |
-| Every kept clip | has a `generated` entry in `atolye/asset-ledger.json` naming the source of its poses |
+| Every kept clip | has a `generated` entry in `game-records/asset-ledger.json` naming the source of its poses |
 | Clips made from the bundled sample motions | marked evaluation-only and kept out of the build |
 | Commands that install or download | run by the user, not by Claude |
 

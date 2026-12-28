@@ -3,8 +3,7 @@ name: godot-run-fix-loop
 description: >-
   Runs a Godot project through the godot-mcp tools, reads the debug output, makes one fix and runs
   the same scene again. Use when a Godot project crashes or logs errors on start, a scene will not
-  load, or a change needs a check in the real engine. Türkçe: Godot projesini çalıştır ve hatayı
-  düzelt, sahne açılmıyor, debug çıktısına bak. Not for double damage or missing hit feedback
+  load, or a change needs a check in the real engine. Not for double damage or missing hit feedback
   (godot-hit-signals).
 ---
 
@@ -15,7 +14,7 @@ with the project stopped and a report that separates what was run from what was 
 keeps a run's output only while the game process is alive, so a game that has exited is read from a
 terminal instead.
 
-Source notes: post 16 (00:08,6), post 02 (00:10), and the tools-table row for Godot MCP.
+Source notes: post 16 (00:08.6), post 02 (00:10), and the tools-table row for Godot MCP.
 
 ## Tools
 
@@ -53,7 +52,7 @@ game looks or feels; that needs the user's eyes.
    rewrite project files, and a version difference is not a reason to upgrade.
 4. Run only a project the user has vouched for. `run_project` runs its scripts with the user's
    permissions. For a project that was downloaded and not yet read, ask first.
-5. Fix the frame. Use the scene and steps recorded in `atolye/baseline.json` when that file exists.
+5. Fix the frame. Use the scene and steps recorded in `game-records/baseline.json` when that file exists.
    Otherwise state in the reply which scene runs and what the user does in it, and reuse that text
    on every pass.
 6. Pass: `run_project`, then `get_debug_output` while the game is still running, then
@@ -70,7 +69,7 @@ game looks or feels; that needs the user's eyes.
    consequences. Quote its file and line.
 8. Make one fix for that error.
 9. Run the same scene with the same steps. Compare: is the chosen error gone, did a new one appear.
-   Then add one entry to `atolye/iterations.md` in the format `studio-core:one-variable-iteration`
+   Then add one entry to `game-records/iterations.md` in the format `studio-core:one-variable-iteration`
    gives: the fix as Change, the error that should disappear as Check, what this run printed as
    Result.
 10. Stop when the chosen error is gone and no new error appeared. Stop as well after three passes
@@ -92,7 +91,7 @@ game looks or feels; that needs the user's eyes.
 | Output of the last pass, from `get_debug_output` on a live game or pasted from the user's terminal | the chosen error is absent |
 | `stop_project` after the last run | called; it stopped the game, or answered that no game process was left |
 | `git diff -- project.godot` | no change under `[input]` unless the user asked for one |
-| `atolye/iterations.md` | one entry per fix, in the format of `studio-core:one-variable-iteration` |
+| `game-records/iterations.md` | one entry per fix, in the format of `studio-core:one-variable-iteration` |
 
 Report which checks were run and which were not. An output without errors covers only the code that
 the run reached.

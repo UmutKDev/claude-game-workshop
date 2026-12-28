@@ -2,8 +2,7 @@
 name: unrealclaude-setup
 description: >-
   Compares the project's engine version with the one UnrealClaude declares, states the security and
-  licence facts, and lists the build and install steps for the user to run. Writes no file. Türkçe:
-  UnrealClaude kur.
+  licence facts, and lists the build and install steps for the user to run. Writes no file.
 disable-model-invocation: true
 ---
 
@@ -13,7 +12,7 @@ The project's engine version is compared with the version UnrealClaude declares 
 built. The user then gets the security and licence facts, the steps for their platform and the
 place to put the path. Every command here is for the user to run.
 
-Source notes: post 16 (00:16,8), the tools-table row for UnrealClaude, and the version-mismatch
+Source notes: post 16 (00:16.8), the tools-table row for UnrealClaude, and the version-mismatch
 paragraph.
 
 Upstream facts: read on 2026-12-28 from Natfii/UnrealClaude at commit

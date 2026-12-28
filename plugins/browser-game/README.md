@@ -8,11 +8,11 @@ a playtest procedure that keeps real input, synthetic checks and unrun checks ap
 Install:
 
 ```
-/plugin install browser-game --marketplace UmutKDev/oyun-atolyesi
+/plugin install browser-game --marketplace UmutKDev/claude-game-workshop
 ```
 
 Installing it installs `studio-core` too. Every skill here starts from that plugin's version check
-and keeps its records in the `atolye/` folder that `studio-core` defines.
+and keeps its records in the `game-records/` folder that `studio-core` defines.
 
 ## Skills
 
@@ -52,7 +52,7 @@ obstacles to avoid, a timer.
 | `?seed=<n>` | Picks the level. The same seed gives the same level on every load. |
 | `?selftest=1` | Runs the scripted check. A fast regression check with synthetic input, not a playtest. |
 | `?shadows=0` | Turns shadow mapping off. It is on by default, so a frame without this parameter already contains a visual layer. |
-| `?capture=<width>x<height>` | For before and after frames: fixes the canvas to that size at pixel ratio 1 and hides the message, the debug panel and the touch buttons. Record the size as `resolution` in `atolye/baseline.json`. |
+| `?capture=<width>x<height>` | For before and after frames: fixes the canvas to that size at pixel ratio 1 and hides the message, the debug panel and the touch buttons. Record the size as `resolution` in `game-records/baseline.json`. |
 
 - The overlay shows frame time, draw calls, seed, state, score and time. The frame figure is wrong
   while the tab is hidden or in the background, because the browser slows animation frames there.
@@ -109,25 +109,3 @@ None. This plugin adds no hook and has no settings.
 - It does not install a package, a browser or a plugin, and it does not start a server or fetch
   anything from the network without asking.
 - It does not measure frame budgets. The `perf-budget` plugin of this marketplace does.
-
-## Türkçe
-
-`browser-game`, bir oyun fikrini tarayıcıda oynanabilen küçük bir bölüme çevirir. Bölümde tek oyuncu
-eylemi, bir hedef, bir başarısızlık koşulu ve hızlı yeniden deneme bulunur. Kontroller ve kamera
-çalışmadan görsel katman eklenmez. Eklentiyi kurduğunuzda `studio-core` da birlikte kurulur.
-
-- `/browser-game:new-slice` komutunu siz başlatırsınız. Komut, build adımı gerektirmeyen bir three.js
-  şablonunu seçtiğiniz klasöre kopyalar. Var olan bir dosyanın üzerine yazmadan önce size sorar.
-- Oyun kuralları `src/game.js` dosyasında durur ve three.js'e bağlı değildir. Kuralları
-  `node --test` ile tarayıcı açmadan sınayabilirsiniz.
-- `/browser-game:playtest` oyunu gerçek tuş veya dokunma girdisiyle başlatır, bilerek başarısız olur
-  ve yeniden başlatır. Yöntem `real-input-playtest` skill'inde yazılıdır.
-- `?selftest=1` yapay girdiyle çalışır. Gerçek girdiyle yapılan playtest'in yerine geçmez.
-- `?shadows=0` gölgeleri kapatır. `?capture=<genişlik>x<yükseklik>` tuvali o boyuta sabitler ve
-  ekrandaki yazıları gizler. Böylece önceki ve sonraki kare aynı koşulda alınır.
-- `follow-camera-readability` yalnızca tarayıcı için değildir, her oyun motorunda kullanılır.
-
-Şablon gerçek bir tarayıcıda bir kez denendi. Yükleme, Enter, ok tuşları ve R gerçek girdiyle
-çalıştı. Dokunma düğmeleri, `?shadows=0` ve `?capture=` tarayıcıda denenmedi. Şablon three.js'i
-`cdn.jsdelivr.net` adresinden 0.188.0 sürümüyle yükler. Projenizde three.js zaten varsa eklenti o
-sürümü korur. Eklenti hiçbir şey kurmaz ve hook içermez.

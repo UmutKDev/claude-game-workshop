@@ -2,9 +2,9 @@
 name: follow-camera-readability
 description: >-
   Tunes a follow camera's distance, height and look-ahead in any engine so the next turn or obstacle
-  is on screen before the player must steer. Use when turns are read late, the vehicle hides the road
-  ahead, or corners got harder to see after fog was added. Türkçe: virajları okumak zor, viraj
-  görünmüyor, kamera çok yakın. Not for rig smoothing, shake or collision (gamedev:camera-systems).
+  is on screen before the player must steer. Use when turns are read late, the vehicle hides the
+  road ahead, or corners got harder to see after fog was added. Not for rig smoothing, shake or
+  collision (gamedev:camera-systems).
 ---
 
 # Follow camera readability
@@ -14,7 +14,7 @@ skill reaches that with three numbers and plain volumes, one change at a time, a
 particles for later. The method is the same in every engine; only the place where the three values
 live differs.
 
-Source notes: post 02 (00:05,4), post 04 (00:23,1), the task table row "01 ve 04 · Sürüşte viraj görünmüyor", and the prototype-fast example (two camera distances on the same turn).
+Source notes: post 02 (00:05.4), post 04 (00:23.1), the task table row for posts 01 and 04 (the turn is not visible while driving), and the prototype-fast example (two camera distances on the same turn).
 
 ## The success test
 
@@ -47,7 +47,7 @@ shipped), `?seed=<n>` fixes the level and `?capture=<width>x<height>` fixes the 
    it.
 2. Fix the frame: the same start position, seed, speed, route, light and resolution for every
    comparison (`studio-core:one-variable-iteration`). Record the current camera values first; the
-   distance and height belong in `atolye/baseline.json`.
+   distance and height belong in `game-records/baseline.json`.
 3. Choose one late-read turn and mark its decision point.
 4. Change the follow distance only. Try two values on that turn at the same speed and compare what
    is visible at the decision point. Keep the better one.
@@ -58,9 +58,9 @@ shipped), `?seed=<n>` fixes the level and `?capture=<width>x<height>` fixes the 
 7. Add fog, haze and particles only after the turn reads well without them. For each effect, switch
    it off and compare the same frame: the edge of the road and the silhouette of the target must
    stay visible with it on.
-8. Write one entry per kept or reverted value in `atolye/iterations.md`, in the format of
+8. Write one entry per kept or reverted value in `game-records/iterations.md`, in the format of
    `studio-core:one-variable-iteration`, with the two lead times or the two frames
-   (`atolye/frames/NN-<change>-before.png` and `NN-<change>-after.png`) under `Check` and `Result`.
+   (`game-records/frames/NN-<change>-before.png` and `NN-<change>-after.png`) under `Check` and `Result`.
 9. Hand over what is outside these three values. If the gamedev plugin is installed, also load
    `gamedev:camera-systems` for the rig (smoothing, deadzone, eased look-ahead, clipping) and
    `gamedev:level-design` for the layout; if it is not, name them to the user as suggestions and

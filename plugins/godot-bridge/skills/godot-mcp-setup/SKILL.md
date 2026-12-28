@@ -2,7 +2,7 @@
 name: godot-mcp-setup
 description: >-
   Explains why godot-mcp is built from source instead of run from npm, lists the build steps for the
-  user to run and shows where the resulting path is saved. Writes no file. Türkçe: Godot MCP kur.
+  user to run and shows where the resulting path is saved. Writes no file.
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ This plugin starts godot-mcp from a `build/index.js` that the user built from so
 commit. After this skill the user knows why the npm package is not used, which commands to run, and
 where the path goes. Claude runs none of the build commands unless the user asks for it.
 
-Source notes: post 16 (00:08,6) and the tools-table row for Godot MCP.
+Source notes: post 16 (00:08.6) and the tools-table row for Godot MCP.
 
 Upstream facts: read from Coding-Solo/godot-mcp (MIT) at commit
 `1209744fad78f3998f98c7394fd0f6ef50da5281` (2026-04-16) and from the npm registry on 2026-12-28.
@@ -61,8 +61,8 @@ global class list, loaded and instantiated, so that script's `_init()` still run
      With `--values-stdin` it saves a JSON object read from stdin, for example
      `{"godot_mcp_entry": "/abs/path/godot-mcp/build/index.js"}`.
    - In a session: open `/plugin`, choose godot-bridge, and use its configure step.
-   - At install time, in a terminal: `claude plugin marketplace add UmutKDev/oyun-atolyesi`, then
-     `claude plugin install godot-bridge@oyun-atolyesi --config godot_mcp_entry=/abs/path/godot-mcp/build/index.js`.
+   - At install time, in a terminal: `claude plugin marketplace add UmutKDev/claude-game-workshop`, then
+     `claude plugin install godot-bridge@claude-game-workshop --config godot_mcp_entry=/abs/path/godot-mcp/build/index.js`.
 6. Set `godot_path` only when Godot is not on PATH and not in a standard location. The server looks
    at `GODOT_PATH` first, then `godot` on PATH, then the usual install folders for the operating
    system. When it finds nothing it falls back to a default path without an error, so step 8 matters.

@@ -2,7 +2,7 @@
 
 Working notes and a hardware preflight for the two GPU tools the source document names: ACE-Step
 1.5 for music and MotionBricks for character motion. The narrator of post 16 says of them that they
-are not AI plugins but tools that need a graphics card (00:38,7). The source document reports this
+are not AI plugins but tools that need a graphics card (00:38.7). The source document reports this
 as the narrator's hardware warning and notes that no per-device list is given.
 
 This plugin follows that. It installs neither tool, downloads no model and reaches no network
@@ -10,7 +10,7 @@ host. It tells you what each tool does and does not do, checks your hardware aga
 documents, and makes sure anything you generate is recorded as generated.
 
 ```
-/plugin install gen-media --marketplace UmutKDev/oyun-atolyesi
+/plugin install gen-media --marketplace UmutKDev/claude-game-workshop
 ```
 
 Installing this plugin installs `studio-core` too. Every skill here starts from
@@ -109,31 +109,6 @@ names it as a suggestion and continues.
 
 ## Basis
 
-Source document: post 16 rows 03 (ACE-Step 1.5) and 04 (MotionBricks), the "Ayrım" row, the
-section "16 · Üretim süresi kullanılan donanıma bağlı", and the tools-table rows for both tools.
-
-## Türkçe
-
-Bu eklenti iki araç için çalışma notları ve bir donanım ön denetimi sunar. Araçlar müzik için
-ACE-Step 1.5, karakter hareketi için MotionBricks'tir. 16 numaralı gönderinin anlatıcısı bu ikisi
-için "yapay zekâ eklentileri değil, ekran kartı isteyen araçlar" diyor. Kaynak belge bunu anlatıcının
-donanım uyarısı olarak aktarır.
-
-Eklenti bu araçların hiçbirini kurmaz, model indirmez ve ağa çıkmaz. Kurulumu ve çalıştırmayı siz
-yaparsınız. Claude kurulum komutlarını sizin yerinize çalıştırmaz.
-
-Üç skill vardır. `/gen-media:gpu-preflight` komutunu siz başlatırsınız. Komut işletim sistemini,
-mimariyi ve ekran kartlarını okur, sonra her araç için dört sonuçtan birini verir: belgelenen en
-düşük gereksinimi karşılıyor, altında kalıyor, bu donanımda desteklenmiyor ya da bilinmiyor.
-Belgelenen en düşük gereksinim bir performans sözü değildir.
-
-`music-with-ace-step`, ACE-Step'in müzik ürettiğini, ses efekti üretmediğini anlatır. Süre
-iddialarını ait oldukları donanımla birlikte verir. "10 saniyenin altında" iddiası RTX 3090
-içindir ve şarkının uzunluğu belirtilmemiştir. İstekler yalnızca kendi makinenizdeki adrese gider.
-
-`motion-with-motionbricks`, aracın metinden hareket üretmediğini, verilen pozlar arasını
-doldurduğunu anlatır. Dört ayrı lisansı ve örnek kliplerin yalnızca değerlendirme için olduğunu
-belirtir. Hedef iskeleti, dışa aktarımı ve donanım uyumunu önce küçük bir örnekle denersiniz.
-
-Üretilen her dosya, araç, model ve tohum bilgisiyle birlikte lisans kaydına "generated" diye yazılır.
-Bu eklentiyi kurduğunuzda `studio-core` da kurulur.
+Source document: post 16 rows 03 (ACE-Step 1.5) and 04 (MotionBricks), the row at 00:38.7 that sets
+the two apart, the claims section "16" on generation time and hardware, and the tools-table rows for
+both tools.

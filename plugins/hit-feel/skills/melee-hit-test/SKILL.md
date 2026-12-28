@@ -3,8 +3,7 @@ name: melee-hit-test
 description: >-
   Turns the melee hit table into automated tests in the project's own runner: swing start, valid
   contact, knockback, the end of hit stop and the finishing blow. Use when hit code, hit stop, the
-  input buffer or a finisher changed, or a double-hit fix must stay fixed. Türkçe: vuruş testi
-  yaz, isabet testini otomatikleştir, hasar bir kez mi uygulanıyor. Not for the fix itself
+  input buffer or a finisher changed, or a double-hit fix must stay fixed. Not for the fix itself
   (hit-event-contract).
 ---
 
@@ -14,7 +13,7 @@ Every row of the melee hit table becomes a test that runs without a person watch
 the project already has. Each test can fail, and what cannot be automated is listed as manual
 instead of being called passed.
 
-Source notes: the melee hit test table, the second example task (one swing 1, two swings 2, a miss 0), post 14 (00:05,9 to 00:13,9, 00:19 to 00:30,9) and post 15 (00:08,8, 00:21,9).
+Source notes: the melee hit test table, the second example task (one swing 1, two swings 2, a miss 0), post 14 (00:05.9 to 00:13.9, 00:19 to 00:30.9) and post 15 (00:08.8, 00:21.9).
 
 ## Do this
 

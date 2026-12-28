@@ -36,11 +36,11 @@ name (`godot:`, `disciplines:`, `workflows:` and so on) when a smaller upstream 
 | --- | --- |
 | `game-feel` | `hit-feel:hit-event-contract` holds and the question is how to build shake, hit-stop, tweens, squash and stretch or knockback. |
 | `audio-design` | `game-audio:loudness-measurement` has given numbers and the question is bus layout, loudness, ducking or sound variation. |
-| `camera-systems` | The frame is fixed in `atolye/baseline.json` and the question is follow, deadzone, look-ahead, orbit or bounds. |
+| `camera-systems` | The frame is fixed in `game-records/baseline.json` and the question is follow, deadzone, look-ahead, orbit or bounds. |
 | `level-design` | A layout needs blocking out, player metrics, gating or pacing. Second skill of the "turn cannot be seen" row. |
 | `performance-optimization` | A run measured with `perf-budget:benchmark-route` shows a miss and the engine is Godot, Unity, Unreal or Roblox. It carries no browser tooling. |
 | `procedural-gen` | Generated content must come out the same for the same seed, so a before and after can be compared. |
-| `create-game-assets` | Art has to be planned, generated or sourced. The record that is checked afterwards is `atolye/asset-ledger.json`. |
+| `create-game-assets` | Art has to be planned, generated or sourced. The record that is checked afterwards is `game-records/asset-ledger.json`. |
 | `game-visuals` | `studio-core:technique-vocabulary` has named the techniques and the question is lighting, material, particle or rendering choices for a look. |
 | `input-systems` | Named actions, deadzones, buffered presses or rebinding. First skill of the "command is lost" row. |
 | `physics-tuning` | Bodies jitter or tunnel: fixed timestep, continuous collision, damping, layer matrices, engine-neutral. |
@@ -133,7 +133,7 @@ routed by discipline, not by genre.
 | `ebitengine-game` | A 2D game in Go with Ebitengine: input, rendering, text, audio, testing and builds, per the bundle description. **(name)** |
 | `bevy-ecs` | The project uses Bevy. **(name)** |
 | `pygame-core` | The project uses pygame. **(name)** |
-| `love2d-core` | The project uses LÖVE. **(name)** |
+| `love2d-core` | The project uses Love2D. **(name)** |
 | `defold-core` | The project uses Defold. **(name)** |
 | `roblox-physics` | The Roblox physics API. Named by `physics-tuning`. |
 | `roblox-networking` | Roblox networking and network lag. Named by `performance-optimization`. |
@@ -184,5 +184,5 @@ claude plugin install disciplines@awesome-gamedev-agent-skills
 
 The engine bundle in the third line can be `godot`, `unity`, `unreal`, `ebitengine`, `web-engines`
 or `other-engines`. The full bundle and threejs-skills are entries of this marketplace:
-`/plugin install gamedev --marketplace UmutKDev/oyun-atolyesi` and
-`/plugin install threejs-skills --marketplace UmutKDev/oyun-atolyesi`.
+`/plugin install gamedev --marketplace UmutKDev/claude-game-workshop` and
+`/plugin install threejs-skills --marketplace UmutKDev/claude-game-workshop`.

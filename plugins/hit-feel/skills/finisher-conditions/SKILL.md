@@ -1,11 +1,10 @@
 ---
 name: finisher-conditions
 description: >-
-  Ties slow motion, fracture and combo finishers to one explicit end condition, raised once from
-  the hit event and undone on restart. Use when a finisher fires on ordinary hits or more than
-  once, or the game stays slow or the enemy stays broken after a restart. Türkçe: son vuruşta
-  yavaş çekim, düşman parçalansın, bitirici her vuruşta tetikleniyor. Not for time-scale mechanics
-  (hitstop-and-time).
+  Ties slow motion, fracture and combo finishers to one explicit end condition, raised once from the
+  hit event and undone on restart. Use when the final blow should get slow motion or fracture, a
+  finisher fires on ordinary hits or more than once, or the game stays slow or the enemy stays
+  broken after a restart. Not for time-scale mechanics (hitstop-and-time).
 ---
 
 # Finisher conditions
@@ -14,7 +13,7 @@ A finisher fires when its end condition is true and at no other time. The condit
 evaluated in one place, and raised once per target. After a restart the time scale is 1 and the
 enemy is whole.
 
-Source notes: post 14 (00:26,8, 00:30,9) and its prompt, post 15 (00:26,9), and the finishing-blow row of the melee hit test table.
+Source notes: post 14 (00:26.8, 00:30.9) and its prompt, post 15 (00:26.9), and the finishing-blow row of the melee hit test table.
 
 ## What the source notes show
 
@@ -22,7 +21,7 @@ Source notes: post 14 (00:26,8, 00:30,9) and its prompt, post 15 (00:26,9), and 
 | --- | --- | --- |
 | Post 14 prompt | Slow motion | "on the final blow" |
 | Post 14 prompt | Fracture physics | "when the enemy dies" |
-| Post 15 (00:26,9) | Combo: ground strike with fire | Health is low. The condition is spoken; no threshold number is shown |
+| Post 15 (00:26.9) | Combo: ground strike with fire | Health is low. The condition is spoken; no threshold number is shown |
 
 None of these gives a number to copy. The condition is the project's own design decision.
 

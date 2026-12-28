@@ -1,9 +1,8 @@
 ---
 name: playtest
 description: >-
-  Runs the real-input playtest on a served web build: start, fail on purpose and restart with keys or
-  touch, then a report that keeps run, synthetic and unrun checks apart. Writes no file. Türkçe: web
-  sürümünü playtest et.
+  Runs the real-input playtest on a served web build: start, fail on purpose and restart with keys
+  or touch, then a report that keeps run, synthetic and unrun checks apart. Writes no file.
 disable-model-invocation: true
 argument-hint: "[url]"
 ---
@@ -14,7 +13,7 @@ Runs the real-input playtest on one build and returns the report. It edits no fi
 nothing: a failed row is reported, and the user decides what happens next. Answer in the user's
 language.
 
-Source notes: post 03 and the task table row "03 · Web sürümünde yeniden başlama".
+Source notes: post 03 and the task table row for post 03 (restart in the web version).
 
 Build to test: $ARGUMENTS
 
@@ -27,7 +26,7 @@ Build to test: $ARGUMENTS
 3. Settle the build. Use the URL given above. With none, ask for it, or for the dev server the
    project uses. If nothing is being served, say which command you would run and wait for a yes
    before running it. A `file://` address does not load module scripts.
-4. Settle the seed. Use `seed` from `atolye/baseline.json` when that file has one; otherwise use 1
+4. Settle the seed. Use `seed` from `game-records/baseline.json` when that file has one; otherwise use 1
    and say so. Remove `capture=` from the URL if it is there: capture mode hides the touch buttons.
 5. Run rows 1 to 9 of the skill in order, with the browser tool this session has and the tab
    visible. With no browser tool, follow the skill's "Without a browser tool" section and report the

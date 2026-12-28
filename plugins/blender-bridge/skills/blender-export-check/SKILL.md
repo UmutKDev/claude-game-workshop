@@ -4,8 +4,7 @@ description: >-
   Checks a model before it leaves Blender and after it lands in the engine: scale, axes, origin,
   material mapping, density, texture size, naming, one sample first. Use when an imported model is
   tiny or huge, lies on its side, faces backwards, turns around the wrong point or looks unlike
-  Blender. Türkçe: model oyunda yan yatıyor, ölçek yanlış geldi, pivot kaymış. Not for licence
-  records (asset-pipeline:license-ledger).
+  Blender. Not for licence records (asset-pipeline:license-ledger).
 ---
 
 # Blender export check
@@ -14,7 +13,7 @@ A model is checked at both ends of the trip: in Blender before export, and in th
 import. One sample goes through first, so a wrong export setting costs one file and not a whole set.
 What was found is written down, and the rest of the set reuses the recorded settings.
 
-Source notes: post 06 (00:34 and 00:42,5), post 13 (00:02,6), the starting-point row "model,
+Source notes: post 06 (00:34 and 00:42.5), post 13 (00:02.6), the starting-point row "model,
 texture or sound missing" (posts 13 and 16), and the tools-table row for Poly Haven.
 
 ## Do this

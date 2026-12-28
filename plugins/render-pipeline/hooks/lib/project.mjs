@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-const RECORDS_DIR = 'atolye'
+const RECORDS_DIR = 'game-records'
 const SKIP_DIRS = new Set(['node_modules', 'Library', 'Temp', 'Logs', 'obj', 'Intermediate', 'Binaries', 'Saved', 'DerivedDataCache', 'dist', 'build', 'target', 'venv', '__pycache__', 'Pods'])
 const WEB_LIBS = ['three', '@react-three/fiber', 'phaser', '@babylonjs/core', 'babylonjs', 'pixi.js', 'playcanvas', 'excalibur', 'kaplay']
 // three.js pinned in an import map or a CDN URL, with no package.json: what browser-game's slice template creates.
@@ -29,7 +29,7 @@ function hasEngineFile(dir) {
     || names.some((n) => n.endsWith('.csproj') && /MonoGame\.Framework/.test(read(join(dir, n))))
 }
 
-// shortcut: only the first 40 folders of the root are read; a project kept in a later folder is not recognised until atolye/ exists.
+// shortcut: only the first 40 folders of the root are read; a project kept in a later folder is not recognised until game-records/ exists.
 export function isGameProject(root) {
   if (existsSync(join(root, RECORDS_DIR)) || hasEngineFile(root)) return true
   return list(root)

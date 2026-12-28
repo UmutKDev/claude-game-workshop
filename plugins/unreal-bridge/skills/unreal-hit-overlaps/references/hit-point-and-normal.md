@@ -53,7 +53,7 @@ void AFightDirector::SpawnSparks(const FWeaponHit& Hit)
 `NiagaraFunctionLibrary.h`, and the game module's `Build.cs` lists the `Niagara` module.
 
 Normal or direction: sparks along `Hit.Normal` leave the surface. Sparks along `Hit.Direction`
-follow the blade, which is what post 15 (00:14,2) asks for. Choose one per effect, say which, and
+follow the blade, which is what post 15 (00:14.2) asks for. Choose one per effect, say which, and
 test that one. Either way the effect reads it from the delegate and computes nothing itself.
 
 ## Blueprint

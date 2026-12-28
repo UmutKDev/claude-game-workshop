@@ -2,8 +2,8 @@
 name: grounding-check
 description: >-
   Diagnoses one floating object in order (contact, directional shadow, contact darkening) and
-  reports the first step that fails. Changes nothing in the game; writes only one capture to
-  atolye/frames/. Türkçe: araba neden yüzüyor.
+  reports the first failing step. Changes nothing in the game; saves one capture to
+  game-records/frames/.
 disable-model-invocation: true
 argument-hint: "[object]"
 ---
@@ -14,8 +14,8 @@ Diagnoses one object in a fixed order and changes nothing in the game. The resul
 failing step, shows the evidence for it, and proposes one fix. Steps that were not looked at are
 reported as not checked, never as passed.
 
-Source notes: the symptom table row for the car that floats above the ground (post 01 at 00:18,3
-and post 04 at 00:20,6), post 01 (00:20,5) and post 04 (00:18,1).
+Source notes: the symptom table row for the car that floats above the ground (post 01 at 00:18.3
+and post 04 at 00:20.6), post 01 (00:20.5) and post 04 (00:18.1).
 
 Object named by the user, if any: `$ARGUMENTS`
 
@@ -37,7 +37,7 @@ background for each step is in `light-and-grounding`.
    file of the game, no setting and no control. Answer in the user's language.
 2. Settle on one object. If the input is empty, ask which object. If the user named several, take
    the first and list the others as queued.
-3. Fix the view. Use the camera from `atolye/baseline.json`. If the file is missing, say so, use
+3. Fix the view. Use the camera from `game-records/baseline.json`. If the file is missing, say so, use
    the game's normal play camera, and note in the report that the view is not a recorded baseline.
    Pick a sun spot and a shade spot on the route. The camera angle is the same at both.
 4. Step 1, contact. Use numbers where the project has them: the lowest point of the visible wheel
@@ -53,9 +53,9 @@ background for each step is in `light-and-grounding`.
    the shade spot from the same camera angle, and look at the join under the object and at the
    base of the nearest rock or kerb.
 9. Save one capture, the one that shows the first failing step (the side view for step 1, the sun
-   spot for step 2, the shade spot for step 3), as `atolye/frames/NN-<change>-before.png`, the
+   spot for step 2, the shade spot for step 3), as `game-records/frames/NN-<change>-before.png`, the
    naming of `studio-core:one-variable-iteration`. `NN` is the number the next entry in
-   `atolye/iterations.md` will have, and `<change>` is the short name of the fix that step 10
+   `game-records/iterations.md` will have, and `<change>` is the short name of the fix that step 10
    proposes (`08-shadow-before.png`). It is the "before" frame of that fix: name the file and the
    spot in the report, so that the "after" frame is taken from the same spot under the same name.
    Show the other captures in the reply and do not save them. If no step fails, no fix and no
@@ -65,7 +65,7 @@ background for each step is in `light-and-grounding`.
 10. Report in the format below. Propose one fix for the first failing step and say how it is
     applied: the method is in `light-and-grounding`, and for a shadow or contact darkening layer
     the user can run `/render-pipeline:add-layer`. Do not apply it in this run, and write no entry
-    to `atolye/iterations.md`: nothing was changed.
+    to `game-records/iterations.md`: nothing was changed.
 11. For where a switch or value lives in the project's engine, read
     `${CLAUDE_PLUGIN_ROOT}/skills/add-layer/references/layer-switches.md`.
 
@@ -81,7 +81,7 @@ View: <baseline camera | play camera, no recorded baseline>; sun spot <where>, s
 3 Contact darkening   pass | fail | not checked   <evidence>
 
 First failing step: <1, 2, 3 or none>
-Saved: <atolye/frames/NN-<change>-before.png, taken at <spot> | nothing, and why>
+Saved: <game-records/frames/NN-<change>-before.png, taken at <spot> | nothing, and why>
 Fix to try next: <one sentence, one change>
 Ran: <what was actually read, measured or seen>
 Not checked: <what was not, and why>
@@ -96,7 +96,7 @@ installed, point to `blender-bridge:blender-export-check`; if it is not, name it
 
 | Check | Expected |
 | --- | --- |
-| Files of the game changed by this run | None. At most one capture was added under `atolye/frames/`, named `NN-<change>-before.png` after the proposed fix; none when every step passed. |
+| Files of the game changed by this run | None. At most one capture was added under `game-records/frames/`, named `NN-<change>-before.png` after the proposed fix; none when every step passed. |
 | Each "pass" or "fail" | Backed by a number read from the project or by a capture that was seen |
 | Sun and shade captures | Same camera angle |
 | Steps after the first failure | Marked "not checked" |

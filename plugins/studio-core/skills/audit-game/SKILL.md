@@ -2,8 +2,7 @@
 name: audit-game
 description: >-
   Audits a game project read-only against seven contracts of this marketplace and prints findings
-  with file, line and a mark: confirmed, likely or needs a run. Writes nothing. Türkçe: oyunu
-  denetle.
+  with file, line and a mark: confirmed, likely or needs a run. Writes nothing.
 disable-model-invocation: true
 argument-hint: "[path or focus]"
 ---
@@ -14,7 +13,7 @@ A single-agent, read-only pass over a game project. It edits no file, writes no 
 run the game. Every finding carries a file, a line and a mark that says how sure it is, and the
 report closes with what was not checked.
 
-Source notes: the melee hit test table; the driving and flight test route, steps 2, 4 and 5; post 02 (00:10); post 13; the task-table row on restarting the web build (post 03); the "Sürüm uyuşmazlığına dikkat" paragraph.
+Source notes: the melee hit test table; the driving and flight test route, steps 2, 4 and 5; post 02 (00:10); post 13; the task-table row on restarting the web build (post 03); the "Watch for version mismatch" paragraph.
 
 Path or focus given by the user, if any: `$ARGUMENTS`
 
@@ -25,8 +24,8 @@ Path or focus given by the user, if any: `$ARGUMENTS`
 | `hit-contract` | One attack damages one target once. Damage and impact feedback come from one hit event. | `hit-feel:hit-event-contract` |
 | `time-scale` | A freeze or slow motion ends on real time and is reset on restart and scene change. | `hit-feel:hitstop-and-time` |
 | `restart-state` | A restart equals a fresh start: score, timers, input state and listeners. | `browser-game:restart-and-state-reset` in a web game |
-| `asset-records` | Every asset file is covered by `atolye/asset-ledger.json`. | `asset-pipeline:license-ledger`; the user runs `/asset-pipeline:ledger-check` |
-| `perf-claims` | A speed-up claim has entries in `atolye/perf-log.jsonl` taken under the same conditions. | `perf-budget:benchmark-route`; the user runs `/perf-budget:record-run` and `/perf-budget:compare-runs` |
+| `asset-records` | Every asset file is covered by `game-records/asset-ledger.json`. | `asset-pipeline:license-ledger`; the user runs `/asset-pipeline:ledger-check` |
+| `perf-claims` | A speed-up claim has entries in `game-records/perf-log.jsonl` taken under the same conditions. | `perf-budget:benchmark-route`; the user runs `/perf-budget:record-run` and `/perf-budget:compare-runs` |
 | `version-pins` | Versions named in comments and docs agree with the version the project files pin. | `studio-core:engine-version-check` |
 | `stacked-effects` | Visual techniques were added against a recorded baseline, one at a time. | `studio-core:one-variable-iteration`, `render-pipeline:staged-scene-build`; the user runs `/studio-core:baseline` and `/render-pipeline:add-layer` |
 
@@ -52,7 +51,7 @@ Path or focus given by the user, if any: `$ARGUMENTS`
    | `needs a run` | Only a run can settle it: a count, a timing, a value after restart, a frame. |
 
 7. A dimension that does not apply (no combat code, no assets yet) is listed as not applicable with
-   its reason. A missing `atolye/` record is reported as "no record", not as a fault in code.
+   its reason. A missing `game-records/` record is reported as "no record", not as a fault in code.
 8. Print the report below, in the user's language. Offer one next step for the first finding: the
    skill in its row, or the command the user runs. A name from another plugin of this marketplace
    is a suggestion unless that plugin is installed. Change nothing.

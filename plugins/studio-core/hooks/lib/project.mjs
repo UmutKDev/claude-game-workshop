@@ -5,7 +5,7 @@ import { join, sep } from 'node:path'
 import { projectDir, sessionState } from './hook-io.mjs'
 import { detect } from '../../scripts/engine-detect.mjs'
 
-export const RECORDS_DIR = 'atolye'
+export const RECORDS_DIR = 'game-records'
 
 // An engine counts in the project root or one folder below it. A deeper hit is usually an old demo
 // inside an unrelated repository, and it would turn every session in that folder into a game session.

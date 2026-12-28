@@ -1,10 +1,10 @@
 ---
 name: input-through-freeze
 description: >-
-  Decides once what happens to a command given right before, during and right after a hit stop,
-  and tests that it is handled exactly once. Use when a press is lost or fires twice around a hit,
-  or control feels broken after hit stop was added. Türkçe: vuruştan sonra tuş algılanmıyor, komut
-  kayboluyor, girdi iki kez işleniyor. Not for the length of the freeze (hitstop-and-time).
+  Decides once what happens to a command given right before, during and right after a hit stop, and
+  tests that it is handled exactly once. Use when a press is lost or fires twice around a hit, or
+  control feels broken after hit stop was added. Not for the length of the freeze
+  (hitstop-and-time).
 ---
 
 # Input through a freeze
@@ -12,7 +12,7 @@ description: >-
 What happens to a press made around a hit stop is a design decision. It is made once, in one place,
 and tested at three moments. A strong hit then never costs the player their next command.
 
-Source notes: post 14 (00:19 to 00:30,9), post 15 (00:21,9), the symptom row on a strong hit that breaks control, the melee hit test table, and the skill-selection row for a command lost after contact.
+Source notes: post 14 (00:19 to 00:30.9), post 15 (00:21.9), the symptom row on a strong hit that breaks control, the melee hit test table, and the skill-selection row for a command lost after contact.
 
 ## Do this
 

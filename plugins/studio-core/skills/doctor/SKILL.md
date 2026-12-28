@@ -1,9 +1,8 @@
 ---
 name: doctor
 description: >-
-  Reports what this marketplace can use in the session: Node, engine and version, atolye/ records,
-  reachable skills and editor tools, ffmpeg and git. Writes nothing. Türkçe: kurulum durumunu
-  kontrol et.
+  Reports what this marketplace can use in the session: Node, engine and version, game-records/
+  records, reachable skills and editor tools, ffmpeg and git. Writes nothing.
 disable-model-invocation: true
 ---
 
@@ -23,12 +22,12 @@ The run ends with this one table. Use these status words only: `ok`, `missing`, 
 | --- | --- | --- |
 | Node | | version found; 18 or newer required |
 | Engine | | the lines printed by engine-detect |
-| `atolye/baseline.json` | | null fields; whether `target_fps` is set |
-| `atolye/iterations.md` | | number of entries |
-| `atolye/frames/` | | number of captures |
-| `atolye/perf-log.jsonl` | | number of lines |
-| `atolye/asset-ledger.json` | | present or not |
-| Skills: oyun-atolyesi | | plugins with at least one listed skill; plugins with none |
+| `game-records/baseline.json` | | null fields; whether `target_fps` is set |
+| `game-records/iterations.md` | | number of entries |
+| `game-records/frames/` | | number of captures |
+| `game-records/perf-log.jsonl` | | number of lines |
+| `game-records/asset-ledger.json` | | present or not |
+| Skills: claude-game-workshop | | plugins with at least one listed skill; plugins with none |
 | Skills: gamedev | | count, or not reachable in this session |
 | Skills: threejs-skills | | count, or not reachable in this session |
 | Editor tools (MCP) | | godot, unreal, blender: present or not |
@@ -46,10 +45,10 @@ not a reason to stop.
 2. Engine: `node "${CLAUDE_PLUGIN_ROOT}/scripts/engine-detect.mjs"` from the project root. Copy its
    lines as they are. "No game engine detected" is a valid result. Say what it means for the hooks:
    the detector looks three folders deep, but the studio-core hooks count an engine only in the
-   project root or one folder below it, or an `atolye/` folder in the root. With neither, four of
+   project root or one folder below it, or a `game-records/` folder in the root. With neither, four of
    the five hooks stay silent; `version-guard` still asks before a version field is changed.
-3. Records: check which of these exist in the project: `atolye/baseline.json`, `atolye/iterations.md`,
-   `atolye/frames/`, `atolye/perf-log.jsonl`, `atolye/asset-ledger.json`. For the baseline, read it
+3. Records: check which of these exist in the project: `game-records/baseline.json`, `game-records/iterations.md`,
+   `game-records/frames/`, `game-records/perf-log.jsonl`, `game-records/asset-ledger.json`. For the baseline, read it
    and count the fields that are `null`; say whether `target_fps` is set. For the others give the
    number of entries, captures or lines.
 4. Skills of this marketplace: look at your own available skill list. For each plugin report whether

@@ -218,7 +218,7 @@ test('every URL parameter the page reads is documented where a reader looks for 
   const docs = { 'index.html': html.match(/<!--[\s\S]*?-->/)[0], 'new-slice': read('skills/new-slice/SKILL.md', plugin), 'real-input-playtest': read('skills/real-input-playtest/SKILL.md', plugin) }
   for (const [name, text] of Object.entries(docs)) {
     for (const key of keys) assert.ok(text.includes(`?${key}=`), `${name} does not mention ?${key}=`)
-    assert.match(text, /atolye\/baseline\.json/, `${name} must say where the capture size is recorded`)
+    assert.match(text, /game-records\/baseline\.json/, `${name} must say where the capture size is recorded`)
   }
   // #touch sets display: flex, which wins over the hidden attribute unless this rule is present.
   assert.match(html, /\[hidden\]\s*\{\s*display:\s*none\s*!important/)

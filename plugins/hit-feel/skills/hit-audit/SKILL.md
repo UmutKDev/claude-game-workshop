@@ -1,9 +1,8 @@
 ---
 name: hit-audit
 description: >-
-  Searches combat code for damage, impact feedback, time-scale writes and input reads a freeze
-  could swallow, and reports file, line and the rule each breaks. Reads only; writes nothing.
-  Türkçe: vuruş kodunu denetle.
+  Searches combat code for damage, impact feedback, time-scale writes and input reads a freeze could
+  swallow, and reports file, line and the rule each breaks. Reads only; writes nothing.
 disable-model-invocation: true
 argument-hint: "[path]"
 ---
@@ -13,7 +12,7 @@ argument-hint: "[path]"
 Finds and reports. It changes no file, runs no game and writes no record. Every finding carries a
 file, a line, the rule it breaks and whether the code was read or only matched by a pattern.
 
-Source notes: post 14 (00:05,9 to 00:13,9, 00:19 to 00:30,9), post 15 (00:08,8, 00:21,9), the melee hit test table and the second example task.
+Source notes: post 14 (00:05.9 to 00:13.9, 00:19 to 00:30.9), post 15 (00:08.8, 00:21.9), the melee hit test table and the second example task.
 
 Path given by the user, if any: `$ARGUMENTS`
 

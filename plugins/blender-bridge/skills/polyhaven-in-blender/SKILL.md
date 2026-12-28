@@ -3,9 +3,8 @@ name: polyhaven-in-blender
 description: >-
   Brings one Poly Haven model, texture or HDRI into Blender through the connected server's asset
   tools, after the user's yes, checks it as a sample and records its source and CC0 licence. Use
-  when a Blender scene needs a ready-made model, surface texture or environment light. Türkçe: Poly
-  Haven'dan model getir, Blender'a HDRI ekle, CC0 model lazım. Not for assets from other sites
-  (asset-pipeline:license-ledger).
+  when a Blender scene needs a ready-made model, surface texture or environment light. Not for
+  assets from other sites (asset-pipeline:license-ledger).
 ---
 
 # Poly Haven in Blender
@@ -14,7 +13,7 @@ One Poly Haven asset is imported as a sample, checked for size and resolution, a
 its source. Nothing is searched or downloaded before the user has said yes to that step. If the
 connected Blender server has no Poly Haven tool, this skill says so and stops.
 
-Source notes: post 13 (00:02,6 and 00:09,2), the claims section "13" on licences, and the
+Source notes: post 13 (00:02.6 and 00:09.2), the claims section "13" on licences, and the
 tools-table row for Poly Haven.
 
 ## What is known
@@ -29,7 +28,7 @@ tools-table row for Poly Haven.
 | An asset's page is `https://polyhaven.com/a/<id>` | Poly Haven's own description of its URLs |
 | Served types: HDRIs as `hdr` and `exr` from 1k to 24k; texture maps from 1k to 8k; models as `blend`, `gltf`, `fbx` and `usd` with 1k to 8k textures | two assets sampled; the map set varies per asset |
 
-Post 13 (00:09,2) recommends Poly Haven for preparing Blender scenes and does not show an import
+Post 13 (00:09.2) recommends Poly Haven for preparing Blender scenes and does not show an import
 step by step. The steps below are this plugin's, not the video's.
 
 ## Do this
@@ -58,7 +57,7 @@ step by step. The steps below are this plugin's, not the video's.
 
 7. For an HDRI, remember that it lights the Blender scene only. The game needs its own environment
    light in the engine, and an HDRI file copied into the game project is an asset like any other.
-8. When a file from the asset enters the game project, record it in `atolye/asset-ledger.json`.
+8. When a file from the asset enters the game project, record it in `game-records/asset-ledger.json`.
    If the asset-pipeline plugin is installed, load `asset-pipeline:license-ledger` for the entry
    format: `path` in the project, `source` `https://polyhaven.com/a/<id>`, `license` `CC0-1.0`,
    `author` from `polyhaven_authors`, `retrieved` as the day the licence was read, and `notes`
@@ -78,7 +77,7 @@ consistent with the rest of the art; if it is not, name it to the user as a sugg
 | The custom properties of what was imported, read back: the object for a model, the material and its images for a texture, the world for an HDRI | `polyhaven_id` and `polyhaven_url` are present |
 | `polyhaven_licence`, read back | present and in agreement with CC0. If it says anything else, stop and ask the user |
 | Dimensions, triangle count, texture size | written down for the sample |
-| Entry in `atolye/asset-ledger.json` for each file that entered the game project | present, with `source`, `CC0-1.0` and `retrieved` |
+| Entry in `game-records/asset-ledger.json` for each file that entered the game project | present, with `source`, `CC0-1.0` and `retrieved` |
 | Assets imported before the sample passed | one |
 
 Report which of these checks you ran and which you did not. The licence fact comes from Poly

@@ -2,8 +2,7 @@
 name: gpu-preflight
 description: >-
   Runs a read-only script that reports the operating system, architecture and GPUs, then sets them
-  beside the documented requirements of ACE-Step 1.5 and MotionBricks. Writes no file. Türkçe: ekran
-  kartım yeter mi.
+  beside the documented requirements of ACE-Step 1.5 and MotionBricks. Writes no file.
 disable-model-invocation: true
 ---
 
@@ -13,7 +12,7 @@ Reads what hardware is here and sets it beside what the two tools document. It a
 machine inside the documented requirements". It never answers "will it run well". Answer in the
 user's language.
 
-Source notes: post 16 (00:38,7), and the claims section "16" on generation time and hardware.
+Source notes: post 16 (00:38.7), and the claims section "16" on generation time and hardware.
 
 ## Do this
 

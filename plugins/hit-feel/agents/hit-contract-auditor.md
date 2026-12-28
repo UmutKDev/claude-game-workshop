@@ -1,9 +1,9 @@
 ---
 name: hit-contract-auditor
 description: >-
-  Read-only audit of combat code against the hit contract: findings with file, line and the rule
-  each breaks. Delegate before changing hit code in a large project, or when hits double up and
-  the cause is unknown. Türkçe: vuruş kodunu denetle, hasar neden iki kez uygulanıyor.
+  Audits combat code read-only against the hit contract and returns findings with file, line and the
+  rule each breaks. Delegate before changing hit code in a large project, or when hits double up and
+  the cause is unknown.
 tools: Read, Grep, Glob, Bash
 color: yellow
 ---
@@ -99,7 +99,7 @@ match. End with one sentence stating that the code was read and the game was not
 
 ## Hard rules
 
-- Change nothing: no edits, no new files, no records under `atolye/`. Use Bash only to search,
+- Change nothing: no edits, no new files, no records under `game-records/`. Use Bash only to search,
   list and count (`rg`, `grep`, `ls`, `wc`, `git log`, `git blame`), never to build, run or delete.
 - One change at a time applies to your advice: separate fix steps, never a rewrite. Keep existing
   controls: never recommend changing bindings as part of a contract fix.

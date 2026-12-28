@@ -1,15 +1,15 @@
-# atolye/baseline.json
+# game-records/baseline.json
 
 The fixed test conditions of one game project. Every before/after comparison in this marketplace is
-taken under these conditions. One file per project, at `atolye/baseline.json` in the project root.
+taken under these conditions. One file per project, at `game-records/baseline.json` in the project root.
 In a game project the studio-core session start hook tells Claude whether this file exists.
 
 ## Rules
 
 1. A value is read from a project file, or given by the user, or it is `null`. Never a guess and never
    a value from an example.
-2. `target_fps` comes from the user only. The source notes mention 60 and 30 FPS (about 16,7 ms and
-   33,3 ms per frame) as example budgets. They are not defaults.
+2. `target_fps` comes from the user only. The source notes mention 60 and 30 FPS (about 16.7 ms and
+   33.3 ms per frame) as example budgets. They are not defaults.
 3. Units, axes and angle conventions are the engine's own. Do not convert them.
 4. A field that does not apply (for example `camera.fov` in a 2D game) is `null`. Say in `notes` what
    takes its place.
@@ -20,9 +20,9 @@ In a game project the studio-core session start hook tells Claude whether this f
 
    | Path | Holds |
    | --- | --- |
-   | `atolye/iterations.md` | one entry per change |
-   | `atolye/frames/` | before and after captures, named `NN-<change>-before.png` and `NN-<change>-after.png`, where NN is the entry number |
-   | `atolye/perf-log.jsonl` | measurements |
+   | `game-records/iterations.md` | one entry per change |
+   | `game-records/frames/` | before and after captures, named `NN-<change>-before.png` and `NN-<change>-after.png`, where NN is the entry number |
+   | `game-records/perf-log.jsonl` | measurements |
 
 ## Fields
 
@@ -90,7 +90,7 @@ that skill to the user as a suggestion and continue with what the files show.
 
 ## Checks
 
-- The file parses: `node -e "JSON.parse(require('fs').readFileSync('atolye/baseline.json','utf8'))"`.
+- The file parses: `node -e "JSON.parse(require('fs').readFileSync('game-records/baseline.json','utf8'))"`.
 - Every non-null value can be traced to a file path or to the user's answer.
 - `target_fps` is `null` or the number the user gave.
 - `route` is short and contains no spaces, so it can be passed on a command line unchanged.

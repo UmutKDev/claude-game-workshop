@@ -12,8 +12,7 @@
     "threejs",
     "browser-game",
     "playtest",
-    "prototype",
-    "oyun-gelistirme"
+    "prototype"
   ],
   "dependencies": [
     "studio-core"

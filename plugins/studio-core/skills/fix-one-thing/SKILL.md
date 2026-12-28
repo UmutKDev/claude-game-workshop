@@ -1,9 +1,9 @@
 ---
 name: fix-one-thing
 description: >-
-  Finds the most visible player problem in a game, applies the smallest fix and compares the same
-  scene before and after. Writes game files, atolye/frames/ captures and one atolye/iterations.md
-  entry. Türkçe: en belirgin sorunu düzelt.
+  Finds the most visible player problem, applies the smallest fix and compares the same scene before
+  and after. Writes game files, game-records/frames/ captures and a game-records/iterations.md
+  entry.
 disable-model-invocation: true
 argument-hint: "[area or symptom to look at, optional]"
 ---
@@ -40,16 +40,16 @@ Focus given by the user, if any: `$ARGUMENTS`
    say the document gives none. Never force a row and never invent a timecode.
 6. If one essential fact is unknown and changes the choice (which scene is the real game, which device
    it targets), ask that one question and wait. Otherwise continue.
-7. Fix the frame. Use `atolye/baseline.json`. If it is missing, state the scene, start position,
+7. Fix the frame. Use `game-records/baseline.json`. If it is missing, state the scene, start position,
    camera, light and seed you will use for both captures, and suggest `/studio-core:baseline` afterwards.
 8. Capture the "before": a screenshot, a count or a measurement, whichever the row's sign of success
-   needs. Save a screenshot as `atolye/frames/NN-<change>-before.png`, where NN is the number the
+   needs. Save a screenshot as `game-records/frames/NN-<change>-before.png`, where NN is the number the
    iteration entry will get. If the game cannot be run from this session, say so now and give the
    user the steps to capture it.
 9. Apply the smallest fix. One variable. No renames, no cleanup, no second improvement.
 10. Replay the same scene under the same conditions and capture the "after"
-    (`atolye/frames/NN-<change>-after.png`). Compare it with the row's sign of success.
-11. Keep or revert. Append one entry to `atolye/iterations.md` in the entry format of
+    (`game-records/frames/NN-<change>-after.png`). Compare it with the row's sign of success.
+11. Keep or revert. Append one entry to `game-records/iterations.md` in the entry format of
     `studio-core:one-variable-iteration`: its five lines (Change, Player should notice, Check,
     Result, Decision) and no others.
 12. Report in three parts (`studio-core:verification-report`): the files changed, the test result, and
@@ -61,7 +61,7 @@ Focus given by the user, if any: `$ARGUMENTS`
 | --- | --- |
 | Problem statement | says what the player sees or feels, not what the code does |
 | Justification | names one triage row or says "no source row"; every timecode cited exists in the source index; a missing timecode is stated, not filled in |
-| Before and after | same scene, start, camera, light and seed; screenshots are in `atolye/frames/` under the entry's number |
+| Before and after | same scene, start, camera, light and seed; screenshots are in `game-records/frames/` under the entry's number |
 | Size of the change | the diff touches only what the fix needs (`git diff --stat` in a git repository) |
 | Existing controls | every input that worked before still works |
 | Engine and library versions | unchanged |

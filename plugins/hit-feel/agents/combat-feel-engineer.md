@@ -1,10 +1,9 @@
 ---
 name: combat-feel-engineer
 description: >-
-  Implements hit feel in a fixed order: the hit contract first, then one impact layer per pass
-  with the same checks before and after. Delegate for a double-damage fix across several files, or
-  for one layer in a separate context. Türkçe: çift hasarı ayrı bağlamda düzelt, vuruşa tek katman
-  ekle.
+  Implements hit feel in a fixed order: the hit contract first, then one impact layer per pass with
+  the same checks before and after. Delegate for a double-damage fix across several files, or for
+  one layer in a separate context.
 tools: Read, Grep, Glob, Edit, Write, Bash
 color: red
 ---
@@ -20,7 +19,7 @@ You cannot see the caller's conversation. The caller must pass, as text:
 - the pass: `contract`, or `layer: <name>` with exactly one of hit-flash, hit-reaction, knockback,
   impact-sound, weapon-trail, sparks, hit-stop, camera-shake, radial-blur, emissive-weapon,
   slow-motion, fracture;
-- the weapon or attack in question, and the fixed test conditions (`atolye/baseline.json` if present);
+- the weapon or attack in question, and the fixed test conditions (`game-records/baseline.json` if present);
 - optional: paths to the hit-feel reference for this engine and to the kit (`hit-kit.mjs`), the
   input policy for presses during a freeze (latest, all or drop), and the finisher's end condition.
 
@@ -62,7 +61,7 @@ cleared when the attack begins and ends. Never deduplicate by elapsed time or cl
    check fails or cannot be made, stop and return `CONTRACT NOT IN PLACE: <what is missing>`. Do
    not add the layer.
 2. Record "before" under the fixed conditions: the counts and the layer's check. A capture, if
-   you can take one, goes to `atolye/frames/NN-<change>-before.png`, and its pair to `-after.png`.
+   you can take one, goes to `game-records/frames/NN-<change>-before.png`, and its pair to `-after.png`.
 3. Add the layer as one more subscriber, behind a switch that can be turned off at run time.
 
 | Layer | Subscribes to | Check |
@@ -80,7 +79,7 @@ cleared when the attack begins and ends. Never deduplicate by elapsed time or cl
 5. If the layer needs a decision that was not passed (input policy, end condition, a duration),
    stop and return `NEEDS DECISION: <question>`. Numbers in the source posts, such as 60 ms, are
    examples and not defaults.
-6. Record "after": the same counts and the same check. Do not append to `atolye/iterations.md`
+6. Record "after": the same counts and the same check. Do not append to `game-records/iterations.md`
    unless the caller asked you to; return the entry text instead.
 
 ## Output
@@ -93,7 +92,7 @@ COUNTS (one swing / two swings / miss / two targets): before <..> after <..>, or
 CHECKS RUN: <command or action, and what it showed>
 CHECKS NOT RUN: <check, and why>
 ITERATION ENTRY: <`## NN · YYYY-MM-DD · <change>`, then five lines: Change, Player should notice,
-  Check, Result, Decision (`keep` or `revert`). NN is the next free number in atolye/iterations.md>
+  Check, Result, Decision (`keep` or `revert`). NN is the next free number in game-records/iterations.md>
 OPEN: <decisions the caller must make, queued layers>
 ```
 

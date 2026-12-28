@@ -3,8 +3,7 @@ name: atmosphere-depth
 description: >-
   Adds depth with air (scattering, haze, fog, volumetric clouds, god rays) and tests after each
   layer that the route still reads. Use when distance or speed cannot be felt in flight or driving,
-  or fog or cloud hides the next turn. Türkçe: uçuşta derinlik anlaşılmıyor, hız hissi yok, sis
-  virajı kapatıyor. Not for a turn that is hard to read before any fog exists
+  or fog or cloud hides the next turn. Not for a turn that is hard to read before any fog exists
   (browser-game:follow-camera-readability).
 ---
 
@@ -14,18 +13,18 @@ Air is used as a depth cue: near things stay sharp, far things lose contrast and
 layer the camera passes through shows movement. Readability is tested before and after every
 layer, so atmosphere never costs the player the next decision.
 
-Source notes: post 01 (00:24,3, 00:26,5), post 04 (00:23,1), post 03 (00:37,6, 00:41,1), post 02
-(00:05,4), and the symptom table rows for turns that are hard to read and for speed and depth in flight.
+Source notes: post 01 (00:24.3, 00:26.5), post 04 (00:23.1), post 03 (00:37.6, 00:41.1), post 02
+(00:05.4), and the symptom table rows for turns that are hard to read and for speed and depth in flight.
 
 ## The cues
 
 | Cue | What it is | What the player notices | Limit to test |
 | --- | --- | --- | --- |
 | Atmospheric scattering | Light scattering in the air. It sets the colour of sun and sky and the look of distant haze. | Time of day, warm or cool air | Follow the colour change on distant objects, not on near ones |
-| Aerial perspective | Far surfaces lose contrast and colour saturation | Distance: the street seems to run to the horizon | The near vehicle stays sharp (post 01, 00:26,5) |
-| Fog and haze | Air that fades the scene with distance. In post 04's Atmospheric Scattering step the far mountains fade while contrast on the road ahead is kept (00:23,1). | Depth in layers, weather | The next turn is still visible before the decision point |
-| Volumetric clouds | Clouds that have density in space. The view closes gradually as the camera enters the layer. | Passing through something | In post 03 the jet partly disappears in the layer (00:37,6). Direction and obstacle must stay readable. |
-| God rays | Visible beams where light is partly blocked | Depth between the cloud openings (post 03, 00:41,1) | The beams do not wash out the target's silhouette |
+| Aerial perspective | Far surfaces lose contrast and colour saturation | Distance: the street seems to run to the horizon | The near vehicle stays sharp (post 01, 00:26.5) |
+| Fog and haze | Air that fades the scene with distance. In post 04's Atmospheric Scattering step the far mountains fade while contrast on the road ahead is kept (00:23.1). | Depth in layers, weather | The next turn is still visible before the decision point |
+| Volumetric clouds | Clouds that have density in space. The view closes gradually as the camera enters the layer. | Passing through something | In post 03 the jet partly disappears in the layer (00:37.6). Direction and obstacle must stay readable. |
+| God rays | Visible beams where light is partly blocked | Depth between the cloud openings (post 03, 00:41.1) | The beams do not wash out the target's silhouette |
 
 **Flight: three bands.** The source notes give one recipe for a flight scene where speed and
 depth cannot be felt.

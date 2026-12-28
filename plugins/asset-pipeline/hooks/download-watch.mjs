@@ -35,7 +35,7 @@ run((input) => {
   state.save()
 
   addContext('PostToolUse', [
-    `oyun-atolyesi: ${fresh.length} asset file(s) have no source and licence record in ${DEFAULT_LEDGER}:`,
+    `claude-game-workshop: ${fresh.length} asset file(s) have no source and licence record in ${DEFAULT_LEDGER}:`,
     ...fresh.slice(0, 10).map((p) => `  ${p}`),
     ...(fresh.length > 10 ? [`  ... and ${fresh.length - 10} more`] : []),
     'If this command brought them in, record source and licence now, while the page they came from is still at hand: one entry per file, or one for the folder when every file in it shares the same terms. The entry format is in the asset-pipeline:license-ledger skill.',

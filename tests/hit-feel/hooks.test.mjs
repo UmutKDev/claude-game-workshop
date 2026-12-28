@@ -81,7 +81,7 @@ test('a game is found in the root or one folder below, and only a yes is remembe
   const nested = scenario({ 'web/package.json': { devDependencies: { phaser: '^4.0.0' } } })
   const below = scenario({ 'game/index.html': IMPORT_MAP })
   const unity = scenario({ 'ProjectSettings/ProjectVersion.txt': 'm_EditorVersion: 6000.0.1f1\n' })
-  const records = scenario({ 'atolye/baseline.json': { seed: 42 } })
+  const records = scenario({ 'game-records/baseline.json': { seed: 42 } })
   const deep = scenario({ 'old/demos/package.json': { dependencies: { three: '^0.150.0' } }, 'old/demos/web/index.html': IMPORT_MAP })
   const fresh = scenario({})
   try {

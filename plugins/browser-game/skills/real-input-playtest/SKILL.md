@@ -2,9 +2,8 @@
 name: real-input-playtest
 description: >-
   Playtests a web build with real key or touch input: start, fail on purpose, restart, then check
-  score, control state and the console. Use when a browser game needs evidence that restart works, or
-  after a change to input, state or the game loop. Türkçe: web sürümünü test et, tuşlarla dene,
-  yeniden başlatma çalışıyor mu. Not for finding what a restart forgot to reset
+  score, control state and the console. Use when a browser game needs evidence that restart works,
+  or after a change to input, state or the game loop. Not for finding what a restart forgot to reset
   (browser-game:restart-and-state-reset).
 ---
 
@@ -14,7 +13,7 @@ Produces evidence that a web build can be started, failed and started again with
 has. Every check in the report is labelled as real input, synthetic, or not run, and nothing in the
 game is changed. Answer in the user's language.
 
-Source notes: post 03, the task table row "03 · Web sürümünde yeniden başlama", and the usage rule to report tests really run and checks not yet tried separately.
+Source notes: post 03, the task table row for post 03 (restart in the web version), and the usage rule to report tests really run and checks not yet tried separately.
 
 ## Three kinds of evidence
 
@@ -41,7 +40,7 @@ add `shadows=0` to the "before" when shadows are the layer being judged. Save th
 (`#game`), by hand with the browser's command for saving an image or with a tool that captures one
 element, while the state is `ready`: nothing moves there, so two loads give the same picture, and a
 frame taken mid-run depends on input timing. Record the capture size as `resolution` in
-`atolye/baseline.json`, and save the pair as `atolye/frames/NN-<change>-before.png` and
+`game-records/baseline.json`, and save the pair as `game-records/frames/NN-<change>-before.png` and
 `NN-<change>-after.png` (`studio-core:one-variable-iteration`). Check that each saved image has
 exactly the capture size. A screenshot of the window has the window's size instead.
 

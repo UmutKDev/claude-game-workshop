@@ -26,7 +26,7 @@ run((input) => {
   if (!gameProject(input).isGame) return
 
   addContext('UserPromptSubmit', [
-    `oyun-atolyesi: the request uses a general quality word ("${hit[0].replace(/\s+/g, ' ').slice(0, 60)}"). General words give generic results.`,
+    `claude-game-workshop: the request uses a general quality word ("${hit[0].replace(/\s+/g, ' ').slice(0, 60)}"). General words give generic results.`,
     'Before editing: (1) restate the goal as what the player should notice; (2) choose two or three named techniques that serve it (technique-vocabulary skill) and say how each will be checked; (3) add them one at a time against the same camera, light and seed, looking at the frame after each step.',
     'If the goal itself is unclear, ask the single question whose answer changes the solution. Do not apply a whole technique list in one pass.',
   ].join('\n'))

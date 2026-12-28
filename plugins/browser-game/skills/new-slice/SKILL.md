@@ -3,7 +3,7 @@ name: new-slice
 description: >-
   Reduces an idea to one action, one goal, one fail condition and fast retry, then copies a tested
   three.js slice with no build step into the project. Writes the template files and overwrites
-  nothing. Türkçe: tarayıcıda prototip başlat.
+  nothing.
 disable-model-invocation: true
 argument-hint: "[idea]"
 ---
@@ -14,7 +14,7 @@ Turns an idea into the smallest thing that can be played in a browser from start
 primitives on a strip, rules in pure state that node can test, and a restart that leaves nothing
 behind. Controls and camera work before anything visual is added. Answer in the user's language.
 
-Source notes: the third example task (new prototype), post 02 (00:05,4 and 00:10), post 03 (the prompt in the post description), and the driving and flight test route, steps 1, 2, 4 and 5.
+Source notes: the third example task (new prototype), post 02 (00:05.4 and 00:10), post 03 (the prompt in the post description), and the driving and flight test route, steps 1, 2, 4 and 5.
 
 The idea: $ARGUMENTS
 
@@ -102,7 +102,7 @@ The same list is in the comment at the top of `index.html`; `src/params.js` pars
 
 For before and after frames use `?seed=<n>&capture=<width>x<height>` for both, with `shadows=0` on
 the "before" when shadows are the layer being judged. Have the capture size recorded as
-`resolution` in `atolye/baseline.json`, and save the pair under `atolye/frames/` as
+`resolution` in `game-records/baseline.json`, and save the pair under `game-records/frames/` as
 `NN-<change>-before.png` and `NN-<change>-after.png`. The capture steps are in
 `browser-game:real-input-playtest`.
 

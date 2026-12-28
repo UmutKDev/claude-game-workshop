@@ -3,8 +3,8 @@
 A Claude Code plugin marketplace for making games. Our plugins live in `plugins/`. Two skill
 catalogs are linked from other repositories by pinned commit and are never copied here.
 
-The full rules are in `CONTRIBUTING.md` (Turkish). Read it before you add or change a skill, agent,
-hook, script or plugin. The points below are the ones that are easy to break.
+The full rules are in `CONTRIBUTING.md`. Read it before you add or change a skill, agent, hook,
+script or plugin. The points below are the ones that are easy to break.
 
 ## Checks
 
@@ -16,7 +16,7 @@ hook, script or plugin. The points below are the ones that are easy to break.
 
 ## Generated and copied files
 
-- `docs/KATALOG.md` is generated. Change the source file, then run `npm run catalog`.
+- `docs/CATALOG.md` is generated. Change the source file, then run `npm run catalog`.
 - Each plugin that has hooks carries a copy of `shared/hook-io.mjs` as `hooks/lib/hook-io.mjs`; a
   plugin without hooks has none. Edit `shared/hook-io.mjs`, then run `npm run sync`.
 - A plugin is installed alone: it cannot import from `shared/`, `scripts/` or another plugin, and
@@ -41,11 +41,11 @@ hook, script or plugin. The points below are the ones that are easy to break.
 - Skill frontmatter: `name`, a folded `description`, plus `disable-model-invocation: true` and
   `argument-hint` for action skills only. No other keys. A skill name is kebab-case, unique in the
   marketplace and not one of the names the linked plugins use.
-- Descriptions are loaded into every session, so they are short. Knowledge skill: 200 to 420
-  characters, in the order what it does, "Use when ...", "Türkçe: ...", "Not for ...". Action skill
-  (`disable-model-invocation: true`): 90 to 240 characters, what it does and writes, then
-  "Türkçe: ...", with no "Use when" and no "Not for". Agent: at most 300 characters, and every
-  agent lists its `tools`.
+- Descriptions are loaded into every session, so they are short. Knowledge skill: 160 to 360
+  characters, in the order one verb-first sentence of what it does, "Use when ...", "Not for ..."
+  with one pointer. Action skill (`disable-model-invocation: true`): 60 to 200 characters, what it
+  does and what it writes, with no "Use when" and no "Not for". Agent: at most 260 characters, and
+  every agent lists its `tools`. Do not pad a description to reach a minimum.
 - Claude cannot load an action skill. In a skill, its reference files, an agent or a description,
   name one only as a command the user runs, with the leading slash ("the user can run
   `/asset-pipeline:record-asset`"), or point at the knowledge skill that carries the method.
@@ -71,29 +71,38 @@ hook, script or plugin. The points below are the ones that are easy to break.
 
 ## Plugins and project records
 
-- Every plugin except `studio-core` and the bundles (`atolye`, `atolye-full`, which have no skills,
-  agents, hooks or scripts) lists `"dependencies": ["studio-core"]` in `plugin.json`, and its README
-  says that installing it installs `studio-core` too. Every name in `dependencies` is a plugin of
-  this marketplace; `npm run validate` reports one it does not know. A reference to any other
-  plugin of this marketplace stays conditional: "if `perf-budget` is installed ...; if it is not,
-  name it as a suggestion and continue".
+- Every plugin except `studio-core` and the bundles (`game-workshop`, `game-workshop-full`, which
+  have no skills, agents, hooks or scripts) lists `"dependencies": ["studio-core"]` in
+  `plugin.json`, and its README says that installing it installs `studio-core` too. Every name in
+  `dependencies` is a plugin of this marketplace; `npm run validate` reports one it does not know.
+  A reference to any other plugin of this marketplace stays conditional: "if `perf-budget` is
+  installed ...; if it is not, name it as a suggestion and continue".
 - A marketplace entry carries the plugin's folder name, which is also the `name` in its
   `plugin.json`, and a source that starts with `./`.
-- Skills and tools keep their records in the user's game project under `atolye/`: `baseline.json`,
-  `iterations.md`, `perf-log.jsonl`, `asset-ledger.json` and `frames/` (before and after captures
-  named `NN-<change>-before.png` and `NN-<change>-after.png`, NN being the entry number).
-  Everything under `atolye/` is a record, never an asset that needs a licence entry.
+- Skills and tools keep their records in the user's game project, in the `game-records/` folder:
+  `baseline.json`, `iterations.md`, `perf-log.jsonl`, `asset-ledger.json` and `frames/` (before
+  and after captures named `NN-<change>-before.png` and `NN-<change>-after.png`, NN being the
+  entry number). Everything under `game-records/` is a record, never an asset that needs a licence
+  entry.
 - `studio-core:one-variable-iteration` is the single source for this layout and for the
   `iterations.md` entry format (Change, Player should notice, Check, Result, Decision). Other
   skills refer to it; they add no fields and define no variant.
 
 ## Facts and language
 
-- Take facts and numbers from `docs/kaynak/01-Claude-Oyun-Gelistirme.md` and
-  `references/registry.json`. The document's numbers (60 ms, 16,7 ms, 33,3 ms) are examples, not
-  targets. Cite post numbers and timecodes only as the document gives them.
+- Take facts and numbers from `docs/source/source-notes.md` and `references/registry.json`. The
+  numbers in the source notes (60 ms, 16.7 ms, 33.3 ms) are examples, not targets. Cite post numbers
+  and timecodes only as the notes give them, for example "post 14 (00:05.9 to 00:13.9)".
 - In engine snippets use long-stable APIs, state the version the snippet was written against, and
   tell the reader to confirm against the installed version.
-- Skill, agent and code text is English. Plugin READMEs are English and end with a `## Türkçe`
-  section. The root README and `docs/` are Turkish: predicate last, plain wording, established
-  terms kept as they are (skill, hook, commit, build). No hype words, emojis or em-dash chains.
+- Everything in this repository is English: skills, descriptions, agents, reference files, READMEs,
+  `docs/`, code comments, test names and the messages scripts and hooks print. Numbers use a
+  decimal point (16.7 ms) and timecodes the form mm:ss.t (00:18.3). No hype words, emojis or
+  em-dash chains.
+- `npm run validate` reports a Turkish letter, a name from before the rename and a timecode with a
+  decimal comma in any text file. The author's name is exempt, and so are the files listed in
+  `ENGLISH_EXCEPTIONS` in `scripts/validate.mjs`.
+- Two things are behaviour, not text, and stay: the vague-request and report patterns in the
+  studio-core hooks also recognise Turkish wording, and `perf-log.mjs` also reads decimal commas
+  such as `16,7 16,6`. Keep that code, its tests and the examples of that input, and describe it in
+  English.

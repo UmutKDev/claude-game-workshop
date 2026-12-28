@@ -2,7 +2,7 @@
 name: measure-audio
 description: >-
   Measures one audio or video file with the plugin's script and explains loudness, level above 1.8
-  kHz and the loudest moments in plain words. Writes no file. Türkçe: sesi ölç.
+  kHz and the loudest moments in plain words. Writes no file.
 disable-model-invocation: true
 argument-hint: "<file> [segments]"
 ---
@@ -12,7 +12,7 @@ argument-hint: "<file> [segments]"
 Runs one measurement and reports it with its limits. If FFmpeg is missing, it says so and stops; it
 never estimates a number. Answer in the user's language.
 
-Source notes: the "Kayıtların ses ölçümleri" table and its method paragraph, the post 14 segment table with footnotes 1 and 2.
+Source notes: the table of audio measurements of the recordings and its method paragraph, the post 14 segment table with footnotes 1 and 2.
 
 Arguments: `$ARGUMENTS`
 

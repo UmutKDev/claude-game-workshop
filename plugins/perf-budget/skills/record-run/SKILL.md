@@ -2,15 +2,14 @@
 name: record-run
 description: >-
   Captures one benchmark run under the project's baseline conditions and appends it to
-  atolye/perf-log.jsonl with its label, device, resolution, route, seed and target FPS. Türkçe: bu
-  ölçümü kaydet.
+  game-records/perf-log.jsonl with its label, device, resolution, route, seed and target FPS.
 disable-model-invocation: true
 argument-hint: "<label>"
 ---
 
 # Record a run
 
-Records one measured run in `atolye/perf-log.jsonl`, with the conditions it was taken under. Every
+Records one measured run in `game-records/perf-log.jsonl`, with the conditions it was taken under. Every
 condition and the target FPS come from the project's records or from the user. Nothing is recorded
 until all of them are known, and no frame time is written that was not captured.
 
@@ -25,9 +24,9 @@ Answer in the user's language.
 1. Read the engine and version from the project (`studio-core:engine-version-check`). Keep the
    existing controls.
 2. Settle the label. If none was given above, ask for one short name of the state being measured,
-   for example `trees-individual`. If `atolye/perf-log.jsonl` already has that label, say so: a
+   for example `trees-individual`. If `game-records/perf-log.jsonl` already has that label, say so: a
    comparison by label uses the newest entry with it.
-3. Read `atolye/baseline.json` and take `device`, `resolution`, `route` and `seed` from it.
+3. Read `game-records/baseline.json` and take `device`, `resolution`, `route` and `seed` from it.
 
    | Finding | Action |
    | --- | --- |
@@ -57,7 +56,7 @@ Answer in the user's language.
    | `--content "trees=5000"` | what the scene holds, when that is the thing held constant: an object count read from the code or the scene, never estimated. Optional. Once either run of a pair states it, `compare` refuses the pair unless both state the same value, so pass it on both runs. |
    | `--draw-calls`, `--triangles` | per-frame figures from the engine's counter, when captured. Whole numbers without separators: `1200`, not `1.200` or `1,200`. Round a mean first. |
    | `--notes` | warm-up and capture length, vsync or frame cap, build type, and who captured the run |
-   | `--file <path>` | another log file. The default is `atolye/perf-log.jsonl`. |
+   | `--file <path>` | another log file. The default is `game-records/perf-log.jsonl`. |
 
 8. Relay the tool's line: frames, average, 95th percentile and the share of frames over the budget.
    A frame counts as over the budget when it exceeds it by more than 3 percent; the line says
@@ -81,7 +80,7 @@ Exit codes: 0 recorded, 1 bad data, 2 wrong usage (the last row).
 
 | Check | Expected |
 | --- | --- |
-| Last line of `atolye/perf-log.jsonl` | the new entry: label, the four conditions, `content` when it was passed, `targetFps`, `frames`, `avgMs`, `p95Ms`, `budgetMs` |
+| Last line of `game-records/perf-log.jsonl` | the new entry: label, the four conditions, `content` when it was passed, `targetFps`, `frames`, `avgMs`, `p95Ms`, `budgetMs` |
 | `frames` | close to capture seconds times the frame rate, and at least 20 |
 | `commit` | present when the project is a git repository |
 | Each condition and the target FPS | traced to the baseline or to the user's answer |
@@ -101,5 +100,5 @@ that the run really took place on the named device.
 - Putting the object count into `--notes`, where the comparison never reads it, or passing
   `--content` on one run of a pair only.
 - Recording without `--draw-calls` and expecting a draw-call row in the later comparison.
-- Running the command outside the project root. It then starts a second `atolye/` folder there.
-- Editing `atolye/perf-log.jsonl` by hand to correct a run. Record the run again.
+- Running the command outside the project root. It then starts a second `game-records/` folder there.
+- Editing `game-records/perf-log.jsonl` by hand to correct a run. Record the run again.

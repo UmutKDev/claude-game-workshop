@@ -1,5 +1,5 @@
 {
-  "description": "At session start, when the project has a performance log, reports the last recorded run against its frame budget and the conditions a new measurement must match. Silent in projects without atolye/perf-log.jsonl.",
+  "description": "At session start, when the project has a performance log, reports the last recorded run against its frame budget and the conditions a new measurement must match. Silent in projects without game-records/perf-log.jsonl.",
   "hooks": {
     "SessionStart": [
       { "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/perf-status.mjs"], "timeout": 10 }] }

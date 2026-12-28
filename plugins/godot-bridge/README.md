@@ -28,11 +28,11 @@ npm run build
 Then install the plugin and give the absolute path of `build/index.js` when asked:
 
 ```
-/plugin install godot-bridge --marketplace UmutKDev/oyun-atolyesi
+/plugin install godot-bridge --marketplace UmutKDev/claude-game-workshop
 ```
 
-From a terminal: `claude plugin marketplace add UmutKDev/oyun-atolyesi`, then
-`claude plugin install godot-bridge@oyun-atolyesi --config godot_mcp_entry=/abs/path/godot-mcp/build/index.js`.
+From a terminal: `claude plugin marketplace add UmutKDev/claude-game-workshop`, then
+`claude plugin install godot-bridge@claude-game-workshop --config godot_mcp_entry=/abs/path/godot-mcp/build/index.js`.
 To change it later, pipe a JSON object to `claude plugin configure godot-bridge --values-stdin`
 (without the flag the command only lists the options), or use the configure step under `/plugin`.
 After the install, `/godot-bridge:godot-mcp-setup` repeats these steps with reasons and checks.
@@ -112,28 +112,4 @@ Epic Games plugin for Unreal (`unreal-engine-skills-for-claude-code`) and a Unit
 ## Upstream
 
 godot-mcp by Coding-Solo, MIT licence, https://github.com/Coding-Solo/godot-mcp, read at commit
-`1209744fad78f3998f98c7394fd0f6ef50da5281`. Source document basis: post 16 (00:08,6).
-
-## Türkçe
-
-Bu eklenti, Claude Code'u godot-mcp üzerinden Godot editörüne bağlar. Sunucuyu kendisi getirmez;
-sizin kaynak koddan derlediğiniz kopyayı çalıştırır.
-
-npm'deki `@coding-solo/godot-mcp` 0.1.1 paketi, `add_node` ve `create_scene` araçlarındaki güvenlik
-açığını kapatan düzeltmeden önce yayımlanmıştır. O sürümde düğüm türü olarak verilen bir betik yolu
-yüklenir ve betiğin `_init()` işlevi çalışır. Bu yüzden eklenti `npx` kullanmaz. Kaynaktan derleme
-yalnız bu açığı kapatır: düğüm türü projedeki bir `class_name` ile aynıysa o betik yine çalışır.
-
-Kurulum sırası şöyledir: önce yukarıdaki beş komutla godot-mcp'yi sabitlenen commit'te derlersiniz,
-sonra eklentiyi kurar ve `build/index.js` dosyasının tam yolunu `godot_mcp_entry` ayarına yazarsınız.
-Godot PATH üzerinde değilse `godot_path` ayarını da doldurursunuz.
-
-Üç skill vardır. `godot-mcp-setup` kurulum adımlarını ve gerekçesini anlatır; yalnızca siz
-çağırdığınızda çalışır. `godot-run-fix-loop` projeyi çalıştırır, debug çıktısını okur, tek bir
-düzeltme yapar ve aynı sahneyi yeniden çalıştırır. Sunucu çıktıyı yalnız oyun açıkken saklar; oyun
-çökerse ya da pencere kapanırsa projeyi terminalden çalıştırıp çıktıyı siz yapıştırırsınız.
-`godot-hit-signals` isabet sözleşmesinin Godot tarafını uygular: tek savuruşta tek hasar.
-
-Bu eklentiyi kurduğunuzda `studio-core` da kurulur. Eklenti sizin yerinize başka hiçbir şey
-indirmez, derlemez ya da kurmaz; projenin Godot sürümünü de yükseltmez. `run_project` aracı
-projenin kendi betiklerini çalıştırır. Yalnızca güvendiğiniz projelerde kullanın.
+`1209744fad78f3998f98c7394fd0f6ef50da5281`. Source document basis: post 16 (00:08.6).

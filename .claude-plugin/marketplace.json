@@ -1,6 +1,6 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "oyun-atolyesi",
+  "name": "claude-game-workshop",
   "description": "A game-making workshop for Claude Code: a tested working method with hooks, measurement tools, a licence ledger and editor bridges, linked to the reference skill catalogs it builds on.",
   "owner": {
     "name": "Umut Kızıloğlu"
@@ -126,8 +126,8 @@
       ]
     },
     {
-      "name": "atolye",
-      "source": "./plugins/atolye",
+      "name": "game-workshop",
+      "source": "./plugins/game-workshop",
       "description": "Bundle: the seven core plugins of this marketplace (studio-core, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget, browser-game).",
       "category": "game-dev",
       "tags": [
@@ -135,8 +135,8 @@
       ]
     },
     {
-      "name": "atolye-full",
-      "source": "./plugins/atolye-full",
+      "name": "game-workshop-full",
+      "source": "./plugins/game-workshop-full",
       "description": "Bundle: the core plugins plus the two linked skill catalogs, gamedev (83 skills for 12 engines) and threejs-skills (18 three.js skills).",
       "category": "game-dev",
       "tags": [

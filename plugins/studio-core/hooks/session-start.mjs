@@ -16,7 +16,7 @@ run((input) => {
 
   const baseline = join(RECORDS_DIR, 'baseline.json')
   addContext('SessionStart', [
-    "oyun-atolyesi: facts read from this project's files. Do not infer engine, genre, platform or target frame rate from examples or from skill documentation.",
+    "claude-game-workshop: facts read from this project's files. Do not infer engine, genre, platform or target frame rate from examples or from skill documentation.",
     brief(result),
     'Keep the installed versions. A newer version named in a skill or README is not, on its own, a reason to upgrade.',
     existsSync(join(root, baseline))

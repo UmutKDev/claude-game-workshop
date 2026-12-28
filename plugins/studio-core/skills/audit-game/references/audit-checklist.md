@@ -7,7 +7,7 @@ The API names in the patterns are long-standing ones (Godot 3 and 4, Unity, Unre
 browser APIs). They are leads for a search, not statements about the installed version. Add the
 project's own names: its damage function, its event bus, its restart function. Skip `node_modules`,
 `.git`, `.godot`, `Library`, `Temp`, `Intermediate`, `Binaries`, `Saved`, `dist` and `build`.
-The records convention (`atolye/` and what each file holds) is defined in
+The records convention (`game-records/` and what each file holds) is defined in
 `studio-core:one-variable-iteration`.
 
 ## 1. hit-contract
@@ -60,7 +60,7 @@ Finding when:
 Confirm: list every write with its restore and the clock that times it. `confirmed` for a missing
 reset in a restart function that was read in full. `needs a run` for the leak itself: compare the
 time scale after a normal hit, after the last hit and after a restart. A literal such as 60 ms with
-no comparison of 0, 30 and 60 ms in `atolye/iterations.md` is a note, not a finding: 60 ms is only
+no comparison of 0, 30 and 60 ms in `game-records/iterations.md` is a note, not a finding: 60 ms is only
 the value in post 14's prompt.
 
 ## 3. restart-state
@@ -93,9 +93,9 @@ control state and the error console.
 
 ## 4. asset-records
 
-Read `atolye/asset-ledger.json`: an object with an `assets` array; each entry has a `path` (a file
+Read `game-records/asset-ledger.json`: an object with an `assets` array; each entry has a `path` (a file
 or a folder that covers everything under it) and a `license`. Then list the asset files. Leave out
-everything under `atolye/`: the captures in `atolye/frames/` are records, not assets, and need no
+everything under `game-records/`: the captures in `game-records/frames/` are records, not assets, and need no
 licence entry.
 
 ```text
@@ -127,10 +127,10 @@ here. The authoritative check is `/asset-pipeline:ledger-check`, which the user 
 Search commit messages (`git log --oneline -n 200`), README, docs and comments:
 
 ```text
-claim   faster|speed.?up|optimi[sz]|\bfps\b|frame ?time|draw ?calls?|for performance|hızlan|kare hızı|çizim çağrı
+claim   faster|speed.?up|optimi[sz]|\bfps\b|frame ?time|draw ?calls?|for performance
 ```
 
-Read `atolye/perf-log.jsonl`: one JSON object per line. Its fields include `label`, `at`, `commit`,
+Read `game-records/perf-log.jsonl`: one JSON object per line. Its fields include `label`, `at`, `commit`,
 `device`, `resolution`, `route`, `seed`, `content` (optional: what the scene holds, such as
 `trees=5000`), `targetFps`, `avgMs`, `p95Ms` and `drawCalls`.
 
@@ -142,7 +142,7 @@ Finding when:
 - A technique was introduced "for performance" (instancing, pooling, level of detail, culling)
   with no before and after numbers.
 - A frame rate is quoted from a video or an example. A source video's frame rate does not show how
-  fast the game runs, and 16,7 ms and 33,3 ms are example budgets.
+  fast the game runs, and 16.7 ms and 33.3 ms are example budgets.
 
 Confirm: `confirmed` for a claim with no matching entry, once the log was read in full. `needs a
 run` for whether the speed-up is real: same device, resolution, route and seed, before and after
@@ -171,7 +171,7 @@ audit never recommends an upgrade.
 
 ## 7. stacked-effects
 
-Read `atolye/baseline.json` and `atolye/iterations.md` if they exist. Search for active techniques:
+Read `game-records/baseline.json` and `game-records/iterations.md` if they exist. Search for active techniques:
 
 ```text
 any     bloom|ssao|ambient.?occlusion|ssr|screen.?space|god.?rays|volumetric|fog|color.?grad|tone.?mapping|depth.?of.?field|vignette|radial.?blur
@@ -185,8 +185,8 @@ only when they are text; otherwise list them under "Not checked".
 Finding when several visual techniques are active (three or more is this checklist's working
 threshold, not a number from the source document) and:
 
-- no `atolye/baseline.json` exists, so no fixed frame was recorded to compare against;
-- `atolye/iterations.md` has no entry for them, or one entry covers several;
+- no `game-records/baseline.json` exists, so no fixed frame was recorded to compare against;
+- `game-records/iterations.md` has no entry for them, or one entry covers several;
 - one commit or one function switched several on together (`git log --stat` shows it);
 - an effect has no switch, so the same frame cannot be compared with it off and on.
 

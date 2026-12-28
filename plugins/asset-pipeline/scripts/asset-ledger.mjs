@@ -8,9 +8,9 @@ import { join, resolve, relative, extname, sep } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-export const DEFAULT_LEDGER = 'atolye/asset-ledger.json'
-// The project's records folder: the ledger, the baseline, the logs and the before/after captures in atolye/frames/.
-const RECORDS_DIR = 'atolye'
+export const DEFAULT_LEDGER = 'game-records/asset-ledger.json'
+// The project's records folder: the ledger, the baseline, the logs and the before/after captures in game-records/frames/.
+const RECORDS_DIR = 'game-records'
 
 const ASSET_EXTENSIONS = new Set([
   '.glb', '.gltf', '.fbx', '.obj', '.blend', '.dae', '.usdz', '.vox',
@@ -31,7 +31,7 @@ export const MAX_FILES = 20000
 export const GIT_OUTPUT_LIMIT = 1 << 30
 
 const posix = (p) => p.split(sep).join('/')
-// A record is never an asset. Only the root folder counts: assets/atolye/rock.glb is still an asset.
+// A record is never an asset. Only the root folder counts: assets/game-records/rock.glb is still an asset.
 const isRecord = (path) => posix(path).replace(/^\.\//, '').startsWith(`${RECORDS_DIR}/`)
 export const isAsset = (path) => !isRecord(path) && ASSET_EXTENSIONS.has(extname(path).toLowerCase())
 

@@ -11,14 +11,13 @@
     "game-development",
     "method",
     "playtest",
-    "verification",
-    "oyun-gelistirme"
+    "verification"
   ],
   "userConfig": {
     "prompt_coach": {
       "type": "boolean",
       "title": "Vague-request coach",
-      "description": "When a request in a game project uses a general quality word such as \"realistic\" or \"gerçekçi\", remind Claude to turn it into named techniques first.",
+      "description": "When a request in a game project uses a general quality word such as \"realistic\" or \"epic\", remind Claude to turn it into named techniques first. Turkish wording is recognised too.",
       "default": true
     },
     "version_guard": {

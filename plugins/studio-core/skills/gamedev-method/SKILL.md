@@ -3,13 +3,13 @@ name: gamedev-method
 description: >-
   Sets the working method for a game task: start from the player's problem and the project's files,
   name two or three techniques, change one thing at a time, report what was run. Use when a game
-  request fits no narrower skill or asks for "better" with no target. Türkçe: oyun yapmak istiyorum,
-  oyunumu geliştir, nereden başlamalıyım. Not for one known symptom (symptom-triage).
+  request fits no narrower skill, asks where to start, or asks for "better" with no target. Not for
+  one known symptom (symptom-triage).
 ---
 
 # Game development method
 
-This is the entry point of the oyun-atolyesi marketplace. It guarantees that work starts from what the
+This is the entry point of the claude-game-workshop marketplace. It guarantees that work starts from what the
 player experiences and from the project's own files, moves in single steps that can be checked, and
 ends with a report that separates what was run from what was not. Answer in the user's language: the
 skills are written in English, the replies follow the user.
@@ -25,7 +25,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 | 2 | Choose two or three named techniques. For each: what the player will notice, how it is applied, which test judges it. Cite the post number and, where one exists, the timecode. | `studio-core:technique-vocabulary` |
 | 3 | When building is asked for, first make a small part that can be played end to end. Keep the existing controls. | `studio-core:playable-slice` |
 | 4 | Change one thing at a time against a fixed frame: same start position, camera, light, seed and route. | `studio-core:one-variable-iteration` |
-| 5 | Measure cost under the same conditions before and after. 16,7 ms and 33,3 ms are example budgets for 60 and 30 FPS; the target comes from the user. | `perf-budget:benchmark-route` |
+| 5 | Measure cost under the same conditions before and after. 16.7 ms and 33.3 ms are example budgets for 60 and 30 FPS; the target comes from the user. | `perf-budget:benchmark-route` |
 | 6 | Bind everything a hit shows to one hit event. One swing, one damage. | `hit-feel:hit-event-contract` |
 | 7 | Record source and licence for every asset. Licences differ per item. | `asset-pipeline:license-ledger` |
 | 8 | Read versions from project files. A version difference is not a reason to upgrade. | `studio-core:engine-version-check` |

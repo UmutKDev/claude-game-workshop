@@ -38,7 +38,7 @@ export const projectDir = (input) => process.env.CLAUDE_PROJECT_DIR || input.cwd
 
 // Small per-session memory, so a reminder is given once instead of on every edit.
 export function sessionState(input, name) {
-  const dir = input.scratchpad_dir ?? join(tmpdir(), 'oyun-atolyesi')
+  const dir = input.scratchpad_dir ?? join(tmpdir(), 'claude-game-workshop')
   const id = String(input.session_id ?? 'no-session').replace(/[^\w-]/g, '_')
   const file = join(dir, `${name}-${id}.json`)
   let data = {}
@@ -50,5 +50,5 @@ export function sessionState(input, name) {
 }
 
 export function run(handler) {
-  try { handler(readInput()) } catch (e) { if (process.env.ATOLYE_HOOK_DEBUG) console.error(e) }
+  try { handler(readInput()) } catch (e) { if (process.env.GAME_WORKSHOP_HOOK_DEBUG) console.error(e) }
 }

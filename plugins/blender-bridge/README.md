@@ -9,7 +9,7 @@ both name their server `blender`, and many people already have one connected. Yo
 install one; this plugin works with whichever is there.
 
 ```
-/plugin install blender-bridge --marketplace UmutKDev/oyun-atolyesi
+/plugin install blender-bridge --marketplace UmutKDev/claude-game-workshop
 ```
 
 Installing this plugin installs `studio-core` too. Every skill here starts from
@@ -103,27 +103,3 @@ Source document: post 06 (modelling, light and camera in Blender; editor control
 check scale, axis, pivot and material mapping when moving a model into a game), post 02 (build the
 scene in order, one thing per step), post 13 (Poly Haven for Blender scenes; licences differ per
 site).
-
-## Türkçe
-
-Bu eklenti, Blender'da hazırlanan bir model oyun motoruna geçerken yapılacak kontrolleri verir.
-Dışa aktarmadan önce ve içe aktardıktan sonra yedi şeye bakılır: uygulanmış ölçek ve gerçek boyut,
-yukarı ve ileri eksen, pivot, malzeme eşleşmesi, poligon yoğunluğu, doku boyutu ve adlandırma.
-Bu eklentiyi kurduğunuzda `studio-core` da kurulur.
-
-Eklenti bir MCP sunucusu getirmez. Blender için iki ayrı MCP sunucusu vardır: Blender Lab'in resmî
-sunucusu ve topluluğun geliştirdiği mcp-for-blender. İkisi de varsayılan olarak aynı portu ve aynı
-sunucu adını kullanır, bu yüzden yalnızca birini bağlayın. Hangisini kuracağınıza siz karar
-verirsiniz, kurulumu da siz yaparsınız. Claude sizin yerinize kurmaz.
-
-Dört skill vardır. `blender-mcp-options` iki sunucuyu lisans, en düşük Blender sürümü, araçlar ve
-telemetri açısından karşılaştırır; hangisinin bağlı olduğunu araç adlarından anlar.
-`blender-export-check` yedi kontrolü önce tek bir örnek modelde uygular. `blockout-to-model`
-sahneyi sırayla kurar: önce kutular, sonra modeller, kaplama ve ışık. Her adımda tek şey değişir ve
-aynı kameradan görüntü alınır. `polyhaven-in-blender`, arama ve indirme için onayınızı aldıktan
-sonra tek bir Poly Haven varlığını içe aktarır ve kaynağını lisans kaydına yazar.
-
-İki sunucuda da Blender içinde Python çalıştıran bir araç vardır. Claude bu aracı kullanmadan önce
-dosyanızı kaydedin. Topluluk sunucusu varsayılan olarak anonim kullanım verisi gönderir. Bunu
-`DISABLE_TELEMETRY=true` ile kapatabilirsiniz. Bağlı bir sunucu yoksa skill'ler kontrol listesi
-olarak çalışır: Claude hangi değeri okumanız gerektiğini söyler, siz Blender'dan okursunuz.

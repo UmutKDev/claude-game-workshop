@@ -16,11 +16,11 @@ a hook that speaks up when several layers arrive in a single edit.
 ## Install
 
 ```
-/plugin install render-pipeline --marketplace UmutKDev/oyun-atolyesi
+/plugin install render-pipeline --marketplace UmutKDev/claude-game-workshop
 ```
 
 Installing this plugin installs `studio-core` too, with its five hooks. Every skill here starts
-from `studio-core:engine-version-check`, and the records under `atolye/` (the baseline, the
+from `studio-core:engine-version-check`, and the records under `game-records/` (the baseline, the
 iteration entries and the frame captures) are defined in `studio-core:one-variable-iteration`.
 
 ## Skills
@@ -35,8 +35,8 @@ iteration entries and the frame captures) are defined in `studio-core:one-variab
 | `particles-and-water` | knowledge | Particle direction and lifetime, screen-space reflections, wave spectrum and ray-marched vapour, with the limit of each. |
 | `finishing-pass` | knowledge | Bloom, colour grading, anamorphic streaks and radial blur, applied last and kept only if the road edge and the target stay visible. |
 | `sprite-stacking` | knowledge | A rotating pixel object built from stacked slices, tuned from four directions. |
-| `/render-pipeline:add-layer [layer]` | action, user-triggered | Adds exactly one layer against `atolye/baseline.json`, saves `NN-<change>-before.png` and `NN-<change>-after.png` under `atolye/frames/`, keeps or reverts, and appends the entry to `atolye/iterations.md`. |
-| `/render-pipeline:grounding-check [object]` | action, user-triggered | Runs the three-step floating-object diagnosis on one object and reports the first step that failed. Changes nothing in the game; saves the capture of the failing step to `atolye/frames/` as `NN-<change>-before.png`, the "before" frame of the fix it proposes. |
+| `/render-pipeline:add-layer [layer]` | action, user-triggered | Adds exactly one layer against `game-records/baseline.json`, saves `NN-<change>-before.png` and `NN-<change>-after.png` under `game-records/frames/`, keeps or reverts, and appends the entry to `game-records/iterations.md`. |
+| `/render-pipeline:grounding-check [object]` | action, user-triggered | Runs the three-step floating-object diagnosis on one object and reports the first step that failed. Changes nothing in the game; saves the capture of the failing step to `game-records/frames/` as `NN-<change>-before.png`, the "before" frame of the fix it proposes. |
 
 Knowledge skills load when the conversation calls for them. The two actions run only when you type
 them; Claude cannot start them.
@@ -68,7 +68,7 @@ switches on in one edit goes unnoticed. The note says the edit names the layers;
 tell whether they reach the frame.
 
 It reads the text of the edit. Only when that text names three families does it look at the
-project folder to confirm this is a game project: the `atolye/` folder, or an engine's project
+project folder to confirm this is a game project: the `game-records/` folder, or an engine's project
 file in the root or one folder below (`project.godot`, `*.uproject`, a `package.json` that lists
 three.js or another web game library, an HTML file that pins three.js). Anywhere else it stays
 silent. A no is asked again at the next such edit, because the session may be the one that creates
@@ -84,7 +84,7 @@ the game. It ignores documents (`.md`,
 ## What it needs
 
 - Node 18 or later on the machine that runs Claude Code, for the hook.
-- A game project. The fixed test conditions are read from `atolye/baseline.json`, which
+- A game project. The fixed test conditions are read from `game-records/baseline.json`, which
   `studio-core` (installed with this plugin) describes and creates.
 - A way to capture a frame: the engine's own screenshot call, a browser playtest, or an editor
   bridge. Without one, the skills ask you to take the screenshots and say that they did not see them.
@@ -115,24 +115,3 @@ node --test tests/render-pipeline/hooks.test.mjs
 The tests cover the hook. The engine names in `layer-switches.md` and the Canvas 2D sketch in
 `sprite-stacking` were written from general knowledge and were not run in any engine. Each file
 says what to confirm against the installed version.
-
-## Türkçe
-
-render-pipeline, oyunun görüntüsünü her adımda tek bir görsel katman ekleyerek kurar ve her katmanı
-aynı sabit kareyle karşılaştırır. Yöntem kaynak belgeden gelir: Sahneyi sırayla kurun, her adımda tek
-şey isteyin, her adımdan sonra aynı kareye bakın. Bu eklentiyi kurduğunuzda `studio-core` da kurulur.
-
-- `staged-scene-build`: Sahneyi altı aşamada kurar: kutular, modeller, malzeme, ışık, hava, son rötuş.
-- `surface-detail`: Displacement, normal map ve çarpışma yüzeyini ayırır. Islaklığı düşük pürüzlülükle verir.
-- `light-and-grounding`: Yüzen nesneyi sırayla düzeltir: tekerlek teması, yönlü gölge, temas kararması.
-- `atmosphere-depth`: Pus, sis ve bulutla derinlik verir. Virajın ve engelin okunduğunu her katmanda sınar.
-- `procedural-worlds`: Ormanı, araziyi ve şehri kurallarla ve sabit tohumla üretir.
-- `particles-and-water`: Parçacığın yönünü ve ömrünü ayarlar. Yansıma, dalga ve buhar tekniklerinin sınırını söyler.
-- `finishing-pass`: Bloom, renk düzenleme ve bulanıklığı en sona bırakır. Yol kenarı görünüyorsa efekti tutar.
-- `sprite-stacking`: Dönen piksel nesneyi üst üste dizilen katmanlarla çizer.
-- `/render-pipeline:add-layer [katman]`: Tek katman ekler, önce ve sonra karelerini `atolye/frames/` klasörüne kaydeder, kararı `atolye/iterations.md` dosyasına yazar.
-- `/render-pipeline:grounding-check [nesne]`: Yüzen nesne için üç adımlı teşhisi çalıştırır. Oyunu değiştirmez.
-- `technical-artist` ajanı tek katmanı uygular. `frame-reviewer` ajanı iki kareyi okunabilirlik açısından değerlendirir.
-- Hook yalnızca oyun projesinde çalışır. Tek düzenleme, değiştirdiği metinde bulunmayan üç veya daha fazla katmanın motor adını içerdiğinde bunları ayırmayı hatırlatır. Yorum satırlarını ve katmanı kapatan satırları saymaz. `layer_guard` ayarıyla kapatılır.
-
-Kurulum: `/plugin install render-pipeline --marketplace UmutKDev/oyun-atolyesi`

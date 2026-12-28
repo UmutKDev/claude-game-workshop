@@ -4,14 +4,14 @@ Impact sound for games, with measurements that say what they are. This plugin he
 contact sound from layers, bind it to the hit event, compare two versions at matched level, and
 check that the sound lands on the contact. It ships a script that measures recordings with FFmpeg.
 
-It is part of the `oyun-atolyesi` marketplace and follows that marketplace's method: start from
+It is part of the `claude-game-workshop` marketplace and follows that marketplace's method: start from
 what the player notices, change one thing at a time, and report separately what was run and what
 could not be checked.
 
 ## Install
 
 ```text
-/plugin install game-audio --marketplace UmutKDev/oyun-atolyesi
+/plugin install game-audio --marketplace UmutKDev/claude-game-workshop
 ```
 
 Installing this plugin installs `studio-core` too: every skill here starts from
@@ -39,7 +39,7 @@ The plugin reaches no network host, and its script needs no packages.
 | `sfx-ambience-music` | knowledge | An effect belongs to an event, ambience to a place, music is a third need. Names where each can come from and sends every file to the licence ledger. |
 | `contact-sync-check` | knowledge | Compares level jumps in a recording's audio with the contact frame in its video, and reports the offset with its resolution. |
 | `measure-audio` | action, user-triggered | `/game-audio:measure-audio <file> [segments]` runs the measurement and explains it in plain words. |
-| `ab-compare` | action, user-triggered | `/game-audio:ab-compare <a> <b>` gives the gain, writes a level-matched copy, guides the two listening passes and records the outcome in `atolye/iterations.md`. |
+| `ab-compare` | action, user-triggered | `/game-audio:ab-compare <a> <b>` gives the gain, writes a level-matched copy, guides the two listening passes and records the outcome in `game-records/iterations.md`. |
 
 Knowledge skills load when Claude judges them relevant. Action skills run only when the user types
 them.
@@ -84,11 +84,11 @@ and still prints the RMS figures, and `match` exits with code 1. A sound shorter
 
 | File | Written by | Content |
 | --- | --- | --- |
-| `atolye/iterations.md` | `ab-compare`, `sound-designer` | One entry per change, in the five-line format of `studio-core:one-variable-iteration`. Measured figures and the listener's words go inside `Check` and `Result`; `Decision` is `keep` or `revert`. |
-| `atolye/baseline.json` | read only | The fixed test conditions a comparison reuses. |
-| `atolye/asset-ledger.json` | read only | Source and licence of each sound file. The `asset-pipeline` plugin owns it. |
+| `game-records/iterations.md` | `ab-compare`, `sound-designer` | One entry per change, in the five-line format of `studio-core:one-variable-iteration`. Measured figures and the listener's words go inside `Check` and `Result`; `Decision` is `keep` or `revert`. |
+| `game-records/baseline.json` | read only | The fixed test conditions a comparison reuses. |
+| `game-records/asset-ledger.json` | read only | Source and licence of each sound file. The `asset-pipeline` plugin owns it. |
 
-Everything under `atolye/` is a record. A capture kept there is not an asset and needs no licence
+Everything under `game-records/` is a record. A capture kept there is not an asset and needs no licence
 entry.
 
 ## What it deliberately does not do
@@ -103,26 +103,3 @@ entry.
 - It does not record a decision nobody made. Without a listener there is no `keep` and no entry.
 - It does not generate audio. ACE-Step, which generates music and not sound effects, belongs to the
   `gen-media` plugin.
-
-## Türkçe
-
-Bu eklenti oyundaki darbe sesini kurmak, ölçmek ve karşılaştırmak için hazırlandı. Temas sesi kısa
-bir vuruş, alçak bir gövde ve uzayan bir kuyruktan oluşur. Savuruş sesi savuruşa, temas sesi ise
-yalnızca isabet olayına bağlanır. Bu yüzden ıskada temas sesi çalmaz. Eklenti kurulurken
-`studio-core` da kurulur.
-
-Eklentide beş bilgi skill'i ve kullanıcının çağırdığı iki komut var. `/game-audio:measure-audio`
-bir dosyayı ölçer ve sonucu sade bir dille açıklar. `/game-audio:ab-compare` iki kaydın seviyesini
-eşitler, dinleme adımlarını yönetir ve sonucu `atolye/iterations.md` dosyasına `studio-core`
-biçiminde yazar. Kimse dinlemediyse karar yazılmaz. `sound-designer` ajanı ses katmanlarını isabet
-olayına bağlar ve ölçer. Eklentinin hook'u ve ayarı yok. Ağa da bağlanmaz.
-
-Ölçüm komutları için FFmpeg kurulu olmalı. FFmpeg yoksa skill bunu söyler ve durur. Tahmini sayı
-vermez, kurulum da yapmaz. Ölçülen sayılar birleştirilmiş ses kanalına aittir. Tek bir ses
-katmanının seviyesini vermez ve oyun motorunun durma süresini ölçmez. Claude sesi duyamaz. Dinleme
-sonucunu bir insan söyler, Claude yalnızca ölçer ve kaydeder.
-
-Kaynak videonun ses yüksekliği oyuna taşınmaz, çünkü o kayıtta müzik ve anlatıcı da var. Sesin
-temasa geç kalması için milisaniye cinsinden bir eşik de yok, çünkü kaynak böyle bir sayı vermiyor.
-30 FPS'lik bir kayıtta bir kare 33 ms sürer ve karşılaştırma ancak bu çözünürlükte yapılabilir.
-Ses dosyalarının kaynağı ve lisansı `asset-pipeline` eklentisindeki kayda işlenir.

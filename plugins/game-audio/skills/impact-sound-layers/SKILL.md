@@ -2,9 +2,8 @@
 name: impact-sound-layers
 description: >-
   Builds a contact sound from a short attack, a low body and a tail, bound to the hit event so it
-  plays only on a real hit. Use when a hit sounds weak or thin, gets lost under music, or also
-  plays on a miss. Türkçe: darbe sesi zayıf, vuruş sesi tok değil, ıskada vuruş sesi çıkıyor. Not
-  for finding or licensing sound files (game-audio:sfx-ambience-music).
+  plays only on a real hit. Use when a hit sounds weak or thin, gets lost under music, or also plays
+  on a miss. Not for finding or licensing sound files (game-audio:sfx-ambience-music).
 ---
 
 # Impact sound layers
@@ -13,7 +12,7 @@ A contact sound is built from separate layers, and each layer tells the player o
 play only when the hit event fires. They are added one at a time, and a layer stays only if a
 level-matched comparison shows that it helps.
 
-Source notes: post 14 (00:11,3 and 00:26,8), post 15 (00:08,8), the post 14 segment table, the melee hit test table, glossary rows Impact sound and Layered impact.
+Source notes: post 14 (00:11.3 and 00:26.8), post 15 (00:08.8), the post 14 segment table, the melee hit test table, glossary rows Impact sound and Layered impact.
 
 ## The layers
 
@@ -22,14 +21,14 @@ lingering ring. Post 14's prompt asks for "a layered impact sound" in those word
 
 | Layer | What the player notices | How to apply | How to test |
 | --- | --- | --- | --- |
-| Body: a low thud | Weight. Post 14 captions its impact sound "gives the hit weight" (00:11,3). | One short low sound, started by the hit event. Start here. | Capture the hit and run `measure`. `above 1800 Hz` sits well below `all`. Note the gap; the next layer is compared against it. |
+| Body: a low thud | Weight. Post 14 captions its impact sound "gives the hit weight" (00:11.3). | One short low sound, started by the hit event. Start here. | Capture the hit and run `measure`. `above 1800 Hz` sits well below `all`. Note the gap; the next layer is compared against it. |
 | Attack: short and bright, often metallic | The moment of contact. A thin metallic sound can also suggest the surface that was hit. | A very short bright sound started in the same handler call as the body. | `measure` the capture with and without it. `above 1800 Hz` rises clearly while `all` moves little. |
 | Tail: ring, crack or scattering debris | What happened after contact: metal ringing, something breaking. | A longer decaying sound started with the others. Let it overlap the next hit or cut it; decide which and keep to it. | Play two hits in quick succession. The second attack is still heard over the first tail. |
 
 The swing sound is not a layer of the contact sound. It belongs to the swing: it may play when the
 swing starts, hit or miss. The contact layers belong to the hit event and to nothing else.
 
-When the final blow is slowed down in post 14 (00:26,8), the gaps between hits widen and the tail
+When the final blow is slowed down in post 14 (00:26.8), the gaps between hits widen and the tail
 of the sound gets longer. If the game slows time on a finishing blow, decide what the tail does
 there and test it as its own change.
 
@@ -78,12 +77,12 @@ every level measured there.
    are not installed, name them to the user as suggestions and continue.
 5. Begin with the body layer alone and check it on a hit and on a miss.
 6. Add one layer. Compare the state before and after with `game-audio:ab-listening`. Keep the layer
-   or revert it, and record the outcome as one entry in `atolye/iterations.md`, in the format that
+   or revert it, and record the outcome as one entry in `game-records/iterations.md`, in the format that
    skill shows. Then move to the next layer.
 7. Check that each sound file starts at its attack and that the sound lands on the contact
    (`game-audio:contact-sync-check`).
 8. Give every sound file a source and licence record. If the asset-pipeline plugin is installed,
-   load `asset-pipeline:license-ledger`, which keeps `atolye/asset-ledger.json`; if it is not,
+   load `asset-pipeline:license-ledger`, which keeps `game-records/asset-ledger.json`; if it is not,
    name it to the user as a suggestion and list each file's source and licence in the reply. For
    where sounds can come from, see `game-audio:sfx-ambience-music`.
 
@@ -98,7 +97,7 @@ belong to `gamedev:audio-design`, under the same condition as in step 4.
 | One swing, target stays in the hitbox for several frames | The contact sound plays once. |
 | Capture with body only, then with body and attack, both through `measure` | `above 1800 Hz` rises clearly and `all` rises less. Level-match the two before anyone judges them (`game-audio:ab-listening`). |
 | Each layer switched off in turn | The other layers still play on the hit. Nothing else changes. |
-| Listening comparison per added layer | An entry in `atolye/iterations.md` whose `Result` names who listened and whose `Decision` is `keep` or `revert`. |
+| Listening comparison per added layer | An entry in `game-records/iterations.md` whose `Result` names who listened and whose `Decision` is `keep` or `revert`. |
 
 The measurement command is
 `node "${CLAUDE_PLUGIN_ROOT}/scripts/audio-measure.mjs" measure <capture>`; it needs FFmpeg.

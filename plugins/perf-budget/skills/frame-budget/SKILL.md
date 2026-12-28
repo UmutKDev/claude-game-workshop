@@ -1,10 +1,10 @@
 ---
 name: frame-budget
 description: >-
-  Turns the project's target frame rate into a time budget per frame and judges a measured run on its
-  95th percentile, not its average. Use when the user asks whether the game is fast enough, reports
-  stutter or low FPS, or quotes a frame rate seen in a video. Türkçe: oyun kasıyor, FPS düşük, 60 FPS
-  yeterli mi. Not for capturing the numbers (perf-budget:benchmark-route).
+  Turns the project's target frame rate into a time budget per frame and judges a measured run on
+  its 95th percentile, not its average. Use when the user asks whether the game is fast enough,
+  reports stutter or low FPS, or quotes a frame rate seen in a video. Not for capturing the numbers
+  (perf-budget:benchmark-route).
 ---
 
 # Frame budget
@@ -14,7 +14,7 @@ makes the target come from the user and the target device, puts the measured 95t
 to the budget, and keeps frame rates read off videos out of the judgement.
 
 Source notes: the driving and flight test route, step 5; the recordings' measurement table (FPS
-column) and the glossary row "FPS / örnekleme hızı".
+column) and the glossary row for FPS and sample rate.
 
 Answer in the user's language.
 
@@ -26,8 +26,8 @@ Answer in the user's language.
 | 30 FPS | about 33.3 ms | example |
 | any other | 1000 / target FPS | computed for this project |
 
-The source notes call the first two example budgets (they write them as 16,7 and 33,3). The target of
-a project comes from its user and its target device.
+The source notes call the first two example budgets. The target of a project comes from its user and
+its target device.
 
 `node "${CLAUDE_PLUGIN_ROOT}/scripts/perf-log.mjs" budget <fps>` prints the budget for any target.
 
@@ -52,8 +52,8 @@ rounded to 1 ms at a 90 or 120 FPS target: such a run can read as over budget wh
 
 1. Read the engine and version from the project (`studio-core:engine-version-check`). Keep the
    existing controls.
-2. Find the target frame rate and the target device. Look in `atolye/baseline.json` (`target_fps`,
-   `device`) and in the latest entry of `atolye/perf-log.jsonl` (`targetFps`, `device`).
+2. Find the target frame rate and the target device. Look in `game-records/baseline.json` (`target_fps`,
+   `device`) and in the latest entry of `game-records/perf-log.jsonl` (`targetFps`, `device`).
 3. If either is missing or `null`, ask one question: which device, and which frame rate on it. Do not
    take 60 or 30 from this skill, from a video or from another project.
 4. Compute the budget with the `budget` command above. State it in milliseconds.

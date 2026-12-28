@@ -1,9 +1,8 @@
 ---
 name: add-juice
 description: >-
-  Adds exactly one impact layer to a hit that already obeys the hit contract, with the same checks
-  before and after. Writes game files, captures in atolye/frames/ and one entry in
-  atolye/iterations.md. Türkçe: vuruşa tek efekt ekle.
+  Adds one impact layer to a hit that obeys the hit contract, with the same checks before and after.
+  Writes game files, captures in game-records/frames/ and one game-records/iterations.md entry.
 disable-model-invocation: true
 argument-hint: "[layer]"
 ---
@@ -14,12 +13,12 @@ Adds one impact layer and nothing else. It starts only when the hit contract hol
 on a broken hit hides the fault. The step ends with the same checks repeated and a recorded
 decision: keep or revert.
 
-Source notes: post 14 (00:05,9 to 00:13,9, 00:19 to 00:30,9) and its prompt, post 15 (00:08,8, 00:21,9), and the melee hit test table.
+Source notes: post 14 (00:05.9 to 00:13.9, 00:19 to 00:30.9) and its prompt, post 15 (00:08.8, 00:21.9), and the melee hit test table.
 
 Layer named by the user, if any: `$ARGUMENTS`
 
 This is the change loop of `studio-core:one-variable-iteration`, narrowed to one impact layer. That
-skill is the single source for the records under `atolye/` and for the entry format used in step 11.
+skill is the single source for the records under `game-records/` and for the entry format used in step 11.
 
 ## Layers
 
@@ -56,14 +55,14 @@ skill is the single source for the records under `atolye/` and for the entry for
    twice, and a layer with its own trigger plays on a miss, so the new effect would hide the fault
    it sits on. Point to `hit-event-contract` for the fix, and say that the user can run
    `/hit-feel:hit-audit` for a full list.
-5. Load `atolye/baseline.json`. If it is missing, stop and record one first, as
+5. Load `game-records/baseline.json`. If it is missing, stop and record one first, as
    `studio-core:one-variable-iteration` describes; the user can also run `/studio-core:baseline`.
    The comparison needs the same attack, target, start positions, camera and light both times.
 6. Read the skills in the "Read first" column. Then state, before any edit: the one change, what
    the player should notice, and the named check.
 7. Record "before": the three counts from step 3, the named check as it stands without the layer,
    and a capture of the hit from the baseline view where a capture path exists, saved as
-   `atolye/frames/NN-<change>-before.png`. NN is the number of the entry step 11 will write. For
+   `game-records/frames/NN-<change>-before.png`. NN is the number of the entry step 11 will write. For
    `radial-blur`, `fracture` and particle-heavy `sparks`, also a frame-time measurement: if the
    `perf-budget` plugin is installed, load `perf-budget:benchmark-route`; if it is not, name it to
    the user as a suggestion, continue, and write "cost not measured".
@@ -72,10 +71,10 @@ skill is the single source for the records under `atolye/` and for the entry for
    code and touch no other layer. The `combat-feel-engineer` agent can do this step in a separate
    context.
 9. Record "after" under the same conditions: the same counts, the named check, the capture as
-   `atolye/frames/NN-<change>-after.png`, and the measurement if one was taken before.
+   `game-records/frames/NN-<change>-after.png`, and the measurement if one was taken before.
 10. Decide. Keep the layer when the counts are unchanged, the named check passes and nothing the
     player must read was lost. Otherwise revert this step's edits only.
-11. Append one entry to `atolye/iterations.md`, in the only format allowed there:
+11. Append one entry to `game-records/iterations.md`, in the only format allowed there:
 
     ```markdown
     ## 04 · 2026-12-28 · sparks on sword contact
@@ -99,8 +98,8 @@ skill is the single source for the records under `atolye/` and for the entry for
 | A swing that misses, with the layer on | The layer does not fire, unless it is `weapon-trail` or `emissive-weapon` |
 | Switch off | The hit behaves as in the "before" record |
 | Edits in this run | One layer. No change to damage, to the hit event or to another layer |
-| `atolye/iterations.md` | One new entry with the heading and all five lines, naming one change |
-| Captures, where one could be taken | `atolye/frames/NN-<change>-before.png` and `-after.png`, NN equal to the entry number |
+| `game-records/iterations.md` | One new entry with the heading and all five lines, naming one change |
+| Captures, where one could be taken | `game-records/frames/NN-<change>-before.png` and `-after.png`, NN equal to the entry number |
 | Cost, for the heavier layers | Two measurements under the same conditions, or the words "cost not measured" |
 
 Report which of these were run and which were not, in the user's language. A layer that was coded

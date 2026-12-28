@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 const repo = fileURLToPath(new URL('../../', import.meta.url))
 
 export function tempProject(files = {}) {
-  const root = mkdtempSync(join(tmpdir(), 'atolye-hook-'))
+  const root = mkdtempSync(join(tmpdir(), 'workshop-hook-'))
   for (const [path, content] of Object.entries(files)) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), typeof content === 'string' ? content : JSON.stringify(content))

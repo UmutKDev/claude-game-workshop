@@ -31,6 +31,7 @@ test('session start reports engine, version and the missing baseline', () => {
   try {
     const r = s.hook('session-start', { hook_event_name: 'SessionStart' })
     assert.equal(r.json.hookSpecificOutput.hookEventName, 'SessionStart')
+    assert.match(r.context, /^claude-game-workshop: /)
     assert.match(r.context, /godot 4\.3/)
     assert.match(r.context, /No fixed test baseline/)
     assert.match(r.context, /not, on its own, a reason to upgrade/)
@@ -38,8 +39,8 @@ test('session start reports engine, version and the missing baseline', () => {
 })
 
 test('session start mentions an existing baseline, and a records folder alone marks a game project', () => {
-  const s = scenario({ 'atolye/baseline.json': { seed: 42 } })
-  try { assert.match(s.hook('session-start').context, /A fixed test baseline exists at atolye\/baseline\.json/) } finally { s.done() }
+  const s = scenario({ 'game-records/baseline.json': { seed: 42 } })
+  try { assert.match(s.hook('session-start').context, /A fixed test baseline exists at game-records\/baseline\.json/) } finally { s.done() }
 })
 
 test('a vague quality word in a game project gets the technique nudge, in Turkish and English', () => {
@@ -48,6 +49,7 @@ test('a vague quality word in a game project gets the technique nudge, in Turkis
     for (const prompt of ['arabayı daha gerçekçi yap', 'vuruşu epik yap', 'make the forest look better', 'make it more realistic']) {
       const r = s.hook('vague-prompt', { hook_event_name: 'UserPromptSubmit', prompt })
       assert.equal(r.json?.hookSpecificOutput.hookEventName, 'UserPromptSubmit', prompt)
+      assert.match(r.context, /^claude-game-workshop: the request uses a general quality word/, prompt)
       assert.match(r.context, /named techniques/, prompt)
     }
   } finally { s.done() }
@@ -105,7 +107,7 @@ test('version guard reads package-manager commands', () => {
     }
     const warned = bash('npm update three', { version_guard: 'warn' }).json.hookSpecificOutput
     assert.equal(warned.permissionDecision, undefined)
-    assert.match(warned.additionalContext, /Engine version change/)
+    assert.match(warned.additionalContext, /^claude-game-workshop: Engine version change/)
     assert.equal(bash('npm update three', { version_guard: 'deny' }).json.hookSpecificOutput.permissionDecision, 'deny')
     assert.equal(bash('npm update three', { version_guard: 'off' }).stdout, '')
   } finally { s.done() }

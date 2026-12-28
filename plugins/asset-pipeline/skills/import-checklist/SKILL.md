@@ -4,8 +4,7 @@ description: >-
   Checks the first sample of a new model, texture or sound in the engine before the rest is
   imported: format, scale, axes, pivot, polygon density, texture size, materials and sound level.
   Use when an imported model is the wrong size, lies on its side, floats or looks grey, or before
-  importing a pack. Türkçe: model çok büyük geldi, model yan yatıyor, doku gri görünüyor. Not for
-  choosing the source (asset-sourcing).
+  importing a pack. Not for choosing the source (asset-sourcing).
 ---
 
 # Import checklist
@@ -14,17 +13,17 @@ One sample of a new asset is checked in the engine, next to something already in
 the pack it came from is imported. What was found goes into the asset's ledger entry, so the rest of
 the pack reuses the settings instead of repeating the search.
 
-Source notes: post 06 (00:34 and 00:42,5) for scale, axis, pivot and material mapping; post 13
-(00:02,6 and 00:12,1); post 15 (00:08,8) for a sound that arrives late; the tools table row for Poly
-Haven; the starting-point row "Model, doku veya ses eksik" (13 and 16); the skill table row "02 ve
-13 · Model ve çevre uyumsuz"; and the sound decision under the melee hit test.
+Source notes: post 06 (00:34 and 00:42.5) for scale, axis, pivot and material mapping; post 13
+(00:02.6 and 00:12.1); post 15 (00:08.8) for a sound that arrives late; the tools table row for Poly
+Haven; the starting-point row "model, texture or sound missing" (13 and 16); the skill table row
+for 02 and 13 (model and environment do not match); and the sound decision under the melee hit test.
 
 ## Do this
 
 1. Read the engine and version from the project (`studio-core:engine-version-check`). Keep the
    existing controls and the project's existing import settings. Use a file format the project
    already imports. Do not add an importer or an engine plugin for one file.
-2. Fix the frame (`studio-core:one-variable-iteration`). Use `atolye/baseline.json` when it exists:
+2. Fix the frame (`studio-core:one-variable-iteration`). Use `game-records/baseline.json` when it exists:
    same start position, camera and light. Put the sample next to something whose size the player
    already knows, such as the player character, a door or the vehicle.
 3. Import ONE file with the importer's settings as the project has them. Write down every setting
@@ -37,7 +36,7 @@ Haven; the starting-point row "Model, doku veya ses eksik" (13 and 16); the skil
    per engine; if it is not, name it to the user and fix the one export setting the failed check
    points at. A fault in the import settings is fixed in the import settings. Neither is hidden by
    typing a scale or a rotation into the scene.
-6. Write the findings into the entry's `notes` in `atolye/asset-ledger.json`
+6. Write the findings into the entry's `notes` in `game-records/asset-ledger.json`
    (`asset-pipeline:license-ledger`), with the date and the engine version. Example:
    `Import check 2026-12-28 (Godot 4.3): glb, scale 1, upright at zero rotation, origin at base, 12 400 triangles, 2k maps. Not checked: cost with many copies.`
 7. Import the rest of the pack with the recorded settings.
@@ -80,7 +79,7 @@ installed, name it to the user as a suggestion and continue with the check as wr
 
 - The sample stands in the fixed frame next to the reference object, at scale 1 and zero rotation,
   upright and on the ground. Take a screenshot when the session can, and say so when it cannot. Save
-  it under `atolye/frames/` with the name `studio-core:one-variable-iteration` gives; files there
+  it under `game-records/frames/` with the name `studio-core:one-variable-iteration` gives; files there
   are records and need no ledger entry.
 - The import log shows no error or warning for the file.
 - Each of the eight checks has a result, or is marked "not checked" with the reason.

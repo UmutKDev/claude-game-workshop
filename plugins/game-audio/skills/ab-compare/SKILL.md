@@ -2,8 +2,7 @@
 name: ab-compare
 description: >-
   Compares two captures of the same hit at matched level: gives the gain, writes a level-matched
-  copy, guides the two listening passes and appends the outcome to atolye/iterations.md. Türkçe:
-  iki kaydı karşılaştır.
+  copy, guides the two listening passes and appends the outcome to game-records/iterations.md.
 disable-model-invocation: true
 argument-hint: "<a> <b>"
 ---
@@ -14,7 +13,7 @@ Compares two captures at matched level and writes down what was measured and wha
 No version is declared better from numbers alone, and no decision is recorded that nobody made. If
 FFmpeg is missing, it says so and stops. Answer in the user's language.
 
-Source notes: the audio decision paragraph under the melee hit test table, post 14 (00:11,3), post 15 (00:08,8).
+Source notes: the audio decision paragraph under the melee hit test table, post 14 (00:11.3), post 15 (00:08.8).
 
 Arguments: `$ARGUMENTS`
 
@@ -50,7 +49,7 @@ the short metallic layer. Both are audio files, or videos with an audio stream.
    - Pass 2, attention on the screen only: does the sound land on the contact in A? In B?
    - Which one stays?
    Wait for the answers. Do not fill them in.
-8. When the listener has answered, append one entry to `atolye/iterations.md` in the game project.
+8. When the listener has answered, append one entry to `game-records/iterations.md` in the game project.
    Create the folder and the file if they are missing. Never rewrite earlier entries. The format
    belongs to `studio-core:one-variable-iteration`: a numbered heading and five lines, nothing
    added. The figures and the listener's words go inside `Check` and `Result`:
@@ -86,7 +85,7 @@ the short metallic layer. Both are audio files, or videos with an audio stream.
 | `match` on the two original files | Exit code 0 and a numeric gain. |
 | `match` on the pair that was played | A gain within 0.1 dB of zero. |
 | A and B on disk | Unchanged. Only the matched copy is new. |
-| `atolye/iterations.md` | One new entry at the end, with a numbered heading and all five lines. Earlier entries untouched. No entry if nobody listened. |
+| `game-records/iterations.md` | One new entry at the end, with a numbered heading and all five lines. Earlier entries untouched. No entry if nobody listened. |
 | The entry's `Result` line | The measured figures and the listener's own words. |
 | The entry's `Decision` line | `keep` or `revert`, as the listener chose. |
 

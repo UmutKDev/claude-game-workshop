@@ -6,17 +6,21 @@ import { fileURLToPath } from 'node:url'
 import { tempProject } from '../helpers/run-hook.mjs'
 import { parseFrontmatter, readJson } from '../../scripts/lib/repo.mjs'
 import {
-  TAKEN_SKILL_NAMES, checkActionMentions, checkAgent, checkCrossRefs, checkDependencies, checkHooks, checkImports,
-  checkMarketplace, checkPaths, checkPins, checkPluginManifest, checkReadme, checkSkill, findCrossRefs, format,
-  importMapKeys, installLine, validateRepo,
+  ENGLISH_EXCEPTIONS, TAKEN_SKILL_NAMES, checkActionMentions, checkAgent, checkCrossRefs, checkDependencies, checkHooks,
+  checkImports, checkLanguage, checkMarketplace, checkPaths, checkPins, checkPluginManifest, checkReadme, checkSkill,
+  findCrossRefs, format, importMapKeys, installLine, validateRepo,
 } from '../../scripts/validate.mjs'
 
 const repo = fileURLToPath(new URL('../../', import.meta.url))
 const messages = (findings) => findings.map((f) => f.message).join('\n')
 const PIN = 'a'.repeat(40)
 
-const DESCRIPTION = 'Counts how many times one swing damages a target and names the code path that adds the second hit. Use when a hit lands twice or a miss still plays the contact sound. Türkçe: vuruş iki kez hasar veriyor, ıskada ses çıkıyor. Not for tuning how a hit feels (hit-feel:impact-layers).'
-const ACTION_DESCRIPTION = 'Counts the damage events of one swing in the open scene and writes the count to atolye/iterations.md. Türkçe: vuruşu say.'
+const DESCRIPTION = 'Counts how many times one swing damages a target and names the code path that adds the second hit. Use when a hit lands twice or a miss still plays the contact sound. Not for tuning how a hit feels (hit-feel:impact-layers).'
+const ACTION_DESCRIPTION = 'Counts the damage events of one swing in the open scene and writes the count to game-records/iterations.md.'
+// This file must pass the English-only rule it tests, so text that breaks the rule is written with
+// escapes for the letters and with a tilde, which raw() removes, inside an old name or a timecode.
+const raw = (text) => text.replaceAll('~', '')
+const TURKISH_PART = 'T\u00fcrk\u00e7e: vuru\u015fu say.'
 const ACTION = 'disable-model-invocation: true\n'
 // A description of exactly n characters that keeps the parts of the given one.
 const sized = (text, n) => text.padEnd(n, ' word').replace(/ $/, 'x')
@@ -57,30 +61,36 @@ test('skill: a file that follows the rules has no findings', () => {
   assert.deepEqual(checkSkill(skill({ body, description: ACTION_DESCRIPTION, extra: `${ACTION}argument-hint: "<scene>"\n` }), everything), [])
 })
 
-test('skill: a knowledge description is 200 to 420 characters with its three parts in order', () => {
+test('skill: a knowledge description is 160 to 360 characters with its two parts in order', () => {
   const found = (description) => messages(checkSkill(skill({ description }), everything))
-  assert.equal(found(sized(DESCRIPTION, 420)), '')
-  assert.equal(found(sized('Counts hits. Use when a hit lands twice. Türkçe: vuruş iki kez. Not for feel.', 200)), '')
-  assert.equal(found(sized(DESCRIPTION, 421)), 'description is 421 characters')
-  assert.equal(found(sized('Counts hits. Use when a hit lands twice. Türkçe: vuruş iki kez. Not for feel.', 199)), 'description is 199 characters')
-  assert.match(checkSkill(skill({ description: sized(DESCRIPTION, 421) }), everything)[0].fix, /200 to 420 characters for a knowledge skill/)
+  assert.equal(found(sized(DESCRIPTION, 360)), '')
+  assert.equal(found(sized('Counts hits. Use when a hit lands twice. Not for feel.', 160)), '')
+  assert.equal(found(sized(DESCRIPTION, 361)), 'description is 361 characters')
+  assert.equal(found(sized('Counts hits. Use when a hit lands twice. Not for feel.', 159)), 'description is 159 characters')
+  assert.match(checkSkill(skill({ description: sized(DESCRIPTION, 361) }), everything)[0].fix, /160 to 360 characters for a knowledge skill/)
   assert.equal(found(DESCRIPTION.replace('Use when', 'Apply if')), 'description has no "Use when" part')
-  assert.equal(found(DESCRIPTION.replace('Türkçe:', 'Turkish:')), 'description has no "Türkçe:" part')
   assert.equal(found(DESCRIPTION.replace('Not for', 'Skip for')), 'description has no "Not for" part')
-  const swapped = sized('Counts how many times one swing damages a target. Not for tuning how a hit feels. Türkçe: vuruş iki kez hasar veriyor. Use when a hit lands twice.', 220)
+  const swapped = sized('Counts how many times one swing damages a target. Not for tuning how a hit feels. Use when a hit lands twice.', 180)
   assert.equal(found(swapped), 'description parts are in the wrong order')
 })
 
-test('skill: an action description is 90 to 240 characters and needs only the Turkish phrase', () => {
+test('skill: an action description is 60 to 200 characters with no "Use when" and no "Not for"', () => {
   const found = (description) => messages(checkSkill(skill({ description, extra: ACTION }), everything))
-  assert.equal(found(sized(ACTION_DESCRIPTION, 240)), '')
-  assert.equal(found(sized('Counts the hits of one swing. Türkçe: vuruşu say.', 90)), '')
-  assert.equal(found(sized(ACTION_DESCRIPTION, 241)), 'description is 241 characters')
-  assert.equal(found(sized('Counts the hits of one swing. Türkçe: vuruşu say.', 89)), 'description is 89 characters')
-  assert.match(checkSkill(skill({ description: DESCRIPTION, extra: ACTION }), everything)[0].fix, /90 to 240 characters for an action skill/)
-  assert.equal(found(ACTION_DESCRIPTION.replace('Türkçe:', 'Turkish:')), 'description has no "Türkçe:" part')
+  assert.equal(found(sized(ACTION_DESCRIPTION, 200)), '')
+  assert.equal(found(sized('Counts the hits of one swing.', 60)), '')
+  assert.equal(found(sized(ACTION_DESCRIPTION, 201)), 'description is 201 characters')
+  assert.equal(found(sized('Counts the hits of one swing.', 59)), 'description is 59 characters')
+  assert.match(checkSkill(skill({ description: DESCRIPTION, extra: ACTION }), everything)[0].fix, /60 to 200 characters for an action skill/)
   assert.equal(found(`${ACTION_DESCRIPTION} Use when a hit lands twice.`), 'an action description has a "Use when" part')
   assert.equal(found(`${ACTION_DESCRIPTION} Not for tuning.`), 'an action description has a "Not for" part')
+})
+
+test('skill and agent: a Turkish part in a description is an error', () => {
+  assert.equal(messages(checkSkill(skill({ description: DESCRIPTION.replace('Not for', `${TURKISH_PART} Not for`) }), everything)), 'description has a Turkish part')
+  assert.equal(messages(checkSkill(skill({ description: `${ACTION_DESCRIPTION} ${TURKISH_PART}`, extra: ACTION }), everything)), 'description has a Turkish part')
+  assert.equal(messages(checkSkill(skill({ description: `${ACTION_DESCRIPTION} Turkce: vurusu say.`, extra: ACTION }), everything)), 'description has a Turkish part', 'written without the special letters')
+  const agent = `---\nname: frame-reviewer\ndescription: >-\n  Reviews one frame.\n  ${TURKISH_PART}\ntools: Read\n---\n\nYou review frames.\n`
+  assert.equal(messages(checkAgent(agent, 'frame-reviewer.md')), 'description has a Turkish part')
 })
 
 test('skill: the description is a folded block', () => {
@@ -156,19 +166,19 @@ test('paths: a reference file or an agent may name only files inside its own plu
   ])
 })
 
-test('agent: allowed keys, name equal to the file name, a description of at most 300 characters, tools listed', () => {
+test('agent: allowed keys, name equal to the file name, a description of at most 260 characters, tools listed', () => {
   const agent = (front) => `---\n${front}\n---\n\nYou review frames.\n`
-  assert.deepEqual(checkAgent(agent('name: frame-reviewer\ndescription: >-\n  Reviews one frame.\n  Türkçe: kareyi incele.\ntools: Read, Grep, Glob, Bash\ncolor: cyan\nmodel: sonnet'), 'frame-reviewer.md'), [])
-  // YAML reads "Türkçe: ..." in a plain value as a nested key, so the description must be folded or quoted.
-  assert.match(messages(checkAgent(agent('name: frame-reviewer\ndescription: Reviews one frame. Türkçe: kareyi incele.'), 'frame-reviewer.md')), /frontmatter: line 3: a plain value cannot contain/)
+  assert.deepEqual(checkAgent(agent('name: frame-reviewer\ndescription: >-\n  Reviews one frame.\n  Delegate when: a capture exists.\ntools: Read, Grep, Glob, Bash\ncolor: cyan\nmodel: sonnet'), 'frame-reviewer.md'), [])
+  // YAML reads "when: ..." in a plain value as a nested key, so such a description must be folded or quoted.
+  assert.match(messages(checkAgent(agent('name: frame-reviewer\ndescription: Reviews one frame. Delegate when: a capture exists.'), 'frame-reviewer.md')), /frontmatter: line 3: a plain value cannot contain/)
   assert.match(messages(checkAgent(agent('name: frame-reviewer\ndescription: x\npermissionMode: plan'), 'frame-reviewer.md')), /key "permissionMode" is not allowed/)
   assert.match(messages(checkAgent(agent('name: reviewer\ndescription: x'), 'frame-reviewer.md')), /"name" is "reviewer" but the file is "frame-reviewer.md"/)
   assert.match(messages(checkAgent(agent('name: frame-reviewer'), 'frame-reviewer.md')), /"description" is missing/)
   assert.match(messages(checkAgent(agent('name: frame-reviewer\ndescription: x\ntools:\n  - Read'), 'frame-reviewer.md')), /frontmatter: line 5/)
   assert.equal(messages(checkAgent(agent('name: frame-reviewer\ndescription: x'), 'frame-reviewer.md')), '"tools" is missing')
-  const described = (n) => checkAgent(agent(`name: frame-reviewer\ndescription: >-\n${folded(sized('Reviews one frame. Türkçe: kareyi incele.', n))}\ntools: Read`), 'frame-reviewer.md')
-  assert.deepEqual(described(300), [])
-  assert.equal(messages(described(301)), 'description is 301 characters')
+  const described = (n) => checkAgent(agent(`name: frame-reviewer\ndescription: >-\n${folded(sized('Reviews one frame. Delegate when a capture exists.', n))}\ntools: Read`), 'frame-reviewer.md')
+  assert.deepEqual(described(260), [])
+  assert.equal(messages(described(261)), 'description is 261 characters')
 })
 
 test('hooks: exec form with node, an existing script and a timeout of at most 30 seconds', () => {
@@ -235,18 +245,18 @@ test('plugin manifest: every plugin with content of its own depends on studio-co
   assert.equal(found([]), '"dependencies" does not list "studio-core"')
   assert.equal(found(['perf-budget', 'studio-core-extras']), '"dependencies" does not list "studio-core"')
   assert.equal(found('studio-core'), '"dependencies" is not an array')
-  for (const form of ['studio-core', 'studio-core@oyun-atolyesi', { name: 'studio-core' }]) assert.equal(found(['perf-budget', form]), '', JSON.stringify(form))
+  for (const form of ['studio-core', 'studio-core@claude-game-workshop', { name: 'studio-core' }]) assert.equal(found(['perf-budget', form]), '', JSON.stringify(form))
   assert.equal(found(undefined, 'studio-core'), '', 'studio-core does not depend on itself')
-  assert.equal(found(['atolye', 'gamedev'], 'atolye-full', { bundle: true }), '', 'a bundle only installs other plugins')
+  assert.equal(found(['game-workshop', 'gamedev'], 'game-workshop-full', { bundle: true }), '', 'a bundle only installs other plugins')
 })
 
 test('dependencies: every name is a plugin of this marketplace', () => {
-  const offered = { plugins: new Set(['studio-core', 'render-pipeline', 'gamedev']), marketplace: 'oyun-atolyesi' }
+  const offered = { plugins: new Set(['studio-core', 'render-pipeline', 'gamedev']), marketplace: 'claude-game-workshop' }
   const found = (dependencies) => messages(checkDependencies({ dependencies }, offered))
-  assert.equal(found(['studio-core', 'gamedev', 'render-pipeline@oyun-atolyesi', { name: 'studio-core' }, { name: 'gamedev', marketplace: 'oyun-atolyesi' }]), '')
+  assert.equal(found(['studio-core', 'gamedev', 'render-pipeline@claude-game-workshop', { name: 'studio-core' }, { name: 'gamedev', marketplace: 'claude-game-workshop' }]), '')
   assert.equal(found(['studio-core', 'render-pipline']), 'dependency "render-pipline" is not a plugin of this marketplace')
   assert.equal(found([{ name: 'hit-fel', version: '0.1.0' }]), 'dependency "hit-fel" is not a plugin of this marketplace')
-  assert.equal(found(['hit-fel@oyun-atolyesi']), 'dependency "hit-fel" is not a plugin of this marketplace')
+  assert.equal(found(['hit-fel@claude-game-workshop']), 'dependency "hit-fel" is not a plugin of this marketplace')
   assert.equal(found(['x@other', { name: 'y', marketplace: 'other' }]), '', 'a plugin of another marketplace cannot be checked offline')
   assert.equal(found(undefined), '')
   assert.equal(found('studio-core'), '', 'checkPluginManifest reports a value that is not an array')
@@ -290,18 +300,42 @@ test('imports: a plugin script reads only its own folder and node: built-ins', (
   assert.deepEqual(found("import x from 'three-stdlib'", 'skills/new-slice/template/src/main.js', importMapKeys(page)), [foreign('three-stdlib')])
 })
 
-test('README: word count, the exact install line and a Turkish section', () => {
+test('README: word count, the exact install line and no Turkish section', () => {
   const words = 'A plugin that checks hits. '.repeat(10)
-  const good = `# hit-feel\n\n${words}\n\n\`\`\`\n${installLine('hit-feel')}\n\`\`\`\n\n## Türkçe\n\nTek vuruş tek hasar verir.\n`
-  assert.equal(installLine('hit-feel'), '/plugin install hit-feel --marketplace UmutKDev/oyun-atolyesi')
+  const good = `# hit-feel\n\n${words}\n\n\`\`\`\n${installLine('hit-feel')}\n\`\`\`\n\n## What it does not do\n\nIt tunes nothing by itself.\n`
+  assert.equal(installLine('hit-feel'), '/plugin install hit-feel --marketplace UmutKDev/claude-game-workshop')
   assert.deepEqual(checkReadme(good, 'hit-feel'), [])
   assert.deepEqual(checkReadme(good.replace(/```\n/g, '').replace(installLine('hit-feel'), `- \`${installLine('hit-feel')}\``), 'hit-feel'), [])
   assert.match(messages(checkReadme(good, 'hit-feel-pro')), /install line is missing/)
-  assert.match(messages(checkReadme(good.replace('UmutKDev/oyun-atolyesi', 'someone/else'), 'hit-feel')), /install line is missing/)
-  assert.match(messages(checkReadme(good.replace('## Türkçe', '## Turkish'), 'hit-feel')), /no "## Türkçe" section/)
-  assert.match(messages(checkReadme(`# hit-feel\n\n${installLine('hit-feel')}\n\n## Türkçe\n`, 'hit-feel')), /README has \d+ words/)
+  assert.match(messages(checkReadme(good.replace('UmutKDev/claude-game-workshop', 'someone/else'), 'hit-feel')), /install line is missing/)
+  assert.equal(messages(checkReadme(`${good}\n## T\u00fcrk\u00e7e\n\nTek vuru\u015f.\n`, 'hit-feel')), 'the README has a Turkish section')
+  assert.equal(messages(checkReadme(`${good}\n### Turkce\n`, 'hit-feel')), 'the README has a Turkish section', 'written without the special letters')
+  assert.deepEqual(checkReadme(`${good}\nThe hooks also recognise Turkish wording.\n`, 'hit-feel'), [], 'the word in a sentence is not a section')
+  assert.match(messages(checkReadme(`# hit-feel\n\n${installLine('hit-feel')}\n`, 'hit-feel')), /README has \d+ words/)
   assert.equal(messages(checkReadme(good, 'hit-feel', { dependsOnCore: true })), 'the README does not mention studio-core')
-  assert.deepEqual(checkReadme(good.replace('## Türkçe', 'Installing it installs studio-core too.\n\n## Türkçe'), 'hit-feel', { dependsOnCore: true }), [])
+  assert.deepEqual(checkReadme(`${good}\nInstalling it installs studio-core too.\n`, 'hit-feel', { dependsOnCore: true }), [])
+})
+
+test('language: Turkish letters, old names and decimal-comma timecodes are errors, one finding per rule', () => {
+  const found = (text) => checkLanguage(text).map((f) => f.message)
+  assert.deepEqual(found('# Hit count\n\nPost 14 (00:05.9 to 00:13.9) budgets 16.7 ms. The log also reads 16,7 16,6 and 10:30, 11:00.\n'), [])
+  assert.deepEqual(found('Copyright (c) 2026 Umut K\u0131z\u0131lo\u011flu\n'), [], "the author's name")
+  assert.deepEqual(found('one\nvuru\u015f iki kez\nthree\n\u00c7ok g\u00fczel\n'), ['a Turkish letter on line 2: \u015f (and 1 more line)'])
+  for (const letter of '\u00e7\u011f\u0131\u0130\u00f6\u015f\u00fc\u00c7\u011e\u00d6\u015e\u00dc') assert.deepEqual(found(`a${letter}b`), [`a Turkish letter on line 1: ${letter}`])
+  for (const name of ['a~tolye', 'oyun-a~tolyesi', 'A~TOLYE_HOOK_DEBUG', 'docs/MIMAR~I.md', 'docs/KAYNA~K-ESLEME.md', 'docs/KATALO~G.md', 'docs/kayna~k/01.md'].map(raw)) {
+    assert.equal(found(`See ${name}.`).length, 1, name)
+    assert.match(found(`See ${name}.`)[0], /^an old name on line 1: /, name)
+  }
+  assert.deepEqual(found(raw('x\npost 14 (00:05~,9 to 00:13~,9)\npost 15 (00:08~,8)\n00:19~,0\n')), [raw('a timecode with a decimal comma on line 2: 00:05~,9 (and 2 more lines)')])
+  assert.equal(found(raw('vuru\u015f, a~tolye, 00:05~,9')).length, 3)
+  assert.ok(checkLanguage(raw('a~tolye')).every((f) => f.level === 'error' && f.fix))
+})
+
+test('language: the exceptions are the two hooks that read Turkish wording and the tests of that plugin', () => {
+  const excepted = (file) => ENGLISH_EXCEPTIONS.some((re) => re.test(file))
+  for (const file of ['plugins/studio-core/hooks/vague-prompt.mjs', 'plugins/studio-core/hooks/evidence-gate.mjs', 'tests/studio-core/hooks.test.mjs', 'tests/studio-core/hooks-regressions.test.mjs']) assert.ok(excepted(file), file)
+  for (const file of ['plugins/studio-core/hooks/version-guard.mjs', 'plugins/studio-core/hooks/lib/vague-prompt.mjs', 'plugins/studio-core/README.md', 'tests/studio-core/fixtures/prompts.json', 'tests/render-pipeline/hooks.test.mjs', 'tests/repo/validate.test.mjs', 'scripts/validate.mjs', 'CONTRIBUTING.md']) assert.ok(!excepted(file), file)
+  assert.equal(ENGLISH_EXCEPTIONS.length, 2, 'a new exception needs input in another language that the code must handle')
 })
 
 test('marketplace: sources exist with a manifest, names are unique, every plugin folder is listed', () => {
@@ -338,13 +372,13 @@ test('pins: a linked plugin must carry the same commit as the registry', () => {
 })
 
 test('cross-references: own plugins must resolve, plugins outside the repo are left alone', () => {
-  const index = new Map([['studio-core', new Set(['engine-version-check', 'frame-reviewer'])], ['atolye', new Set()], ['atolye-full', new Set()]])
+  const index = new Map([['studio-core', new Set(['engine-version-check', 'frame-reviewer'])], ['game-workshop', new Set()], ['game-workshop-full', new Set()]])
   const fine = 'Load `studio-core:engine-version-check`, run /studio-core:engine-version-check, ask @agent-studio-core:frame-reviewer.\nIf installed, also load `gamedev:camera-systems` and threejs-skills:threejs-fundamentals. studio-core: the method. See studio-core:version_guard.'
   assert.deepEqual(checkCrossRefs(fine, index), [])
-  const found = checkCrossRefs('Use studio-core:baseline, then studio-core:baseline again and atolye-full:everything.', index)
-  assert.deepEqual(found.map((f) => f.message), ['studio-core:baseline does not resolve to a skill, agent or workflow', 'atolye-full:everything does not resolve to a skill, agent or workflow'])
+  const found = checkCrossRefs('Use studio-core:baseline, then studio-core:baseline again and game-workshop-full:everything.', index)
+  assert.deepEqual(found.map((f) => f.message), ['studio-core:baseline does not resolve to a skill, agent or workflow', 'game-workshop-full:everything does not resolve to a skill, agent or workflow'])
   assert.deepEqual(checkCrossRefs('anything', new Map()), [])
-  assert.deepEqual(findCrossRefs('studio-core:a then atolye-full:b, not gamedev:c', index.keys()), [['studio-core', 'a'], ['atolye-full', 'b']])
+  assert.deepEqual(findCrossRefs('studio-core:a then game-workshop-full:b, not gamedev:c', index.keys()), [['studio-core', 'a'], ['game-workshop-full', 'b']])
 })
 
 test('action skills: a text Claude reads names them as a command the user runs', () => {
@@ -363,12 +397,16 @@ const cleanRepo = () => ({
   'shared/hook-io.mjs': 'export const shared = 1\n',
   'plugins/alpha/.claude-plugin/plugin.json': { name: 'alpha', version: '0.1.0', description: 'd', author: { name: 'A' }, license: 'MIT', network: { hosts: [] }, dependencies: ['studio-core'] },
   // A README is written for people and lists the action skill by its bare name.
-  'plugins/alpha/README.md': `# alpha\n\n${'A plugin that checks hits. '.repeat(10)}Installing it installs studio-core too.\n\n| \`alpha:count-now\` | action |\n\n${installLine('alpha')}\n\n## Türkçe\n\nVuruşları sayar.\n`,
+  'plugins/alpha/README.md': `# alpha\n\n${'A plugin that checks hits. '.repeat(10)}Installing it installs studio-core too.\n\n| \`alpha:count-now\` | action |\n\n${installLine('alpha')}\n`,
+  // The author's name and the excepted files may keep Turkish letters; a binary file is not read as text.
+  'LICENSE': 'Copyright (c) 2026 Umut K\u0131z\u0131lo\u011flu\n',
+  'tests/studio-core/hooks.test.mjs': "export const prompt = 'vuru\u015fu epik yap'\n",
+  'plugins/alpha/skills/hit-count/kit/hit.bin': 'RIFF\u0000\u00e7\u0000',
   'plugins/alpha/skills/hit-count/SKILL.md': skill({ body: '# Hit count\n\nRun "${CLAUDE_PLUGIN_ROOT}/scripts/count.mjs", read ${CLAUDE_SKILL_DIR}/kit/tool.mjs and `references/godot.md`.\nThen ask alpha:reviewer. If installed, load gamedev:game-feel. The user can run `/alpha:count-now`.\n' }).replace('hit-feel:impact-layers', 'alpha:reviewer'),
   'plugins/alpha/skills/count-now/SKILL.md': skill({ name: 'count-now', description: ACTION_DESCRIPTION, extra: ACTION }),
   // A bundle has no content of its own, so it does not have to depend on studio-core.
   'plugins/pack/.claude-plugin/plugin.json': { name: 'pack', version: '0.1.0', description: 'd', author: { name: 'A' }, license: 'MIT', network: { hosts: [] }, dependencies: ['alpha'] },
-  'plugins/pack/README.md': `# pack\n\n${'A bundle that installs alpha. '.repeat(10)}\n\n${installLine('pack')}\n\n## Türkçe\n\nAlpha eklentisini kurar.\n`,
+  'plugins/pack/README.md': `# pack\n\n${'A bundle that installs alpha. '.repeat(10)}\n\n${installLine('pack')}\n`,
   // A browser file: the import map of the page next to it declares the module it imports.
   'plugins/alpha/skills/hit-count/kit/tool.mjs': "import * as THREE from 'three'\nexport {}\n",
   'plugins/alpha/skills/hit-count/kit/index.html': '<script type="importmap">{ "imports": { "three": "https://cdn.example/three.module.js" } }</script>\n',
@@ -406,12 +444,18 @@ test('whole repo: each kind of mistake is reported once, on the file that has it
     'plugins/alpha/skills/hit-count/references/godot.md': '# Godot\n\nThen load `alpha:count-now` and run ${CLAUDE_PLUGIN_ROOT}/../beta/count.mjs.\n',
     'plugins/alpha/agents/reviewer.md': '---\nname: reviewer\ndescription: Reviews a hit count.\n---\n\nYou review. Run ${CLAUDE_PLUGIN_ROOT}/scripts/nope.mjs.\n',
     'plugins/beta/skills/hit-count/SKILL.md': skill({ body: '# Hit count\n\nThen use alpha:count-now.\n' }).replace('hit-feel:impact-layers', 'alpha:missing-skill'),
+    'plugins/pack/README.md': `${clean['plugins/pack/README.md']}\n## T\u00fcrk\u00e7e\n\nAlpha eklentisini kurar.\n`,
+    'docs/notes.md': raw('# Notes\n\nThe a~tolye folder, post 14 (00:05~,9).\n'),
+    '.gitignore': 'node_modules/\nreferences/vendor/\n',
+    'references/vendor/upstream/README.md': 'Vuru\u015f sesi.\n',
   })
   try {
     const findings = validateRepo(root)
     const got = findings.map((f) => `${f.file}: ${f.message}`)
     const expected = [
       /^\.claude-plugin\/marketplace\.json: plugins\/beta is not listed in the marketplace$/,
+      /^docs\/notes\.md: an old name on line 3: /,
+      /^docs\/notes\.md: a timecode with a decimal comma on line 3: /,
       /^plugins\/alpha\/README\.md: the README does not mention studio-core$/,
       /^plugins\/alpha\/agents\/reviewer\.md: "tools" is missing$/,
       /^plugins\/alpha\/agents\/reviewer\.md: \$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/nope\.mjs does not exist$/,
@@ -431,13 +475,15 @@ test('whole repo: each kind of mistake is reported once, on the file that has it
       /^plugins\/beta\/skills\/hit-count\/SKILL\.md: alpha:missing-skill does not resolve to a skill, agent or workflow$/,
       /^plugins\/beta\/skills\/hit-count\/SKILL\.md: skill name "hit-count" is used by 2 plugins$/,
       /^plugins\/pack\/\.claude-plugin\/plugin\.json: dependency "alhpa" is not a plugin of this marketplace$/,
+      /^plugins\/pack\/README\.md: the README has a Turkish section$/,
+      /^plugins\/pack\/README\.md: a Turkish letter on line 7: /,
       /^tests\/alpha\/hooks\.test\.mjs: is missing$/,
     ]
     for (const re of expected) assert.equal(got.filter((line) => re.test(line)).length, 1, `${re} in:\n${got.join('\n')}`)
     assert.equal(got.length, expected.length, got.join('\n'))
     const text = format(findings)
     assert.match(text, /^\.claude-plugin\/marketplace\.json\n {2}error {4}plugins\/beta is not listed in the marketplace\n {11}fix: /)
-    assert.match(text, /\n21 errors, 0 warnings in 15 files$/)
+    assert.match(text, /\n25 errors, 0 warnings in 17 files$/)
   } finally { rmSync(root, { recursive: true }) }
 })
 

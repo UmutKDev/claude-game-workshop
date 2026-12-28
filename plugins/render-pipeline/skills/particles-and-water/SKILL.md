@@ -3,9 +3,8 @@ name: particles-and-water
 description: >-
   Sets particle direction and lifetime so smoke, mud and sparks read as what they are, and weighs
   screen-space reflections, a wave spectrum and ray-marched vapour by their limits. Use when smoke
-  or mud flies the wrong way, water reflects nothing, or a reflection vanishes when the camera
-  turns. Türkçe: duman oyuncak gibi duruyor, çamur sıçramıyor, suda yansıma yok. Not for sparks
-  tied to a hit (hit-feel:impact-layers).
+  looks like a toy, smoke or mud flies the wrong way, water reflects nothing, or a reflection
+  vanishes as the camera turns. Not for hit sparks (hit-feel:impact-layers).
 ---
 
 # Particles and water
@@ -14,8 +13,8 @@ A particle effect is defined by where its particles go and how they end, because
 tells smoke from mud from sparks. Water and vapour are built from techniques that each know only
 part of the scene, and each is tested at the point where its knowledge runs out.
 
-Source notes: post 01 (00:32,6), post 04 (00:28,4), post 03 (00:18,7, 00:26,7, 00:30,1, 00:33,2),
-post 15 (00:14,2), and the comparison table row Particle system.
+Source notes: post 01 (00:32.6), post 04 (00:28.4), post 03 (00:18.7, 00:26.7, 00:30.1, 00:33.2),
+post 15 (00:14.2), and the comparison table row Particle system.
 
 ## Particles: direction and lifetime carry the meaning
 
@@ -39,7 +38,7 @@ and lifetime, and that difference is the whole effect.
 | Ray-marched vapour | Step along a ray and sample the density of a volume at each step | The work repeats per step on every pixel the volume covers (general knowledge, not from the source notes; the source gives no cost figure). The video credits its vapour cone to ray marching; the frame cannot confirm the technique. | Measure frame time with the cone filling the view and with it off |
 
 The reflection decides what is seen in the water. The waves decide how the surface changes. Still
-water with a reflection is a mirror, and waves break that mirror up (post 03, 00:30,1).
+water with a reflection is a mirror, and waves break that mirror up (post 03, 00:30.1).
 
 ## Do this
 
@@ -51,7 +50,7 @@ water with a reflection is a mirror, and waves break that mirror up (post 03, 00
    blade's travel. Set lifetime from the ending: mud ends at the ground, smoke ends in the air.
 4. Judge the group from the baseline camera at play speed. Do not tune from a close-up of one particle.
 5. If flames or sparks look like toys after this, the missing part is usually the glow, not the
-   particles. Post 01 says so at its particle step and fixes it with bloom at the next (00:32,6,
+   particles. Post 01 says so at its particle step and fixes it with bloom at the next (00:32.6,
    00:38). That is a separate step: `finishing-pass`.
 6. For water, add the reflection and the waves as two steps. Start with the reflection and test
    its limit. Then add waves and check that the reflection still reads.

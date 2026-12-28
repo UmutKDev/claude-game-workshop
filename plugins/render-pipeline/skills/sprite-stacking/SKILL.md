@@ -2,10 +2,9 @@
 name: sprite-stacking
 description: >-
   Draws a pixel-art object as a stack of horizontal slices so it reads as a solid volume while it
-  rotates, without a 3D model. Use when a top-down pixel game needs an object that turns, a
-  rotating sprite looks paper-thin, or the slices show gaps. Türkçe: piksel obje dönerken
-  düz duruyor, sprite stacking nasıl yapılır, katmanlar arasında boşluk var. Not for drawing the
-  slices (gamedev:create-game-assets).
+  rotates, without a 3D model. Use when a top-down pixel game needs an object that turns, a rotating
+  sprite looks paper-thin, or the slices show gaps. Not for drawing the slices
+  (gamedev:create-game-assets).
 ---
 
 # Sprite stacking
@@ -15,7 +14,7 @@ every slice turns with it and the offsets between them give the impression of vo
 between slices is tuned on one small object, looked at from four directions, before any other
 object is made.
 
-Source notes: post 05 (00:38,4) and the glossary entry Sprite stacking. The source shows a rotating
+Source notes: post 05 (00:38.4) and the glossary entry Sprite stacking. The source shows a rotating
 pixel house and gives no code and no numbers. The steps below are the usual way to implement what
 it describes.
 

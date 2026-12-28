@@ -11,7 +11,7 @@
     "godot",
     "mcp",
     "editor-bridge",
-    "oyun-gelistirme"
+    "game-development"
   ],
   "userConfig": {
     "godot_mcp_entry": {

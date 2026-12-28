@@ -1,3 +1,3 @@
-# Two checks compare text byte for byte (docs/KATALOG.md and the hook-io.mjs copies), and tests match
+# Two checks compare text byte for byte (docs/CATALOG.md and the hook-io.mjs copies), and tests match
 # fenced blocks by their line feeds. Keep LF on every checkout, including Git for Windows.
 * text=auto eol=lf

@@ -3,8 +3,7 @@ name: ab-listening
 description: >-
   Judges an impact sound change by playing the same animation with and without the added layer at
   matched level, one pass following only the sound and one only the screen. Use when deciding
-  whether a layer earns its place, or when the louder version keeps winning. Türkçe: iki sesi
-  karşılaştır, metalik katman işe yarıyor mu, hangi vuruş sesi daha iyi. Not for frame-level
+  whether a layer earns its place, or when the louder version keeps winning. Not for frame-level
   timing (game-audio:contact-sync-check).
 ---
 
@@ -14,7 +13,7 @@ A sound change is kept only after the same animation was heard both ways at clos
 and after the listener followed the sound and the screen in separate passes. Claude measures and
 prepares the comparison. A person listens.
 
-Source notes: the audio decision paragraph under the melee hit test table, post 14 (00:11,3), post 15 (00:08,8).
+Source notes: the audio decision paragraph under the melee hit test table, post 14 (00:11.3), post 15 (00:08.8).
 
 ## The method
 
@@ -25,7 +24,7 @@ contact.
 
 | Control | Why it is there | How to apply it |
 | --- | --- | --- |
-| Same animation, same start position and camera | Only the sound differs between A and B. | Use the conditions in `atolye/baseline.json`. If none are recorded, write the ones used into the entry's `Check` line. |
+| Same animation, same start position and camera | Only the sound differs between A and B. | Use the conditions in `game-records/baseline.json`. If none are recorded, write the ones used into the entry's `Check` line. |
 | A is the base hit only, B adds one layer | One change at a time. | A switch per layer (`game-audio:impact-sound-layers`). |
 | Output levels close | Otherwise the louder one will sound "better" for being louder. | The script's `match` command gives the gain to apply to B. |
 | Pass 1: follow only the sound | What the layer adds is heard without the picture carrying it. | The listener does not watch the hit. They note what they hear at the hit and when. |
@@ -63,7 +62,7 @@ picture does, at the same loudness as before.
    hit. `revert` when they hear no difference or choose A: switch the layer off or remove it. If
    the sound does not land on the contact in either version, the layer is not the problem: go to
    `game-audio:contact-sync-check`.
-8. Append one entry to `atolye/iterations.md`. The format belongs to
+8. Append one entry to `game-records/iterations.md`. The format belongs to
    `studio-core:one-variable-iteration`: a numbered heading and five lines, nothing added. The
    loudness figures and the listener's words go inside `Check` and `Result`:
 
@@ -96,7 +95,7 @@ To run these steps on two files the user already has, the user can type `/game-a
 | `match` on A and the matched copy of B | A gain within 0.1 dB of zero. The first gain was rounded to 0.1 dB. |
 | `measure` on A and on B with the same segments | `all` is close. `above 1800 Hz` differs when the layer is bright. |
 | The miss inside both captures | No contact sound in A or in B. |
-| The new entry in `atolye/iterations.md` | A numbered heading and all five lines. `Result` names who listened and holds an answer for each pass. `Decision` is `keep` or `revert`. |
+| The new entry in `game-records/iterations.md` | A numbered heading and all five lines. `Result` names who listened and holds an answer for each pass. `Decision` is `keep` or `revert`. |
 
 Report which checks were run and which were not. If nobody listened, the result is "measured only,
 not listened", no layer is declared better, and no entry is written.

@@ -89,6 +89,6 @@ run((input) => {
   const changes = input.tool_name === 'Bash' ? commandChanges(input, root) : fileChanges(input, root)
   if (!changes.length) return
   const reason = `Engine version change: ${changes.join('; ').replace(/\s+/g, ' ').slice(0, 600)}. The installed version is this project's baseline, and a newer version named in a skill or README is not a reason to upgrade. Approve only if an upgrade was asked for.`
-  if (mode === 'warn') addContext('PreToolUse', `oyun-atolyesi: ${reason}`)
+  if (mode === 'warn') addContext('PreToolUse', `claude-game-workshop: ${reason}`)
   else decidePreToolUse(mode === 'deny' ? 'deny' : 'ask', reason)
 })

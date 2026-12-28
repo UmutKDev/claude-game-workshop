@@ -3,9 +3,8 @@ name: sfx-ambience-music
 description: >-
   Sorts each sound a game needs into effect, ambience or music, names where it can come from, and
   sends every file to the licence ledger. Use when a game is missing sounds, when choosing between
-  Freesound, an itch.io pack and generated music, or before an audio file is committed. Türkçe:
-  ses efekti lazım, ortam sesi bul, oyuna müzik ekle. Not for building an impact from layers
-  (game-audio:impact-sound-layers).
+  Freesound, an itch.io pack and generated music, or before an audio file is committed. Not for
+  building an impact from layers (game-audio:impact-sound-layers).
 ---
 
 # Effects, ambience and music
@@ -14,7 +13,7 @@ Each sound is assigned to an event, to a place, or to music before a file is cho
 tried in the engine before a whole set is adopted. Every file that enters the project has its
 source and licence recorded.
 
-Source notes: post 13 (00:12,1 and 00:19,1), post 16 (00:22,6 and 00:38,7), the claim checks for posts 13 and 16, glossary row SFX / ambience.
+Source notes: post 13 (00:12.1 and 00:19.1), post 16 (00:22.6 and 00:38.7), the claim checks for posts 13 and 16, glossary row SFX / ambience.
 
 ## Three needs
 
@@ -68,11 +67,11 @@ or by you once the user has said yes to that fetch.
    or place, and measure its level. Write the level down. The command needs FFmpeg:
    `node "${CLAUDE_PLUGIN_ROOT}/scripts/audio-measure.mjs" measure <file>`
 7. Record the file's source and licence before it is committed. If the asset-pipeline plugin is
-   installed, load `asset-pipeline:license-ledger`, which keeps `atolye/asset-ledger.json`; if it
+   installed, load `asset-pipeline:license-ledger`, which keeps `game-records/asset-ledger.json`; if it
    is not, name it to the user as a suggestion and list source, author, licence and changes per
    file in the reply. Trimming, converting, normalising and layering are changes; a CC BY sound
    needs them written down. A layered sound built from several downloads needs every source
-   recorded. Captures and other files under `atolye/` are records, not assets, and need no ledger
+   recorded. Captures and other files under `game-records/` are records, not assets, and need no ledger
    entry.
 8. Hand over. Hit sounds go to `game-audio:impact-sound-layers`. For buses, ducking and mixing: if
    the gamedev plugin is installed, load `gamedev:audio-design`; in a three.js project, if the

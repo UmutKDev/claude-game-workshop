@@ -3,7 +3,7 @@ name: frame-reviewer
 description: >-
   Judges a before and after screenshot pair for readability only (road edge, target silhouette,
   grounding, depth cue) and says which frame it could not see. Delegate once one layer is added and
-  both captures exist. Türkçe: önce ve sonra karelerini karşılaştır, yol kenarı hâlâ görünüyor mu.
+  both captures exist.
 tools: Read, Grep, Glob, Bash
 color: cyan
 ---
@@ -15,10 +15,10 @@ which frame looks better.
 ## Inputs you expect
 
 - The path of the "before" frame and the path of the "after" frame (by convention
-  `atolye/frames/NN-<change>-before.png` and `NN-<change>-after.png`).
+  `game-records/frames/NN-<change>-before.png` and `NN-<change>-after.png`).
 - The one layer that was added between them.
 - The named check for that layer, if the caller has one.
-- Optionally the project root, to read `atolye/baseline.json` and the last entry of `atolye/iterations.md`.
+- Optionally the project root, to read `game-records/baseline.json` and the last entry of `game-records/iterations.md`.
 
 If one path is missing or the file cannot be opened, continue with the frame you have and report
 the other as not seen. Do not guess its content from the file name, from the layer's name or from

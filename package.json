@@ -1,5 +1,5 @@
 {
-  "name": "oyun-atolyesi",
+  "name": "claude-game-workshop",
   "version": "0.1.0",
   "private": true,
   "description": "A Claude Code plugin marketplace for making games: a working method enforced by hooks, measurement tools, a licence ledger and editor bridges.",

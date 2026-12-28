@@ -8,7 +8,7 @@ import { dirname } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-export const DEFAULT_LOG = 'atolye/perf-log.jsonl'
+export const DEFAULT_LOG = 'game-records/perf-log.jsonl'
 export const CONDITIONS = ['device', 'resolution', 'route', 'seed']
 // What the scene holds, when that is the thing being held constant: "trees=5000". Compared only if either run states it.
 const OPTIONAL_CONDITIONS = ['content']

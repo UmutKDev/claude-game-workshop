@@ -13,7 +13,7 @@
     "hit-stop",
     "melee",
     "juice",
-    "oyun-gelistirme"
+    "game-development"
   ],
   "dependencies": [
     "studio-core"

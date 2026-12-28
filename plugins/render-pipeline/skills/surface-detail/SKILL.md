@@ -3,8 +3,7 @@ name: surface-detail
 description: >-
   Chooses between displacement, a normal map and a collision change for surface relief, and sets
   metalness and roughness so wet ground does not read as metal. Use when tyre tracks look painted
-  on, a slope looks right but drives flat, or a wet road looks like chrome. Türkçe: lastik izi
-  sahte duruyor, ıslak yol metal gibi parlıyor, normal map mi displacement mı. Not for shadows
+  on, a slope looks right but drives flat, or a wet road looks like chrome. Not for shadows
   (light-and-grounding).
 ---
 
@@ -15,8 +14,8 @@ geometry, fine relief from a normal map, and anything the vehicle must feel from
 surface. Shine is set with roughness and metalness as two separate decisions, so wet never turns
 into metal.
 
-Source notes: post 01 (00:05,8, 00:10,5, 00:13,6), post 04 (00:05, 00:13,1, 00:15,6), post 03
-(00:07,9), the comparison table rows Displacement, Normal map and PBR, and step 3 of the driving
+Source notes: post 01 (00:05.8, 00:10.5, 00:13.6), post 04 (00:05, 00:13.1, 00:15.6), post 03
+(00:07.9), the comparison table rows Displacement, Normal map and PBR, and step 3 of the driving
 and flight test route.
 
 ## Three ways to add relief
@@ -34,22 +33,22 @@ Normal map).
 Two warnings from the source notes:
 
 - **A normal map does not dig a rut.** Relief that is visible does not show that a real hollow was
-  opened (post 01, 00:10,5).
+  opened (post 01, 00:10.5).
 - **A tyre track is not vehicle physics.** The track pattern can show while the wheel's interaction
-  with it stays the same. Real depth and vehicle physics are separate problems (post 04, 00:13,1).
+  with it stays the same. Real depth and vehicle physics are separate problems (post 04, 00:13.1).
 
 Displacement moves surface points. It does not decide where buildings, windows and signs go
-(post 01, 00:05,8). Placement is a different job: `procedural-worlds`.
+(post 01, 00:05.8). Placement is a different job: `procedural-worlds`.
 
 ## Metalness and roughness
 
 | Parameter | What it sets | Example from the source notes |
 | --- | --- | --- |
 | Metalness | How far the surface behaves like metal | The car body is metal. The wet road is not. |
-| Roughness | How widely the reflection spreads | Wet mud shines like a mirror: wetness can be shown with low roughness (post 04, 00:15,6) |
+| Roughness | How widely the reflection spreads | Wet mud shines like a mirror: wetness can be shown with low roughness (post 04, 00:15.6) |
 
 Both a metal body and a wet road can shine. The shine of a wet road does not make it metal. A
-reflective surface collects the light of its surroundings (post 01, 00:13,6), so it needs
+reflective surface collects the light of its surroundings (post 01, 00:13.6), so it needs
 something to reflect: set the environment light in `light-and-grounding` before judging metal.
 
 ## Do this
@@ -82,7 +81,7 @@ something to reflect: set the environment light in `light-and-grounding` before 
 | Drive across the slope or rut | With the collision updated the vehicle reacts. With a visual change only, it does not. State which one was intended. |
 | Change roughness only, metalness fixed | The reflection gets narrower and sharper as roughness falls. The surface does not start to look like metal. |
 | Glass, paint and mud in one frame | Three different reflection widths |
-| The same wet ground in a sunlit and in a dark area | It reflects differently in the two (post 04, 00:15,6). Look at both before accepting. |
+| The same wet ground in a sunlit and in a dark area | It reflects differently in the two (post 04, 00:15.6). Look at both before accepting. |
 
 Report which of these you ran and which you could not. A drive test you did not perform is not a result.
 
@@ -93,6 +92,6 @@ Report which of these you ran and which you could not. A drive test you did not 
 - Raising metalness to make a road look wet.
 - Changing the model and the material in one step and crediting the material. In post 03 the jet's
   silhouette changed together with its paint, so the difference cannot be put down to the material
-  alone (00:07,9).
+  alone (00:07.9).
 - Reading the tracks in post 04 as proof of deforming ground. The video does not show that the
   tracks deform.

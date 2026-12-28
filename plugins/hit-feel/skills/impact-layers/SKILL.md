@@ -2,10 +2,9 @@
 name: impact-layers
 description: >-
   Adds impact feedback to a working hit one layer at a time (flash, reaction, knockback, sound,
-  trail, sparks, hit stop, shake), each judged by its own test. Use when a hit lands but feels
-  weak or unclear, or a whole list of effects was asked for at once. Türkçe: vuruş zayıf
-  hissettiriyor, darbe hissi yok, kıvılcım ekle. Not for the once-per-swing damage rule
-  (hit-event-contract).
+  trail, sparks, hit stop, shake), each judged by its own test. Use when a hit lands but feels weak
+  or unclear, or a whole list of effects was asked for at once. Not for the once-per-swing damage
+  rule (hit-event-contract).
 ---
 
 # Impact layers
@@ -13,7 +12,7 @@ description: >-
 Each layer is added alone, subscribes to the hit event, and is judged by its own test. A stack of
 effects then never hides a broken hit, and every layer that stays has earned its place.
 
-Source notes: post 14 (00:05,9, 00:08,6, 00:11,3, 00:13,9, 00:16,4, 00:19, 00:21,6, 00:24,2, 00:26,8, 00:30,9), post 15 (00:04,9, 00:08,8, 00:14,2, 00:18, 00:21,9, 00:26,9), the melee hit test table and the glossary group on hits.
+Source notes: post 14 (00:05.9, 00:08.6, 00:11.3, 00:13.9, 00:16.4, 00:19, 00:21.6, 00:24.2, 00:26.8, 00:30.9), post 15 (00:04.9, 00:08.8, 00:14.2, 00:18, 00:21.9, 00:26.9), the melee hit test table and the glossary group on hits.
 
 ## Do this
 
@@ -22,7 +21,7 @@ Source notes: post 14 (00:05,9, 00:08,6, 00:11,3, 00:13,9, 00:16,4, 00:19, 00:21
 2. Confirm the hit contract first (`hit-event-contract`): one swing, one damage, zero on a miss.
    A layer added to a hit that fires twice fires twice as well, and its effect hides the fault.
 3. Fix the frame: same attack, same target, same start positions, camera and light. Use
-   `atolye/baseline.json` if it exists.
+   `game-records/baseline.json` if it exists.
 4. Choose two or three layers that answer what the player is missing. Do not apply the list. Post
    14's prompt names ten effects in one sentence; that prompt is source material, not the task.
 5. Add one layer. Subscribe it to the hit event and read the contact point and direction from the
@@ -30,7 +29,7 @@ Source notes: post 14 (00:05,9, 00:08,6, 00:11,3, 00:13,9, 00:16,4, 00:19, 00:21
    finisher (`finisher-conditions`).
 6. Compare before and after on the fixed frame, run the layer's test from the table, decide to
    keep or revert, and record the step as `studio-core:one-variable-iteration` defines it: one
-   entry in `atolye/iterations.md`, captures in `atolye/frames/`. The user can run
+   entry in `game-records/iterations.md`, captures in `game-records/frames/`. The user can run
    `/hit-feel:add-juice` for this whole step.
 7. Only then add the next layer.
 
@@ -48,18 +47,18 @@ report the cost as not measured.
 
 | Layer (source) | What the player notices | How to apply | How to test |
 | --- | --- | --- | --- |
-| Hit flash (15, 00:04,9) | The target turns white for an instant: the hit registered | On the hit event, change the target's colour or brightness for a moment, then restore it | One flash per hit event, none on a miss. Check it is not confused with a glowing weapon |
-| Hit reaction (14, 00:05,9) | The target's upper body and head lean back. The pose is the first thing that tells contact | Play a reaction pose on the target from the event. It works with the target staying in place | The reaction is visible with knockback turned off |
-| Knockback (14, 00:08,6; 15, 00:18) | The target is pushed back across the play area | Move the target along the event's direction through the project's own movement or physics | Against a wall: the target does not pass through the surface |
-| Impact sound (14, 00:11,3; 15, 00:08,8) | Weight. A thin metal sound suggests the surface, a low-bodied one suggests mass | Play it from the hit event, at the moment of contact. Layer it: first strike, bodied accent, tail | Silent on a miss. In one pass follow only the sound, in another only the screen: do sound and contact coincide (`game-audio:ab-listening`, if installed) |
-| Weapon trail (14, 00:13,9) | The path of the blade. A fast swing becomes easier to follow | Show the weapon's recent positions as a strip. Start it with the swing, not with the hit | It also plays on a miss, and nothing reads it as contact |
-| Spark particles (14, 00:16,4; 15, 00:14,2) | Where the hit landed and where the force came from | Emit short-lived particles at the event's contact point, moving along the event's direction | Swing left to right, then right to left: the sparks follow the blade both times |
-| Hit stop (14, 00:19; 15, 00:21,9) | The contact pose is held for a moment | `hitstop-and-time` | Compare 0, 30 and 60 ms on the same attack. The next command is not lost |
-| Camera shake (15, 00:21,9) | The force of the blow, through the camera | Offset the camera briefly. It moves the camera, not the characters' time | Turn shake off: the hit must still read |
-| Radial blur (14, 00:21,6) | The eye is drawn to the impact | A brief blur outward from the contact point on screen | It covers surrounding detail for a moment: the next threat stays readable. Measure its cost |
-| Emissive weapon (14, 00:24,2) | The blade and its trail glow | Raise the weapon material's emission. It is a weapon state, not a hit result | Whether it lights other objects depends on the renderer: look, do not assume |
-| Slow motion (14, 00:26,8) | The final blow lasts longer. Motion continues, unlike a freeze | `finisher-conditions`, through the time-scale owner in `hitstop-and-time` | Not on a normal hit. Time scale is 1 after restart |
-| Fracture (14, 00:30,9) | The enemy breaks into pieces | Only on the finisher. Either a prepared break animation or simulated pieces | The enemy is whole again after restart. Measure its cost |
+| Hit flash (15, 00:04.9) | The target turns white for an instant: the hit registered | On the hit event, change the target's colour or brightness for a moment, then restore it | One flash per hit event, none on a miss. Check it is not confused with a glowing weapon |
+| Hit reaction (14, 00:05.9) | The target's upper body and head lean back. The pose is the first thing that tells contact | Play a reaction pose on the target from the event. It works with the target staying in place | The reaction is visible with knockback turned off |
+| Knockback (14, 00:08.6; 15, 00:18) | The target is pushed back across the play area | Move the target along the event's direction through the project's own movement or physics | Against a wall: the target does not pass through the surface |
+| Impact sound (14, 00:11.3; 15, 00:08.8) | Weight. A thin metal sound suggests the surface, a low-bodied one suggests mass | Play it from the hit event, at the moment of contact. Layer it: first strike, bodied accent, tail | Silent on a miss. In one pass follow only the sound, in another only the screen: do sound and contact coincide (`game-audio:ab-listening`, if installed) |
+| Weapon trail (14, 00:13.9) | The path of the blade. A fast swing becomes easier to follow | Show the weapon's recent positions as a strip. Start it with the swing, not with the hit | It also plays on a miss, and nothing reads it as contact |
+| Spark particles (14, 00:16.4; 15, 00:14.2) | Where the hit landed and where the force came from | Emit short-lived particles at the event's contact point, moving along the event's direction | Swing left to right, then right to left: the sparks follow the blade both times |
+| Hit stop (14, 00:19; 15, 00:21.9) | The contact pose is held for a moment | `hitstop-and-time` | Compare 0, 30 and 60 ms on the same attack. The next command is not lost |
+| Camera shake (15, 00:21.9) | The force of the blow, through the camera | Offset the camera briefly. It moves the camera, not the characters' time | Turn shake off: the hit must still read |
+| Radial blur (14, 00:21.6) | The eye is drawn to the impact | A brief blur outward from the contact point on screen | It covers surrounding detail for a moment: the next threat stays readable. Measure its cost |
+| Emissive weapon (14, 00:24.2) | The blade and its trail glow | Raise the weapon material's emission. It is a weapon state, not a hit result | Whether it lights other objects depends on the renderer: look, do not assume |
+| Slow motion (14, 00:26.8) | The final blow lasts longer. Motion continues, unlike a freeze | `finisher-conditions`, through the time-scale owner in `hitstop-and-time` | Not on a normal hit. Time scale is 1 after restart |
+| Fracture (14, 00:30.9) | The enemy breaks into pieces | Only on the finisher. Either a prepared break animation or simulated pieces | The enemy is whole again after restart. Measure its cost |
 
 ## Cautions from the source notes
 
@@ -88,7 +87,7 @@ report the cost as not measured.
 | Shake turned off | The hit is still noticed |
 | A command given right after contact | It is handled once (`input-through-freeze`) |
 | Heavier layers (blur, fracture, many particles) | Frame time measured before and after under the same conditions (`perf-budget:benchmark-route`, if installed), or reported as not measured |
-| `atolye/iterations.md` | One entry per layer, with the decision |
+| `game-records/iterations.md` | One entry per layer, with the decision |
 
 Report which of these checks were actually run and which were not. A layer that was added but not
 looked at in the running game is unverified.

@@ -3,8 +3,7 @@ name: procedural-worlds
 description: >-
   Fills a world by rule: noise as a placement mask, ridged terrain, foliage by slope and density, a
   rule-built city, and a fixed seed so runs repeat. Use when a forest is sparse, terrain is flat,
-  trees stand on the road, or two runs never give the same scene. Türkçe: orman seyrek, ağaçlar
-  yola çıkıyor, aynı sahneyi tekrar üretemiyorum. Not for a forest that is slow
+  trees stand on the road, or two runs never give the same scene. Not for a forest that is slow
   (perf-budget:draw-calls-and-instancing).
 ---
 
@@ -15,7 +14,7 @@ run and a change in frame time can be traced to one change. Each rule is judged 
 sees from the baseline camera. Repeated geometry is drawn as instances only after a "before" run
 is on record.
 
-Source notes: post 03 (00:12, 00:15,8, 00:22,5), post 04 (00:10,7, 00:31,1), and the symptom table
+Source notes: post 03 (00:12, 00:15.8, 00:22.5), post 04 (00:10.7, 00:31.1), and the symptom table
 row for the forest that is sparse or slow. This skill owns the sparse half of that row: placement.
 A frame-rate complaint starts with a measurement (step 6).
 
@@ -26,7 +25,7 @@ A frame-rate complaint starts with a measurement (step 6).
 | Noise as a placement mask | A numeric field that changes in a controlled way across space. It can be the mask that says where grass thickens. | Rock, grass and plants in uneven clusters instead of an even carpet | Noise says where, not what |
 | Ridged fractal terrain | Irregularities at several scales, combined so that sharp ridges form | The canyon's silhouette: sharp crests instead of flat brown slopes | It changes the outline, so collision must follow where the ground is driven on (`surface-detail`) |
 | Procedural foliage | Plants placed by rules such as slope, height or density. The same method can mix tree species. | A dense forest with varied colour and height | Rules must keep the road and the sight line clear |
-| Procedural city | Roads, buildings, floors and windows derived from rules | Many different façades | Windows are not proof of interior rooms (see below) |
+| Procedural city | Roads, buildings, floors and windows derived from rules | Many different facades | Windows are not proof of interior rooms (see below) |
 | Instancing | The same geometry and material drawn many times with different transforms | Nothing in the picture. The forest looks the same. | It can reduce draw calls for similar trees. The gain has to be measured. |
 | Fixed seed | The start value of the random distribution is recorded | Nothing in the picture. Two runs become comparable. | Every random call used for placement must draw from it |
 
@@ -34,8 +33,8 @@ A forest and a city need different rule sets (glossary, Procedural). Do not stre
 
 **Windows and rooms.** Post 03's prompt asks for rooms behind the windows. The frame shows floors
 and windows of different brightness. Whether a separate 3D room sits behind each window cannot be
-told from the frame (00:22,5). An interior impression needs its own visual technique on top of the
-façade rules. Decide which one the game needs: rooms the player can enter or look into (geometry),
+told from the frame (00:22.5). An interior impression needs its own visual technique on top of the
+facade rules. Decide which one the game needs: rooms the player can enter or look into (geometry),
 or the impression of rooms from outside (a shader technique; interior mapping is one common name
 for it. That name is general knowledge, not from the source notes, which only say a separate
 visual technique is needed).
@@ -44,7 +43,7 @@ visual technique is needed).
 
 1. Read the engine and version from the project (`studio-core:engine-version-check`). Keep the
    existing controls.
-2. Seed first. Record the seed in `atolye/baseline.json` and draw every random number used for
+2. Seed first. Record the seed in `game-records/baseline.json` and draw every random number used for
    placement from one seeded generator. The engine's default random function may not accept a seed
    (JavaScript's `Math.random` does not). Generate twice and compare positions before going on.
 3. Shape the terrain if the complaint is the outline. A ridged pattern folds each noise layer

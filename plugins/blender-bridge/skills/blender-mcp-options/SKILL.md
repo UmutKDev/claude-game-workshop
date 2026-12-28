@@ -3,8 +3,7 @@ name: blender-mcp-options
 description: >-
   Compares the official Blender Lab MCP server with the community mcp-for-blender and tells from the
   tool names which one is connected. Use when the user wants Claude to control Blender, asks which
-  Blender MCP to install, or sees Blender tools twice. Türkçe: hangi Blender MCP'yi kurayım, Claude
-  Blender'ı kontrol etsin, Blender araçları iki kez görünüyor. Not for the export checks
+  Blender MCP to install, or sees Blender tools twice. Not for the export checks
   (blender-export-check).
 ---
 
@@ -14,7 +13,7 @@ Two different MCP servers let Claude drive Blender. This skill states what each 
 choice and the installation to the user, and makes sure Claude knows which one it is talking to
 before it calls a tool. This plugin ships neither server. Answer in the user's language.
 
-Source notes: post 06 (00:42,5), and the glossary entry for MCP.
+Source notes: post 06 (00:42.5), and the glossary entry for MCP.
 
 Upstream facts: read on 2026-12-28 from `projects.blender.org/lab/blender_mcp` (commit `dbbf836`)
 and `github.com/ahujasid/mcp-for-blender` (commit `ed60f22`). Nothing was installed or run, so the

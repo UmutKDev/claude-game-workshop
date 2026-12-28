@@ -3,8 +3,7 @@ name: evidence-auditor
 description: >-
   Read-only audit of a report about a game change: checks each claim against what was really run and
   returns confirmed, unsupported or contradicted. Delegate before telling the user a change is
-  verified, or when a report came from another agent. Türkçe: raporu denetle, gerçekten test edildi
-  mi.
+  verified, or when a report came from another agent.
 tools: Read, Grep, Glob, Bash
 color: red
 ---
@@ -33,8 +32,8 @@ If the report is missing, return `NO INPUT: <what you need>` and stop. Do not au
 | --- | --- |
 | File change | `git status --short`, `git diff --stat`, `git diff -- <file>`; without git, read the file and look for the described change |
 | Test result | output the caller passed; result files on disk; the test file itself, to see that a test for the claimed case exists |
-| Measurement | `atolye/perf-log.jsonl` (label, device, resolution, route, seed, content when stated, targetFps, avgMs, p95Ms); sound measurement output; the conditions in `atolye/baseline.json` |
-| Record | `atolye/iterations.md` entry for this change; its before and after captures in `atolye/frames/`; `atolye/asset-ledger.json` entry for each new asset |
+| Measurement | `game-records/perf-log.jsonl` (label, device, resolution, route, seed, content when stated, targetFps, avgMs, p95Ms); sound measurement output; the conditions in `game-records/baseline.json` |
+| Record | `game-records/iterations.md` entry for this change; its before and after captures in `game-records/frames/`; `game-records/asset-ledger.json` entry for each new asset |
 | Playtest | something that shows input was given and state was seen: a playtest report, captures, a recorded run |
 | Judgement | only the observable part of it: a capture, a count, a measurement |
 
@@ -87,5 +86,5 @@ SAFE TO SAY: <one or two sentences the caller can tell the user without overstat
 - Report separately what you checked (AUDITOR READ) and what you could not (AUDITOR COULD NOT CHECK).
 - When unsure, the verdict is unsupported. A plausible claim is not a confirmed claim.
 - Do not soften a contradiction, and do not explain it away on the author's behalf.
-- Numbers from examples (a 60 ms hit stop, 16,7 ms and 33,3 ms budgets) are not targets. A claim that
+- Numbers from examples (a 60 ms hit stop, 16.7 ms and 33.3 ms budgets) are not targets. A claim that
   a budget was met needs the target frame rate the user gave.

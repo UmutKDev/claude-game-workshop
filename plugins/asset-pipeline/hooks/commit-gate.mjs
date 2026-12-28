@@ -56,7 +56,7 @@ run((input) => {
     incomplete.length && `${incomplete.length} asset file(s) in this commit have a ledger entry that is not complete, so it is not a record yet: ${list(incomplete.map((i) => i.path))}. Missing: ${lacking.slice(0, 5).join('; ')}${lacking.length > 5 ? `; and ${lacking.length - 5} more` : ''}.`,
     found && 'Licences differ per item. Record each file, or its folder, first with source, author, licence id and the date the terms were read: the procedure and the entry format are in the asset-pipeline:license-ledger skill, and the user can run /asset-pipeline:record-asset <path> <source url>. Never guess a licence. Approve only if these files are meant to go in without a record.',
   ].filter(Boolean).join(' ')
-  if (mode === 'warn') addContext('PreToolUse', `oyun-atolyesi: ${reason}`)
+  if (mode === 'warn') addContext('PreToolUse', `claude-game-workshop: ${reason}`)
   // deny refuses files known to be unrecorded. What could not be seen is asked about: no record would lift a refusal.
   else decidePreToolUse(mode === 'deny' && found ? 'deny' : 'ask', reason)
 })

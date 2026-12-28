@@ -3,8 +3,7 @@ name: web-playtester
 description: >-
   Playtests a served web build in a separate context and returns what it observed, with real-input,
   synthetic and unrun checks apart. Delegate for a second, independent run when the project has a
-  browser automation library. Türkçe: bağımsız playtest raporu çıkar, playtesti ayrı bağlamda
-  çalıştır.
+  browser automation library.
 tools: Read, Grep, Glob, Bash
 color: green
 ---

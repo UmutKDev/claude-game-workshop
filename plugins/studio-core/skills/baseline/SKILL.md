@@ -2,14 +2,14 @@
 name: baseline
 description: >-
   Records the fixed test conditions of a game project from its files and the user's answers, never a
-  guessed value. Writes atolye/baseline.json. Türkçe: kadrajı sabitle.
+  guessed value. Writes game-records/baseline.json.
 disable-model-invocation: true
 argument-hint: "[scene or route to fix, optional]"
 ---
 
 # Baseline
 
-Writes one file, `atolye/baseline.json`, in the user's game project. Every value in it is read from a
+Writes one file, `game-records/baseline.json`, in the user's game project. Every value in it is read from a
 project file or given by the user. A value that is neither is written as `null`, never invented.
 
 Source notes: the driving and flight test route, step 2 (record start position, light, camera distance
@@ -25,14 +25,14 @@ Scene or route named by the user, if any: `$ARGUMENTS`
    version and no control.
 2. Read the schema: `${CLAUDE_PLUGIN_ROOT}/skills/one-variable-iteration/references/baseline-schema.md`.
    It holds the field table, the rules and the places to look per engine.
-3. If `atolye/baseline.json` exists, read it. This run is then an update: keep every field the user
+3. If `game-records/baseline.json` exists, read it. This run is then an update: keep every field the user
    did not ask to change, and fill only fields that are `null` or named by the user.
 4. Read what the project files hold: `scene`, `start`, `camera`, `light`, `seed`, `resolution`. Note
    the file each value came from. If the user named a scene or a route, use that one.
 5. Ask once, in one message and in the user's language, for what could not be read. Always include
    `target_fps`, `device`, `route` and `route_steps` when they are still `null`. If the user does not
    know a value, it stays `null`.
-6. Write the file with two-space indentation. Create the `atolye/` folder if it is missing. Write
+6. Write the file with two-space indentation. Create the `game-records/` folder if it is missing. Write
    nothing else.
 7. Show the result as a table: field, value, and where it came from (a file path, "user", or "not
    known").
@@ -43,11 +43,11 @@ Scene or route named by the user, if any: `$ARGUMENTS`
 
 | Check | Expected |
 | --- | --- |
-| `node -e "JSON.parse(require('fs').readFileSync('atolye/baseline.json','utf8'))"` | exits 0 |
+| `node -e "JSON.parse(require('fs').readFileSync('game-records/baseline.json','utf8'))"` | exits 0 |
 | Every non-null value | traced to a file path or to the user's answer |
 | `target_fps` | `null`, or the number the user gave |
 | `seed` when placement is random but not seeded | `null`, with a line in `notes` |
-| Files changed by this run | `atolye/baseline.json` only |
+| Files changed by this run | `game-records/baseline.json` only |
 | On an update | fields the user did not name are unchanged |
 
 Report which of these you checked. Say plainly which fields are still `null` and what each one blocks:

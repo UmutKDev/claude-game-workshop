@@ -3,8 +3,7 @@ name: finishing-pass
 description: >-
   Applies bloom, colour grading, anamorphic streaks and radial blur last, one at a time, and keeps
   each only if the road edge and the target stay visible. Use when flames or lights look like toys,
-  a film look is wanted, or effects hide the road edge or the target. Türkçe:
-  alevler oyuncak gibi, film gibi görünsün, parlama yolu kapatıyor. Not for a blur or flash fired
+  a film look is wanted, or effects hide the road edge or the target. Not for a blur or flash fired
   by a hit (hit-feel:impact-layers).
 ---
 
@@ -14,7 +13,7 @@ Finishing effects work on the finished image, so they are applied last and one a
 is kept only if the same frame, with the effect switched off and on, still shows the road edge and
 the target's silhouette.
 
-Source notes: post 01 (00:38, 00:40,3), post 04 (00:33,8), post 03 (00:44,7), post 14 (00:21,6),
+Source notes: post 01 (00:38, 00:40.3), post 04 (00:33.8), post 03 (00:44.7), post 14 (00:21.6),
 the comparison table row Color grading, and step 4 of the driving and flight test route.
 
 ## The effects
@@ -80,7 +79,7 @@ Report which of these you ran and which you could not. If you did not see the tw
 
 - Adding a finishing effect to rescue a scene whose light or materials are not accepted yet.
 - Adding bloom, grading and blur in one step. In post 01's graded shot the speed blur at the frame
-  edges also affects the result, so the gain cannot be credited to grading alone (00:40,3).
+  edges also affects the result, so the gain cannot be credited to grading alone (00:40.3).
 - Comparing frames that differ in more than the effect. In post 01 the position and speed counters
   change too and add to the excitement.
 - Judging by prettiness. The check is whether the road edge and the target can still be seen.

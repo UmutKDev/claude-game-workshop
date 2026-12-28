@@ -8,11 +8,11 @@ into the rest of the game or swallowing the player's next command.
 Install:
 
 ```
-/plugin install hit-feel --marketplace UmutKDev/oyun-atolyesi
+/plugin install hit-feel --marketplace UmutKDev/claude-game-workshop
 ```
 
 Installing it also installs `studio-core`, which it depends on: every skill here starts by reading
-the engine version with `studio-core:engine-version-check`, and the records under `atolye/` follow
+the engine version with `studio-core:engine-version-check`, and the records under `game-records/` follow
 `studio-core:one-variable-iteration`.
 
 ## Skills
@@ -33,7 +33,7 @@ You start these. Claude does not run them on its own.
 | Action | What it does | Writes |
 | --- | --- | --- |
 | `/hit-feel:hit-audit [path]` | Searches for every place damage is applied or hit feedback is played, every time-scale write and every input read a freeze could swallow. Reports file, line and the rule each breaks. | nothing |
-| `/hit-feel:add-juice [layer]` | Adds exactly one impact layer to a hit event that is already correct, with the same checks before and after. Refuses to start when the hit contract is not in place, and says what is missing. | game files, one entry in `atolye/iterations.md`, captures in `atolye/frames/` |
+| `/hit-feel:add-juice [layer]` | Adds exactly one impact layer to a hit event that is already correct, with the same checks before and after. Refuses to start when the hit contract is not in place, and says what is missing. | game files, one entry in `game-records/iterations.md`, captures in `game-records/frames/` |
 
 ## The kit
 
@@ -68,7 +68,7 @@ needs the engine's physics and has no kit test. Run them with
 Each reminder is given once per file per session. The hook never blocks an edit, makes no network
 request and always exits 0. It reads game source files only (`.gd`, `.cs`, `.cpp`, `.h`, `.hpp`,
 JavaScript and TypeScript) and skips comment lines (`//`, and `# ` in GDScript). Outside a game
-project it is silent, for both reminders and every file type. A game project has `atolye/`, or, in
+project it is silent, for both reminders and every file type. A game project has `game-records/`, or, in
 its root or one folder below, an engine's project file (`project.godot`, `*.uproject`, Unity's
 `ProjectSettings/ProjectVersion.txt`), a `package.json` that depends on a game library such as three
 or phaser, or an `.html` file that pins three.js in an import map or CDN URL. Only a "yes" is
@@ -114,27 +114,3 @@ Set it when installing with `--config key=value`. Later, pipe a JSON object to
 - Its skills and agents never install a test runner, an engine, a package or a plugin. Only
   `studio-core` arrives with it, as the declared dependency.
 - It does not mix or measure sound. The `game-audio` plugin of this marketplace does.
-
-## Türkçe
-
-`hit-feel`, oyuncunun vuruşu açıkça fark etmesini sağlar. Önce isabeti doğru hâle getirir: tek
-savuruş, tek hedefe bir kez hasar verir. Hasarı, temas sesini, kıvılcımı ve tepki pozunu aynı isabet
-olayına bağlar. Iskada temas sesi çıkmaz.
-
-- Skill'ler isabet sözleşmesini, on iki darbe katmanını ve zaman ölçeğinin tek sahibini anlatır.
-  Donma sırasındaki girdi, bitirici vuruş koşulu ve isabet testleri de buradadır.
-- İki komutu siz başlatırsınız. `/hit-feel:hit-audit` kodu yalnızca okur ve bulguları dosya ile
-  satır numarasıyla bildirir. `/hit-feel:add-juice` tek bir katman ekler, adımı
-  `atolye/iterations.md` dosyasına, görüntüleri `atolye/frames/` klasörüne yazar. İsabet sözleşmesi
-  yerinde değilse başlamaz ve neyin eksik olduğunu söyler.
-- `combat-feel-engineer` önce sözleşmeyi, sonra her geçişte tek katmanı uygular.
-  `hit-contract-auditor` dosya değiştirmez.
-- `feel-lint` hook'u yalnızca oyun projesinde çalışır, başka klasörlerde sessiz kalır. Düzenlemenin
-  eklediği satırlar zaman ölçeğini değiştiriyorsa ya da her karede çalışan bir temas kontrolünde
-  hasar uyguluyorsa Claude'a ilgili kuralı hatırlatır. Her dosya için oturumda bir kez hatırlatır
-  ve hiçbir düzenlemeyi engellemez. `feel_lint` ayarıyla kapatabilirsiniz.
-- Bu eklentiyi kurduğunuzda `studio-core` da kurulur. Skill'ler başka hiçbir şey kurmaz.
-
-Kaynaktaki 60 ms bir örnektir, hedef değildir. Süreyi aynı saldırıda 0, 30 ve 60 ms değerlerini
-karşılaştırarak seçersiniz. Eklenti dışarıya veri göndermez. Çalışması için PATH üzerinde Node 18
-veya daha yeni bir sürüm gerekir.

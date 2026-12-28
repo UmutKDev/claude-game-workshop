@@ -28,15 +28,15 @@ test('asset files are recognised by extension, code and docs are not', () => {
   for (const p of ['main.js', 'README.md', 'scene.tscn', 'data.json']) assert.ok(!isAsset(p), p)
 })
 
-test('everything under the root atolye/ folder is a record, never an asset', () => {
-  for (const p of ['atolye/frames/07-shadow-before.png', './atolye/frames/grounding-car-sun.png', 'atolye/clip.webm']) assert.ok(!isAsset(p), p)
-  for (const p of ['assets/atolye/x.glb', 'atolye.png', 'atolyeler/a.png']) assert.ok(isAsset(p), p)
-  const root = project({ 'atolye/frames/07-shadow-before.png': 'x', 'atolye/asset-ledger.json': { assets: [] }, 'assets/atolye/x.glb': 'x' })
+test('everything under the root game-records/ folder is a record, never an asset', () => {
+  for (const p of ['game-records/frames/07-shadow-before.png', './game-records/frames/grounding-car-sun.png', 'game-records/clip.webm']) assert.ok(!isAsset(p), p)
+  for (const p of ['assets/game-records/x.glb', 'game-records.png', 'game-recordings/a.png']) assert.ok(isAsset(p), p)
+  const root = project({ 'game-records/frames/07-shadow-before.png': 'x', 'game-records/asset-ledger.json': { assets: [] }, 'assets/game-records/x.glb': 'x' })
   try {
-    assert.deepEqual(scanAssets(root), ['assets/atolye/x.glb'], 'only the folder in the project root is the records folder')
+    assert.deepEqual(scanAssets(root), ['assets/game-records/x.glb'], 'only the folder in the project root is the records folder')
     const r = spawnSync(process.execPath, [cli, 'check', '--root', root], { encoding: 'utf8' })
     assert.equal(r.status, 1)
-    assert.match(r.stdout, /^1 asset file\(s\) have no source and licence record:\n {2}assets\/atolye\/x\.glb$/m)
+    assert.match(r.stdout, /^1 asset file\(s\) have no source and licence record:\n {2}assets\/game-records\/x\.glb$/m)
     assert.ok(!r.stdout.includes('frames'))
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
@@ -143,11 +143,11 @@ test('a missing or free-text licence is an error', () => {
 })
 
 test('a file name stored decomposed matches the same name typed composed in the ledger', () => {
-  const composed = 'ses/çığlık-gürültü.ogg'
+  const composed = 'sfx/déjà-vu.ogg'
   const decomposed = composed.normalize('NFD')
   assert.notEqual(composed, decomposed)
   for (const [entry, file] of [[composed, decomposed], [decomposed, composed]]) {
-    const r = check({ assets: [{ path: entry, license: 'own', author: 'Ben' }] }, [file])
+    const r = check({ assets: [{ path: entry, license: 'own', author: 'Me' }] }, [file])
     assert.equal(r.ok, true)
     assert.deepEqual(r.unrecorded, [])
   }
@@ -195,7 +195,7 @@ test('build and cache folder names are skipped only in the project root or besid
     'web/package.json': '{}', 'web/dist/logo.png': 'x', 'web/public/node_modules/pkg/icon.png': 'x',
     'rust/Cargo.toml': '', 'rust/target/debug/splash.png': 'x',
     'ue/Plugins/Fx/Fx.uplugin': '{}', 'ue/Plugins/Fx/Intermediate/thumb.png': 'x', 'ue/Plugins/Fx/Content/spark.png': 'x',
-    'atolye/asset-ledger.json': { assets: [{ path: 'models', license: 'own', author: 'Me' }] },
+    'game-records/asset-ledger.json': { assets: [{ path: 'models', license: 'own', author: 'Me' }] },
   })
   try {
     assert.deepEqual(scanAssets(root).sort(), ['Content/hero.png', 'art/build/wall.png', 'assets/obj/rock.obj', 'assets/target/target.glb', 'game/Assets/hero.png', 'models/tree.glb', 'sounds/Library/hit.wav', 'ue/Plugins/Fx/Content/spark.png'])
@@ -230,12 +230,12 @@ test('CLI: a root or a named ledger that does not exist, and a ledger of the wro
     oneLine(run('check', '--root', join(root, 'no-such-folder')), /^--root .*no-such-folder does not exist or is not a folder$/m)
     oneLine(run('check', '--root', join(root, 'a.png')), /^--root .*a\.png does not exist or is not a folder$/m)
     oneLine(run('check', '--staged', '--root', root), /^git found no repository at .*, so no staged files could be read$/m)
-    oneLine(run('check', '--root', root, '--ledger', 'atolye/typo.json'), /^--ledger .*typo\.json does not exist$/m)
+    oneLine(run('check', '--root', root, '--ledger', 'game-records/typo.json'), /^--ledger .*typo\.json does not exist$/m)
     assert.equal(run('check', '--root', root, '--ledger', 'elsewhere/ledger.json').status, 0, 'a ledger path relative to the root')
     assert.equal(run('check', '--root', root, '--ledger', join(root, 'elsewhere/ledger.json')).status, 0, 'an absolute ledger path is used as given')
 
-    mkdirSync(join(root, 'atolye'))
-    const ledger = join(root, 'atolye/asset-ledger.json')
+    mkdirSync(join(root, 'game-records'))
+    const ledger = join(root, 'game-records/asset-ledger.json')
     for (const [content, pattern] of [['null', /must contain an "assets" array$/m], ['{"assets":{}}', /must contain an "assets" array$/m], ['{"assets":[null]}', /ledger entry 1 is not an object$/m], ['{"assets":[{"path":"a.png","license":"own","author":"Me"},"x"]}', /ledger entry 2 is not an object$/m]]) {
       writeFileSync(ledger, content)
       oneLine(run('check', '--root', root), pattern)
@@ -253,8 +253,8 @@ test('CLI: check fails without a ledger, passes with one, and --staged looks onl
     assert.equal(none.status, 1)
     assert.match(none.stdout, /2 asset file\(s\) have no source and licence record/)
 
-    mkdirSync(join(root, 'atolye'))
-    writeFileSync(join(root, 'atolye/asset-ledger.json'), JSON.stringify({ assets: [{ path: 'assets', source: 'https://polyhaven.com/a/car', license: 'CC0-1.0' }, { path: 'old', license: 'own', author: 'Me' }] }))
+    mkdirSync(join(root, 'game-records'))
+    writeFileSync(join(root, 'game-records/asset-ledger.json'), JSON.stringify({ assets: [{ path: 'assets', source: 'https://polyhaven.com/a/car', license: 'CC0-1.0' }, { path: 'old', license: 'own', author: 'Me' }] }))
     const ok = run('check')
     assert.equal(ok.status, 0, ok.stdout)
     assert.match(run('credits').stdout, /licence: CC0-1\.0/)
@@ -267,20 +267,20 @@ test('CLI: check fails without a ledger, passes with one, and --staged looks onl
       assert.equal(staged.checked, 2)
     }
 
-    writeFileSync(join(root, 'atolye/asset-ledger.json'), JSON.stringify({ assets: [{ ...freesound, path: 'assets', license: 'CC-BY-NC-4.0' }, { path: 'old', license: 'own', author: 'Me' }, { path: 'new-sound.wav', license: 'own', author: 'Me' }] }))
+    writeFileSync(join(root, 'game-records/asset-ledger.json'), JSON.stringify({ assets: [{ ...freesound, path: 'assets', license: 'CC-BY-NC-4.0' }, { path: 'old', license: 'own', author: 'Me' }, { path: 'new-sound.wav', license: 'own', author: 'Me' }] }))
     assert.equal(run('check').status, 0, 'non-commercial is a warning by default')
     const sold = run('check', '--commercial')
     assert.equal(sold.status, 1)
     assert.match(sold.stdout, /^error: ledger entry 1 \(assets\): non-commercial licence/m)
 
-    writeFileSync(join(root, 'atolye/asset-ledger.json'), '{ broken')
+    writeFileSync(join(root, 'game-records/asset-ledger.json'), '{ broken')
     assert.equal(run('check').status, 1)
     assert.equal(run().status, 2)
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
 test('CLI: an unknown flag, a stray word and a flag without its value are usage errors, so a mistyped --commercial cannot pass', () => {
-  const root = project({ 'assets/car.glb': 'x', 'atolye/asset-ledger.json': { assets: [{ ...freesound, path: 'assets', license: 'CC-BY-NC-4.0' }] } })
+  const root = project({ 'assets/car.glb': 'x', 'game-records/asset-ledger.json': { assets: [{ ...freesound, path: 'assets', license: 'CC-BY-NC-4.0' }] } })
   const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8', cwd: root })
   try {
     assert.equal(run('check').status, 0, 'non-commercial is a warning without --commercial')

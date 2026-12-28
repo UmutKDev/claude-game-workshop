@@ -3,9 +3,8 @@ name: contact-sync-check
 description: >-
   Checks from a screen recording whether the contact sound lands on the contact frame, and reports
   the offset with the resolution of the comparison. Use when a hit sound feels late or early, or
-  after moving where the sound is started or adding hit stop. Türkçe: ses geç geliyor, vuruş sesi
-  gecikiyor, ses temasla örtüşmüyor. Not for judging whether the sound is good
-  (game-audio:ab-listening).
+  after moving where the sound is started or adding hit stop. Not for judging whether the sound is
+  good (game-audio:ab-listening).
 ---
 
 # Contact sync check
@@ -14,7 +13,7 @@ The offset between a contact sound and the visible contact is reported as a numb
 resolution of the method and its limits. It is never reported as a pass or a fail against a
 threshold nobody measured.
 
-Source notes: post 15 (00:08,8), post 14 "Yorum ve sınırlar", footnote 2 of the post 14 segment table.
+Source notes: post 15 (00:08.8), the limits note of post 14, footnote 2 of the post 14 segment table.
 
 ## What the source says, and what it does not
 
@@ -49,7 +48,7 @@ check: a sound that is started by the hit and arrives with it, instead of a gues
    stays below about -38 dBFS: a soft attack or a very quiet file. Lower `--rise`, and read
    `loudest 100 ms window` from `measure` to see where the energy sits.
 3. Get a screen recording with game audio: several hits and one miss, under the conditions in
-   `atolye/baseline.json`, at the highest frame rate the recorder offers. Ask the user to record it.
+   `game-records/baseline.json`, at the highest frame rate the recorder offers. Ask the user to record it.
    A published or edited video is not a capture of the game.
 4. Read the stream facts:
    `ffprobe -v error -show_entries format=start_time:stream=codec_type,start_time,avg_frame_rate -of compact=nk=0 <recording>`
@@ -75,7 +74,7 @@ check: a sound that is started by the hit and arrives with it, instead of a gues
 8. Compute `offset = T - contact frame time`, in milliseconds and in frames. A positive offset
    means the sound comes after the contact frame.
 9. Read the offsets with the table below. Fix one cause, record again under the same conditions,
-   and run the check again. Record the fix as one entry in `atolye/iterations.md`, in the format
+   and run the check again. Record the fix as one entry in `game-records/iterations.md`, in the format
    `studio-core:one-variable-iteration` gives. The offsets before and after, with the frame rate,
    go inside `Check` and `Result`.
 10. Leave the judgement of feel to a listener (`game-audio:ab-listening`, the screen-only pass).
@@ -96,7 +95,7 @@ check: a sound that is started by the hit and arrives with it, instead of a gues
 | The miss | No contact onset. A swing onset may be there. |
 | `onsets` on each contact sound file | First line `0.000`, or the lead-in in milliseconds stated. |
 | Offsets | One row per hit: onset, contact frame time, offset in ms and in frames, plus the frame rate. |
-| After a fix | Offsets before and after, from recordings made the same way, in one `atolye/iterations.md` entry. |
+| After a fix | Offsets before and after, from recordings made the same way, in one `game-records/iterations.md` entry. |
 
 Report which checks were run and which were not. State the frame rate with every offset. If no
 recording with audio was available, say that only steps 1 and 2 were done.

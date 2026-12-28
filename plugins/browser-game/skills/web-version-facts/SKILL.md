@@ -1,11 +1,10 @@
 ---
 name: web-version-facts
 description: >-
-  Reads the three.js revision a project really has, from the lockfile or the import map, keeps it, and
-  checks APIs from guidance for another revision. Use when three.js code is about to change, an import
-  fails after a copied example, or an upgrade is proposed to match a skill. Türkçe: three.js sürümü
-  hangisi, sürüm uyuşmazlığı var, three.js'i yükseltmeli miyim. Not for other engines
-  (studio-core:engine-version-check).
+  Reads the three.js revision a project really has, from the lockfile or the import map, keeps it,
+  and checks APIs from guidance for another revision. Use when three.js code is about to change, an
+  import fails after a copied example, or an upgrade is proposed to match a skill. Not for other
+  engines (studio-core:engine-version-check).
 ---
 
 # Web version facts
@@ -14,7 +13,7 @@ The project's three.js revision is read from the project, kept as it is, and eve
 guidance for another revision is checked against the installed one before use. The skill pack and
 the library are two separate things with two separate versions.
 
-Source notes: the tools table row for Three.js Skills (posts 03, 08 and 11), the "Sürüm uyuşmazlığına dikkat" paragraph, and post 08 (image 10) with post 11 (card 12).
+Source notes: the tools table row for Three.js Skills (posts 03, 08 and 11), the paragraph on version mismatch, and post 08 (image 10) with post 11 (card 12).
 
 ## Who targets which revision
 

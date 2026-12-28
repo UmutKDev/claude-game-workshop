@@ -3,9 +3,8 @@ name: godot-hit-signals
 description: >-
   Applies the hit contract in Godot: a hitbox that monitors only during active frames, a per-swing
   set of targets, one signal carrying the hit data. Use when a Godot melee swing damages twice, a
-  miss plays the contact sound, or sparks and damage disagree. Türkçe: Godot'ta kılıç iki kez hasar
-  veriyor, ıskada temas sesi çıkıyor, Area3D isabet algılama. Not for collision layers or shapes
-  (gamedev:godot-physics).
+  miss plays the contact sound, sparks and damage disagree, or Area3D hit detection is being wired.
+  Not for collision layers or shapes (gamedev:godot-physics).
 ---
 
 # Godot hit signals
@@ -14,7 +13,7 @@ In Godot, one swing damages one target once, and damage, sound and sparks read t
 payload. This skill is the engine side and the counting. The contract, its expected counts and the
 hitbox script live in `hit-feel:hit-event-contract`.
 
-Source notes: post 14 (00:05,9 to 00:13,9), post 15 (00:08,8 and 00:14,2), the melee hit test
+Source notes: post 14 (00:05.9 to 00:13.9), post 15 (00:08.8 and 00:14.2), the melee hit test
 table, and the engine-choice paragraph (Godot, `godot-physics`).
 
 ## Do this

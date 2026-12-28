@@ -1,7 +1,7 @@
 {
-  "name": "atolye-full",
+  "name": "game-workshop-full",
   "version": "0.1.0",
-  "description": "Installs the core plugins of the oyun-atolyesi marketplace together with the two linked skill catalogs, gamedev and threejs-skills. It has no content of its own.",
+  "description": "Installs the core plugins of the claude-game-workshop marketplace together with the two linked skill catalogs, gamedev and threejs-skills. It has no content of its own.",
   "author": {
     "name": "Umut Kızıloğlu"
   },
@@ -14,7 +14,7 @@
     "hosts": []
   },
   "dependencies": [
-    "atolye",
+    "game-workshop",
     "gamedev",
     "threejs-skills"
   ]

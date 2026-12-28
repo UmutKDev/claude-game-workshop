@@ -1,7 +1,7 @@
 {
-  "name": "atolye",
+  "name": "game-workshop",
   "version": "0.1.0",
-  "description": "Installs the seven core plugins of the oyun-atolyesi marketplace in one step. It has no content of its own.",
+  "description": "Installs the seven core plugins of the claude-game-workshop marketplace in one step. It has no content of its own.",
   "author": {
     "name": "Umut Kızıloğlu"
   },

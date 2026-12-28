@@ -2,10 +2,9 @@
 name: blockout-to-model
 description: >-
   Builds a Blender scene in fixed stages, primitive volumes first, then models, materials and light,
-  one change per step, captured from one camera. Use when a one-sentence request to Blender gave a
-  poor scene, or proportion is wrong under finished materials. Türkçe: Blender'da sahneyi sırayla
-  kur, Blender'da blockout yap, önce kutularla başla. Not for a scene built in the engine
-  (render-pipeline:staged-scene-build).
+  one change per step, captured from one camera. Use when a Blender scene should start as a
+  blockout, a one-line request gave a poor scene, or proportion is wrong under finished materials.
+  Not for a scene built in the engine (render-pipeline:staged-scene-build).
 ---
 
 # Blockout to model
@@ -14,7 +13,7 @@ A Blender scene is built in the order post 02 shows: boxes, models, surfaces, li
 last. Each step changes one thing, and each stage is accepted from the same camera before the next
 one starts. A wrong proportion is found while it costs one primitive to fix.
 
-Source notes: post 02 (00:03,4 to 00:10), post 06 (00:34 and 00:42,5).
+Source notes: post 02 (00:03.4 to 00:10), post 06 (00:34 and 00:42.5).
 
 For a scene built in the game engine itself, the same method is in
 `render-pipeline:staged-scene-build`. If the render-pipeline plugin is installed, load it; if it is
@@ -24,11 +23,11 @@ not, name it to the user as a suggestion.
 
 | Stage | What changes | What stays fixed | What the viewer notices | Accept when |
 | --- | --- | --- | --- | --- |
-| 1. Blockout, post 02 (00:05,4) | Plain primitives at real size. One camera. No materials | nothing yet | Proportion and perspective: where things are and how large | Spacing and silhouettes read from the camera, and an object of known size looks right beside the rest |
-| 2. Models, post 02 (00:06,3) | One primitive at a time is replaced by a shaped model | position, size, camera | Form: what each thing is | Every model fills the volume its box had, and nothing moved |
-| 3. Materials, post 02 (00:07,3) | Colour, roughness and texture of one surface at a time | geometry, camera, light | Surfaces separate from one another | Each material can be told apart under the neutral light |
+| 1. Blockout, post 02 (00:05.4) | Plain primitives at real size. One camera. No materials | nothing yet | Proportion and perspective: where things are and how large | Spacing and silhouettes read from the camera, and an object of known size looks right beside the rest |
+| 2. Models, post 02 (00:06.3) | One primitive at a time is replaced by a shaped model | position, size, camera | Form: what each thing is | Every model fills the volume its box had, and nothing moved |
+| 3. Materials, post 02 (00:07.3) | Colour, roughness and texture of one surface at a time | geometry, camera, light | Surfaces separate from one another | Each material can be told apart under the neutral light |
 | 4. Light, post 02 (00:08) | Key light, sky or HDRI, exposure | geometry, materials, camera | Time of day, mood, depth | The subject is still readable and shadows fall where intended |
-| 5. Effects, last, post 02 (00:08,9) | Weather, particles, atmosphere | everything above | In post 02 the rain reads mostly through wet ground and long reflections | The effect hides nothing that stages 1 to 4 established |
+| 5. Effects, last, post 02 (00:08.9) | Weather, particles, atmosphere | everything above | In post 02 the rain reads mostly through wet ground and long reflections | The effect hides nothing that stages 1 to 4 established |
 
 ## Do this
 
@@ -45,16 +44,16 @@ not, name it to the user as a suggestion.
    to 3, so a change in the picture comes from the thing that was changed.
 5. Write down the fixed frame: camera name, location, rotation and focal length, the neutral light,
    and the capture resolution. Keep the note beside the `.blend` file. It is not the game's
-   `atolye/baseline.json`, which describes the test scene in the engine.
+   `game-records/baseline.json`, which describes the test scene in the engine.
 6. Capture the viewport from that camera and show it. Post 02's caption adds the rule: do not move
    on until the current stage is accepted. Wait for the user.
 7. Inside a stage, one step changes one thing: one object, one material or one light. Capture after
    each step. If a capture is worse, undo that step only.
 8. Keep a copy of the file at each accepted stage, so a stage can be restored without redoing it.
 9. Say for each step, in the reply: stage, what changed, the capture, accepted or not. When the
-   work belongs to a game project, add one entry to `atolye/iterations.md` for each step that is
+   work belongs to a game project, add one entry to `game-records/iterations.md` for each step that is
    kept or reverted, one change per entry, in the format `studio-core:one-variable-iteration`
-   gives, and save that step's captures in `atolye/frames/` as `NN-<change>-before.png` and
+   gives, and save that step's captures in `game-records/frames/` as `NN-<change>-before.png` and
    `NN-<change>-after.png`.
 
 On both servers, primitives and edits go through `execute_blender_code`. Keep each call to one

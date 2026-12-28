@@ -3,9 +3,8 @@ name: verification-report
 description: >-
   Writes the closing report of a game change in three parts: files changed, checks actually run with
   what they showed, and what could not be run or measured. Use when finishing an edit to game code,
-  scenes or assets, when the Stop check asks for a report, or before saying something works. Türkçe:
-  ne test edildi, rapor yaz, neyi ölçemedin. Not for auditing an existing report (the
-  evidence-auditor agent).
+  scenes or assets, when the Stop check asks for a report, or before saying something works. Not for
+  auditing an existing report (the evidence-auditor agent).
 ---
 
 # Verification report
@@ -29,12 +28,13 @@ cannot confirm that the game stops for 60 ms.
 
 The studio-core Stop hook asks for exactly this report. What it does:
 
-- It acts only in a game project (an engine in the project root or one folder below it, or an
-  `atolye/` folder), and only after game source files inside the project were edited. A scratch
+- It acts only in a game project (an engine in the project root or one folder below it, or a
+  `game-records/` folder), and only after game source files inside the project were edited. A scratch
   script outside the project does not count.
-- It looks at the final reply for wording that separates run from unrun checks, in English or Turkish.
-  "Nothing was run" and "çalıştıramadım" pass as easily as "12 tests passed". If no such wording is
-  found it blocks the stop once for that batch of edits and asks for the three parts.
+- It looks at the final reply for wording that separates run from unrun checks. "Nothing was run"
+  passes as easily as "12 tests passed". It also recognises Turkish wording for the same reports. If
+  no such wording is found it blocks the stop once for that batch of edits and asks for the three
+  parts.
 - Its message lists the last check commands it saw in this session (test, lint, playtest and
   measurement commands, `--headless` and `--check` runs), or says that none was seen.
 - Edits made while you write the report it asked for are not asked about a second time.
@@ -83,8 +83,8 @@ why the hook is not the standard.
    here; not measured on the target device; sound not heard; the editor was not available; the frame
    was not looked at.
 5. Use plain verbs so the report cannot be misread: "ran", "measured", "tested", "could not run", "not
-   measured". In Turkish: "çalıştırdım", "ölçtüm", "test ettim", "çalıştıramadım", "ölçemedim",
-   "deneyemedim", "doğrulayamadım".
+   measured". In another language use its plain past-tense verbs in the same way; the Stop hook also
+   recognises Turkish ones.
 6. Reading code is not running it. "I read the hit handler and expect one damage event" belongs in
    part 3, worded as an expectation.
 7. If nothing was run, say so in one sentence. That is a valid report.

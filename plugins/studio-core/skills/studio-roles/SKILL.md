@@ -3,8 +3,8 @@ name: studio-roles
 description: >-
   Weighs whether a task needs roles from the Claude Code Game Studios template and, if it does,
   gives the user the upstream setup commands to run, with what each overwrites. Use when the user
-  mentions a 49-agent studio or wants producer, designer or QA agents. Türkçe: 49 ajanlı stüdyo,
-  ajan rolleri kur, Game Studios kullanalım mı. Not for choosing catalog skills (skill-routing).
+  mentions a 49-agent studio or wants producer, designer or QA agents. Not for choosing catalog
+  skills (skill-routing).
 ---
 
 # Studio roles
@@ -13,7 +13,7 @@ Roles are considered one task at a time, and only the ones that task needs. Noth
 checked out or copied by Claude: the user runs the commands after hearing what they change. A role
 count is never presented as a capability.
 
-Source notes: post 16 (00:43,2), the "Motor ve araç seçimi" row for Claude Code Game Studios, and the claim check "16 · Bir şablondaki rol sayısı iş gücünü ölçmüyor".
+Source notes: post 16 (00:43.2), the "Choosing an engine and tools" row for Claude Code Game Studios, and the claim check "16 · The number of roles in a template does not measure workforce".
 
 ## What the template is
 

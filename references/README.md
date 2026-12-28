@@ -1,82 +1,82 @@
-# Başvuru kaydı
+# Reference registry
 
-`registry.json`, kaynak belgenin adını verdiği her depoyu ve siteyi tek yerde tutar. İnceleme sırasında bulunan ek kaynaklar da buradadır. Her kayıt kaynağın adresini, pazaryerine nasıl bağlandığını, sabitlendiği commit'i, lisansını ve bilinen sakıncalarını söyler.
+`registry.json` keeps every repository and site that the source document (`docs/source/source-notes.md`) names in one place. The extra sources found during the review are here too. Each entry gives the address of the source, how the marketplace links it, the commit it is pinned to, its licence and its known caveats.
 
-Bu dizinde başka bir deponun dosyası yoktur. Pazaryeri bağlar, kopyalamaz.
+This folder holds no file of another repository. The marketplace links; it does not copy.
 
-## Kayıtta ne var?
+## What is in the registry?
 
-| Alan | Anlamı |
+| Field | Meaning |
 | --- | --- |
-| `id`, `name`, `url` | Kaynağın kimliği, adı ve adresi |
-| `kind` | Kaynağın türü |
-| `link` | Pazaryerinin kaynağı nasıl bağladığı |
-| `used_by` | Kaynağı kullanan eklentimiz. Hiçbir eklenti kullanmıyorsa bu alan yoktur. |
-| `marketplace_entry` | Pazaryeri girişinin adı. Yalnız pazaryeri girişlerinde bulunur. |
-| `pin` | Kaydın sabitlendiği commit'in 40 karakterlik tam kimliği. Çoğu kayıtta incelenen commit'tir. `unity-agent-plugin` ve `unreal-engine-skills-for-claude-code` kayıtlarında depo okunmadı. Oradaki kimlik, Anthropic'in resmî pazaryerinin listelediği commit'tir. Sitelerde bu alan yoktur. |
-| `pinned_ref`, `commit_date` | Commit'in nereden alındığı ve tarihi |
-| `license`, `license_parts` | Lisans, kaynağın yazdığı biçimde. Deponun bölümleri farklı koşul taşıyorsa `license_parts` her bölümü ayrı yazar. |
-| `in_source_document`, `posts` | Kaynak belgede adı geçiyor mu, geçiyorsa hangi gönderide |
-| `caveats` | Kaynağı kullanmadan önce bilinmesi gerekenler |
+| `id`, `name`, `url` | The identifier, name and address of the source |
+| `kind` | The kind of source |
+| `link` | How the marketplace links the source |
+| `used_by` | The plugin of ours that uses the source. The field is absent when no plugin uses it. |
+| `marketplace_entry` | The name of the marketplace entry. Only marketplace entries have it. |
+| `pin` | The full 40-character id of the commit the entry is pinned to. In most entries it is the commit that was reviewed. In the `unity-agent-plugin` and `unreal-engine-skills-for-claude-code` entries the repository was not read. The id there is the commit that Anthropic's official marketplace listed. Sites do not have this field. |
+| `pinned_ref`, `commit_date` | Where the commit was taken from, and its date |
+| `license`, `license_parts` | The licence, in the form the source writes it. When parts of a repository carry different terms, `license_parts` lists each part separately. |
+| `in_source_document`, `posts` | Whether the source document names the source and, if it does, in which post |
+| `caveats` | What must be known before the source is used |
 
-`kind` şu değerlerden birini alır:
+`kind` takes one of these values:
 
-| Değer | Anlamı |
+| Value | Meaning |
 | --- | --- |
-| `claude-plugin-source` | Claude Code'un eklenti olarak kurabildiği skill deposu |
-| `mcp-server` | Bir editörü Claude'a bağlayan MCP sunucusu |
-| `editor-plugin` | Oyun editörünün içine kurulan eklenti |
-| `project-template` | Klonlanarak başlanan proje şablonu |
-| `gpu-tool` | Ekran kartı isteyen bağımsız üretim aracı |
-| `asset-site` | Model, doku ya da ses sunan site |
-| `extra-not-in-source-document` | Belgede adı geçmeyen, inceleme sırasında bulunan kaynak |
+| `claude-plugin-source` | A skill repository that Claude Code can install as a plugin |
+| `mcp-server` | An MCP server that connects an editor to Claude |
+| `editor-plugin` | A plugin installed inside the game editor |
+| `project-template` | A project template that a project starts from by cloning it |
+| `gpu-tool` | A standalone generation tool that needs a graphics card |
+| `asset-site` | A site that offers models, textures or sounds |
+| `extra-not-in-source-document` | A source the document does not name, found during the review |
 
-`cited_only` listesi, belgenin yalnız kaynak gösterdiği adresleri tutar: lisans metinleri, belgenin kendi ölçümlerinde kullandığı araçlar ve teknik başvuru sayfaları. Pazaryeri bunları bağlamaz.
+The `cited_only` list holds the addresses the document only cites: licence texts, the tools the document used for its own measurements, and technical reference pages. The marketplace does not link these.
 
-Kayıttaki bilgiler `checked` alanındaki tarihte birincil kaynaklardan okundu. Kayıttaki kaynakların hiçbiri çalıştırılmadı. Yalnız iki pazaryeri girişi, `gamedev` ve `threejs-skills`, bu pazaryerinden yalıtılmış bir yapılandırmaya bir kez kuruldu. Kurulum ikisinde de kayıttaki sabit commit'i getirdi. `claude plugin details` komutu `gamedev` için 83, `threejs-skills` için 18 skill listeledi. Bu skill'lerin hiçbiri bir oturumda çalıştırılmadı. Öteki kaynakların hiçbiri kurulmadı. Ayrıntı bu iki kaydın `caveats` alanındadır. Okunamayan bir bilgi kayıtta "Not read" diye durur.
+The facts in the registry were read from primary sources on the date in the `checked` field. None of the sources in the registry was run. Only the two marketplace entries, `gamedev` and `threejs-skills`, were installed once from this marketplace into an isolated configuration. In both cases the installation brought the pinned commit of the registry. The `claude plugin details` command listed 83 skills for `gamedev` and 18 for `threejs-skills`. None of these skills was run in a session. None of the other sources was installed. The details are in the `caveats` field of those two entries. A fact that could not be read stands in the registry as "Not read".
 
-## Üç bağlanma biçimi
+## Three ways of linking
 
-| `link` değeri | Ne demek? | Örnek |
+| `link` value | What it means | Example |
 | --- | --- | --- |
-| `marketplace-entry` | Depo, `.claude-plugin/marketplace.json` dosyasında sabit commit'li bir giriştir. Kullanıcı onu bu pazaryerinden kurar, içerik kendi deposundan gelir. | `gamedev`, `threejs-skills` |
-| `bridge-plugin` | Eklentilerimizden biri, kullanıcının kendi kurduğu araca bağlanır. Aracın hiçbir dosyası bu depoda yoktur. | `godot-bridge` ile Godot MCP |
-| `guide-only` | Kaynağı yalnız anlatırız. Bir skill sınırlarını ve kullanım akışını açıklar. Pazaryeri hiçbir şey kurmaz ve hiçbir şeye bağlanmaz. | `gen-media` ile ACE-Step 1.5 |
+| `marketplace-entry` | The repository is an entry with a pinned commit in `.claude-plugin/marketplace.json`. The user installs it from this marketplace, and the content comes from its own repository. | `gamedev`, `threejs-skills` |
+| `bridge-plugin` | One of our plugins connects to a tool the user installed. No file of the tool is in this repository. | `godot-bridge` with Godot MCP |
+| `guide-only` | We only describe the source. A skill explains its limits and how it is used. The marketplace installs nothing and connects to nothing. | `gen-media` with ACE-Step 1.5 |
 
-Her kaynak için hangi biçimin neden seçildiğini [docs/MIMARI.md](../docs/MIMARI.md) anlatır.
+[docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) explains which way was chosen for each source and why.
 
-## Sabit commit'leri yeniden denetlemek
+## Checking the pins again
 
 ```bash
 node scripts/verify-references.mjs
 ```
 
-Betik, commit kimliği olan her depoya `git ls-remote` ile güncel HEAD'i sorar ve kayıttaki `pin` ile karşılaştırır. Depoda ağ kullanan tek betik budur ve yalnız sen çalıştırdığında çalışır. Hiçbir dosyayı değiştirmez.
+The script asks every repository that has a commit id for its current HEAD with `git ls-remote` and compares it with the `pin` in the registry. It is the only script in the repository that uses the network, and it runs only when you run it. It changes no file.
 
-| Çıktı | Anlamı | Ne yapmalısın? |
+| Output | Meaning | What should you do? |
 | --- | --- | --- |
-| `HEAD is the pin` | Depo, kayıttaki commit'te duruyor. | Bir şey yapman gerekmez. |
-| `HEAD has moved` | Depoya yeni commit gelmiş. | Bu bir hata değildir. Güncellemek istersen aşağıdaki adımları izle. |
-| `unreachable` | Depo 10 saniye içinde cevap vermedi ya da adres artık geçerli değil. | Bağlantını ve adresi kontrol et. |
+| `HEAD is the pin` | The repository is still at the commit in the registry. | Nothing. |
+| `HEAD has moved` | The repository has new commits. | This is not an error. Follow the steps below if you want to update. |
+| `unreachable` | The repository did not answer within 10 seconds, or the address is no longer valid. | Check your connection and the address. |
 
-Betik olağan durumda 0 koduyla çıkar. `--strict` seçeneğiyle, ulaşılamayan bir depo varsa 1 koduyla çıkar.
+The script normally exits with code 0. With the `--strict` option it exits with code 1 when a repository cannot be reached.
 
-## Bir commit'i güncellemek
+## Updating a commit
 
-Sabit commit, "bu sürümü okuduk" demektir. İki kayıt bunun dışındadır: `unity-agent-plugin` ve `unreal-engine-skills-for-claude-code` depoları okunmadı, kimlikleri resmî pazaryerinin listelediği commit'tir. Yeni commit'i okumadan kimliği değiştirme.
+A pin means "we read this version". Two entries are outside this: the `unity-agent-plugin` and `unreal-engine-skills-for-claude-code` repositories were not read, and their ids are the commits the official marketplace listed. Do not change an id before you have read the new commit.
 
-1. Eski ve yeni commit arasındaki farkı oku. Lisansın, kurulum adımlarının ve skill adlarının değişip değişmediğine bak.
-2. `registry.json` dosyasında `pin`, `commit_date` ve `checked` alanlarını güncelle. Kimliği 40 karakterin tamamıyla yaz. Fark gerektiriyorsa `license` ve `caveats` alanlarını da düzelt.
-3. Kaynak bir pazaryeri girişiyse `.claude-plugin/marketplace.json` dosyasındaki `sha` değerini aynı commit'e getir. `gamedev` girişinde skill yollarının listesini de yeni commit'e göre düzelt.
-4. `gamedev` deposunda skill eklendiyse ya da bir skill'in adı değiştiyse `scripts/validate.mjs` içindeki `TAKEN_SKILL_NAMES` listesini güncelle.
-5. `npm run catalog` ile kataloğu yeniden üret, sonra `npm run check` çalıştır.
+1. Read the difference between the old commit and the new one. Look at whether the licence, the installation steps and the skill names changed.
+2. In `registry.json`, update the `pin`, `commit_date` and `checked` fields. Write all 40 characters of the id. If the difference calls for it, correct the `license` and `caveats` fields too.
+3. If the source is a marketplace entry, set the `sha` value in `.claude-plugin/marketplace.json` to the same commit. In the `gamedev` entry also correct the list of skill paths to match the new commit.
+4. If the `gamedev` repository added a skill or renamed one, update the `TAKEN_SKILL_NAMES` list in `scripts/validate.mjs`.
+5. Generate the catalog again with `npm run catalog`, then run `npm run check`.
 
-Pazaryerindeki `sha` ile kayıttaki `pin` farklıysa `npm run check` hata verir.
+`npm run check` fails when the `sha` in the marketplace and the `pin` in the registry differ.
 
-## Yeni bir kaynak eklemek
+## Adding a new source
 
-- Bilgiyi birincil kaynaktan oku: deponun kendisi, lisans dosyası, resmî belge. Bir özetin ya da tanıtım yazısının söylediğini doğrulamadan yazma.
-- Commit kimliğini deponun kendisinden al ve kısaltmadan yaz.
-- Lisansı kaynağın yazdığı biçimde yaz. Depo birden fazla koşul taşıyorsa hepsini `license_parts` alanına ayrı ayrı gir.
-- Her `caveats` maddesi bir ya da iki cümle olsun ve okuduğun bir şeye dayansın. Okuyamadığın bilgiyi de bir madde yap ve okunmadığını söyle.
-- Bir depoyu okumak için yerelde klonlaman gerekirse `references/vendor/` altına klonla. Bu dizin `.gitignore` dosyasındadır, bu yüzden commit'e girmez.
+- Read the facts from a primary source: the repository itself, the licence file, the official documentation. Do not write what a summary or a promotional text says without confirming it.
+- Take the commit id from the repository itself and write it without shortening it.
+- Write the licence in the form the source writes it. When the repository carries more than one set of terms, enter each of them separately in the `license_parts` field.
+- Each `caveats` item is one or two sentences and rests on something you read. Make an item of a fact you could not read as well, and say that it was not read.
+- If you need a local clone to read a repository, clone it under `references/vendor/`. That folder is in `.gitignore`, so it does not enter a commit.

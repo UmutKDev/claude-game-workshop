@@ -1,10 +1,10 @@
 ---
 name: hit-event-contract
 description: >-
-  Makes one attack damage one target exactly once, and drives damage, contact sound, sparks and
-  the reaction pose from one hit event. Use when a swing deals damage twice, a miss still plays
-  the impact sound, or before adding juice to a hit. Türkçe: vuruş iki kez hasar veriyor, ıskada
-  temas sesi çıkıyor, isabet belirsiz. Not for tuning how a hit feels (impact-layers).
+  Makes one attack damage one target exactly once, and drives damage, contact sound, sparks and the
+  reaction pose from one hit event. Use when a swing deals damage twice, a miss still plays the
+  impact sound, hits register unreliably, or before adding juice to a hit. Not for tuning how a hit
+  feels (impact-layers).
 ---
 
 # Hit event contract
@@ -12,7 +12,7 @@ description: >-
 One attack damages one target once. Everything the player perceives about that hit comes from the
 same event, so damage, sound and effects cannot drift apart.
 
-Source notes: post 14 (00:05,9 to 00:13,9), post 15 (00:08,8), and the melee hit test table.
+Source notes: post 14 (00:05.9 to 00:13.9), post 15 (00:08.8), and the melee hit test table.
 
 ## The contract
 

@@ -3,9 +3,8 @@ name: staged-scene-build
 description: >-
   Builds a 3D scene in six stages, from blockout to finishing, one change per step, each checked
   against the same frame. Use when a one-sentence request gave a flat scene, a list of graphics
-  terms is about to be applied in one pass, or nobody can tell which change helped. Türkçe: sahneyi
-  sırayla kur, her adımda tek şey ekle, hepsini birden ekleme. Not for choosing the techniques
-  (studio-core:technique-vocabulary).
+  terms is about to be applied in one pass, or nobody can tell which change helped. Not for choosing
+  the techniques (studio-core:technique-vocabulary).
 ---
 
 # Staged scene build
@@ -14,7 +13,7 @@ A scene is built in six stages, one change per step, and every step is judged fr
 before the next one starts. When the picture gets worse, the cause is the last step, and that step
 can be undone on its own.
 
-Source notes: post 02 (00:03,4 to 00:10), post 03 (the prompt in the post description), posts 01
+Source notes: post 02 (00:03.4 to 00:10), post 03 (the prompt in the post description), posts 01
 and 04 (the order of their twelve steps), and the driving and flight test route.
 
 ## The stages
@@ -40,7 +39,7 @@ Which skill holds the detail for each stage:
 | 6 | `finishing-pass` |
 
 Post 02 names the first five stages in this order: boxes, models, covering, light, and rain last.
-Rain is read best from the wet walkway, with puddles and stretched reflections (post 02, 00:08,9),
+Rain is read best from the wet walkway, with puddles and stretched reflections (post 02, 00:08.9),
 so a weather step is often a roughness change and belongs with `surface-detail`.
 
 ## Do this
@@ -48,7 +47,7 @@ so a weather step is often a roughness change and belongs with `surface-detail`.
 1. Read the engine and version from the project (`studio-core:engine-version-check`). Keep the
    existing controls. Answer in the user's language.
 2. Fix the frame before the first change: start position, light, camera distance and the random
-   seed, recorded in `atolye/baseline.json` (the user can run `/studio-core:baseline`). Replay the
+   seed, recorded in `game-records/baseline.json` (the user can run `/studio-core:baseline`). Replay the
    same route after every change.
 3. If the scene already exists, find its stage: the first row whose "do not move on until" check
    fails. Start there, not at stage 1.
@@ -58,14 +57,14 @@ so a weather step is often a roughness change and belongs with `surface-detail`.
    Show the list before editing.
 5. Do one step. One step changes one thing: one technique, one object group or one parameter
    family. The loop, the records and the entry format are in `studio-core:one-variable-iteration`:
-   one entry per step in `atolye/iterations.md`. The user can run the loop for a single layer with
+   one entry per step in `game-records/iterations.md`. The user can run the loop for a single layer with
    `/render-pipeline:add-layer`.
 6. Look at the frame after every step (post 03's prompt asks for a screenshot check at each step).
-   Capture it from the baseline view, save it under `atolye/frames/` as `NN-<change>-before.png`
+   Capture it from the baseline view, save it under `game-records/frames/` as `NN-<change>-before.png`
    and `NN-<change>-after.png` (`NN` is the entry number), and compare the two. If you cannot see
    the frame in this session, say so and ask the user to look. Do not describe a frame you did not see.
 7. Keep shape and material apart. When one step changes both silhouette and surface, the gain
-   cannot be credited to either (post 03, 00:07,9). When a slope affects driving, check the
+   cannot be credited to either (post 03, 00:07.9). When a slope affects driving, check the
    collision surface in the same step as the shape.
 8. Close the stage. Post 02's description adds: do not go to the next stage until this one is
    liked. Show the stage's frame and wait for the user's decision, unless the user asked you to run
@@ -79,7 +78,7 @@ so a weather step is often a roughness change and belongs with `surface-detail`.
 
 | Check | Expected |
 | --- | --- |
-| `atolye/iterations.md` | One entry per step, each naming one change |
+| `game-records/iterations.md` | One entry per step, each naming one change |
 | Capture pairs | Same camera, light, seed and route in both frames |
 | Stage 1 | The next turn is visible before the decision point, at the speed the game is played |
 | Stage 2 | The vehicle drives the slope it appears to stand on |

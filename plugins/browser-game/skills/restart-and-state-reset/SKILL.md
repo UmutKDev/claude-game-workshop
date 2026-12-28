@@ -1,10 +1,9 @@
 ---
 name: restart-and-state-reset
 description: >-
-  Makes a restart return a browser game to its initial state and proves it by comparing snapshots. Use
-  when score, timer or speed carries over, the player moves without input after a retry, a sound
-  doubles, or the game runs faster after every restart. Türkçe: yeniden başlatınca skor sıfırlanmıyor,
-  restart sonrası oyun hızlanıyor, oyun sıfırlanmıyor. Not for the playtest sequence
+  Makes a restart return a browser game to its initial state and proves it by comparing snapshots.
+  Use when score, timer or speed carries over, the player moves without input after a retry, a sound
+  doubles, or the game runs faster after every restart. Not for the playtest sequence
   (browser-game:real-input-playtest).
 ---
 
@@ -14,7 +13,7 @@ After a restart the game is in the state a fresh page load gives, and that is sh
 snapshots, not by looking. The retry the player uses is the restart key, so that is the path under
 test.
 
-Source notes: post 03 (task table row "03 · Web sürümünde yeniden başlama"), the melee hit test table (finisher row: time scale after restart), and the driving and flight test route, step 1 (the reset action).
+Source notes: post 03 (the task table row for restart in the web version), the melee hit test table (finisher row: time scale after restart), and the driving and flight test route, step 1 (the reset action).
 
 ## What must return to its initial value
 

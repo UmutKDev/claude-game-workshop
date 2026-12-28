@@ -3,9 +3,8 @@ name: unreal-hit-overlaps
 description: >-
   Applies the hit contract in Unreal: begin-overlap with a per-swing set of hit actors, one
   delegate, effects spawned at the hit point along the hit normal. Use when one swing damages an
-  actor twice, a miss plays the impact sound, or sparks appear in the wrong place or direction.
-  Türkçe: Unreal'da kılıç iki kez hasar veriyor, kıvılcım yanlış yerde çıkıyor. Not for building the
-  Niagara system (gamedev:unreal-niagara).
+  actor twice, a miss plays the impact sound, or sparks appear in the wrong place or direction. Not
+  for building the Niagara system (gamedev:unreal-niagara).
 ---
 
 # Unreal hit overlaps
@@ -15,7 +14,7 @@ payload. Sparks start at the hit point and leave along the hit normal. This skil
 side and the counting. The contract, its expected counts and the weapon component live in
 `hit-feel:hit-event-contract`.
 
-Source notes: post 14 (00:05,9 to 00:13,9, and 00:16,4), post 15 (00:08,8 and 00:14,2), the melee
+Source notes: post 14 (00:05.9 to 00:13.9, and 00:16.4), post 15 (00:08.8 and 00:14.2), the melee
 hit test table, and the engine-choice paragraph (Unreal, `unreal-niagara`).
 
 ## Do this

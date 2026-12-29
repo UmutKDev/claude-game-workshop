@@ -16,6 +16,14 @@ export function frameDeltas(timestamps) {
   return deltas
 }
 
+// The frames a player sees as a hitch, and the gaps frameDeltas leaves out: [{ at, ms }], `at` in ms from the first frame.
+// limit: 1.5 refresh intervals, taken from the median gap, is one missed frame.
+export function longFrames(timestamps) {
+  const gaps = timestamps.slice(1).map((t, i) => ({ at: timestamps[i] - timestamps[0], ms: t - timestamps[i] })).filter((g) => g.ms > 0)
+  const median = gaps.map((g) => g.ms).sort((a, b) => a - b)[Math.floor(gaps.length / 2)]
+  return gaps.filter((g) => g.ms > median * 1.5)
+}
+
 // shortcut: draw calls and triangles are reported as the mean per frame over the whole capture; keep the per-frame arrays once a route needs its worst spot.
 const meanPerFrame = (counts) => (counts.length ? Math.round(counts.reduce((a, b) => a + b, 0) / counts.length) : undefined)
 
@@ -63,9 +71,10 @@ export function stop() {
   if (renderer) renderer.info.autoReset = savedAutoReset
 }
 
+// longFrames is for a stutter that comes now and then: it keeps the first gap and the gaps above one second.
 // frameMs goes to a file, one value per line. That is the form `perf-log.mjs record --frame-ms-file` of the perf-budget plugin reads.
 export function report() {
-  return { frameMs: frameDeltas(stamps), drawCalls: meanPerFrame(calls), triangles: meanPerFrame(triangles) }
+  return { frameMs: frameDeltas(stamps), longFrames: longFrames(stamps), drawCalls: meanPerFrame(calls), triangles: meanPerFrame(triangles) }
 }
 
 if (typeof window !== 'undefined') window.__frameProbe = { start, stop, report }

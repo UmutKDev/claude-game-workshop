@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { rmSync, readFileSync } from 'node:fs'
-import { runHook, tempProject } from '../helpers/run-hook.mjs'
+import { hasGit, runHook, tempProject, threads } from '../helpers/run-hook.mjs'
 import { makeEntry } from '../../plugins/perf-budget/scripts/perf-log.mjs'
 
 const HOOK = 'plugins/perf-budget/hooks/perf-status.mjs'
@@ -89,4 +89,13 @@ test('hooks.json points only at scripts that exist, and the hook library matches
     assert.ok(readFileSync(new URL(h.args[0].replace('${CLAUDE_PLUGIN_ROOT}/', ''), plugin), 'utf8').length > 0, h.args[0])
   }
   assert.equal(readFileSync(new URL('hooks/lib/hook-io.mjs', plugin), 'utf8'), readFileSync(new URL('../../shared/hook-io.mjs', import.meta.url), 'utf8'))
+})
+
+test('the log is found in a worktree and in a clone below the start folder', { skip: !hasGit }, (t) => {
+  const f = threads(t, { [LOG]: line('main', [12, 13, 12]) })
+  f.write(f.tree, { [LOG]: line('thread', [12, 13, 12]) })
+  assert.match(runHook(HOOK, { cwd: f.tree }, { cwd: f.main }).context, /last recorded run "thread"/)
+  assert.match(runHook(HOOK, { cwd: f.above }, { cwd: f.above }).context, /last recorded run "main"[\s\S]*read from game\/game-records\/perf-log\.jsonl/)
+  f.write(f.site, { [LOG]: line('second', [12, 13, 12]) })
+  assert.match(runHook(HOOK, { cwd: f.above }, { cwd: f.above }).context, /"main"[\s\S]*"second"[\s\S]*read from site\/game-records/)
 })

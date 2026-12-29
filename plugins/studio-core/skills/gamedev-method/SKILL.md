@@ -44,6 +44,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 | Performance | `perf-budget:frame-budget` | `perf-budget:benchmark-route`, then `perf-budget:draw-calls-and-instancing` when draw calls are the cost |
 | Which skill fits, here or upstream | `studio-core:skill-routing` | |
 | A promise made by a tool, repository or video | `studio-core:claim-check` | |
+| Threads of a Claude Code project, a cloud session, or an editor, a GPU or a listener that is missing here | `studio-core:where-work-runs` | the user can run `/studio-core:project-setup` once per repository |
 | Work inside an editor | `engine-godot:godot-run-fix-loop`, `engine-unity:unity-editor-loop`, `engine-unreal:unreal-editor-loop` or `blender-bridge:blender-export-check` | |
 | The engine's own form of a hit, a frame capture or a layer switch | the discipline skill: `hit-feel:hit-event-contract`, `perf-budget:benchmark-route` or `render-pipeline:staged-scene-build` | the skill it names in the engine plugin for the project's engine (`engine-godot`, `engine-unity`, `engine-unreal`, `engine-web`) |
 | Which roles a task needs, or who writes a design document (vision, GDD, TDD) | `studio-team:team-roster`, then `studio-team:design-documents` | `studio-core:studio-roles` for the upstream 49-agent template |

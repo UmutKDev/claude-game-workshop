@@ -86,8 +86,9 @@ JavaScript and TypeScript) and skips comment lines (`//`, and `# ` in GDScript).
 project it is silent, for both reminders and every file type. A game project has `game-records/`, or, in
 its root or one folder below, an engine's project file (`project.godot`, `*.uproject`, Unity's
 `ProjectSettings/ProjectVersion.txt`), a `package.json` that depends on a game library such as three
-or phaser, or an `.html` file that pins three.js in an import map or CDN URL. Only a "yes" is
-remembered for the session, because the session may be the one that creates the game.
+or phaser, or an `.html` file that pins three.js in an import map or CDN URL. The
+folder of the edited file is asked each time, because a session above several repositories edits more
+than the game.
 
 It matches text and cannot tell whether code runs every frame, so each reminder ends with a way out:
 a deliberate damage-over-time zone, or the speed of one animation, is named as such and left alone.

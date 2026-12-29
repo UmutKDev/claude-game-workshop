@@ -54,6 +54,8 @@ const BODY_SECTIONS = ['## Do this', '## Verify']
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const VERSION = /^\d+\.\d+\.\d+$/
 const CORE = 'studio-core'
+// Turned on for the claude.ai account, where dependencies are not added; threads get every other plugin from their setup script.
+const COORDINATOR = 'studio-coordinator'
 // Layers: content about one engine lives in that engine's plugin, plugins/engine-<name>. The keys are
 // the words a file name carries, the values the plugin that holds that engine's side of a method.
 const ENGINE_PREFIX = 'engine-'
@@ -153,6 +155,9 @@ export function checkPluginManifest(manifest, dir, { bundle = false } = {}) {
   }
   const dependencies = manifest.dependencies ?? []
   if (!Array.isArray(dependencies)) out.push(error('"dependencies" is not an array', 'Write a list of plugin names, for example ["studio-core"].'))
+  else if (name === COORDINATOR) {
+    if (dependencies.length) out.push(error(`"${COORDINATOR}" has dependencies`, 'Remove them: the claude.ai account does not add a dependency, and a thread would get it twice.'))
+  } else if (dependsOn(manifest, COORDINATOR)) out.push(error(`"dependencies" lists "${COORDINATOR}"`, 'Remove it: it comes from the claude.ai account, and two copies in a thread hide each other\'s skills.'))
   else if (name !== CORE && !bundle && !dependsOn(manifest, CORE)) {
     out.push(error(`"dependencies" does not list "${CORE}"`, `Add "dependencies": ["${CORE}"]: skills lean on ${CORE}'s skills and its records format, so the plugin must bring it along.`))
   }

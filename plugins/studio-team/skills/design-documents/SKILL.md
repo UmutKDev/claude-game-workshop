@@ -52,7 +52,8 @@ Every statement in a document starts with one of three marks.
 - Engine, platform, genre and target frame rate are never `[assumed]`. They are `[decided]` from the
   project or the user, or they are `[open]`.
 - `[open]` becomes `[decided]` when the user answers. `[assumed]` becomes `[decided]` when the user
-  confirms it. Nothing else moves a mark.
+  confirms it. A `[decided]` statement that newer words of the user or the present project files contradict is replaced,
+  with the new source and date beside it, and named in the report. Nothing else moves a mark.
 
 ## Documents and records
 
@@ -79,7 +80,7 @@ or `[open]` statement: the baseline takes a value from a project file or from th
 2. Choose the documents the task needs and no others. `studio-team:team-roster` gives the smallest
    team for each kind of task. `narrative.md` is written only for a game with a story.
 3. Read what exists in `design/` and `game-records/`. Update an existing document in place and keep
-   its `[decided]` statements. If `design/` holds files another tool wrote, for example a
+   its `[decided]` statements that still hold. If `design/` holds files another tool wrote, for example a
    `design/gdd/` folder from a project template, read them as input and leave them unchanged.
 4. Read the template of the document, copy its block and fill it. Keep the headings and their order.
 5. Scope every section to the first playable slice (`studio-core:playable-slice`). What goes beyond

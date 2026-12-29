@@ -10,6 +10,7 @@ A Claude Code plugin marketplace for making games. It gives Claude the method to
 - **Hooks that enforce the method.** They read the engine and its version from the project files. They remind Claude to turn a general request such as "make it realistic" into named techniques. They ask you before a version upgrade and before a commit adds an asset that has no licence record. If game files changed and the reply mentions no check, they stop Claude once and ask for a report.
 - **One plugin per engine.** Everything about Godot, Unity, Unreal or three.js in the browser lives in that engine's plugin: the editor bridge and the editor loop where the engine has an editor, and the engine side of hit events, frame capture and visual layers. The method and the disciplines stay engine-neutral and work without an engine plugin.
 - **A studio roster.** Ten roles in three tiers, each keeping one design document in the game project.
+- **A studio that runs in threads.** In a Claude Code project a coordinator splits your request into work orders, cloud threads build and check them, and your computer gets one list of what only it and you can do. See [Run a game as a studio](#run-a-game-as-a-studio-a-claude-code-project).
 - **Runnable tools.** Reference code that tests that one swing deals damage once, a frame-time log, audio measurement, a licence checker, and a three.js starter template that runs in the browser.
 - **Linked catalogs.** It does not rewrite broad engine knowledge. It links the `gamedev` plugin, which carries 83 skills for 12 engines, and the `threejs-skills` plugin, which carries 18 three.js skills, each at a pinned commit.
 - **Language servers.** Each engine bundle also installs an existing language server plugin, which shows Claude the errors in a file after an edit. Three of the four need a server program that you install. The table is under [Language servers](#language-servers).
@@ -96,7 +97,8 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Layer | Plugin | What is it for? | Hooks | Scripts |
 | --- | --- | --- | --- | --- |
 | Base | `studio-core` | The method, the symptom table, version checking, restart correctness, the verification report | 5 | `engine-detect` |
-| Base | `studio-team` | The studio roster: ten roles in three tiers, and the design documents they keep under `design/` | none | none |
+| Base | `studio-team` | The studio roster: ten roles in three tiers, the design documents they keep under `design/`, and how a thread carries out a work order | none | none |
+| Base | `studio-coordinator` | For the project conversation of a Claude Code project: it splits the work and sends it to threads. Turn it on for your claude.ai account; see [Run a game as a studio](#run-a-game-as-a-studio-a-claude-code-project) | none | none |
 | Disciplines | `render-pipeline` | Adding visual layers in order: boxes, models, material, light, atmosphere, finishing pass; follow-camera readability | 1 | none |
 | Disciplines | `hit-feel` | One swing, one damage; impact layers; hit stop and slow motion | 1 | `hit-kit` |
 | Disciplines | `game-audio` | Impact sound layers, loudness measurement, comparison at equal level | none | `audio-measure` |
@@ -119,6 +121,37 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Linked | `gdscript-lsp` | The GDScript language server of the open Godot editor, from its own repository at a pinned commit | none | none of ours |
 
 A discipline works with no engine plugin installed. Where an engine has its own form of a rule, the discipline skill points at the engine plugin's skill if that plugin is installed, and names it as a suggestion if it is not. The list of each plugin's skills, agents and settings is in [docs/CATALOG.md](docs/CATALOG.md). The rule for where content goes is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Run a game as a studio: a Claude Code project
+
+In a [Claude Code project](https://code.claude.com/docs/en/claude-projects) you write to one conversation and Claude starts a thread for each piece of work. This marketplace turns that into a small studio:
+
+```text
+you                      the goal, every merge, and whether it looks, feels and sounds right
+`-- coordinator          the project conversation, with studio-coordinator: waves, work orders, one owner per file, the board
+    |-- cloud threads    one work order each, with every role, specialist, hook and script: code, data, tests, design, research
+    `-- your computer    one queue: the engine's editor, Blender, frame times, and what a person has to judge
+```
+
+| Part | What it does |
+| --- | --- |
+| `studio-coordinator:dispatch-game-work` | Splits what you ask into work orders. A new game goes through five waves: facts, direction, one playable slice, building out in parallel, proving. Two threads never own the same file, scene or system |
+| `studio-team:thread-work-order` | What a thread does with an order: a flow such as `fix`, `feel`, `look`, `sound` or `level`, its skills, the agent that builds and another agent that checks |
+| `studio-core:where-work-runs` | What runs in the cloud and what on your computer, and the hand-over between them through a pushed branch. On your computer it never stashes, resets or commits files that you left open |
+| `scripts/cloud/setup.mjs` | Written into your game's repository. It gives each cloud thread the plugins, FFmpeg and Godot when you want them, and with `--check` it says what a thread really got |
+| The hooks | They follow a thread into its own worktree and into each clone of a session with several repositories |
+
+Set it up once:
+
+1. In the game's repository run `/studio-core:project-setup`. It writes a block into `CLAUDE.md` and the setup script, and prints every text the next steps need. Merge both files into the default branch, because threads start from there.
+2. On claude.ai create the project, and paste the short setup text into its environment.
+3. At [claude.ai/customize/plugins](https://claude.ai/customize/plugins) add the marketplace `UmutKDev/claude-game-workshop` and turn on `studio-coordinator`, and no other plugin of it. The threads get theirs from step 2, and a plugin that arrives by two ways hides its own skills.
+4. In the Claude desktop app turn on Remote Control and add the game's folder, so that a thread can use your editor. The thread pauses while the computer sleeps.
+5. Send the test message that step 1 printed. It starts one thread in each place and shows what arrived.
+
+Each running thread uses your plan. The coordinator starts with two or three, and you set the limit.
+
+**What is not known.** The parts were tried on one computer: the setup script installed into a separate configuration, and agents stood in for the coordinator and three threads that changed a copy of Duskway. Nobody has run a real project with them yet. An open report, [anthropics/claude-code#114226](https://github.com/anthropics/claude-code/issues/114226), says that cloud threads refused the skills of plugins with hooks from Claude Code 2.1.337 on. The owner's notes on another project, made with 2.1.358, say that such plugins loaded there. That the project conversation loads a plugin of the account is not documented either. Step 5 shows what is true for you; the block in `CLAUDE.md` holds without any plugin.
 
 ## Language servers
 
@@ -188,6 +221,7 @@ Open Claude Code in the folder of a game project. At session start `studio-core`
 | Record the fixed test conditions | `/studio-core:baseline` |
 | Fix the single most visible problem in an existing game | `/studio-core:fix-one-thing` |
 | Start the studio team on a game idea | `/studio-team:kickoff` |
+| Run the game with threads in the cloud and on this computer | `/studio-core:project-setup` |
 | Set up a small playable slice in the browser (needs `engine-web`: install `workshop-web` or `game-workshop-full`) | `/engine-web:new-slice` |
 | Check whether hits deal damage twice | `/hit-feel:hit-audit` |
 | Add a single visual layer | `/render-pipeline:add-layer` |

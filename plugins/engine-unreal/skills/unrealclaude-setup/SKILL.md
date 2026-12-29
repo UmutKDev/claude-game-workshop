@@ -12,6 +12,10 @@ The project's engine version is compared with the version UnrealClaude declares 
 built. The user then gets the security and licence facts, the steps for their platform and the
 place to put the path. Every command here is for the user to run.
 
+Unreal Engine has to be installed on the same machine, and the plugin is built there, so this runs on
+the user's computer. In a cloud thread of a Claude Code project it is not there: do the part that
+needs none of it and hand the rest over (`studio-core:where-work-runs`).
+
 Source notes: post 16 (00:16.8), the tools-table row for UnrealClaude, and the version-mismatch
 paragraph.
 

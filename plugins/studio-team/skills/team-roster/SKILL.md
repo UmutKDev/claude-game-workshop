@@ -117,6 +117,7 @@ it is not, name it to the user as a suggestion and continue.
 
 - Running the whole roster for one bug.
 - Presenting ten roles as ten workers, or as ten things running at once.
+- Using the roster to plan threads. The roles work inside one thread; `studio-team:thread-work-order` says when.
 - Letting a role choose the engine, the platform, the genre or the target frame rate.
 - Delegating to a role without passing the user's goal, so it designs from nothing.
 - Confusing `studio-team:technical-director` with an agent of the same bare name in a project that

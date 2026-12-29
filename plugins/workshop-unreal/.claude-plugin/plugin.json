@@ -1,6 +1,6 @@
 {
   "name": "workshop-unreal",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-unreal, the plugin that holds everything about Unreal Engine, and clangd-lsp, the C++ language server plugin of Anthropic's official marketplace. It has no content of its own.",
   "author": {
     "name": "Umut Kızıloğlu"
@@ -15,8 +15,8 @@
     "hosts": []
   },
   "dependencies": [
-    "game-workshop",
-    "engine-unreal",
+    "game-workshop@claude-game-workshop",
+    "engine-unreal@claude-game-workshop",
     "clangd-lsp@claude-plugins-official"
   ]
 }

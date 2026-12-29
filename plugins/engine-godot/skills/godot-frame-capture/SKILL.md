@@ -17,6 +17,9 @@ Written against Godot 4 in GDScript, using `Time.get_ticks_usec()` and the `Perf
 It was not run in an editor. Godot 3 names its monitors differently, so this skill does not apply
 there as written.
 
+Take the numbers on the machine the baseline names. A cloud thread of a Claude Code project runs on
+another one: hand the measurement over (`studio-core:where-work-runs`).
+
 Source notes: the driving and flight test route, steps 2 and 5; the task table row for posts 03 and
 04 (the forest raises frame time).
 

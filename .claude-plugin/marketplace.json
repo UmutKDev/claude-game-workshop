@@ -38,6 +38,17 @@
       ]
     },
     {
+      "name": "studio-coordinator",
+      "source": "./plugins/studio-coordinator",
+      "description": "For the project conversation of a Claude Code project that makes a game: work orders, waves, one owner per file, and one queue for what a person has to judge at the computer. Turn it on for your claude.ai account; do not install it in threads.",
+      "category": "game-dev",
+      "tags": [
+        "projects",
+        "threads",
+        "orchestration"
+      ]
+    },
+    {
       "name": "render-pipeline",
       "source": "./plugins/render-pipeline",
       "description": "Visual layers added one at a time: blockout, surface detail, light and grounding, atmosphere, procedural worlds, particles and water, finishing pass. Warns when one edit stacks several effects.",

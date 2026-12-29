@@ -12,6 +12,10 @@ description: >-
 Every editor change is one edit between two viewport captures taken from the same view, followed by
 a look at the output log. The reply says which captures and log reads really happened.
 
+The Unreal Editor has to be open on the same machine, so this runs on the user's computer. In a
+cloud thread of a Claude Code project it is not there: do the part that needs none of it and hand
+the rest over (`studio-core:where-work-runs`).
+
 Source notes: post 16 (00:16.8), post 02 (00:10), and the tools-table row for UnrealClaude.
 
 ## Tools

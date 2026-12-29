@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // PostToolUse: two mistakes that spoil a hit are visible in the text an edit adds.
 // Each is mentioned once per file per session, and only in a game project. This hook reminds; it never blocks.
-import { join, extname, basename, isAbsolute, resolve } from 'node:path'
-import { run, addContext, option, isOff, projectDir, sessionState } from './lib/hook-io.mjs'
+import { dirname, extname, basename, isAbsolute, resolve } from 'node:path'
+import { run, addContext, option, isOff, gameDir, sessionState } from './lib/hook-io.mjs'
 import { isGameProject } from './lib/project.mjs'
 
 const WEB = new Set(['.js', '.mjs', '.cjs', '.ts', '.jsx', '.tsx'])
@@ -63,12 +63,11 @@ run((input) => {
   const overlap = DAMAGE.test(added) && added.match(OVERLAP)
   if (!time && !overlap) return
 
-  const root = resolve(projectDir(input))
+  // Asked for each file: a session above several clones edits more than the game.
+  const root = gameDir(input, isAbsolute(t.file_path) ? dirname(t.file_path) : input.cwd, isGameProject)
+  if (!root) return
   const state = sessionState(input, 'hit-feel')
-  // Only a yes is remembered. After a no the folder is read again, because this session may be the one that creates the game.
-  if (state.data.game !== true && !isGameProject(root)) return
-  state.data.game = true
-  const file = isAbsolute(t.file_path) ? t.file_path : join(root, t.file_path)
+  const file = isAbsolute(t.file_path) ? t.file_path : resolve(root, t.file_path)
   const told = (state.data.told ??= {})
   const notes = []
   const once = (rule, note) => { if (!told[`${rule} ${file}`]) { told[`${rule} ${file}`] = true; notes.push(note) } }

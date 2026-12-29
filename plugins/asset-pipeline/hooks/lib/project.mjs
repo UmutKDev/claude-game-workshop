@@ -26,8 +26,10 @@ function hasEngineFile(dir) {
     || names.some((n) => n.endsWith('.csproj') && /MonoGame\.Framework/.test(read(join(dir, n))))
 }
 
-export function isGameProject(root) {
+// depth 0 asks about the folder alone, 1 also about the folders in it.
+export function isGameProject(root, depth = 1) {
   if (existsSync(join(root, RECORDS_DIR)) || hasEngineFile(root)) return true
+  if (depth < 1) return false
   return list(root)
     .filter((e) => e.isDirectory() && !e.name.startsWith('.') && e.name !== 'node_modules')
     .slice(0, 40)

@@ -44,7 +44,7 @@ A plugin belongs to exactly one layer. The table of what goes where is in `CONTR
 
 | Layer | Plugins |
 | --- | --- |
-| Base | `studio-core`, `studio-team` |
+| Base | `studio-core`, `studio-team`, `studio-coordinator` |
 | Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` |
 | Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` |
 | Tools | `blender-bridge`, `gen-media` |
@@ -68,6 +68,9 @@ A plugin belongs to exactly one layer. The table of what goes where is in `CONTR
 - `studio-team` holds the studio roster: the role agents and the design documents they own, which
   live in `design/` in the game project. Add a role or a design document there, not to a discipline
   or an engine plugin. `studio-team:design-documents` is the single source for those documents.
+- `studio-coordinator` is for the project conversation of a Claude Code project, which gets its plugins from the
+  claude.ai account. It has no dependency, and no bundle and no setup script installs it: a plugin that reaches a
+  thread by two ways hides its own skills. `npm run validate` reports both.
 - A bundle has no skill, agent, hook, script or workflow; its `dependencies` are the plugins it
   installs. `npm run validate` tells a bundle by its folders, not by its name.
 - Language servers come from existing plugins; this repository writes none. A bundle names the one for
@@ -107,6 +110,11 @@ A plugin belongs to exactly one layer. The table of what goes where is in `CONTR
   and exit 0. Every hook is silent outside game projects except two: studio-core's version guard
   (it speaks wherever a version field changes) and perf-budget's session note (it speaks only where
   a measurement log exists).
+- A hook finds the project with `projectDir(input)` or `gameDirs(input, isGame)` of `shared/hook-io.mjs`, never
+  with `CLAUDE_PROJECT_DIR` alone: in a worktree session of the desktop app that variable names the main
+  checkout, and above several clones it names no repository.
+- A skill whose steps cannot start without an editor, a GPU or a person's eye or ear says so in its opening
+  lines and points at `studio-core:where-work-runs`, because it may be read in a cloud thread.
 - Each hook has tests in `tests/<plugin>/hooks.test.mjs`. `npm run validate` reports a plugin that
   has `hooks/hooks.json` and no such file; whether the file covers every hook is yours to check.
 - Scripts are Node 18+, ESM `.mjs`, zero dependencies, no network. Export pure functions and test
@@ -115,13 +123,16 @@ A plugin belongs to exactly one layer. The table of what goes where is in `CONTR
 
 ## Plugins and project records
 
-- Every plugin except `studio-core` and the bundles (which have no skills, agents, hooks, scripts
-  or workflows) lists `"dependencies": ["studio-core"]` in `plugin.json`, and its README says that
-  installing it installs `studio-core` too. Every name in `dependencies` is a plugin of this
-  marketplace, and `npm run validate` reports one it does not know, or it is written
-  `name@marketplace`, which the linter cannot check. A reference to any other plugin of
-  this marketplace stays conditional, in both directions between a discipline and an engine plugin:
-  "if `perf-budget` is installed ...; if it is not, name it as a suggestion and continue".
+- Every plugin except `studio-core`, `studio-coordinator` and the bundles (which have no skills, agents, hooks,
+  scripts or workflows) lists `"dependencies": ["studio-core@claude-game-workshop"]` in `plugin.json`, and its
+  README says that installing it installs `studio-core` too. Every name in `dependencies` is a
+  plugin of this marketplace, written `name@claude-game-workshop`, or a bundle's language server written
+  `name@claude-plugins-official`: a plugin turned on for a
+  claude.ai account loads with no marketplace of its own, and only a dependency that names one is
+  documented to be found there. `npm run validate` reports a name it does not know; it cannot check
+  one of another marketplace. A reference to any other plugin of this marketplace stays conditional,
+  in both directions between a discipline and an engine plugin: "if `perf-budget` is installed ...;
+  if it is not, name it as a suggestion and continue".
 - Raise `version` in `plugin.json` in every change to a plugin's files or its `dependencies`, a
   bundle included. With the version unchanged, `claude plugin update` leaves installed copies as
   they are. `npm run validate` cannot see a missing raise.
@@ -156,3 +167,21 @@ A plugin belongs to exactly one layer. The table of what goes where is in `CONTR
   studio-core hooks also recognise Turkish wording, and `perf-log.mjs` also reads decimal commas
   such as `16,7 16,6`. Keep that code, its tests and the examples of that input, and describe it in
   English.
+
+## Threads on this repository
+
+This repository can itself be run as a Claude Code project. The text for the project and the environment is what
+`/studio-core:project-setup` prints; `scripts/cloud/setup.mjs` is this repository's copy of its script, and only the
+settings at its top may differ from the template (`tests/repo/cloud-setup.test.mjs` compares them).
+
+- A first message that begins with `Order:` is a work order: load `studio-team:thread-work-order`. Before any other work
+  load `studio-core:where-work-runs`.
+- In the cloud: every skill, hook, script and test here, `npm run check`, and all code of `examples/duskway/`. Nothing
+  has to be installed for the checks; they need Node only.
+- On the owner's computer: Blender, how Duskway looks, feels and sounds, its frame times, its pictures and clips, and
+  `claude -p`.
+- One owner per plugin folder. Three files are shared by every change and have one owner at a time:
+  `.claude-plugin/marketplace.json`, `shared/hook-io.mjs` with its copies, and `scripts/validate.mjs`.
+- `docs/CATALOG.md` is generated: on a conflict take either side and run `npm run catalog` again.
+- A thread works on a branch of its own, commits and pushes before every pause, and never on `main`. The owner merges.
+- Without a person, no picture, feel or sound is called right.

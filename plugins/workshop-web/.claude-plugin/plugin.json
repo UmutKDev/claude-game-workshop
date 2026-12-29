@@ -1,6 +1,6 @@
 {
   "name": "workshop-web",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-web, the plugin that holds everything about three.js games in the browser, and typescript-lsp, the TypeScript and JavaScript language server plugin of Anthropic's official marketplace. It has no content of its own.",
   "author": {
     "name": "Umut Kızıloğlu"
@@ -15,8 +15,8 @@
     "hosts": []
   },
   "dependencies": [
-    "game-workshop",
-    "engine-web",
+    "game-workshop@claude-game-workshop",
+    "engine-web@claude-game-workshop",
     "typescript-lsp@claude-plugins-official"
   ]
 }

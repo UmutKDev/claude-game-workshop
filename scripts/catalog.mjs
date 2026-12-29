@@ -24,14 +24,14 @@ const LINKS = { 'marketplace-entry': 'marketplace entry', 'bundle-dependency': '
 
 // The layers in catalog order, each with what it holds.
 const LAYERS = [
-  ['Base', 'The method, the hooks, the studio roster and its design documents. Every other plugin depends on `studio-core`.'],
+  ['Base', 'The method, the hooks, the studio roster and its design documents, and the coordinator of a Claude Code project. Every plugin but the coordinator depends on `studio-core`.'],
   ['Disciplines', 'Engine-neutral rules, tools and tests. Each one works with no engine plugin installed.'],
   ['Engines', 'The editor bridge (MCP), the editor loop and the engine-specific side of each discipline.'],
   ['Tools', 'Tools outside a game engine.'],
   ['Bundles', 'One-step installs. A bundle has no content of its own.'],
 ]
 // An engine is told by its name and a bundle by having no content; only these two layers are listed by name.
-const BASE = ['studio-core', 'studio-team']
+const BASE = ['studio-core', 'studio-team', 'studio-coordinator']
 const TOOLS = ['blender-bridge', 'gen-media']
 export const layerOf = ({ name, bundle }) => (bundle ? 'Bundles' : name.startsWith('engine-') ? 'Engines' : BASE.includes(name) ? 'Base' : TOOLS.includes(name) ? 'Tools' : 'Disciplines')
 

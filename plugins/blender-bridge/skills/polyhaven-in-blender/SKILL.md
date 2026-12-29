@@ -13,6 +13,10 @@ One Poly Haven asset is imported as a sample, checked for size and resolution, a
 its source. Nothing is searched or downloaded before the user has said yes to that step. If the
 connected Blender server has no Poly Haven tool, this skill says so and stops.
 
+Blender has to be on the same machine, so this runs on the user's computer. In a cloud thread of a
+Claude Code project it is not there: do the part that needs none of it and hand the rest over
+(`studio-core:where-work-runs`).
+
 Source notes: post 13 (00:02.6 and 00:09.2), the claims section "13" on licences, and the
 tools-table row for Poly Haven.
 

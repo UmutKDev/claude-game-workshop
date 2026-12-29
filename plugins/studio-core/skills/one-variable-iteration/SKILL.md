@@ -52,11 +52,12 @@ Field table, rules and a JSON example for the baseline: `${CLAUDE_SKILL_DIR}/ref
 ````
 
 This is the only entry format. Number the entries in order. `Result` separates what was run from
-what was not. `Decision` is `keep` or `revert` and nothing else; the reason for a revert goes in
-`Result`. A domain may put its own facts inside `Check` and `Result` (measured loudness, what was
+what was not. `Decision` is `keep` or `revert`, with `(proposal)` behind it until a person has judged a
+look, a feel or a sound, and nothing else; the reason for a revert goes in `Result`. A domain may put its own facts inside `Check` and `Result` (measured loudness, what was
 heard), but adds no new field and no other heading shape. The captures of this entry would be
 `game-records/frames/03-contact-darkening-before.png` and `03-contact-darkening-after.png`. The values
-above are an example, not defaults.
+above are an example, not defaults. Write in the language the file already uses. An investigation that changed nothing
+writes no entry: its findings go into the report, its measurements into `perf-log.jsonl`.
 
 ## Do this
 

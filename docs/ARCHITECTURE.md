@@ -10,7 +10,7 @@ A plugin belongs to exactly one layer. The marketplace manifest lists the plugin
 
 | Layer | Plugins | Holds | Where does it live? |
 | --- | --- | --- | --- |
-| Base | `studio-core`, `studio-team` | The method, the hooks that enforce it, the studio roster and its design documents | Under `plugins/`, in this repository |
+| Base | `studio-core`, `studio-team`, `studio-coordinator` | The method, the hooks that enforce it, the studio roster and its design documents, and the coordinator of a Claude Code project | Under `plugins/`, in this repository |
 | Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` | Engine-neutral rules, tools and tests | Under `plugins/` |
 | Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` | The editor bridge (an MCP server the user installs), the editor loop, and the engine-specific side of each discipline. `engine-web` has no editor bridge: it holds the three.js starter slice and the playtest instead. | Under `plugins/` |
 | Tools | `blender-bridge`, `gen-media` | Tools outside a game engine | Under `plugins/` |
@@ -31,7 +31,7 @@ Before this layout the engine plugins were named `godot-bridge`, `unity-bridge`,
 4. A comparison table whose rows are engines may stay in a base or discipline file when the file is about the comparison: the "where to look" part of the baseline schema, the audit checklist, the Blender export conventions, the test-runner table in `hit-feel:melee-hit-test`. A file or section that is wholly about one engine moves to that engine's plugin.
 5. An engine skill states the engine version its snippets were written against and tells the reader to confirm against the installed version.
 6. The name of a knowledge skill in an engine plugin starts with the engine's prefix: `godot-`, `unity-`, `unreal-` or `web-`. Action skills are outside this rule, because the user starts them by name. Three of them have a name without the prefix: `new-slice` and `playtest` in `engine-web`, and `unrealclaude-setup` in `engine-unreal`.
-7. Every plugin except `studio-core` and the bundles depends on `studio-core` and on nothing else. An engine plugin refers to a discipline conditionally ("if `hit-feel` is installed ..."), never as a dependency. Only a bundle depends on other plugins.
+7. Every plugin except `studio-core`, `studio-coordinator` and the bundles depends on `studio-core` and on nothing else. `studio-coordinator` depends on nothing. An engine plugin refers to a discipline conditionally ("if `hit-feel` is installed ..."), never as a dependency. Only a bundle depends on other plugins.
 
 `npm run validate` enforces three of these rules. It reports a knowledge skill of an engine plugin that lacks the prefix, a file under `skills/` outside the engine plugins that is named for one engine, such as `godot.md` or `capture-unity.md`, and a plugin with content, other than `studio-core`, that does not list `studio-core` in `dependencies`. The rules for contributors are in [CONTRIBUTING.md](../CONTRIBUTING.md) under "Layers".
 
@@ -120,7 +120,31 @@ The hooks share one rule: when they have nothing specific to say, they print not
 
 The Stop hook makes Claude continue at most once. Each group of edits is questioned only once, so the hook cannot put the session into a loop.
 
-All the hooks are in `studio-core` and in four of the five disciplines. `studio-team`, `game-audio`, the four engine plugins, the two tools and the bundles have no hook.
+All the hooks are in `studio-core` and in four of the five disciplines. `studio-team`, `studio-coordinator`, `game-audio`, the four engine plugins, the two tools and the bundles have no hook.
+
+## Where does a session run?
+
+The method was written for one session at one computer. A Claude Code project has several at once, in the cloud and on the user's computer, and the parts of a plugin do not reach all of them. The table was read from the documentation on 2026-12-29.
+
+| Part | Project conversation | Thread in the cloud | Thread on the user's computer |
+| --- | --- | --- | --- |
+| Skills and agents | From the claude.ai account | From the account and from what the environment's setup script installed | From the plugins installed there |
+| Hooks of a plugin | None needed | Uncertain: see the known limits | Run |
+| Editor bridges (MCP) | None | No editor to talk to | Work while the editor is open |
+| `CLAUDE.md` of the repository | Not read: it has no clone | Read at the start, from the default branch | Read at the start |
+| Project memory | Yes | Yes | No |
+
+Decisions that follow:
+
+1. **The coordinator is a plugin of its own.** The project conversation sees only the account, and the account adds no dependency. `studio-coordinator` therefore depends on nothing, holds one skill, and is the one plugin of this marketplace to turn on there.
+2. **Threads get everything else from a script in the game's repository.** `claude plugin install` brings a plugin's dependencies, a change to the script is reviewed like code, and it can also install FFmpeg and Godot. The environment's own setup text only calls it. The pattern, a short text on claude.ai and the real script in the repository, comes from another project of the owner.
+3. **A plugin reaches a thread by one way only.** The owner's notes on that project (2026-12-22) say that a plugin that was there twice did not load its skills. So `npm run validate` refuses a bundle that lists `studio-coordinator`, and `setup.mjs --check` names a plugin that is there twice.
+4. **The rules that must hold in every thread are in `CLAUDE.md`,** written by `/studio-core:project-setup`, and not in a hook.
+5. **Work is handed over by a pushed branch and fixed lines,** because the project conversation sees a thread's report and not its steps. The order, the report and the hand-over each have one definition: `dispatch-game-work`, `thread-work-order` and `where-work-runs`.
+6. **Parallel work is split by files and systems, not by discipline.** Two threads that change the same frame, or the same scene file, cannot be judged or merged. The first slice has one thread.
+7. **What a person has to judge goes into one queue for the computer,** and only one thread at a time uses an editor.
+
+The hooks ask which checkout the work is in. `CLAUDE_PROJECT_DIR` alone does not say it: in a worktree session of the desktop app it names the main checkout. Until 2026-12-29 the licence gate read that variable and let an unrecorded asset through in such a session, with no message. The gate now reads each `git commit` of a command in the folder where it happens. In a folder above several clones the hooks look at each one that is a game.
 
 ## Project records: the `game-records/` folder
 
@@ -222,6 +246,9 @@ The layer restructure came after every row above it. The worked example came aft
 | The TypeScript language server, on 2026-12-29 | One session of the Claude desktop app on macOS, with `typescript-lsp` 1.0.0, `typescript-language-server` 6.1.0 and TypeScript 6.0.3; one `.ts` file with deliberate errors | Three type errors reached Claude by themselves, a few tool calls after the edit. Go to definition, hover and the symbol list answered correctly. No game project and no three.js types were involved. |
 | The second build of `examples/duskway/`, on 2026-12-29: rigged characters, three regions, checkpoints, screens and music, with models from three CC0 packs | `npm run check`; the scripted demo at every stage; captured frames of the whole run; three independent reviews; the licence checker; simulated players for fairness | The example's 230 tests pass. One event digest, 02a0c461, at stages 1 to 8. The reviews reported 36 defects, none of high severity, and all were worked through. The licence checker finds an entry for each of the six model files. At stage 8 with shadows the median frame has 151 draw calls. No person has reported a run from start to gate in real time, and nobody has judged the sound. |
 | The third pass over `examples/duskway/`, on 2026-12-29: a faster run, a state machine for each kind of enemy, hearts, an archer, more clips, menus with pause and settings | `npm run check`; the scripted demo at every stage; simulated players; every mix of hits and blows in the last fight; captured frames; the menus by real key presses at three window sizes; one independent review beside four test writers; the licence checker | The example's 331 tests pass. One event digest, 1986168a, at stages 1 to 8. The review and the test writers reported 25 different defects, among them a way past the keeper and a sound that stayed off after a pause. All were fixed, and each that node can reach has a test. No person has reported a run from start to gate in real time, and nobody has judged the sound. |
+| Claude Code projects, on 2026-12-29: the hooks in worktrees, submodules, bare repositories and above several clones; `where.mjs` | Unit tests on repositories made with git, and two attacks by other agents that compared the hooks with `main` and the licence gate with what about 110 shell commands really committed | Before the change the licence gate said nothing for an unrecorded model in a worktree. The first version of the change lost hooks in other layouts; the attacks found 13 faults and then 20, and those that matter in a thread were fixed. 15 rare command forms still pass the gate in silence; the README of `asset-pipeline` names them |
+| The cloud setup script, on 2026-12-29 | Run twice with the real `claude` 2.1.356 in a separate configuration folder on macOS, and with stand-ins for `claude`, `npm`, `curl` and `apt-get` in the tests | It installs the core, an engine plugin and the catalogs with their dependencies, a second run changes nothing, a wrong plugin name is one warning, and a step that hangs is stopped at the deadline. The Godot download was not made; its file name was read from the release's list. Ubuntu was not tried |
+| A studio in threads, on 2026-12-29 | A rehearsal with nine agents on a copy of Duskway: one followed `project-setup`, one played the coordinator with a list of six wishes and no access to the repository, three carried out the orders it wrote in clones of their own, one merged and checked, two attacked the scripts and the texts | No two threads touched the same file, the three branches merged without a conflict, and `node --test` passed after each merge. One thread found that the wish existed already and built nothing. The rehearsal produced 118 notes, and the skills were rewritten from them. A second one with three agents tried the new texts: a game idea from its first message, a computer list with two branches in a folder that held an unfinished change of the user, and the four chains on paper. The user's change stayed as it was, and an answer of "I am not sure" was not taken as a yes. Its 20 notes were worked in and not rehearsed again. Not tried: a real project, a real cloud thread, a thread through Remote Control, the claude.ai account, and the whole path from an idea to a finished game |
 
 ## What was not tested?
 
@@ -237,8 +264,9 @@ The layer restructure came after every row above it. The worked example came aft
 
 ## Known limits
 
+- The skills of the five plugins that have hooks may be refused in the cloud threads of a project. [anthropics/claude-code#114226](https://github.com/anthropics/claude-code/issues/114226), open on 2026-12-29, reports it for plugins that a setup script installed. Whether it also happens to plugins turned on for the account was not tried. If it does, the hooks can move into a plugin of their own.
 - The hooks and scripts need Node. Without Node a hook does not run, but the session goes on.
-- The hooks read the records only from the `game-records/` folder in the folder where the session started. If the engine is in a subfolder, keep the `game-records/` folder in the session folder.
+- The hooks read the records only from the `game-records/` folder in the project's folder: the folder the session started in, the worktree of the same repository it works in, or each repository below a start folder that is none itself. If the engine is in a subfolder, keep `game-records/` in the project's folder.
 - The game-project test lives separately in four plugins, because plugins cannot take files from one another. Of those files, `scripts/sync-shared.mjs` syncs only `hook-io.mjs`.
 - The linked catalogs stay at a pinned commit. To update them, `references/registry.json` and `.claude-plugin/marketplace.json` are changed together.
 - `engine-godot` and `engine-unreal` cannot start the MCP server until the user gives the required path.

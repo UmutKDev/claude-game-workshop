@@ -17,6 +17,9 @@ Written against Unreal Engine 5, using three long-standing console tools: `stat 
 `stat scenerendering` and the CSV profiler. Nothing here was run in an editor. Treat every column
 and counter name below as something to confirm in the project's engine version.
 
+Take the numbers on the machine the baseline names. A cloud thread of a Claude Code project runs on
+another one: hand the measurement over (`studio-core:where-work-runs`).
+
 Source notes: the driving and flight test route, steps 2 and 5; the task table row for posts 03 and
 04 (the forest raises frame time).
 

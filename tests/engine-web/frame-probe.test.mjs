@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { frameDeltas, start, stop, report } from '../../plugins/engine-web/skills/web-frame-capture/probe/frame-probe.mjs'
+import { frameDeltas, longFrames, start, stop, report } from '../../plugins/engine-web/skills/web-frame-capture/probe/frame-probe.mjs'
 // The probe's output is made for the perf-budget plugin's recording tool, so the two are tested together.
 import { summarize } from '../../plugins/perf-budget/scripts/perf-log.mjs'
 
@@ -51,7 +51,7 @@ test('a capture sums every render call of a frame, skips the start frame and res
     b.frame(48, [[102, 1200], [1, 2]])
     stop()
     assert.equal(b.renderer.info.autoReset, true)
-    assert.deepEqual(report(), { frameMs: [16, 16], drawCalls: 102, triangles: 1069 })
+    assert.deepEqual(report(), { frameMs: [16, 16], longFrames: [], drawCalls: 102, triangles: 1069 })
   } finally { b.done() }
 })
 
@@ -61,9 +61,16 @@ test('without a renderer only frame times are reported, and a new capture starts
     start()
     for (const now of [0, 20, 40, 60]) b.frame(now)
     stop()
-    assert.equal(JSON.stringify(report()), '{"frameMs":[20,20]}')
+    assert.equal(JSON.stringify(report()), '{"frameMs":[20,20],"longFrames":[]}')
     start()
     assert.deepEqual(report().frameMs, [])
     stop()
   } finally { b.done() }
+})
+
+test('longFrames keeps what frameDeltas leaves out: the first gap and gaps above one second, each with its moment', () => {
+  assert.deepEqual(longFrames([0, 60, 76, 92, 108, 124, 174, 190, 5190, 5206]), [{ at: 0, ms: 60 }, { at: 124, ms: 50 }, { at: 190, ms: 5000 }])
+  assert.deepEqual(longFrames([0, 7, 14, 21, 35, 42]), [{ at: 21, ms: 14 }], 'one missed frame on a 144 Hz display')
+  assert.deepEqual(longFrames([]), [])
+  assert.deepEqual(longFrames([5, 5]), [])
 })

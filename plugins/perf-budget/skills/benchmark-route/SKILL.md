@@ -13,6 +13,9 @@ A benchmark route is one fixed run through the game that can be repeated exactly
 are comparable only when both came from it: same device, resolution, route and seed. This skill
 fixes the run and captures frame times and draw calls with the engine's own counters.
 
+A cloud thread of a Claude Code project runs on a machine that is not the baseline's device. Prepare
+the route there and hand the runs over (`studio-core:where-work-runs`).
+
 Source notes: the driving and flight test route, steps 2 and 5; the task table row for posts 03 and
 04 (the forest raises frame time).
 
@@ -85,6 +88,22 @@ last row: keep those settings equal yourself and write them into `--notes`.
    `--draw-calls` and `--triangles` take whole numbers without separators (`1200`, not `1.200`):
    round a mean first. The tool refuses a fraction with exit 1 and records nothing.
 
+## When it stutters now and then
+
+An average, a warm-up and a 95th percentile all hide the rare long frame, so the steps above would answer "within
+budget" while the player still sees the hitch.
+
+1. Look for intended holds first: hit stop, slow motion, a pause at a checkpoint. Ask whether the stutter comes with a
+   hit, and play once with that layer switched off. A hold is a question of feel, not of frame time.
+2. Record one run from the first frame, without a warm-up, with its own label and "no warm-up" in `--notes`. List every
+   frame longer than one missed refresh with its moment and its length, and count gaps above one second apart: a
+   probe may drop them as a tab switch.
+3. Play the route a second time in the same process. A long frame only in the first pass comes from first use (a shader,
+   a texture, a sound); one at the same place in both comes from that place.
+4. Judge by that list and the maximum. Never compare this run with a warmed-up one.
+5. After a fix record the same kind of run again, both passes, and compare the two lists and the two maxima. The verdict
+   of `perf-log.mjs compare` does not apply here: it judges the average, which a few long frames do not move.
+
 ## Verify
 
 | Check | Expected |
@@ -104,7 +123,7 @@ device is reported as not run.
 
 - Comparing a run through the forest with a run on the open road.
 - A scatter that draws a new seed on every launch. The trees move, so the cost moves.
-- Sampling from the first frame. Loading and first-use hitches then dominate the 95th percentile.
+- Sampling from the first frame for a comparison. Loading and first-use hitches then dominate the 95th percentile.
 - Timing frames with a delta that the game's time scale changes. Hit stop and slow motion shrink it.
 - Changing the capture length, the quality settings or the window size between two runs.
 - Leaving dynamic resolution or adaptive quality on. The engine then changes the workload to hold the

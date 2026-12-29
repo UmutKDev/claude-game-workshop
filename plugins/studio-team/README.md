@@ -73,6 +73,7 @@ The roles hand over to the specialists of the other plugins when those are insta
 | --- | --- | --- |
 | `team-roster` | knowledge | The org chart, who owns which document and decision, the specialists in the other plugins, and the smallest team for each kind of task. |
 | `design-documents` | knowledge | The ten documents, their owners and limits, the three marks, how a document relates to a record in `game-records/`, and one template per document. |
+| `thread-work-order` | knowledge | Carries out one work order in a thread of a Claude Code project: the flow, its skills, the agent that builds, the other agent that checks, and the report. `studio-coordinator` writes the orders. |
 | `/studio-team:kickoff [idea]` | action, user-triggered | Takes an idea through vision, GDD, TDD, art and audio direction, production plan and test plan in one context. Writes seven files under `design/` and asks only questions whose answer changes a document. |
 
 Knowledge skills load when the conversation calls for them. The action runs only when you type it.

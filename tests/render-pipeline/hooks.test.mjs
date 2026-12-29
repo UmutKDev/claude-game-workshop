@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { rmSync, readFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { runHook, tempProject } from '../helpers/run-hook.mjs'
+import { hasGit, runHook, tempProject, threads } from '../helpers/run-hook.mjs'
 
 const HOOK = 'plugins/render-pipeline/hooks/one-layer-guard.mjs'
 const SHADOWS = 'renderer.shadowMap.enabled = true\nsun.castShadow = true'
@@ -165,14 +165,12 @@ test('a game project is recognised by game-records/, an engine file one folder d
   }
 })
 
-test('a "no" is asked again in the same session, and a "yes" is remembered', () => {
+test('a "no" is asked again in the same session', () => {
   const s = scenario({})
   try {
     assert.equal(s.edit('src/scene.js', '', THREE_LAYERS).stdout, '', 'not a game project yet')
     mkdirSync(join(s.cwd, 'game-records'))
     assert.match(s.edit('src/scene.js', '', THREE_LAYERS).context, NAMES_3, 'the session created the game; the earlier silence did not use up the reminder')
-    rmSync(join(s.cwd, 'game-records'), { recursive: true })
-    assert.match(s.edit('src/water.js', '', THREE_LAYERS).context, NAMES_3, 'the yes is kept for the session')
   } finally { s.done() }
 })
 
@@ -202,4 +200,13 @@ test('hooks.json points only at scripts that exist, and the hook library matches
     assert.ok(readFileSync(new URL(h.args[0].replace('${CLAUDE_PLUGIN_ROOT}/', ''), plugin), 'utf8').length > 0, h.args[0])
   }
   assert.equal(readFileSync(new URL('hooks/lib/hook-io.mjs', plugin), 'utf8'), readFileSync(new URL('../../shared/hook-io.mjs', import.meta.url), 'utf8'))
+})
+
+test('three layers are noticed in a worktree and in a clone below the start folder', { skip: !hasGit }, (t) => {
+  const f = threads(t, GAME)
+  const speaks = (id, started, cwd, file) => runHook(HOOK, { session_id: id, cwd, scratchpad_dir: f.pad, hook_event_name: 'PostToolUse', tool_name: 'Edit', tool_input: { file_path: file, old_string: '', new_string: THREE_LAYERS } }, { cwd: started }).stdout !== ''
+  assert.equal(speaks('tree', f.main, f.tree, join(f.tree, 'src/game.js')), true)
+  assert.equal(speaks('clone', f.above, f.above, join(f.game, 'src/game.js')), true)
+  assert.equal(speaks('site', f.above, f.above, join(f.site, 'src/game.js')), false)
+  assert.equal(speaks('clone', f.above, f.above, join(f.site, 'src/game.js')), false, 'also after an edit to the game in the same session')
 })

@@ -13,6 +13,10 @@ Two different MCP servers let Claude drive Blender. This skill states what each 
 choice and the installation to the user, and makes sure Claude knows which one it is talking to
 before it calls a tool. This plugin ships neither server. Answer in the user's language.
 
+Blender has to be on the same machine, so this runs on the user's computer. In a cloud thread of a
+Claude Code project it is not there: do the part that needs none of it and hand the rest over
+(`studio-core:where-work-runs`).
+
 Source notes: post 06 (00:42.5), and the glossary entry for MCP.
 
 Upstream facts: read on 2026-12-28 from `projects.blender.org/lab/blender_mcp` (commit `dbbf836`)

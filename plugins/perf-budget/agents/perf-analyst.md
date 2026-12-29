@@ -50,6 +50,8 @@ read `SKILL.md` in the folder the caller passed for it. Do not search the disk.
 3. Check the state of the working tree. If the change is already applied and the log has no "before"
    entry under the same four conditions, say so and ask how to obtain the "before" state. Do not
    revert, stash or check out the user's work on your own.
+   For a rare stutter an average says nothing: follow "When it stutters now and then" in the benchmark-route skill, and
+   return the list of long frames (moment, length, evidence for the cause) in place of the table.
 4. Capture the "before" run: warm-up, then the capture length, on the baseline route. Write the
    frame times to a temporary file, one value per line with a decimal point. Record the run. When
    the change is judged at a fixed object count, read the count from the project and pass it on

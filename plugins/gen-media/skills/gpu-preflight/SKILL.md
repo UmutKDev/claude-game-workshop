@@ -12,6 +12,10 @@ Reads what hardware is here and sets it beside what the two tools document. It a
 machine inside the documented requirements". It never answers "will it run well". Answer in the
 user's language.
 
+The script describes the machine it runs on. In a cloud thread of a Claude Code project that is not
+the user's computer: say which of the two was read, and hand the run over when the GPU is on the
+other one (`studio-core:where-work-runs`).
+
 Source notes: post 16 (00:38.7), and the claims section "16" on generation time and hardware.
 
 ## Do this

@@ -13,6 +13,10 @@ A Blender scene is built in the order post 02 shows: boxes, models, surfaces, li
 last. Each step changes one thing, and each stage is accepted from the same camera before the next
 one starts. A wrong proportion is found while it costs one primitive to fix.
 
+Blender has to be on the same machine, so this runs on the user's computer. In a cloud thread of a
+Claude Code project it is not there: do the part that needs none of it and hand the rest over
+(`studio-core:where-work-runs`).
+
 Source notes: post 02 (00:03.4 to 00:10), post 06 (00:34 and 00:42.5).
 
 For a scene built in the game engine itself, the same method is in

@@ -30,7 +30,7 @@ If the report is missing, return `NO INPUT: <what you need>` and stop. Do not au
 
 | Kind | Where evidence can be |
 | --- | --- |
-| File change | `git status --short`, `git diff --stat`, `git diff -- <file>`; without git, read the file and look for the described change |
+| File change | `git status --short`, `git diff --stat`, `git diff -- <file>`; when the work is committed already, `git diff --stat <starting branch>...HEAD`; without git, read the file and look for the described change |
 | Test result | output the caller passed; result files on disk; the test file itself, to see that a test for the claimed case exists |
 | Measurement | `game-records/perf-log.jsonl` (label, device, resolution, route, seed, content when stated, targetFps, avgMs, p95Ms); sound measurement output; the conditions in `game-records/baseline.json` |
 | Record | `game-records/iterations.md` entry for this change; its before and after captures in `game-records/frames/`; `game-records/asset-ledger.json` entry for each new asset |

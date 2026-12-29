@@ -1,6 +1,6 @@
 {
   "name": "engine-unreal",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Everything about Unreal Engine in this marketplace: editor control through the UnrealClaude MCP bridge that you built and installed in your own project, a one-change editor loop, and the Unreal side of hit events, frame capture and visual layers. It ships none of UnrealClaude and states its engine version, security and attribution facts.",
   "author": {
     "name": "Umut Kızıloğlu"
@@ -44,6 +44,6 @@
     ]
   },
   "dependencies": [
-    "studio-core"
+    "studio-core@claude-game-workshop"
   ]
 }

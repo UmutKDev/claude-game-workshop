@@ -13,6 +13,10 @@ A sound change is kept only after the same animation was heard both ways at clos
 and after the listener followed the sound and the screen in separate passes. Claude measures and
 prepares the comparison. A person listens.
 
+A person has to listen, at a computer that has the files. A cloud thread of a Claude Code project can
+match and measure two recordings it was given, when FFmpeg is there, and hands the listening over
+(`studio-core:where-work-runs`).
+
 Source notes: the audio decision paragraph under the melee hit test table, post 14 (00:11.3), post 15 (00:08.8).
 
 ## The method

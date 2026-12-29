@@ -13,6 +13,10 @@ the user adds to their own Unity project and starts from its Unity window. After
 user knows what that package sends and can do, which steps to perform, and whether Claude Code
 reaches the editor. The user performs every install step; Claude performs none of them.
 
+The Unity editor has to be open on the same machine, so this runs on the user's computer. In a cloud
+thread of a Claude Code project it is not there: do the part that needs none of it and hand the rest
+over (`studio-core:where-work-runs`).
+
 Source notes: none for this bridge. MCP for Unity is not in the source notes this marketplace was
 distilled from; the plugin was added at the owner's request.
 

@@ -27,6 +27,7 @@ Claude loads these on its own when the situation fits.
 | `playable-slice` | One action, one goal, one fail condition, fast retry. Controls and camera first, then two techniques one at a time. |
 | `restart-and-state-reset` | Everything a restart must return to its initial value, in any engine, and the snapshot comparison that proves it. |
 | `verification-report` | The three-part closing report that the Stop hook asks for. |
+| `where-work-runs` | Decides whether work runs in a cloud thread or on your computer, and hands it over through the repository. |
 | `claim-check` | Reads tool and marketing claims with their scope: hardware, version, shown or only said. |
 
 You start these. Claude cannot run them on its own.
@@ -35,7 +36,8 @@ You start these. Claude cannot run them on its own.
 | --- | --- | --- |
 | `/studio-core:fix-one-thing [focus]` | Finds the single most visible player problem, applies the smallest fix, compares the same scene before and after. | game files, `game-records/frames/`, `game-records/iterations.md` |
 | `/studio-core:baseline [scene or route]` | Records the fixed test conditions from project files and your answers. Never invents a value. | `game-records/baseline.json` |
-| `/studio-core:doctor` | Prints one status table: Node, engine, records, reachable skills and editor tools, ffmpeg, git. | nothing |
+| `/studio-core:project-setup [purpose]` | Prepares a repository for a Claude Code project: one marked block in `CLAUDE.md`, the script that gives cloud threads their plugins and programs, and the texts to paste into the project, the account and the app. | `CLAUDE.md`, `scripts/cloud/setup.mjs` |
+| `/studio-core:doctor` | Prints one status table: place, Node, engine, records, reachable skills, hooks and editor tools, ffmpeg, git. | nothing |
 | `/studio-core:audit-game [path or focus]` | Audits the project read-only against seven contracts of this marketplace. Each finding has a file, a line and a mark: confirmed, likely or needs a run. | nothing |
 
 ## Agents
@@ -52,8 +54,9 @@ Both have the tools `Read, Grep, Glob, Bash` and no edit tool.
 A game project is a folder that has a `game-records/` folder, or an engine in its root or one folder
 below (`engine-detect.mjs` decides; a three.js pin in an import map or CDN URL of an `.html` file
 counts). For an engine deeper than that, start the session in the game's folder. The hooks read
-records only from `game-records/` in the folder the session started in, so keep that folder there. A
-"yes" is remembered for the session and a "no" is asked again, so a game created during the session
+records only from `game-records/` in the project's folder, so keep that folder there. The project's
+folder is the one the session started in, or the worktree of the same repository Claude works in; a
+session that started above several repositories has one for each. A "yes" is remembered for the session and a "no" is asked again, so a game created during the session
 switches the hooks on.
 
 Outside a game project `session-start`, `vague-prompt`, `track-work` and `evidence-gate` print nothing.
@@ -62,7 +65,7 @@ the versions in its row, wherever the file is. No hook makes a network request, 
 
 | Hook | Event | What it does |
 | --- | --- | --- |
-| `session-start` | SessionStart | Tells Claude the engine and version read from project files, and whether `game-records/baseline.json` exists. A value whose parts do not each look like a version (an operator, a tag such as `latest`, or a part holding a digit or `*`) is shown as "unreadable value". This narrows what a project file can put into the context; it does not make the value trusted. |
+| `session-start` | SessionStart | Tells Claude the engine and version read from project files, and whether `game-records/baseline.json` exists. In the cloud, or with Remote Control on, one more sentence says what that changes. Above several clones it names each one. A value whose parts do not each look like a version (an operator, a tag such as `latest`, or a part holding a digit or `*`) is shown as "unreadable value". This narrows what a project file can put into the context; it does not make the value trusted. |
 | `vague-prompt` | UserPromptSubmit | When a request of at most 600 characters wishes for a general quality ("realistic", "epic", "make it look better") and names fewer than two techniques, reminds Claude to choose named techniques first. Approval ("looks good") and the product name "Epic" are left alone. |
 | `version-guard` | PreToolUse | Asks you before an edit that changes a version in `package.json`, `*.uproject`, `ProjectVersion.txt`, `project.godot` or `Cargo.toml`, or a three.js pin in an `.html` file. Also before an npm, pnpm, yarn or bun command that moves a game library listed in the project's `package.json`: `npm install three@latest`, `npm update three`, or an update that names no package. For Bevy it asks before any `cargo update` that names `bevy`, without reading `Cargo.toml`; a bare `cargo update` is not seen. Switching the Godot renderer is not a version change. |
 | `track-work` | PostToolUse | Remembers which source files inside the project were edited and the last five check commands (tests, lint, playtest, measurement, `--headless`, `--check`). Prints nothing. |
@@ -94,6 +97,7 @@ the options and which are unset. To change one, pipe a JSON object of values to
 ## Other parts
 
 - `scripts/engine-detect.mjs [dir] [--json]`: reads engine and version from project files.
+- `scripts/where.mjs`: says where the session runs, which game programs are there, and for each repository what is not committed, not pushed or not fetched.
 - `/studio-core:deep-audit`: a workflow for a multi-agent, read-only audit. It runs only when you ask.
 
 ## Records

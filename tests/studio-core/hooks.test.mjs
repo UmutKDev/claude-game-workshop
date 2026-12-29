@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { rmSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { runHook, tempProject } from '../helpers/run-hook.mjs'
+import { hasGit, runHook, tempProject, threads } from '../helpers/run-hook.mjs'
 
 const H = (name) => `plugins/studio-core/hooks/${name}.mjs`
 const GODOT = { 'project.godot': 'config_version=5\nconfig/features=PackedStringArray("4.3", "Forward Plus")\n' }
@@ -174,4 +174,36 @@ test('hooks.json points only at scripts that exist', () => {
     const script = h.args[0].replace('${CLAUDE_PLUGIN_ROOT}', new URL('../../plugins/studio-core', import.meta.url).pathname)
     assert.ok(readFileSync(decodeURIComponent(script), 'utf8').length > 0, script)
   }
+})
+
+test('session start says where the session runs only when that changes the work', () => {
+  const at = (env) => { const s = scenario(GODOT); try { return runHook(H('session-start'), { session_id: 's1', cwd: s.cwd, scratchpad_dir: s.cwd }, { cwd: s.cwd, env }).context } finally { s.done() } }
+  assert.doesNotMatch(at({}), /This session runs/)
+  assert.match(at({ CLAUDE_CODE_REMOTE: 'true' }), /runs in the cloud\. No game editor.*commit and push it.*studio-core:where-work-runs/)
+  assert.match(at({ CLAUDE_CODE_BRIDGE_SESSION_ID: 'session_1' }), /Remote Control is on for this session.*If this is a thread of a project.*studio-core:where-work-runs/)
+  const web = scenario({ 'README.md': 'a web service' })
+  try { assert.equal(runHook(H('session-start'), { cwd: web.cwd }, { cwd: web.cwd, env: { CLAUDE_CODE_REMOTE: 'true' } }).stdout, '', 'silent outside a game project in the cloud too') } finally { web.done() }
+})
+
+test('a session above several clones hears of each game and of no other folder', { skip: !hasGit }, (t) => {
+  const f = threads(t, { ...GODOT, 'game-records/baseline.json': '{}' })
+  const start = (cwd) => runHook(H('session-start'), { session_id: 's1', cwd, scratchpad_dir: f.pad }, { cwd: f.above }).context
+  assert.match(start(f.above), /In game\/, and with paths from there:\n- godot 4\.3[\s\S]*A fixed test baseline exists/)
+  assert.doesNotMatch(start(f.above), /site/)
+  assert.doesNotMatch(start(f.game), /In game\//, 'Claude is in it already')
+  f.write(f.site, THREE)
+  assert.match(start(f.above), /In game\/[^\n]*\n- godot 4\.3[\s\S]*In site\/[^\n]*\n- three/)
+})
+
+test('an edit counts for the report in a worktree and in a clone, and not in another repository', { skip: !hasGit }, (t) => {
+  const f = threads(t, { ...GODOT, 'player.gd': 'x' })
+  const asks = (id, started, cwd, file) => {
+    const base = { session_id: id, cwd, scratchpad_dir: f.pad }
+    runHook(H('track-work'), { ...base, tool_name: 'Edit', tool_input: { file_path: file } }, { cwd: started })
+    return runHook(H('evidence-gate'), { ...base, last_assistant_message: 'Done.' }, { cwd: started }).json?.decision === 'block'
+  }
+  assert.equal(asks('tree', f.main, f.tree, join(f.tree, 'player.gd')), true)
+  assert.equal(asks('clone', f.above, f.above, join(f.game, 'player.gd')), true)
+  assert.equal(asks('other', f.main, f.main, join(f.site, 'main.js')), false)
+  assert.equal(asks('beside', f.above, f.above, join(f.site, 'server.js')), false, 'the web service beside the game')
 })

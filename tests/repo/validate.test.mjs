@@ -276,6 +276,10 @@ test('plugin manifest: every plugin with content of its own depends on studio-co
   assert.equal(found('studio-core'), '"dependencies" is not an array')
   for (const form of ['studio-core', 'studio-core@claude-game-workshop', { name: 'studio-core' }]) assert.equal(found(['perf-budget', form]), '', JSON.stringify(form))
   assert.equal(found(undefined, 'studio-core'), '', 'studio-core does not depend on itself')
+  assert.equal(found(undefined, 'studio-coordinator'), '', 'the coordinator comes from the account, where dependencies are not added')
+  assert.equal(found(['studio-core'], 'studio-coordinator'), '"studio-coordinator" has dependencies')
+  assert.equal(found(['studio-core', 'studio-coordinator']), '"dependencies" lists "studio-coordinator"')
+  assert.equal(found(['studio-coordinator@claude-game-workshop'], 'game-workshop', { bundle: true }), '"dependencies" lists "studio-coordinator"')
   assert.equal(found(['game-workshop', 'gamedev'], 'game-workshop-full', { bundle: true }), '', 'a bundle only installs other plugins')
 })
 

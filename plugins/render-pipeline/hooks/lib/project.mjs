@@ -30,8 +30,10 @@ function hasEngineFile(dir) {
 }
 
 // shortcut: only the first 40 folders of the root are read; a project kept in a later folder is not recognised until game-records/ exists.
-export function isGameProject(root) {
+// depth 0 asks about the folder alone, 1 also about the folders in it.
+export function isGameProject(root, depth = 1) {
   if (existsSync(join(root, RECORDS_DIR)) || hasEngineFile(root)) return true
+  if (depth < 1) return false
   return list(root)
     .filter((e) => e.isDirectory() && !e.name.startsWith('.') && !SKIP_DIRS.has(e.name))
     .slice(0, 40)

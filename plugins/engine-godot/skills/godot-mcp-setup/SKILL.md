@@ -12,6 +12,10 @@ This plugin starts godot-mcp from a `build/index.js` that the user built from so
 commit. After this skill the user knows why the npm package is not used, which commands to run, and
 where the path goes. Claude runs none of the build commands unless the user asks for it.
 
+Godot has to be installed on the same machine, and the bridge is built there, so this runs on the
+user's computer. In a cloud thread of a Claude Code project it is not there: do the part that needs
+none of it and hand the rest over (`studio-core:where-work-runs`).
+
 Source notes: post 16 (00:08.6) and the tools-table row for Godot MCP.
 
 Upstream facts: read from Coding-Solo/godot-mcp (MIT) at commit

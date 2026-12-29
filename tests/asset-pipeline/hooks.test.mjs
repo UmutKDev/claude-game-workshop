@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { rmSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
-import { runHook, tempProject } from '../helpers/run-hook.mjs'
+import { runHook, tempProject, threads } from '../helpers/run-hook.mjs'
 import { check } from '../../plugins/asset-pipeline/scripts/asset-ledger.mjs'
 import { isGameProject } from '../../plugins/asset-pipeline/hooks/lib/project.mjs'
 
@@ -345,7 +345,7 @@ test('hooks.json points only at scripts that exist, and the shared hook helper i
     assert.equal(h.command, 'node')
     assert.ok(readFileSync(new URL(h.args[0].replace('${CLAUDE_PLUGIN_ROOT}/', ''), plugin), 'utf8').length > 0, h.args[0])
   }
-  assert.equal(config.hooks.PreToolUse[0].hooks[0].if, 'Bash(git commit*)')
+  assert.equal(config.hooks.PreToolUse[0].hooks[0].if, 'Bash(git *commit*)')
   assert.equal(readFileSync(new URL('hooks/lib/hook-io.mjs', plugin), 'utf8'), readFileSync(new URL('../../shared/hook-io.mjs', import.meta.url), 'utf8'))
   const gate = JSON.parse(readFileSync(new URL('.claude-plugin/plugin.json', plugin), 'utf8')).userConfig.license_gate
   assert.deepEqual(gate.options, ['ask', 'warn', 'deny', 'off'])
@@ -361,4 +361,96 @@ test('the example ledger in the license-ledger reference passes the checker', ()
   assert.deepEqual(ledger.assets.map((e) => e.license), ['own', 'CC0-1.0', 'CC-BY-4.0', 'CC-BY-NC-4.0', 'MIT', 'custom', 'LicenseRef-CC-Sampling-Plus-1.0', 'generated'], 'one entry of each class')
   assert.deepEqual(r.warnings.map((w) => w.replace(/^ledger entry \d+ \([^)]*\): /, '').split(':')[0]), ['non-commercial licence'])
   assert.equal(check(ledger, [], { commercial: true }).errors.length, 1)
+})
+
+// What the threads of a Claude Code project do: the desktop app leaves CLAUDE_PROJECT_DIR at the main
+// checkout while the thread works in a worktree, and a cloud thread with two repositories starts above them.
+test('commit gate looks at the checkout the commit happens in: a worktree, or a clone below the start folder', { skip: !hasGit }, (t) => {
+  const f = threads(t, { ...GODOT, 'my art/keep.txt': 'x' })
+  for (const dir of [f.tree, f.game]) { f.write(dir, { 'assets/car.glb': 'x' }); f.git(dir, 'add', '-A') }
+  const gate = (started, cwd, command) => decision(runHook(H('commit-gate'), { session_id: 's1', cwd, scratchpad_dir: f.pad, tool_name: 'Bash', tool_input: { command } }, { cwd: started }))
+  const names = (d) => /in game-records\/asset-ledger\.json: (\S+)\. /.exec(d.permissionDecisionReason ?? '')?.[1]
+  assert.equal(names(gate(f.main, f.tree, 'git commit -m "add a car"')), 'assets/car.glb')
+  assert.deepEqual(gate(f.main, f.main, 'git commit -m "nothing staged here"'), {})
+  for (const command of ['cd game && git commit -m x', 'git -C game commit -m x', 'cd "game"; git status && git commit -m x', `cd ${f.game} && git commit -m x`, 'git -C game add -A && git -C game commit -m x']) assert.equal(names(gate(f.above, f.above, command)), 'assets/car.glb', command)
+  assert.deepEqual(gate(f.above, f.above, 'cd site && git commit -m x'), {}, 'the other repository is no game')
+  f.write(f.game, { [LEDGER]: recorded('assets/car.glb') })
+  assert.deepEqual(gate(f.above, f.above, 'cd game && git commit -m x'), {}, 'its ledger is read there')
+  f.write(f.game, { 'assets/tree.glb': 'x' })
+  assert.equal(names(gate(f.above, f.above, 'cd game && git add assets && git commit -m x')), 'assets/tree.glb', 'what the command itself stages')
+})
+
+test('commit gate reads each commit of a command where it happens, and quoted or piped text as text', { skip: !hasGit }, (t) => {
+  const f = threads(t, { ...GODOT, 'my art/keep.txt': 'x' })
+  f.write(f.game, { 'assets/car.glb': 'x' })
+  f.git(f.game, 'add', '-A')
+  const asks = (command, { started = f.above, cwd = f.above } = {}) => /assets\/car\.glb/.test(decision(runHook(H('commit-gate'), { session_id: 's1', cwd, scratchpad_dir: f.pad, tool_name: 'Bash', tool_input: { command } }, { cwd: started })).permissionDecisionReason ?? '')
+  for (const command of [
+    'cd game && git commit -m "add car" && cd ../site && git commit -am "link it"',
+    'git -C game commit -m a && git -C site commit -m b',
+    '(cd site && npm test) && cd game && git commit -m x',
+    'cd game && (cd ../site && npm test) && git commit -m x',
+    '{ cd game && git commit -m x; }',
+    'if cd game; then git commit -m x; fi',
+    'git -C game commit -m "Explain the git commit gate"',
+    "cd game && git commit -m \"$(cat <<'EOF'\nExplain the release\n\ncd ../site && git commit -m x\nEOF\n)\"",
+    "cd game && cat > run.sh <<'EOF'\n#!/bin/sh\ncd ..\nEOF\ngit commit -m x",
+    'cat <<EOF > notes.txt && cd game\nnotes\nEOF\ngit commit -m x',
+    'git -C game -c commit.gpgsign=false commit -m x',
+    'cd game && git --no-pager commit -m x',
+    'bash -lc "cd game && git commit -m x"',
+    'cd game && \\\n  git commit -m x',
+  ]) assert.equal(asks(command), true, command)
+  for (const command of ['cd site && git commit -m "after git -C game commit"', 'echo "git -C game commit -m x"', 'cd game && git log --grep commit', 'cd game && git status']) assert.equal(asks(command), false, command)
+  for (const command of [
+    "# don't push yet\ncd game && git commit -m 'Add car'",
+    'cd game # the "car\n git commit -m x',
+    'cd site && ls && cd - && cd game && git commit -m x',
+    'cd game && pushd ../site && ls && popd && git commit -m x',
+    "cat > n.txt <<'END-NOTES'\ndon't\nEND-NOTES\ncd game && git commit -m \"it's\"",
+    "echo $'It\\'s here' && cd game && git commit -m x",
+    'cd game && git commit -F - <<< "Add car"',
+    'cd game/assets && cd "$(git rev-parse --show-toplevel)" && git commit -m x',
+    'FOO=1 bash -c "cd game && git commit -m x"',
+  ]) assert.equal(asks(command), true, command)
+  // What the command takes out of the commit is not asked about: that is the answer the gate wants.
+  for (const command of [
+    'cd game && git restore --staged assets/car.glb && git commit -m x',
+    'cd game && git reset -q HEAD assets/car.glb && git commit -m x',
+    'cd game && git reset -q && git commit -m x',
+    'cd game && git rm --cached -q assets/car.glb && git commit -m x',
+    'cd game && git commit -m "only the script" -- project.godot',
+    'cd game && git commit -m "only the script" project.godot',
+    '# git -C game commit comes later\ncd game && git status',
+    'cd game && git commit --dry-run',
+  ]) assert.equal(asks(command), false, command)
+  assert.equal(asks('cd game && git restore --staged project.godot && git commit -m x'), true, 'another file was taken out')
+  // Another repository than the one the session started in: a commit is judged by what is staged there.
+  assert.equal(asks('cd ../game && git commit -m x', { started: f.site, cwd: f.site }), true)
+  assert.equal(asks('cd ../site && git commit -m x', { started: f.game, cwd: f.game }), false)
+
+  f.git(f.game, 'mv', '-k', 'my art', 'art')
+  f.git(f.game, 'reset', '-q')
+  assert.equal(asks('git -C site add -A && git -C game commit -m x'), false, 'an add in the other repository stages nothing here')
+  assert.equal(asks('git -C game add -A && git -C game commit -m x'), true)
+  assert.equal(asks('cd game/assets && git add car.glb > /dev/null && git commit -m x'), true, 'a path from a subfolder')
+  for (const command of ['cd game && git add -A < /dev/null && git commit -m x', 'cd game && git add assets/{car,tree}.glb && git commit -m x', 'cd game && for f in assets/*.glb; do git add "$f"; done; git commit -m x', 'cd game && git stage assets && git commit -m x']) assert.equal(asks(command), true, command)
+  assert.equal(asks('cd game && git add -A && git reset -q -- assets/car.glb && git commit -m x'), false)
+  f.write(f.game, { '.gitignore': 'assets/\n' })
+  assert.equal(asks('cd game && git add -A && git commit -m x'), false, 'git leaves an ignored file out')
+  assert.equal(asks('cd game && git add -f assets/car.glb && git commit -m x'), true)
+})
+
+test('download watch names the clone a file arrived in', { skip: !hasGit }, (t) => {
+  const f = threads(t, GODOT)
+  f.write(f.game, { 'assets/car.glb': 'x' })
+  f.write(f.site, { 'logo.png': 'x' })
+  const r = runHook(H('download-watch'), { session_id: 's1', cwd: f.above, scratchpad_dir: f.pad, tool_name: 'Bash', tool_input: { command: 'cd game && curl -o assets/car.glb https://example.com/car.glb' } }, { cwd: f.above })
+  assert.match(r.context, /1 asset file\(s\) have no source[\s\S]*  game\/assets\/car\.glb\n/)
+  assert.doesNotMatch(r.context, /logo/)
+  // The same path in a second clone is another file, and a file named once is not named again from another folder.
+  f.write(f.site, { ...GODOT, 'assets/car.glb': 'x' })
+  const again = (cwd) => runHook(H('download-watch'), { session_id: 's1', cwd, scratchpad_dir: f.pad, tool_name: 'Bash', tool_input: { command: 'cp /x/car.glb assets/' } }, { cwd: f.above }).context
+  assert.equal(again(f.game), '')
+  assert.match(again(f.site), /  assets\/car\.glb\n/)
 })

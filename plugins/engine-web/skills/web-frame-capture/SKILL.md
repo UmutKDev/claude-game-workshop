@@ -9,9 +9,9 @@ description: >-
 
 # Web frame capture
 
-A capture in the browser is the gap between animation frames, plus the draw calls and triangles
-that three.js counts, added up over every render pass of a frame. This skill gives the probe, the
-way to wire and drive it, and the checks that say whether its numbers can be quoted.
+A capture in the browser is the gap between animation frames, plus the draw calls and triangles that
+three.js counts, added up over every render pass of a frame. This skill gives the probe, the way to
+wire and drive it, and the checks that say whether its numbers can be quoted. In a cloud thread, hand the measurement over (`studio-core:where-work-runs`).
 
 Source notes: the driving and flight test route, steps 2 and 5, and the task table row for posts 03
 and 04 (the forest raises frame time). The probe is this marketplace's addition.
@@ -30,7 +30,7 @@ The probe is `${CLAUDE_SKILL_DIR}/probe/frame-probe.mjs`, a module with no depen
 | `frameDeltas(timestamps)` | Pure. Turns `requestAnimationFrame` timestamps into frame times in ms. Drops the first gap, any gap over one second (a tab switch or a paused debugger) and a repeated timestamp. |
 | `start(renderer?)` | Starts a capture. With a three.js renderer it also counts draw calls and triangles. |
 | `stop()` | Ends the capture and restores `renderer.info.autoReset`. |
-| `report()` | Returns `{ frameMs, drawCalls, triangles }`. |
+| `report()` | Returns `{ frameMs, longFrames, drawCalls, triangles }`. `longFrames` is for a stutter that comes now and then: `[{ at, ms }]` for each gap over 1.5 times the median, the first and those over one second included. |
 
 In a browser the module also sets `window.__frameProbe = { start, stop, report }`, so a capture can
 be driven from the console or from a tool that evaluates expressions in the page.

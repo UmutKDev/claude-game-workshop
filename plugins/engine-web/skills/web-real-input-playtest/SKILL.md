@@ -11,7 +11,7 @@ description: >-
 
 Produces evidence that a web build can be started, failed and started again with the inputs a player
 has. Every check in the report is labelled with its kind of evidence, and nothing in the game is
-changed. Answer in the user's language.
+changed. Answer in the user's language. A cloud thread needs a browser tool or a browser automation library for it, and cannot judge the feel (`studio-core:where-work-runs`).
 
 Source notes: post 03, the task table row for post 03 (restart in the web version), and the usage rule to report tests really run and checks not yet tried separately.
 

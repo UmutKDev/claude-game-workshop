@@ -1,0 +1,107 @@
+---
+name: thread-work-order
+description: >-
+  Carries out one work order in a thread of a Claude Code project: picks the flow, loads its skills,
+  gives the parts to the right agents, has another agent check the result and reports back. Use when a
+  thread's first message is an order, or names a flow such as fix, feel, look or slice. Not for
+  planning several threads (studio-coordinator:dispatch-game-work).
+---
+
+# Thread work order
+
+One thread, one order, one result. The thread is a whole session: it can use every skill and agent that is
+installed, and it uses only what its flow needs. The project conversation reads the last message, so the report
+is part of the work.
+
+Source notes: post 02 (00:10) one thing per step, post 16 (00:43.2), and the claim check that a number of roles does
+not measure workforce. The flows were added at the owner's request.
+
+## The flows
+
+Load the skills in this order. A plugin that is not installed is named as a suggestion, and its step is done by the
+engine-neutral method. "Auditor" is `studio-core:evidence-auditor`.
+
+| Flow | Skills, first one first | Build with | Checked by another agent |
+| --- | --- | --- | --- |
+| `answer` | `studio-core:engine-version-check` | nobody: read only | none |
+| `facts` | `studio-core:engine-version-check`, `studio-core:one-variable-iteration` (its step 2: the baseline, unknown values `null`) | you | none |
+| `design` | `studio-team:team-roster`, `studio-team:design-documents` | the `studio-team` roles the roster names, one after the other | `studio-team:game-director` for conflicts |
+| `slice` | `studio-core:playable-slice`, `studio-core:restart-and-state-reset` | you, one owner | `engine-web:web-playtester` for a web build, else the auditor |
+| `mechanic` | `studio-core:playable-slice`, `studio-core:one-variable-iteration` | you; `studio-team:game-designer` first when the rule is open and `design/gdd.md` is yours, told that the user ordered this mechanic now, so it does not go into the later list | the auditor |
+| `fix` | `studio-core:symptom-triage`, then the skill it names; a value of a rule: `studio-core:one-variable-iteration` | you | the auditor; for hits `hit-feel:hit-contract-auditor` |
+| `feel` | `hit-feel:hit-event-contract`, `hit-feel:impact-layers`, `hit-feel:hitstop-and-time` | `hit-feel:combat-feel-engineer` | `hit-feel:hit-contract-auditor` |
+| `movement` | `studio-core:one-variable-iteration`; if installed `gamedev:platformer` for a jump or `gamedev:game-feel` | you, one value at a time | the auditor |
+| `look` | `studio-core:technique-vocabulary`, `render-pipeline:staged-scene-build`; the view: `render-pipeline:follow-camera-readability` | `render-pipeline:technical-artist`, one layer; the camera: you | `render-pipeline:frame-reviewer`, when both captures exist, else the auditor |
+| `sound` | `game-audio:impact-sound-layers` or `game-audio:sfx-ambience-music`; a late sound: `game-audio:contact-sync-check` | `game-audio:sound-designer` for a contact sound; music and ambience: you | the auditor |
+| `level` | `studio-team:design-documents`, `render-pipeline:follow-camera-readability` | `studio-team:level-designer` for the plan when `design/levels.md` is yours, then you | the auditor |
+| `interface` | `studio-team:design-documents` | `studio-team:ux-designer` for the plan when `design/ux.md` is yours, then you | `engine-web:web-playtester` where a browser can be driven, else the auditor |
+| `assets` | `asset-pipeline:asset-sourcing`, `asset-pipeline:license-ledger`, `asset-pipeline:import-checklist` | `asset-pipeline:asset-librarian`, told what the user allowed | you: the ledger check runs clean |
+| `performance` | `perf-budget:frame-budget`, `perf-budget:benchmark-route` | `perf-budget:perf-analyst`, on the baseline's device | a comparison refuses unequal conditions; a cause or a count goes to the auditor |
+| `playtest` | `studio-core:verification-report`; for the web `engine-web:web-real-input-playtest` | `engine-web:web-playtester` for a web build; else hand it to the computer | a person, for feel |
+| `review` | the discipline's contract, `studio-core:verification-report` | nobody: read the diff against the order and `design/`, and list faults with file and line | the auditor, on that pull request's own report |
+| `tools` | `studio-core:verification-report` | you | the tests |
+| `computer list` | `studio-core:where-work-runs` | you and the user, one item after the other | the user |
+
+In every flow that touches an engine, the engine plugin's own skill comes with the method skill, which names it. The
+web playtester needs the build served and its URL: serve it first, and pass it the order's `Done means` too.
+
+## Do this
+
+1. Load `studio-core:where-work-runs` and run its script: the place, the programs, the branch. If the script's place
+   is not the order's `Place`, say so in the first sentence, do the part that fits here and hand the rest over.
+2. Read the order, then `CLAUDE.md`, the documents in `design/` and the records the flow uses. Read the engine and
+   version from the project. No order, only a message from the user: write the order's lines yourself and show them.
+3. Compare `Done means` with the starting branch before you build. What is there already is not built again: say where
+   it is, add the proof that was missing, and ask what the user met. For a complaint, show it first.
+4. If a decision is missing that changes the result, ask once, with a recommendation, and go on with what does not
+   depend on it. If the work turns out larger than one result, say so and propose the split; do not grow. A computer
+   list is meant to hold several results: do them all.
+5. Change only what `Yours` names. If the work needs another thread's file or system, stop at that edge and report it,
+   with the lines in `design/` that your change made wrong.
+6. Work through the flow. Give an agent the user's words, the project folder, the files it may change and what to
+   return: it cannot see this thread. Run agents side by side only when they read, or write different files.
+7. Commit and push your branch, and write the report as a draft. Then have the last column's agent check: the auditor
+   gets the draft word for word, the commands with their output, run again after the commit, and the changes as
+   `git diff <starting branch>...HEAD`; every other checker gets the change and not your opinion of it. Fix what it finds, push again, correct the draft. For size quick your own check
+   is enough. If no agent can be started, do it as a separate pass and say that nobody independent looked.
+8. Open a pull request only when the order or the project's instructions say so, with the report as its description,
+   as a draft while a check is open. The
+   flows `answer` and `review` need no branch and no pull request.
+9. End with the report.
+
+## The report
+
+One or two sentences first, in the user's language: the result as a player would say it, and what is still open. Then
+these lines. Keep their names in English, because the coordinator looks for them.
+
+```text
+Order: <name>. Result: <done | part done | was there already | not done>
+Changed: <files>
+Decided here: <choices the user may want to change>
+Needs: <a decision, another thread, lines in design/ that are wrong now, or nothing>
+Branch: <name> at <short commit>, pushed. Pull request: <link or none>
+Checked: <what ran, what it showed, and who checked it>
+Not checked: <what nobody ran or saw>
+Record: Change / Player should notice / Check / Result / Decision, when the order says to return them
+```
+
+With something left for the computer, the hand-over lines of `studio-core:where-work-runs` replace the last four. After
+a computer list, one block per item, with the user's decision in their own words.
+
+## Verify
+
+| Check | Expected |
+| --- | --- |
+| `git diff --stat` against the starting branch | only files that `Yours` names |
+| The checking agent | was another one than the builder, or the report says that nobody independent looked |
+| Each claim in the report | has a command, a file or a person behind it |
+| What was not checked | is in the report, even when everything else passed |
+| The branch | pushed, and its commit is the one in the report |
+
+## Common mistakes
+
+- Using every role because it is installed. A `fix` needs no director.
+- Calling the number of agents a result.
+- Naming the first cause you find as the cause. Say what else could explain what the user saw.
+- Ending with "done" when the picture, the feel or the sound was never judged.
+- Changing a shared scene file for convenience. Two threads cannot merge it.

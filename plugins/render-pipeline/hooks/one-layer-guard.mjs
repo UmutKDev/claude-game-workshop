@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // PostToolUse: when one edit names several visual layers that the text it replaced did not have, none of
 // them can be judged on its own. Say so once per file, so the layers get split and the frame is checked between them.
-import { basename } from 'node:path'
-import { run, addContext, option, isOff, projectDir, sessionState } from './lib/hook-io.mjs'
+import { basename, dirname, isAbsolute } from 'node:path'
+import { run, addContext, option, isOff, gameDir, sessionState } from './lib/hook-io.mjs'
 import { isGameProject } from './lib/project.mjs'
 
 // One entry per technique family. Every alternative is an identifier of three.js (or a common add-on),
@@ -58,9 +58,8 @@ run((input) => {
 
   const state = sessionState(input, 'render-pipeline')
   if (state.data.warned?.includes(file)) return
-  // Only a yes is remembered. After a no the folder is read again, because this session may be the one that creates the game.
-  if (state.data.game !== true && !isGameProject(projectDir(input))) return
-  state.data.game = true
+  // Asked for each file: a session above several clones edits more than the game.
+  if (!gameDir(input, isAbsolute(file) ? dirname(file) : input.cwd, isGameProject)) return
   state.data.warned = [...(state.data.warned ?? []), file]
   state.save()
 

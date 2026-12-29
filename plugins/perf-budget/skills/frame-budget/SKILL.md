@@ -60,7 +60,8 @@ rounded to 1 ms at a 90 or 120 FPS target: such a run can read as over budget wh
 5. Measure under fixed conditions (`perf-budget:benchmark-route`). The user records a run with
    `/perf-budget:record-run <label>`.
 6. Read the recorded line: frames, average, 95th percentile, share of frames over budget. Judge on the
-   95th percentile. Give the average and the maximum beside it, not instead of it.
+   95th percentile. Give the average and the maximum beside it, not instead of it. For "it stutters now and then" the
+   95th percentile is no answer: a few long frames do not move it. Follow that section of `perf-budget:benchmark-route`.
 7. If the budget is missed, find the cost before changing anything. For many copies of one mesh use
    `perf-budget:draw-calls-and-instancing`. If the gamedev plugin is installed, also load
    `gamedev:performance-optimization`; if it is not, name it to the user as a suggestion and continue.

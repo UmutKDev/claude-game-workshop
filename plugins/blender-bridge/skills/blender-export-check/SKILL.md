@@ -13,6 +13,10 @@ A model is checked at both ends of the trip: in Blender before export, and in th
 import. One sample goes through first, so a wrong export setting costs one file and not a whole set.
 What was found is written down, and the rest of the set reuses the recorded settings.
 
+Blender has to be on the same machine, so this runs on the user's computer. In a cloud thread of a
+Claude Code project it is not there: do the part that needs none of it and hand the rest over
+(`studio-core:where-work-runs`).
+
 Source notes: post 06 (00:34 and 00:42.5), post 13 (00:02.6), the starting-point row "model,
 texture or sound missing" (posts 13 and 16), and the tools-table row for Poly Haven.
 

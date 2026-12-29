@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { rmSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { runHook, tempProject } from '../helpers/run-hook.mjs'
+import { hasGit, runHook, tempProject, threads } from '../helpers/run-hook.mjs'
 
 const HOOK = 'plugins/hit-feel/hooks/feel-lint.mjs'
 const THREE = { 'package.json': { dependencies: { three: '^0.186.0' } } }
@@ -76,7 +76,7 @@ test('both rules are silent outside a game project, for every file type', () => 
   } finally { for (const s of [other, empty]) s.done() }
 })
 
-test('a game is found in the root or one folder below, and only a yes is remembered', () => {
+test('a game is found in the root or one folder below, and asked for each edit', () => {
   const three = scenario(THREE)
   const nested = scenario({ 'web/package.json': { devDependencies: { phaser: '^4.0.0' } } })
   const below = scenario({ 'game/index.html': IMPORT_MAP })
@@ -95,8 +95,7 @@ test('a game is found in the root or one folder below, and only a yes is remembe
     assert.equal(fresh.write('main.js', FREEZE_JS).stdout, '', 'no game yet')
     writeFileSync(join(fresh.cwd, 'index.html'), IMPORT_MAP)
     assert.match(fresh.write('main.js', FREEZE_JS).context, /Three leaks/, 'the no was not remembered: the session created the game')
-    rmSync(join(fresh.cwd, 'index.html'))
-    assert.match(fresh.write('combat.js', SWORD_JS).context, /once per swing/, 'the yes is remembered for the session, for both rules')
+    assert.match(fresh.write('combat.js', SWORD_JS).context, /once per swing/)
   } finally { for (const s of [three, nested, below, unity, records, deep, fresh]) s.done() }
 })
 
@@ -209,4 +208,13 @@ test('hooks.json points only at scripts that exist, and the hook library matches
     assert.ok(readFileSync(new URL(script, plugin), 'utf8').length > 0, script)
   }
   assert.equal(readFileSync(new URL('hooks/lib/hook-io.mjs', plugin), 'utf8'), readFileSync(new URL('../../shared/hook-io.mjs', import.meta.url), 'utf8'))
+})
+
+test('a time-scale write is noticed in a worktree and in a clone below the start folder', { skip: !hasGit }, (t) => {
+  const f = threads(t, GODOT)
+  const speaks = (id, started, cwd, file) => runHook(HOOK, { session_id: id, cwd, scratchpad_dir: f.pad, hook_event_name: 'PostToolUse', tool_name: 'Edit', tool_input: { file_path: file, old_string: '', new_string: FREEZE_JS } }, { cwd: started }).stdout !== ''
+  assert.equal(speaks('tree', f.main, f.tree, join(f.tree, 'src/game.js')), true)
+  assert.equal(speaks('clone', f.above, f.above, join(f.game, 'src/game.js')), true)
+  assert.equal(speaks('site', f.above, f.above, join(f.site, 'src/game.js')), false)
+  assert.equal(speaks('clone', f.above, f.above, join(f.site, 'src/game.js')), false, 'also after an edit to the game in the same session')
 })

@@ -1,6 +1,6 @@
 {
   "name": "gen-media",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Working notes and a hardware preflight for the two GPU tools the source guide names: ACE-Step 1.5 for game music and MotionBricks for character motion. It installs neither tool and reaches no network host; you install and run them, and every output is recorded as generated.",
   "author": {
     "name": "Umut Kızıloğlu"
@@ -19,6 +19,6 @@
     "hosts": []
   },
   "dependencies": [
-    "studio-core"
+    "studio-core@claude-game-workshop"
   ]
 }

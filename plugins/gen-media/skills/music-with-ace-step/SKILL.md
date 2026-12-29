@@ -13,6 +13,10 @@ ACE-Step 1.5 generates music on the user's own machine. This skill keeps three t
 request stays on localhost, every try can be repeated from its seed, and every kept file has a
 ledger record saying it was generated. The user installs and runs ACE-Step. Claude does not.
 
+This runs on the user's own machine. In a cloud thread of a Claude Code project, write the prompt, the
+seed and the planned ledger fields, and hand the generation over (`studio-core:where-work-runs`). The
+ledger entry itself is made when the file exists.
+
 Source notes: post 16 (00:22.6 and 00:38.7), the claims section "16" on generation time and
 hardware, and the tools-table row for ACE-Step 1.5.
 

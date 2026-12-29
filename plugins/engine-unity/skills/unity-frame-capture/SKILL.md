@@ -13,6 +13,9 @@ A capture in Unity is the wall-clock gap between frames plus the renderer's own 
 triangle counters, sampled every frame for a fixed time after a fixed warm-up. This skill gives the
 probe component, the run, and the checks that say whether its numbers can be quoted.
 
+Take the numbers on the machine the baseline names. A cloud thread of a Claude Code project runs on
+another one: hand the measurement over (`studio-core:where-work-runs`).
+
 Source notes: the driving and flight test route, steps 2 and 5, and the task table row for posts 03
 and 04 (the forest raises frame time). The Unity calls below are not in the source notes.
 

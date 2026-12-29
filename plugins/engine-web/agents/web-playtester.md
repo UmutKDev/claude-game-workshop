@@ -16,6 +16,8 @@ describe a check you did not run as if it had passed.
 - The project path, and the folder of the slice if it is not the project root.
 - The URL of a build that is already being served. Without a URL the browser checks are not run.
 - The seed to use. If none is given, use 1 and say so.
+- Optional: what the change should do (an order's "Done means"), for example a slider in the settings. Turn each part of
+  it into a row of your own, and run those rows before the eight below.
 - For a game that was not made from this plugin's slice template: how to start, how to fail on
   purpose, how to restart, and where state can be read. If these are missing, read them from the
   input code and state your reading in the report.

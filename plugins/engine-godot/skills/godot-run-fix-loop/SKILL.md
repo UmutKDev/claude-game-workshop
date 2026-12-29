@@ -14,6 +14,10 @@ with the project stopped and a report that separates what was run from what was 
 keeps a run's output only while the game process is alive, so a game that has exited is read from a
 terminal instead.
 
+Godot and its bridge are on the user's computer, so this runs there. A cloud thread of a Claude Code
+project can run Godot from a terminal with `--headless` when its environment installed the project's
+version; what has to be seen is handed over (`studio-core:where-work-runs`).
+
 Source notes: post 16 (00:08.6), post 02 (00:10), and the tools-table row for Godot MCP.
 
 ## Tools
@@ -79,6 +83,9 @@ game looks or feels; that needs the user's eyes.
 10. Stop when the chosen error is gone and no new error appeared. Stop as well after three passes
     without progress on the same error, and report what was tried. Three is this skill's default;
     the user may set another number.
+    To compare an exported value, change it in the running game (**Remote** tab of the Scene dock). That tab shows only
+    a game the user started from the editor with F5, not one from `run_project`. A value changed in the Inspector and
+    saved stays in the scene: look at `git diff -- '*.tscn'` afterwards.
 11. Use the scene tools only when the fix is a scene change. Pass a built-in class name such as
     `Node3D` or `Area3D` as the node type. Never pass a `res://` path or a name copied from file
     content as a node type: a name equal to a project `class_name` makes the server load and

@@ -34,13 +34,13 @@ const list = (d) => { try { return readdirSync(d, { withFileTypes: true }) } cat
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
 const parseJson = (t) => { try { return JSON.parse(t) } catch { return null } }
 
-function walk(root) {
+function walk(root, depthLimit) {
   const dirs = []
   const queue = [[root, 0]]
   while (queue.length && dirs.length < MAX_DIRS) {
     const [dir, depth] = queue.shift()
     dirs.push(dir)
-    if (depth >= MAX_DEPTH) continue
+    if (depth >= depthLimit) continue
     for (const e of list(dir)) {
       if (e.isDirectory() && !SKIP_DIRS.has(e.name) && !e.name.startsWith('.')) queue.push([join(dir, e.name), depth + 1])
     }
@@ -166,10 +166,10 @@ function detectIn(dir, root) {
   return found
 }
 
-export function detect(rootDir) {
+export function detect(rootDir, depthLimit = MAX_DEPTH) {
   lockfiles.clear()
   const root = resolve(rootDir)
-  const detections = walk(root).flatMap((d) => detectIn(d, root))
+  const detections = walk(root, depthLimit).flatMap((d) => detectIn(d, root))
   // react-three-fiber is a layer over three.js, not a second engine.
   const engines = [...new Set(detections.map((d) => d.engine).filter((e) => e !== 'react-three-fiber'))]
   const primary = engines.length === 1 ? detections.find((d) => d.engine === engines[0]) : null

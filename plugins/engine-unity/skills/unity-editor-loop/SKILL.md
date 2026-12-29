@@ -14,6 +14,10 @@ runs the project's tests or play mode, reads the result and records it. The repl
 those really happened. `execute_code` and the package and build tools are not called without the
 user's go-ahead for that one call.
 
+The Unity editor has to be open on the same machine, so this runs on the user's computer. In a cloud
+thread of a Claude Code project it is not there: do the part that needs none of it and hand the rest
+over (`studio-core:where-work-runs`).
+
 Source notes: post 02 (00:10) for one thing per step, and the "Watch for version mismatch"
 paragraph for keeping the installed version. MCP for Unity is not in the source notes; this plugin
 was added at the owner's request.

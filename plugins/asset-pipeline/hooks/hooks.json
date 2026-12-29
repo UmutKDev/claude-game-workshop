@@ -2,7 +2,7 @@
   "description": "Asks before a git commit adds model, texture, sound or font files that have no complete source and licence record, or when git cannot list the staged files, and after a download or copy names the unrecorded asset files so they are recorded while the source page is at hand. Files under game-records/ are records and are never asked about. Both hooks read the license_gate setting and stay silent outside game projects.",
   "hooks": {
     "PreToolUse": [
-      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/commit-gate.mjs"], "if": "Bash(git commit*)", "timeout": 10 }] }
+      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/commit-gate.mjs"], "if": "Bash(git *commit*)", "timeout": 10 }] }
     ],
     "PostToolUse": [
       { "matcher": "Bash", "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/download-watch.mjs"], "timeout": 10 }] }

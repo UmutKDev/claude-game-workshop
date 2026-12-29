@@ -13,6 +13,10 @@ MotionBricks is a research release with one narrow job. Before any time goes int
 knows what that job is, which licence covers which part, and how much work lies between its output
 and their game character. The user installs and runs it. Claude does not.
 
+This needs a machine with the documented NVIDIA GPU. In a cloud thread of a Claude Code project, settle
+the rig, the motions that are wanted and the licence of the source poses, and hand the generation over
+(`studio-core:where-work-runs`).
+
 Source notes: post 16 (00:33 and 00:38.7), the tools-table row for MotionBricks, and the note on
 post 08 about MotionClone.
 

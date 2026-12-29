@@ -59,6 +59,9 @@ The checks were written for the scenes in the posts. Adapt the scene, keep the s
 | 15: the command after contact is lost | `gamedev:input-systems`, `gamedev:physics-tuning` | Give the same input shortly before, during and after the freeze. Watch how many times the command is processed. | `hit-feel:input-through-freeze` |
 | 03: restarting the web build | `gamedev:web-game-playtest` | With a playable build: start with real key or touch input, fail, start again. Check score, control state and browser errors. | `studio-core:restart-and-state-reset`; with the engine-web plugin installed, `engine-web:web-real-input-playtest`, and the user can run `/engine-web:playtest` |
 
+Not in the document: for a floaty jump, jump height or coyote time start with `gamedev:platformer`. Keep the peak height, shorten
+the fall, and check that the first platform is still reachable.
+
 **The engine changes the skill, not the method.** The document gives three different project
 examples. Damage written twice in one attack: in Godot inspect collision events with
 `gamedev:godot-physics`, in Unity with `gamedev:unity-physics`. Damage correct and only the spark in

@@ -64,9 +64,10 @@ engine's own project file in the root or one folder below it. three.js pinned in
 CDN URL inside an `.html` file counts (what `/engine-web:new-slice` creates). The test is repeated
 on every commit and download, so a game created in the middle of a session is seen.
 
-Both hooks read the ledger only at `game-records/asset-ledger.json` in the folder the session started in.
-A ledger kept inside a game subfolder (`game/game-records/`) is not read, and every staged asset is then
-reported as unrecorded: keep `game-records/` in the session folder, or start the session in the game's folder.
+Both hooks read the ledger only at `game-records/asset-ledger.json` in the game's folder: the folder the session
+started in, the worktree the work happens in, the top of the repository when the session started in a subfolder of
+the game, or a clone below the start folder. A ledger kept inside a game subfolder of one repository
+(`game/game-records/`) is not read, and every staged asset is then reported as unrecorded.
 
 Everything under `game-records/` is a record, never an asset: the ledger, the logs and the captures in
 `game-records/frames/` need no licence entry, the scan does not read them and neither hook asks about them.
@@ -109,7 +110,10 @@ node scripts/asset-ledger.mjs credits [--root <dir>] [--ledger <file>]
 - It never guesses a licence, and it never searches online or downloads a file without your go-ahead.
 - It does not look an id up in the SPDX list. It tests the id's shape and refuses by name words that
   are a price or a placeholder (`free`, `paid`, `commercial`, `unknown`, `none`, `tbd` and the like).
-- The commit gate reads what is staged, plus plain `git add` arguments earlier in the same command.
-  A path built from a shell variable is not seen. `/asset-pipeline:ledger-check` covers the rest.
+- The commit gate reads what is staged, plus the `git add`, `git reset`, `git restore --staged` and `git rm` of the
+  same command, each in the folder it runs in. It does not see a file that the same command brings in or moves
+  (`cp x assets/ && git add -A && git commit`, `git mv`, `git checkout <branch> -- <path>`), a folder kept in a
+  shell variable, `eval`, or git started from a script. The download reminder names a copied file right after the
+  command, and `/asset-pipeline:ledger-check` covers the rest.
 - It adds no fields beyond the nine the ledger defines. Art production manifests stay with
   `gamedev:create-game-assets`.

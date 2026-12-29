@@ -1,5 +1,5 @@
 {
-  "description": "Every repository and site the source document names, plus the extras found while checking them. Facts were read from primary sources on the checked date. Nothing listed here was run. The marketplace entries and the plugins the bundles name as dependencies were installed into isolated configurations to confirm that they resolve (see their caveats). Nothing else was installed.",
+  "description": "Every repository and site the source document names, plus the extras found while checking them. Facts were read from primary sources on the checked date. Nothing listed here was run, except the TypeScript server that typescript-lsp starts. The marketplace entries and the plugins the bundles name as dependencies were installed into isolated configurations to confirm that they resolve (see their caveats). Nothing else was installed.",
   "checked": "2026-12-28",
   "source_document": "docs/source/source-notes.md",
   "entries": [
@@ -364,7 +364,7 @@
         "Not named in the source document. Three of its plugins are used: typescript-lsp by workshop-web and game-workshop-full, csharp-lsp by workshop-unity and clangd-lsp by workshop-unreal.",
         "The pin is the commit that was read. It fixes nothing: the bundles name the plugins as dependencies without a version, so an installation follows what that marketplace offers.",
         "allowCrossMarketplaceDependenciesOn in this marketplace's manifest allows the install. When the marketplace claude-plugins-official is not registered, the bundle itself shows as failed to load and the plugins it installed still load. Both cases were seen in isolated configurations on 2026-12-29.",
-        "Each plugin only names a server program; the user installs csharp-ls, clangd or typescript-language-server. None of the three was started here.",
+        "Each plugin only names a server program; the user installs csharp-ls, clangd or typescript-language-server. Only typescript-language-server was run, once on 2026-12-29: errors in a .ts file reached Claude after an edit. The other two were not started.",
         "Two of its READMEs lag behind the programs: csharp-ls asks for the .NET 11 SDK, and typescript-language-server asks for typescript@6 while npm installs TypeScript 7 by default (both read on 2026-12-29)."
       ]
     }

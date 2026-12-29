@@ -27,4 +27,9 @@ npm install -g typescript-language-server typescript@6
   [96262](https://github.com/anthropics/claude-code/issues/96262)). For a name from `node_modules` it
   therefore says that no definition was found, which proves nothing about the name.
 
-Read on 2026-12-29, not run: the server was not started here.
+Run once on 2026-12-29 in a session of the Claude desktop app on macOS, with server 6.1.0 and
+TypeScript 6.0.3: three type errors in a `.ts` file reached Claude by themselves, a few tool calls
+after the edit, and go to definition, hover and the symbol list answered correctly. Started outside
+Claude, the server reported errors in a `.js` file with `// @ts-check` and none in one without it.
+Claude Code does not open files in its own scratch folders with a language server. The points on
+`three`, on type packages from npm and on `node_modules` were read, not tried.

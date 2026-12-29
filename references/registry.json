@@ -1,6 +1,6 @@
 {
   "description": "Every repository and site the source document names, plus the extras found while checking them. Facts were read from primary sources on the checked date. Nothing listed here was run, except the TypeScript server that typescript-lsp starts. The marketplace entries and the plugins the bundles name as dependencies were installed into isolated configurations to confirm that they resolve (see their caveats). Nothing else was installed.",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "source_document": "docs/source/source-notes.md",
   "entries": [
     {
@@ -39,7 +39,11 @@
       "commit_date": "2026-12-23T18:37:15Z",
       "license": "MIT",
       "in_source_document": true,
-      "posts": ["03", "08", "11"],
+      "posts": [
+        "03",
+        "08",
+        "11"
+      ],
       "caveats": [
         "A bare skills folder: 18 SKILL.md files, a LICENSE and a README. It has no .claude-plugin directory, no tags and no releases, so the commit pin is the only version anchor.",
         "The skills target three.js r188 (three@0.188). The image in post 08 shows r186, which the repository targeted until 2026-12-21.",
@@ -58,7 +62,9 @@
       "commit_date": "2026-04-16",
       "license": "MIT",
       "in_source_document": true,
-      "posts": ["16"],
+      "posts": [
+        "16"
+      ],
       "caveats": [
         "The only published npm release, @coding-solo/godot-mcp 0.1.1 (2026-02-03), predates the fix merged on 2026-04-16 (PR #99) that prevents arbitrary GDScript instantiation through add_node and create_scene. The fixed code exists only when the server is built from source at the pinned commit.",
         "The unscoped npm package godot-mcp is a different project.",
@@ -78,11 +84,19 @@
       "commit_date": "2026-06-26",
       "license": "MIT (UnrealClaude/LICENSE; the repository root has no licence file). The MCP bridge submodule is under \"MIT License with Attribution Requirement\".",
       "license_parts": [
-        { "scope": "editor plugin (UnrealClaude/)", "terms": "MIT" },
-        { "scope": "MCP bridge submodule (Natfii/ue5-mcp-bridge)", "terms": "MIT License with Attribution Requirement" }
+        {
+          "scope": "editor plugin (UnrealClaude/)",
+          "terms": "MIT"
+        },
+        {
+          "scope": "MCP bridge submodule (Natfii/ue5-mcp-bridge)",
+          "terms": "MIT License with Attribution Requirement"
+        }
       ],
       "in_source_document": true,
-      "posts": ["16"],
+      "posts": [
+        "16"
+      ],
       "caveats": [
         "The plugin declares EngineVersion 5.7.0 and its README says to be on Unreal Engine 5.7. No other engine version is claimed.",
         "The README says the plugin must be built from source for the user's platform and engine version. The MCP bridge then needs npm install inside the installed plugin folder.",
@@ -121,11 +135,19 @@
       "commit_date": "2026-12-14T01:33:06Z",
       "license": "MIT",
       "license_parts": [
-        { "scope": "code", "terms": "MIT" },
-        { "scope": "model weights on Hugging Face", "terms": "MIT (licence tag on the model cards)" }
+        {
+          "scope": "code",
+          "terms": "MIT"
+        },
+        {
+          "scope": "model weights on Hugging Face",
+          "terms": "MIT (licence tag on the model cards)"
+        }
       ],
       "in_source_document": true,
-      "posts": ["16"],
+      "posts": [
+        "16"
+      ],
       "caveats": [
         "The \"under 10 seconds on an RTX 3090\" figure states no song length, model variant or step count. The only duration tied to a GPU is 240-second tracks in 1 second on an NVIDIA A100, and nothing was run to check either figure.",
         "It generates music, not sound effects, and ships no MCP server. Its CLI is a wizard or a config file, so the REST API is the surface a script can call.",
@@ -145,14 +167,31 @@
       "commit_date": "2026-10-23T18:27:32Z",
       "license": "Apache-2.0 AND CC-BY-4.0 (pyproject.toml), with separate terms for the models and the sample motions. GitHub reports NOASSERTION.",
       "license_parts": [
-        { "scope": "code, including code examples in the documentation", "terms": "Apache-2.0" },
-        { "scope": "documentation and media", "terms": "CC-BY-4.0" },
-        { "scope": "models (SOMA and G1 checkpoints, ONNX models)", "terms": "NVIDIA Open Model Agreement" },
-        { "scope": "sample motions (bundled BVH and CSV clips)", "terms": "NVIDIA Sample Data Evaluation License" },
-        { "scope": "Unitree G1 robot assets (third party)", "terms": "BSD-3-Clause" }
+        {
+          "scope": "code, including code examples in the documentation",
+          "terms": "Apache-2.0"
+        },
+        {
+          "scope": "documentation and media",
+          "terms": "CC-BY-4.0"
+        },
+        {
+          "scope": "models (SOMA and G1 checkpoints, ONNX models)",
+          "terms": "NVIDIA Open Model Agreement"
+        },
+        {
+          "scope": "sample motions (bundled BVH and CSV clips)",
+          "terms": "NVIDIA Sample Data Evaluation License"
+        },
+        {
+          "scope": "Unitree G1 robot assets (third party)",
+          "terms": "BSD-3-Clause"
+        }
       ],
       "in_source_document": true,
-      "posts": ["16"],
+      "posts": [
+        "16"
+      ],
       "caveats": [
         "The bundled sample motion clips are licensed only for evaluating and testing NVIDIA technologies and may not be distributed. The bundled Smart Primitives read their target poses from those clips.",
         "It is a pose-conditioned inbetweening model for the 30-joint SOMA skeleton and the Unitree G1 robot. It takes no text prompt and ships no BVH, FBX or glTF writer for human motion.",
@@ -172,7 +211,9 @@
       "commit_date": "2026-11-09T12:39:37Z",
       "license": "MIT",
       "in_source_document": true,
-      "posts": ["16"],
+      "posts": [
+        "16"
+      ],
       "caveats": [
         "A project template that is cloned to start a project, not a plugin. It has no .claude-plugin directory, and its hooks, rules and skills are written against the project's own .claude/ folder.",
         "It holds 49 agent files and 78 skill directories (75 skills and 3 deprecated aliases). These counts are an inventory, not a measure of tasks completed or run at the same time.",
@@ -189,7 +230,9 @@
       "used_by": "asset-pipeline",
       "license": "CC0 for all assets (https://polyhaven.com/license)",
       "in_source_document": true,
-      "posts": ["13"],
+      "posts": [
+        "13"
+      ],
       "caveats": [
         "Logos, example renders and site text are not CC0, and the site's terms prohibit scraping without permission.",
         "The public API needs no key. Its terms require an identifying User-Agent or Referer, and a visible Poly Haven credit when the live API is surfaced inside a product."
@@ -204,7 +247,9 @@
       "used_by": "asset-pipeline",
       "license": "Per sound: CC0 1.0, CC BY 4.0, CC BY-NC 4.0, or the legacy Sampling+ 1.0",
       "in_source_document": true,
-      "posts": ["13"],
+      "posts": [
+        "13"
+      ],
       "caveats": [
         "The licence is chosen per sound. Some sounds cannot be used commercially and many require credit to the author.",
         "Sounds are uploaded by users, so a licence tag is not a guarantee of rights.",
@@ -221,7 +266,9 @@
       "used_by": "asset-pipeline",
       "license": "Per project, chosen by the creator",
       "in_source_document": true,
-      "posts": ["13"],
+      "posts": [
+        "13"
+      ],
       "caveats": [
         "The structured \"Asset license\" field is optional. Many packs state their terms only in the page description, and the two can disagree.",
         "The site's terms grant access to content, not reuse rights. Reuse rights come only from what the creator states.",
@@ -353,7 +400,12 @@
       "url": "https://github.com/anthropics/claude-plugins-official",
       "kind": "extra-not-in-source-document",
       "link": "bundle-dependency",
-      "used_by": ["workshop-unity", "workshop-unreal", "workshop-web", "game-workshop-full"],
+      "used_by": [
+        "workshop-unity",
+        "workshop-unreal",
+        "workshop-web",
+        "game-workshop-full"
+      ],
       "pin": "c9308d8f85c0dd11919e9c9620743e5246980241",
       "pinned_ref": "main",
       "commit_date": "2026-12-18T20:29:08Z",
@@ -366,6 +418,310 @@
         "allowCrossMarketplaceDependenciesOn in this marketplace's manifest allows the install. When the marketplace claude-plugins-official is not registered, the bundle itself shows as failed to load and the plugins it installed still load. Both cases were seen in isolated configurations on 2026-12-29.",
         "Each plugin only names a server program; the user installs csharp-ls, clangd or typescript-language-server. Only typescript-language-server was run, once on 2026-12-29: errors in a .ts file reached Claude after an edit. The other two were not started.",
         "Two of its READMEs lag behind the programs: csharp-ls asks for the .NET 11 SDK, and typescript-language-server asks for typescript@6 while npm installs TypeScript 7 by default (both read on 2026-12-29)."
+      ]
+    },
+    {
+      "id": "trellis-2",
+      "name": "TRELLIS.2 (NVIDIA)",
+      "url": "https://github.com/microsoft/TRELLIS.2",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "gen-media",
+      "pin": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+      "pinned_ref": "HEAD of the default branch on 2026-12-29",
+      "commit_date": "2026-06-05T05:19:14Z",
+      "license": "MIT, with non-commercial parts in the documented export path",
+      "license_parts": [
+        {
+          "scope": "code and weights",
+          "terms": "MIT"
+        },
+        {
+          "scope": "nvdiffrast, used by the textured GLB export, and nvdiffrec, used by the preview",
+          "terms": "NVIDIA Source Code License: research or evaluation only"
+        },
+        {
+          "scope": "BRIA RMBG-2.0, loaded for background removal",
+          "terms": "CC BY-NC 4.0"
+        },
+        {
+          "scope": "DINOv3, the image encoder",
+          "terms": "DINOv3 License, gated"
+        }
+      ],
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added at the owner's request from a list of fourteen repositories in a post on X. The repository was read, nothing was installed or run.",
+        "It needs Linux and an NVIDIA GPU with at least 24 GB.",
+        "The documented textured export uses libraries that are licensed for research or evaluation only, so the MIT licence does not clear it for a game that is sold.",
+        "It writes one static mesh with no rig, no LODs, no collision and no normal map."
+      ]
+    },
+    {
+      "id": "unirig",
+      "name": "UniRig (NVIDIA)",
+      "url": "https://github.com/VAST-AI-Research/UniRig",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "gen-media",
+      "pin": "6793c6640ff01c8fb389f3993434124bb43d2933",
+      "pinned_ref": "HEAD of the default branch on 2026-12-29",
+      "commit_date": "2026-06-04T07:15:34Z",
+      "license": "MIT, with a GPL-3.0-or-later part",
+      "license_parts": [
+        {
+          "scope": "code and weights",
+          "terms": "MIT"
+        },
+        {
+          "scope": "shape encoder in src/model/michelangelo, loaded by both steps",
+          "terms": "GPL-3.0-or-later"
+        }
+      ],
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added at the owner's request from a list of fourteen repositories in a post on X. The repository was read, nothing was installed or run.",
+        "It needs an NVIDIA GPU with CUDA and at least 8 GB. The operating system is not stated.",
+        "Bones come out as bone_0, bone_1 and so on, with no humanoid mapping.",
+        "Upstream names SkinTokens as its successor: MIT, an NVIDIA GPU with at least 14 GB. Only its README was read."
+      ]
+    },
+    {
+      "id": "hy-motion-1.0",
+      "name": "HY-Motion 1.0 (NVIDIA)",
+      "url": "https://github.com/Tencent-Hunyuan/HY-Motion-1.0",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "pin": "c71ea6c694d8f221c742ff435d9447fa88f91707",
+      "pinned_ref": "HEAD of the default branch on 2026-12-29",
+      "commit_date": "2026-11-13T08:51:07Z",
+      "license": "Tencent HY-Motion 1.0 Community License Agreement (GitHub reports NOASSERTION)",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added at the owner's request from a list of fourteen repositories in a post on X. The repository was read, nothing was installed or run.",
+        "The licence covers no use in the European Union, the United Kingdom and South Korea, and it forbids using or distributing the generated files there. A normal worldwide store release is therefore not covered, so no skill leads to it.",
+        "A company whose products had more than 1 million monthly users before the release date needs a licence from Tencent.",
+        "It turns English text into one human motion of up to 12 seconds as FBX, and the documented minimum is 24 GB of GPU memory for the Lite model.",
+        "The README lists macOS, but the code runs on CUDA or CPU and the pinned FBX package has no macOS build."
+      ]
+    },
+    {
+      "id": "hunyuanvideo-foley",
+      "name": "HunyuanVideo-Foley (NVIDIA)",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "pin": "df7b005b5023df2a9b73e1d66dd51d452799884e",
+      "pinned_ref": "HEAD of the default branch on 2026-12-29",
+      "commit_date": "2025-09-28T17:48:26Z",
+      "license": "Tencent Hunyuan Community License Agreement (GitHub reports NOASSERTION; setup.py wrongly says Apache-2.0)",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added at the owner's request from a list of fourteen repositories in a post on X. The repository was read, nothing was installed or run.",
+        "The licence covers no use in the European Union, the United Kingdom and South Korea, and it forbids using or distributing the generated files there. A normal worldwide store release is therefore not covered, so no skill leads to it.",
+        "It makes one mixed track for a video of up to 15 seconds, and not separate sounds for game events.",
+        "The code calls CUDA directly, so it needs an NVIDIA GPU in practice: 8 GB for the small model with offload, by its README."
+      ]
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro",
+      "url": "https://github.com/hexgrad/kokoro",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "gen-media",
+      "pin": "dfb907a02bba8152ca444717ca5d78747ccb4bec",
+      "pinned_ref": "HEAD of the default branch on 2026-12-29",
+      "commit_date": "2025-08-06T22:28:53Z",
+      "license": "Apache-2.0, with GPL-3.0-or-later code among its dependencies",
+      "license_parts": [
+        {
+          "scope": "code, weights and voices",
+          "terms": "Apache-2.0"
+        },
+        {
+          "scope": "phonemizer-fork and the eSpeak NG library, installed with it",
+          "terms": "GPL-3.0-or-later"
+        }
+      ],
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added at the owner's request from a list of fourteen repositories in a post on X. The repository was read, nothing was installed or run.",
+        "It runs on a CPU, and Apple Silicon is documented; Intel Macs and Windows on Arm are not.",
+        "Ship the finished audio files and not the pipeline, because the pipeline brings GPL code.",
+        "It has no seed, no emotion control and no cloned voices, and only two of its 54 voices are graded in the A range."
+      ]
+    },
+    {
+      "id": "infinigen",
+      "name": "Infinigen",
+      "url": "https://github.com/princeton-vl/infinigen",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "blender-bridge",
+      "pin": "3a33ea7191a9cece395eb572ee6136643b3c2a80",
+      "pinned_ref": "HEAD of the default branch on 2026-12-29",
+      "commit_date": "2026-12-09T18:07:43Z",
+      "license": "BSD-3-Clause, on Blender's GPL-3.0 Python module",
+      "license_parts": [
+        {
+          "scope": "code",
+          "terms": "BSD-3-Clause"
+        },
+        {
+          "scope": "bpy, Blender as a Python module",
+          "terms": "GPL-3.0"
+        },
+        {
+          "scope": "optional submodule infinigen_gpl, needed for the 1.0 terrain",
+          "terms": "GPL-3.0"
+        }
+      ],
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added at the owner's request from a list of fourteen repositories in a post on X. The repository was read, nothing was installed or run.",
+        "It makes training images, so its meshes are built for offline rendering and need reduction before a game uses them.",
+        "It writes no glTF and no LODs, and a full landscape is made for one camera view.",
+        "Linux and macOS are supported for objects and materials, and Windows is listed as experimental. On a Mac it takes the Metal path by itself, which the code marks as untested.",
+        "Each 2.0 run writes the login name and the computer's name into metadata.json."
+      ]
+    },
+    {
+      "id": "llmunity",
+      "name": "LLMUnity",
+      "url": "https://github.com/undreamai/LLMUnity",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unity",
+      "pin": "2c30b44020c7899153bbca02ec0faae73916c6ec",
+      "pinned_ref": "HEAD of the default branch on 2026-12-29",
+      "commit_date": "2026-04-29T09:23:05Z",
+      "license": "Apache-2.0; each language model has a licence of its own",
+      "license_parts": [
+        {
+          "scope": "package and native library",
+          "terms": "Apache-2.0"
+        },
+        {
+          "scope": "Qwen 3.5, Phi 4 and Mistral models in its menu",
+          "terms": "Apache-2.0 or MIT, by their cards"
+        },
+        {
+          "scope": "Llama models in its menu, and DeepSeek R1 Distill Llama 8B, which is built on one",
+          "terms": "Llama Community License, with duties for a shipped game"
+        },
+        {
+          "scope": "Gemma 2 and 3 models in its menu",
+          "terms": "Gemma Terms of Use, with rules to pass on to players"
+        }
+      ],
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added at the owner's request from a list of fourteen repositories in a post on X. The repository was read, nothing was installed or run.",
+        "Unity downloads a 1.8 GB library as soon as it loads the package, without asking. Upstream's Third Party Notices.md lists what has to be named in a shipped game's credits.",
+        "It runs on Windows, macOS and Linux and on phones with small models, and not in a browser build.",
+        "No minimum memory and no speed are documented."
+      ]
+    },
+    {
+      "id": "mirror",
+      "name": "Mirror",
+      "url": "https://github.com/MirrorNetworking/Mirror",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unity",
+      "pin": "ff17fbdad17dd9229a9fb1e1ffd7ee58ce33e1f8",
+      "pinned_ref": "HEAD of the default branch on 2026-12-29",
+      "commit_date": "2026-11-18T11:04:57Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added at the owner's request from a list of fourteen repositories in a post on X. The repository was read, nothing was installed or run.",
+        "It has no matchmaking, accounts, servers or relay of its own; the package carries transports and a hosting plugin for one outside provider, Edgegap. Traffic is not encrypted by default.",
+        "A newly added NetworkTransform trusts the client until its sync direction is changed.",
+        "Two example assets in folders marked as public domain are CC BY."
+      ]
+    },
+    {
+      "id": "aura-autopilot",
+      "name": "Aura Autopilot",
+      "url": "https://github.com/ramenvr/autopilot",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "studio-core",
+      "pin": "0a8a6a350e831445bc1b3bfe2ebd69010b8212d8",
+      "pinned_ref": "HEAD of the default branch on 2026-12-29",
+      "commit_date": "2026-12-18T23:52:47Z",
+      "license": "Apache-2.0; the services it needs have terms of their own",
+      "license_parts": [
+        {
+          "scope": "code and engine plugins",
+          "terms": "Apache-2.0"
+        },
+        {
+          "scope": "Jev, the hosted decision model",
+          "terms": "TypeSafe customer agreement, paid"
+        },
+        {
+          "scope": "Aura account, optional",
+          "terms": "Aura terms of service: work for third parties is excluded, and training on customer data is on until it is switched off in the account"
+        }
+      ],
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added at the owner's request from a list of fourteen repositories in a post on X. The repository was read, nothing was installed or run.",
+        "Sharing runs is on by default and sends recordings, screenshots, notes and the agent's conversation or model calls, with the parts of the game's code it read, to the makers. Runs through an Aura account store the project's notes and run files with Aura even when sharing is off.",
+        "It cannot run offline: a hosted model chooses every action.",
+        "It supports Unreal 5.4 to 5.8, Unity 6, Godot 4.7 or newer and Roblox Studio on Windows and macOS, and no browser game.",
+        "The full sandbox for the code the model writes exists on Linux only."
+      ]
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "gen-media",
+      "pin": "805304e79d619f880949bf9d41e0eb5991dd93bf",
+      "pinned_ref": "HEAD of the default branch on 2026-12-29",
+      "commit_date": "2026-12-29T08:06:33Z",
+      "license": "Apache-2.0 for the local tool; HeyGen's hosted service has terms of its own",
+      "license_parts": [
+        {
+          "scope": "command line, engine and skills",
+          "terms": "Apache-2.0"
+        },
+        {
+          "scope": "GSAP, the default animation library",
+          "terms": "GSAP Standard License, free for commercial use and not open source"
+        },
+        {
+          "scope": "output of the hosted service on the Free plan",
+          "terms": "owned by HeyGen, licensed for non-commercial use; uploads may be used to train AI"
+        },
+        {
+          "scope": "MusicGen, the automatic music fallback",
+          "terms": "CC BY-NC 4.0 weights"
+        }
+      ],
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added at the owner's request from a list of fourteen repositories in a post on X. The repository was read, nothing was installed or run.",
+        "It needs Node.js 22.19 or newer and FFmpeg, and no graphics card.",
+        "Without a HeyGen login or a Gemini key, automatic music comes from a model with non-commercial weights.",
+        "Usage telemetry is on after a first-run notice outside the EU, the EEA, the UK and Switzerland.",
+        "It records no gameplay."
       ]
     }
   ],

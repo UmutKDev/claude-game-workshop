@@ -60,7 +60,8 @@ visual technique is needed).
 
    The numbers are a starting point, not values from the source notes. Tune them against the
    silhouette from the baseline camera.
-4. Write placement as rules, one per line, before writing code. Example: no tree above a slope
+4. Decide what is placed by hand: what the player steers by or remembers, and small numbers. Rules place what fills an
+   area, and they keep clear of the pieces placed by hand. Write placement as rules, one per line, before writing code. Example: no tree above a slope
    limit, none inside the road corridor, density taken from the noise mask, species chosen by
    height. Each rule can then be checked by counting its violations.
 5. Place the content and capture the frame from the baseline view. Add one rule or one content
@@ -80,6 +81,9 @@ visual technique is needed).
    profiling, `gamedev:performance-optimization`. If the threejs-skills plugin is installed, load
    `threejs-skills:threejs-geometry` for instanced meshes and `threejs-skills:threejs-performance`
    for render statistics. If they are not installed, name them as suggestions and continue.
+
+For the single pieces the rules place, such as boulders or furniture in many variations: if the `blender-bridge`
+plugin is installed, load `blender-bridge:prop-with-infinigen`; if it is not, name it as a suggestion.
 
 ## Verify
 

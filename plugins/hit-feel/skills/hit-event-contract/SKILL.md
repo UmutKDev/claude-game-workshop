@@ -35,7 +35,7 @@ Source notes: post 14 (00:05.9 to 00:13.9), post 15 (00:08.8), and the melee hit
    different callbacks, that is the bug: route them through one event.
 4. Apply the pattern. Give the weapon a per-attack set of targets already hit. Open it at the
    first active frame of the swing and close it at the last, and wherever the attack can be
-   interrupted. On first contact (the engine's begin-overlap event, or the game's own per-frame
+   interrupted, the attacker's death included. A target that is dead takes no further hit. On first contact (the engine's begin-overlap event, or the game's own per-frame
    overlap test where the engine has no such event) raise the hit event only when the target is
    not yet in the set. Count the character, not each of its colliders. Subscribe damage, contact
    sound, sparks and the reaction to that one event; the swing sound and the trail start with the

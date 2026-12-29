@@ -160,7 +160,7 @@
     {
       "name": "gen-media",
       "source": "./plugins/gen-media",
-      "description": "ACE-Step music and MotionBricks motion used with their real limits: hardware preflight, what each tool does and does not produce, and how to record generated assets. Installs nothing.",
+      "description": "Media made outside the engine: music, motion, a model from a picture, a rig, voices and trailers, with six tools you install yourself. Three need an NVIDIA card; a preflight says whether yours meets what each documents. Licences come first, and every output is recorded as generated.",
       "category": "game-dev",
       "tags": [
         "music",

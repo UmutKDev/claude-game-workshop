@@ -33,8 +33,8 @@ None of these gives a number to copy. The condition is the project's own design 
 2. Confirm the hit contract (`hit-event-contract`). A finisher hangs off the hit event; if hits
    double up, finishers do too.
 3. Write the condition of the final blow as one sentence that code can test. Examples of the form:
-   "this hit brings the target's health to zero", or "the target's health is below the project's
-   threshold when the hit lands". If the project does not define it, ask the user for it. This is
+   "this hit brings the target's health to zero", "the target's health is below the project's
+   threshold when the hit lands", or "no enemy is left after this hit" for the last one of a fight. If the project does not define it, ask the user for it. This is
    the one question whose answer changes the solution. Do not take a threshold from a video.
 4. Evaluate it in exactly one place: the damage listener of the hit event, right after damage is
    applied, because that is where health after the hit is known. When it is true, raise one

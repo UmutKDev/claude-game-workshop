@@ -43,6 +43,12 @@ or sound missing" (13 and 16).
 11. Record each file when it lands, while the page is still open (`asset-pipeline:license-ledger`).
     The user can do the same with `/asset-pipeline:record-asset <path> <source url>`.
 
+When no source has it, it can be made. If the plugin named here is installed, load the skill; if it is not, name it:
+`gen-media:model-from-image-with-trellis` for a model from a picture (NVIDIA; not cleared for a sold game as documented),
+`blender-bridge:prop-with-infinigen` for furniture, rocks and indoor materials, `gen-media:voice-with-kokoro` for spoken
+lines, `gen-media:music-with-ace-step` for music, `gen-media:rig-with-unirig` for a skeleton (NVIDIA) and
+`gen-media:motion-with-motionbricks` for a narrow kind of motion (NVIDIA).
+
 Comparing several sources can be delegated to the `asset-pipeline:asset-librarian` agent. Say in the
 delegating message which online lookups the user agreed to; without that it works offline.
 
@@ -75,7 +81,7 @@ before taking one.
 | --- | --- | --- | --- |
 | Poly Haven | 3D models, textures, HDRIs | CC0 for every asset on the site | the site's licence page |
 | Freesound | sound effects and ambience | set per sound: CC0, CC BY or CC BY-NC, and an older Sampling Plus licence on some uploads. Its API needs a key | the licence line on the sound's own page |
-| itch.io game assets | 2D, 3D, UI and sound packs | set per pack by its creator. The structured licence field is optional | the "Asset license" row under "More information". If it is absent: the description, then the archive |
+| itch.io game assets | 2D, 3D, UI, music and sound packs | set per pack by its creator. The structured licence field is optional | the "Asset license" row under "More information". If it is absent: the description, then the archive |
 
 Three needs have their own skill in other plugins. If the blender-bridge plugin is installed and the
 scene is being built in Blender, load `blender-bridge:polyhaven-in-blender` for the Poly Haven route.

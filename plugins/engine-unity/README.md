@@ -57,9 +57,12 @@ Installing this plugin installs `studio-core` too. Every skill here starts from
 | `unity-editor-loop` | Claude or you | Confirms which editor answers and that it is idle, reads the console, makes one change, runs tests or play mode, reads the result and records it. Its `references/language-server.md` says how to add a language server for C# errors after an edit. |
 | `unity-hit-triggers` | Claude or you | The Unity side of the hit contract: a trigger hitbox enabled only during active frames, a per-swing set of targets, one event with the hit data. Holds the `WeaponHitbox` script. |
 | `unity-frame-capture` | Claude or you | The Unity side of a benchmark run: a `FrameProbe` component that skips a warm-up, samples frame time, draw calls and triangles, and writes one frame time per line. |
+| `unity-local-dialogue` | Claude or you | A character that answers free text with LLMUnity, a language model inside the game: the model's licence, the limits that are open by default, fallback lines, and the rule that text never changes game state. |
+| `unity-multiplayer-mirror` | Claude or you | Multiplayer with Mirror in small steps: who owns each piece of state, requests instead of results, latency from the start, a dedicated server test. |
 | `unity-layer-switches` | Claude or you | Where each visual layer's on and off switch lives in Unity, per render pipeline, so a layer can be toggled for a before and after frame. |
 
-The last three are the Unity side of `hit-feel`, `perf-budget` and `render-pipeline`, which hold
+`unity-hit-triggers`, `unity-frame-capture` and `unity-layer-switches` are the Unity side of `hit-feel`,
+`perf-budget` and `render-pipeline`, which hold
 the engine-neutral method. Each works without that plugin: it names it, and the linked `gamedev`
 skills it points to, as a suggestion when missing. Agents: none. Hooks: none.
 

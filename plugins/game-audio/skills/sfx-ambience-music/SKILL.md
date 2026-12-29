@@ -31,7 +31,8 @@ that music and in-game effects are separate needs.
 | Source | What it offers | Licence | Read before use |
 | --- | --- | --- | --- |
 | Freesound | Recordings for effects and ambience. Post 13 names door, footstep, engine and ambient sounds. | Set per sound by its uploader: CC0, CC BY, CC BY-NC, and an older Sampling+ licence on some sounds. | The licence link on that sound's own page, the uploader's name, and whether credit is required. |
-| itch.io game assets | Packs. Post 13 names 2D, 3D, UI and sound effect assets. | Set per pack by its creator. The page's licence field is optional, so the terms may only be in the description. | Commercial use and redistribution terms in the pack description. Not every pack is free. |
+| itch.io game assets | Packs, music among them. Post 13 names 2D, 3D, UI and sound effect assets. | Set per pack by its creator. The page's licence field is optional, so the terms may only be in the description. | Commercial use and redistribution terms in the pack description. Not every pack is free. |
+| Kokoro | Speech only, with fixed voices and no acting: `gen-media:voice-with-kokoro`, if that plugin is installed. | Code and weights Apache-2.0; it installs GPL code, so only the finished files go into the game. | Whether a placeholder voice is enough, or the part needs an actor. |
 | ACE-Step 1.5 | Music only: songs with or without vocals, 10 seconds to 10 minutes. Its documents describe no sound-effect generation. | Code and model weights are tagged MIT. Its model card says generated music may be used commercially; its README asks users to disclose AI involvement. | Whether this machine can run it, and what the output terms are on the day of use. |
 
 A sound the team records or synthesises itself needs no outside source. Record it as `own`.

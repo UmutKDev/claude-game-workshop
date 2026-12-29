@@ -15,12 +15,13 @@ leave the game stuck at the slower one.
 
 Source notes: post 14 (00:19, 00:26.8), post 15 (00:21.9), the melee hit test table, and the note under the impact-sound measurements.
 
-## The three leaks
+## The four leaks
 
 | Leak | What the player sees | Rule |
 | --- | --- | --- |
 | Expiry on scaled time | The game freezes and never resumes | A freeze is timed on a clock that goes on during it: real (unscaled) time, or a count of main-loop ticks (step 4). Scaled time stops at scale 0, so a timer running on it never fires |
 | No reset | After a restart or a new scene the game is still slow | Restart and scene change clear every request and return to scale 1 |
+| Pause | A slow motion is over when the player resumes, or everything jumps in the first frame | Pause is a request without a duration, released on resume. The `now` of the other requests stands still while the game is paused, and the first step after it does not count the length of the pause |
 | Overlapping writers | Slow motion ends early, or the game stays slow after a hit stop | Each effect makes a request. The slowest live request applies. Each request ends on its own |
 
 ## Do this

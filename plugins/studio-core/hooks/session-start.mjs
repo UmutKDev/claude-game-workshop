@@ -30,6 +30,7 @@ run((input) => {
         ? `A fixed test baseline exists at ${baseline}. Reuse its start position, camera, light and seed for every before/after comparison.`
         : `No fixed test baseline is recorded yet (${baseline}). Record one before judging a visual or game-feel change.`,
     ]),
+    'With many skills installed the skill list shows some by name only. For work on this game load studio-core:gamedev-method first, unless the message is a work order: its table names the skill for each situation.',
     'Keep the installed versions. A newer version named in a skill or README is not, on its own, a reason to upgrade.',
     ...(PLACE[place()] ? [PLACE[place()]] : []),
   ].join('\n'))

@@ -53,6 +53,10 @@ the sample data is an open legal question; this skill does not answer it. For an
 the source poses must be the user's own or separately licensed. Not read: the TensorRT runtime's
 licence terms.
 
+A mesh without a skeleton comes first: `gen-media:rig-with-unirig`. For motion from text, HY-Motion 1.0 exists, but its
+licence forbids using or distributing the generated clips in the European Union, the United Kingdom and South Korea, so
+it does not fit a game sold worldwide.
+
 ## Do this
 
 1. Ask what the game needs: which character rig, which motions, and whether an existing clip would

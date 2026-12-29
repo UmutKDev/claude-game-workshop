@@ -21,7 +21,8 @@ the lines in English, because the threads look for them; write the rest in any l
 | "The sound is late", "add music" | `sound` | `audio-direction.md` when a rule of it changes |
 | "The second area is empty", "too hard here", "I get lost" | `level` | `levels.md` |
 | "The menu is messy", "I cannot read the score", a key or touch wish | `interface` | `ux.md` |
-| "Find me a tree", "may we use this model" | `assets` | none |
+| "Find me a tree", "may we use this model", "make a voice, a trailer, a rig" | `assets` | none |
+| "I want to play with friends" | `mechanic`, split first: it touches nearly every system | `gdd.md`, `tdd.md` |
 | "It stutters", "it freezes", "make it faster" with frame time meant | `performance` | none |
 | "Is it ready", "try it" | `playtest` | none |
 | "Check this pull request", "is this right" | `review` | none |
@@ -68,7 +69,7 @@ A new list for what is new; an item that was not judged goes into the next one.
 
 ```text
 Order: heavier-sword-hit
-Flow: feel. Size: standard. Place: cloud for the code and the tests; the judgement goes to the computer queue.
+Flow: feel. Size: standard. Place: cloud, because the project's tests count hits there; the judgement goes to the computer queue.
 The user said: "the hit feels far too weak, and sometimes it does damage twice"
 My reading: two things. The double damage is a fault and comes first, because every effect would fire twice too.
 Known: thread "Record the baseline" measured the fixed scene; game-records/baseline.json is on main.

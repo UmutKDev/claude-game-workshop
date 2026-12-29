@@ -33,6 +33,9 @@ Take each tool's parameters and description from the live tool list.
 | Router | `unreal_ue`, with the domains `blueprint`, `anim`, `character`, `enhanced_input`, `material`, `asset` |
 | Context | `unreal_get_ue_context`, `unreal_get_project_context` |
 
+None of these plays or builds the project. The user presses Play or builds; this loop then reads the output log and
+fixes one error at a time. Never report the project as run after reading the log alone.
+
 When the editor is not running, the bridge lists `unreal_status` and nothing else.
 
 Nine more tools are hidden from the list but answer to their exact names: `task_submit`,

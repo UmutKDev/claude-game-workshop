@@ -59,8 +59,8 @@ cleared when the attack begins and ends. Never deduplicate by elapsed time or cl
 
 ## Procedure: pass `layer: <name>`
 
-1. Check the contract: one hit event exists, and the counts 1, 2 and 0 are observed now. If the
-   check fails or cannot be made, stop and return `CONTRACT NOT IN PLACE: <what is missing>`. Do
+1. Check the contract: one hit event exists, and the counts 1, 2 and 0 are observed now, in the
+   running game or by the project's own tests. If the check fails or cannot be made, stop and return `CONTRACT NOT IN PLACE: <what is missing>`. Do
    not add the layer.
 2. Record "before" under the fixed conditions: the counts and the layer's check. A capture, if
    you can take one, goes to the file name the caller gave under `game-records/frames/`; without one,

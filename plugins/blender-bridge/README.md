@@ -29,11 +29,12 @@ values to read in Blender and what to compare them with.
 
 ## Skills
 
-All four are loaded by Claude when the situation fits, and you can call any of them by name.
+All five are loaded by Claude when the situation fits, and you can call any of them by name.
 None is a user-only action.
 
 | Skill | What it does |
 | --- | --- |
+| `prop-with-infinigen` | One prop, rock or surface from a rule and a seed with Infinigen, which runs Blender without its window: the export, the reduction to the game's budget, the licence position. Linux and macOS, Windows experimental; you install it. |
 | `blender-mcp-options` | Compares the official Blender Lab MCP and the community mcp-for-blender, and tells from the tool names in the session which one is connected. |
 | `blender-export-check` | Seven checks before export and after import: applied scale and real size, up and forward axis, origin, material mapping, polygon density, texture size, naming. One sample asset goes first. |
 | `blockout-to-model` | Builds a Blender scene in stages: primitive volumes, models, materials, light, effects last. One change per step, one viewport capture from the same camera after each. |

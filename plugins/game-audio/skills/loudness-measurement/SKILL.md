@@ -55,6 +55,8 @@ span, so it is positive.
    of two rows: subtract `all` from `all` and `above 1800 Hz` from `above 1800 Hz`.
 4. Compare like with like. Two captures are comparable when the scene, start position, camera, seed
    and capture path are the same (`game-records/baseline.json`) and the segment boundaries are identical.
+   To level a set of files, choose one as the reference, run `match <reference> <file>` for each other file and apply the
+   gain to a copy, as `game-audio:ab-listening` step 5 shows. For files shorter than 0.4 s compare the `all` rows.
 5. Say what each figure cannot tell, using the list below, in the same reply as the figure.
 6. For the command reference, the JSON fields and two worked examples from the source notes, read
    `${CLAUDE_SKILL_DIR}/references/measurement-method.md`.

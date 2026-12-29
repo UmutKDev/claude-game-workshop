@@ -27,22 +27,25 @@ engine-neutral method. "Auditor" is `studio-core:evidence-auditor`.
 | `facts` | `studio-core:engine-version-check`, `studio-core:one-variable-iteration` (its step 2: the baseline, unknown values `null`) | you | none |
 | `design` | `studio-team:team-roster`, `studio-team:design-documents` | the `studio-team` roles the roster names, one after the other | `studio-team:game-director` for conflicts |
 | `slice` | `studio-core:playable-slice`, `studio-core:restart-and-state-reset` | you, one owner | `engine-web:web-playtester` for a web build, else the auditor |
-| `mechanic` | `studio-core:playable-slice`, `studio-core:one-variable-iteration` | you; `studio-team:game-designer` first when the rule is open and `design/gdd.md` is yours, told that the user ordered this mechanic now, so it does not go into the later list | the auditor |
+| `mechanic` | `studio-core:playable-slice`, `studio-core:one-variable-iteration`; anything that deals damage: `hit-feel:hit-event-contract` | you; `studio-team:game-designer` first when the rule is open and `design/gdd.md` is yours, told that the user ordered this mechanic now, so it does not go into the later list; then `studio-team:technical-director` when `design/tdd.md` is yours | the auditor; for damage `hit-feel:hit-contract-auditor` |
 | `fix` | `studio-core:symptom-triage`, then the skill it names; a value of a rule: `studio-core:one-variable-iteration` | you | the auditor; for hits `hit-feel:hit-contract-auditor` |
-| `feel` | `hit-feel:hit-event-contract`, `hit-feel:impact-layers`, `hit-feel:hitstop-and-time` | `hit-feel:combat-feel-engineer` | `hit-feel:hit-contract-auditor` |
+| `feel` | `hit-feel:hit-event-contract`, `hit-feel:impact-layers`, `hit-feel:hitstop-and-time` | `hit-feel:combat-feel-engineer`; where neither the game nor its tests run, the contract only, and the layer is handed over | `hit-feel:hit-contract-auditor` |
 | `movement` | `studio-core:one-variable-iteration`; if installed `gamedev:platformer` for a jump or `gamedev:game-feel` | you, one value at a time | the auditor |
-| `look` | `studio-core:technique-vocabulary`, `render-pipeline:staged-scene-build`; the view: `render-pipeline:follow-camera-readability` | `render-pipeline:technical-artist`, one layer; the camera: you | `render-pipeline:frame-reviewer`, when both captures exist, else the auditor |
+| `look` | `studio-core:technique-vocabulary`, `render-pipeline:staged-scene-build`; the view: `render-pipeline:follow-camera-readability` | one layer in code or a shader: `render-pipeline:technical-artist`; a layer that lives in a scene of the open editor, and the camera: you | `render-pipeline:frame-reviewer`, when both captures exist, else the auditor |
 | `sound` | `game-audio:impact-sound-layers` or `game-audio:sfx-ambience-music`; a late sound: `game-audio:contact-sync-check` | `game-audio:sound-designer` for a contact sound; music and ambience: you | the auditor |
 | `level` | `studio-team:design-documents`, `render-pipeline:follow-camera-readability` | `studio-team:level-designer` for the plan when `design/levels.md` is yours, then you | the auditor |
 | `interface` | `studio-team:design-documents` | `studio-team:ux-designer` for the plan when `design/ux.md` is yours, then you | `engine-web:web-playtester` where a browser can be driven, else the auditor |
-| `assets` | `asset-pipeline:asset-sourcing`, `asset-pipeline:license-ledger`, `asset-pipeline:import-checklist` | `asset-pipeline:asset-librarian`, told what the user allowed | you: the ledger check runs clean |
+| `assets` | `asset-pipeline:asset-sourcing`, `asset-pipeline:license-ledger`, `asset-pipeline:import-checklist` | a file to find: `asset-pipeline:asset-librarian`, told what the user allowed; a file to make (voice, trailer, music, rig): you, with the skill the routing table names, on the user's computer | you: the ledger check runs clean |
 | `performance` | `perf-budget:frame-budget`, `perf-budget:benchmark-route` | `perf-budget:perf-analyst`, on the baseline's device | a comparison refuses unequal conditions; a cause or a count goes to the auditor |
-| `playtest` | `studio-core:verification-report`; for the web `engine-web:web-real-input-playtest` | `engine-web:web-playtester` for a web build; else hand it to the computer | a person, for feel |
+| `playtest` | `studio-core:verification-report`; for the web `engine-web:web-real-input-playtest`; many played runs in an editor: `studio-core:playtest-with-autopilot` | `engine-web:web-playtester` for a web build; another engine: on the computer you open the game with the engine's loop, the user plays and you write down their words; in the cloud hand it over | a person, for feel |
 | `review` | the discipline's contract, `studio-core:verification-report` | nobody: read the diff against the order and `design/`, and list faults with file and line | the auditor, on that pull request's own report |
 | `tools` | `studio-core:verification-report` | you | the tests |
 | `computer list` | `studio-core:where-work-runs` | you and the user, one item after the other | the user |
 
-In every flow that touches an engine, the engine plugin's own skill comes with the method skill, which names it. The
+In every flow that touches an engine, the engine plugin's own skill comes with the method skill, which names it. In an
+open editor the loop comes first: `engine-godot:godot-run-fix-loop`, `engine-unity:unity-editor-loop` or
+`engine-unreal:unreal-editor-loop`. For a situation this table does not name (a second player online, a character that
+talks, a trailer, a voice, a rig) the routing table of `studio-core:gamedev-method` has the skill. The
 web playtester needs the build served and its URL: serve it first, and pass it the order's `Done means` too.
 
 ## Do this

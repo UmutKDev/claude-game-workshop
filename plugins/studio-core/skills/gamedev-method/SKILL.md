@@ -37,17 +37,35 @@ step; post 03's prompt, which checks a screenshot at every step.
 | Situation | Start with | Then |
 | --- | --- | --- |
 | New prototype from an idea | `studio-core:playable-slice` | for a three.js build in the browser the user can run `/engine-web:new-slice` |
-| Existing game, "improve it" with no named problem | ask the user to run `/studio-core:fix-one-thing`, or use the `studio-core:triage-lead` agent | `studio-core:symptom-triage` |
+| A wish for a quality: more realistic, more epic, more satisfying | `studio-core:technique-vocabulary` | a look: `render-pipeline:staged-scene-build`; a hit: `hit-feel:impact-layers`; the final blow: `hit-feel:finisher-conditions` |
+| One named effect on a hit | a freeze: `hit-feel:hitstop-and-time`; a trail, a flash, sparks, shake: `hit-feel:impact-layers`; its sound: `game-audio:impact-sound-layers` | `hit-feel:hit-event-contract`, if one swing does not give one hit yet |
+| Existing game, "improve it" with no named problem or quality | ask the user to run `/studio-core:fix-one-thing`, or use the `studio-core:triage-lead` agent | `studio-core:symptom-triage` |
 | A read-only review of the whole project | the user can run `/studio-core:audit-game` | |
-| One bug or one symptom | `studio-core:symptom-triage` | the skill named in its row; reproduce first, retest under the same conditions |
-| Asset need: model, texture, sound, music, motion | `asset-pipeline:asset-sourcing` | `asset-pipeline:license-ledger`; `game-audio:sfx-ambience-music` for sounds; `gen-media:music-with-ace-step` or `gen-media:motion-with-motionbricks` for generated media |
-| Performance | `perf-budget:frame-budget` | `perf-budget:benchmark-route`, then `perf-budget:draw-calls-and-instancing` when draw calls are the cost |
+| One bug or one symptom | `studio-core:symptom-triage` | the skill named in its table or in the short list below it; reproduce first, retest under the same conditions |
+| Find a model, a texture or a pack | `asset-pipeline:asset-sourcing` | `asset-pipeline:license-ledger` |
+| Find a sound or music | `game-audio:sfx-ambience-music` | `asset-pipeline:license-ledger` |
+| Compare two sounds, or level files that differ in loudness | `game-audio:ab-listening` | the figures: `game-audio:loudness-measurement` |
+| Make an asset with a tool the user installs | spoken lines, in the few languages it speaks, `gen-media:voice-with-kokoro`; music `gen-media:music-with-ace-step`; a model from a picture `gen-media:model-from-image-with-trellis`; a rig `gen-media:rig-with-unirig`; motion `gen-media:motion-with-motionbricks`; furniture and rocks in many variations `blender-bridge:prop-with-infinigen`; one certain piece in Blender `blender-bridge:blockout-to-model` | `asset-pipeline:license-ledger` |
+| Can this computer run such a tool | the user can run `/gen-media:gpu-preflight` | |
+| May this file be used in the game, what is its licence | `asset-pipeline:license-ledger` | |
+| The look of a whole scene | `render-pipeline:staged-scene-build` | the skill its table names for the stage |
+| One layer of the look | dark or floating: `render-pipeline:light-and-grounding`; distance and fog: `render-pipeline:atmosphere-depth`; water, smoke, sparks: `render-pipeline:particles-and-water`; flat surfaces: `render-pipeline:surface-detail`; where rocks and trees stand: `render-pipeline:procedural-worlds`; a pixel-art object that turns: `render-pipeline:sprite-stacking` | `studio-core:one-variable-iteration` |
+| A second player online, in Unity | `engine-unity:unity-multiplayer-mirror` | for Godot and Roblox the `gamedev` catalog has the skill |
+| A character that answers what the player types, in Unity | `engine-unity:unity-local-dialogue` | written dialogue: `gamedev:dialogue-systems` |
+| A trailer or a store video | `gen-media:trailer-with-hyperframes` | |
+| Many played runs in an editor, to check one claim | `studio-core:playtest-with-autopilot` | in a browser: `engine-web:web-real-input-playtest` |
+| Low frame rate | `perf-budget:frame-budget` | a hitch now and then: `perf-budget:benchmark-route` first. Otherwise it comes second, then `perf-budget:draw-calls-and-instancing` when draw calls are the cost |
+| Enemy behaviour, saving, publishing: no skill here | upstream `gamedev:game-ai`, `gamedev:save-systems`, `gamedev:steam-publish` or `gamedev:itch-publish` | any other topic: `gamedev:router` |
 | Which skill fits, here or upstream | `studio-core:skill-routing` | |
+| Find or undo an earlier change | `studio-core:one-variable-iteration` | its entries in `game-records/iterations.md`, then the project's git history |
+| Was it really tested, what was not checked | `studio-core:verification-report` | |
 | A promise made by a tool, repository or video | `studio-core:claim-check` | |
 | Threads of a Claude Code project, a cloud session, or an editor, a GPU or a listener that is missing here | `studio-core:where-work-runs` | the user can run `/studio-core:project-setup` once per repository |
-| Work inside an editor | `engine-godot:godot-run-fix-loop`, `engine-unity:unity-editor-loop`, `engine-unreal:unreal-editor-loop` or `blender-bridge:blender-export-check` | |
-| The engine's own form of a hit, a frame capture or a layer switch | the discipline skill: `hit-feel:hit-event-contract`, `perf-budget:benchmark-route` or `render-pipeline:staged-scene-build` | the skill it names in the engine plugin for the project's engine (`engine-godot`, `engine-unity`, `engine-unreal`, `engine-web`) |
-| Which roles a task needs, or who writes a design document (vision, GDD, TDD) | `studio-team:team-roster`, then `studio-team:design-documents` | `studio-core:studio-roles` for the upstream 49-agent template |
+| Work inside an editor | `engine-godot:godot-run-fix-loop`, `engine-unity:unity-editor-loop`, `engine-unreal:unreal-editor-loop` or `blender-bridge:blender-export-check` | a scene built in Blender: `blender-bridge:blockout-to-model` |
+| The same frame with a layer off and on | `engine-godot:godot-layer-switches`, `engine-unity:unity-layer-switches`, `engine-unreal:unreal-layer-switches` or `engine-web:web-layer-switches` | `studio-core:one-variable-iteration` |
+| The engine's own form of a hit or of a frame-time measurement | the discipline skill: `hit-feel:hit-event-contract` or `perf-budget:benchmark-route` | the skill it names in the engine plugin for the project's engine (`engine-godot`, `engine-unity`, `engine-unreal`, `engine-web`) |
+| Write or review a design document (vision, GDD, TDD) | `studio-team:design-documents` | |
+| Which roles a task needs | `studio-team:team-roster` | `studio-core:studio-roles` for the upstream 49-agent template |
 
 Separate what you can reach from what you only recommend. Look at your available skill list. If the
 gamedev plugin is installed, also load the upstream skill a row or a skill names (`gamedev:router`
@@ -88,7 +106,9 @@ your own initiative. Use the one that matches what the user asked, and adapt it.
    existing controls. If the session start note already lists the engine, use it.
 2. Restate the goal as what the player should notice, in one sentence.
 3. If one essential fact is missing and it changes the solution, ask that one question. Otherwise go on.
-4. Pick the situation in the routing table and load that skill.
+4. Pick the situation in the routing table and load that skill. When no row fits, take the skill in your skill list
+   whose name says it, and keep it only if its "Use when" and "Not for" fit. A request that changes nothing in the game, such as a
+   question or a summary of the code, needs no skill: answer it and skip steps 5 and 6.
 5. Name two or three techniques. Give each its three facts and its source.
 6. Work in single steps under the recorded baseline. Do not combine the source notes' examples into
    one game unless the user chose a project that calls for them.

@@ -28,6 +28,7 @@ Claude loads these on its own when the situation fits.
 | `restart-and-state-reset` | Everything a restart must return to its initial value, in any engine, and the snapshot comparison that proves it. |
 | `verification-report` | The three-part closing report that the Stop hook asks for. |
 | `where-work-runs` | Decides whether work runs in a cloud thread or on your computer, and hands it over through the repository. |
+| `playtest-with-autopilot` | Lets Aura Autopilot play an Unreal, Unity, Godot or Roblox game to check one claim, after you decided what may leave the machine, and reads its verdict against the recording. |
 | `claim-check` | Reads tool and marketing claims with their scope: hardware, version, shown or only said. |
 
 You start these. Claude cannot run them on its own.

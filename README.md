@@ -108,8 +108,8 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Engines | `engine-unity` | Everything about Unity: the editor through MCP for Unity, the editor loop, and the Unity side of hit events, frame capture and visual layers | none | none |
 | Engines | `engine-unreal` | Everything about Unreal: the editor through UnrealClaude, the editor loop, and the Unreal side of hit events, frame capture and visual layers | none | none |
 | Engines | `engine-web` | Everything about three.js in the browser: a starter template, playtesting with real input, and the web side of hit events, frame capture, visual layers and sound | none | the template and its self-test, `frame-probe`, `draw-count`, `wav` |
-| Tools | `blender-bridge` | Export checks from Blender to a game engine | none | none |
-| Tools | `gen-media` | Music with ACE-Step, motion with MotionBricks, a hardware preflight | none | `gpu-preflight` |
+| Tools | `blender-bridge` | Export checks from Blender to a game engine, and props from rules with Infinigen | none | none |
+| Tools | `gen-media` | Music, motion, a model from a picture, a rig, voices and trailers with tools you install, and a hardware preflight | none | `gpu-preflight` |
 | Bundles | `game-workshop` | The engine-neutral core: the two base plugins and the five disciplines | none | none |
 | Bundles | `game-workshop-full` | `game-workshop`, `engine-web`, the two linked catalogs and `typescript-lsp` | none | none |
 | Bundles | `workshop-godot` | `game-workshop`, `engine-godot` and `gdscript-lsp` | none | none |
@@ -192,6 +192,28 @@ The roster is an addition made at the owner's request. It is not in the source n
 1. A number of roles does not measure work done. Ten roles are not ten workers, and not ten jobs running at the same time.
 2. Consider only the roles a real task needs. Start from the task, not from the roster.
 
+## Tools from other repositories, and what they run on
+
+The plugins describe these tools, check their licences and say how the result is judged. You install them. Hardware is no reason to leave one out: what needs an NVIDIA card says so.
+
+| Tool | For | Runs on | Where |
+| --- | --- | --- | --- |
+| [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | A template with 49 role agents | any computer | `studio-core:studio-roles` |
+| [MCP for Unity](https://github.com/CoplayDev/unity-mcp) | The Unity editor | any computer with Unity | `engine-unity` |
+| [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) | Blender | any computer with Blender | `blender-bridge:blender-mcp-options` |
+| [Infinigen](https://github.com/princeton-vl/infinigen) | Props and rocks from rules | Linux, macOS; Windows experimental | `blender-bridge:prop-with-infinigen` |
+| [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) | A model from one picture | **NVIDIA**, 24 GB, Linux | `gen-media:model-from-image-with-trellis` |
+| [UniRig](https://github.com/VAST-AI-Research/UniRig) | A skeleton and skin weights | **NVIDIA**, 8 GB | `gen-media:rig-with-unirig` |
+| [MotionBricks](https://github.com/NVlabs/motionbricks) | Motion between poses | **NVIDIA** (RTX) | `gen-media:motion-with-motionbricks` |
+| [ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5) | Music | NVIDIA, AMD, Intel, Apple Silicon, CPU | `gen-media:music-with-ace-step` |
+| [Kokoro](https://github.com/hexgrad/kokoro) | Spoken lines | Windows, Linux, Apple Silicon; no graphics card needed | `gen-media:voice-with-kokoro` |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | Trailers | Windows, Linux, macOS 13 or newer; no graphics card needed | `gen-media:trailer-with-hyperframes` |
+| [LLMUnity](https://github.com/undreamai/LLMUnity) | Characters that answer free text | Windows, Linux, macOS; no browser build | `engine-unity:unity-local-dialogue` |
+| [Mirror](https://github.com/MirrorNetworking/Mirror) | Multiplayer in Unity | any computer with Unity, plus a server or a relay | `engine-unity:unity-multiplayer-mirror` |
+| [Aura Autopilot](https://github.com/ramenvr/autopilot) | Playing and checking the game | Windows, macOS, plus a paid cloud model | `studio-core:playtest-with-autopilot` |
+
+Two licences decide more than the hardware. The documented export of TRELLIS.2 uses parts that are not cleared for a game that is sold. [HY-Motion 1.0](https://github.com/Tencent-Hunyuan/HY-Motion-1.0) and [HunyuanVideo-Foley](https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley), both for NVIDIA cards, exclude the European Union, the United Kingdom and South Korea, also for what they generate. They are recorded in the registry and have no skill.
+
 ## Linked repositories
 
 | Repository | How is it linked? | Licence |
@@ -210,6 +232,8 @@ The roster is an addition made at the owner's request. It is not in the source n
 The pinned commit ids, the dates and each repository's known caveats are in [references/registry.json](references/registry.json). The reasons for the linking decisions are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 You need to know three things. `gamedev` adds 83 descriptions to the skill list of every session. The `claude plugin details gamedev` command estimates that load at about 8,200 tokens. The `@coding-solo/godot-mcp` 0.1.1 package on npm still carries a vulnerability that has been fixed in the repository. For that reason `engine-godot` asks for the path of the file built from source. `engine-godot` and `engine-unreal` ask for a required path when they are installed. First prepare the server with the steps in the plugin's README, then install.
+
+With many plugins installed Claude Code shows only the names of most skills: descriptions share 1 percent of the context, and what does not fit is left out. The skills here can work by name. At session start Claude is told to load `studio-core:gamedev-method`, whose table names the skill for each situation, and work orders name theirs. To let more skills show their description, install only the plugins of your engine, or raise [`skillListingBudgetFraction`](https://code.claude.com/docs/en/skills) in your settings, for example to `0.03`. That uses more of every session's context.
 
 ## First use
 

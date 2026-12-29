@@ -79,8 +79,11 @@ writes no entry: its findings go into the report, its measurements into `perf-lo
 7. If the change can cost frame time, measure before and after on the same device, resolution, route
    and seed. If the perf-budget plugin is installed, load `perf-budget:benchmark-route` for the
    measurement; if it is not, name it as a suggestion and write the numbers in `Result`.
-8. Decide: keep or revert. A revert restores only this step's edits.
+8. Decide: keep or revert. A revert restores only this step's edits. To undo an older change, find its entry and its
+   commit, show the user both, take back only that change and add a new entry that says so. Never delete the old entry.
 9. Append one entry to `game-records/iterations.md` in the entry format above.
+   Several changes are in already and nobody can tell which helped: put each behind a switch, turn all off and
+   capture that as the "before", then turn on one at a time, with a capture, a decision and an entry for each.
 10. When the user reviews step by step, wait for their acceptance before the next change. The kept
     state is the next step's "before".
 

@@ -1,9 +1,9 @@
 ---
 name: license-ledger
 description: >-
-  Adds and maintains entries in the licence ledger at game-records/asset-ledger.json: source,
-  author, licence id and the date the terms were read, one entry per asset file or folder. Use when
-  an asset is added, edited or replaced, a CC BY credit must be worded, or the commit gate names
+  Keeps the licence ledger at game-records/asset-ledger.json: source, author, licence and the date
+  the terms were read, one entry per asset. Use when
+  the user asks whether a file may be used, an asset is added, edited or replaced, a CC BY credit must be worded, or the commit gate names
   unrecorded files. Not for choosing the source (asset-sourcing).
 ---
 

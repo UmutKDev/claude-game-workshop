@@ -60,7 +60,7 @@ the document's reading note and its section on the scope of claims.
    verified here".
 7. Do not install or run a tool to test its claim, and do not search the web or fetch a page for it
    unless the user asked for that step. Reading a page the user named is fine. Name the trial and
-   let the user decide. For ACE-Step and MotionBricks the hardware check comes first: with the
+   let the user decide. For ACE-Step, MotionBricks, TRELLIS.2 and UniRig the hardware check comes first: with the
    gen-media plugin installed, the user can run `/gen-media:gpu-preflight`.
 
 ## Verify

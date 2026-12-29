@@ -62,8 +62,9 @@ Skip a wave whose result exists. A small request in a finished game needs one th
 3. Write one order per thread in the form below. Flows by the user's words, the design document each flow writes, the
    form of a computer list and an example are in `references/work-order.md`. Leave out how to code it.
 4. Code, data, tests, text and research: cloud. An editor, Blender, frame time, and anything a person sees, feels or
-   hears: the user's computer. The code of a `feel`, `movement` or `sound` order is cloud work and only its judgement
-   goes to the queue; a `look` thread runs on the computer unless a report says that the cloud can draw the game. A `Place:` line does not move a thread: say that it runs on the computer and name the
+   hears: the user's computer. The code of a `movement` or `sound` order is cloud work and only its judgement
+   goes to the queue. So is a `feel` order when the project's tests count hits in the cloud; without them it runs on the
+   computer, because no layer is added before the counts are seen. A `look` thread runs on the computer unless a report says that the cloud can draw the game. A `Place:` line does not move a thread: say that it runs on the computer and name the
    folder when you open it, and read in its first message where it landed. If it is in the cloud, stop it, ask the user
    to use **+ > Work locally** (desktop app: **Work in a local folder**), and give them the order to paste.
 5. When a report comes, read what was checked, what was not and what needs the computer. Update the board, and compare

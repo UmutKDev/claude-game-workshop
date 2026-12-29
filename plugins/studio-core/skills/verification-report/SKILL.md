@@ -106,6 +106,7 @@ State which of these you checked before sending the report.
 - Writing "works" for "should work".
 - Reporting a test run that happened before the last edit.
 - Claiming a playtest after reading code or after one screenshot. A screenshot shows one frame.
-- Presenting a scripted or automated input run as a human playtest. Say that it was automated.
+- Presenting a scripted or automated input run as a human playtest. Say that it was automated, also for a verdict of
+  `studio-core:playtest-with-autopilot`.
 - Frame-time numbers without device, resolution, route and seed.
 - Dropping part 3 because it is longer than part 2.

@@ -36,7 +36,7 @@ name (`godot:`, `disciplines:`, `workflows:` and so on) when a smaller upstream 
 | --- | --- |
 | `game-feel` | `hit-feel:hit-event-contract` holds and the question is how to build shake, hit-stop, tweens, squash and stretch or knockback. |
 | `audio-design` | `game-audio:loudness-measurement` has given numbers and the question is bus layout, loudness, ducking or sound variation. |
-| `camera-systems` | The frame is fixed in `game-records/baseline.json` and the question is follow, deadzone, look-ahead, orbit or bounds. Here first: `render-pipeline:follow-camera-readability`. |
+| `camera-systems` | The frame is fixed in `game-records/baseline.json` and the question is follow, deadzone, look-ahead, orbit or bounds. Here first: `render-pipeline:follow-camera-readability`, but not for a camera that goes into a wall: that starts here. |
 | `level-design` | A layout needs blocking out, player metrics, gating or pacing. Second skill of the "turn cannot be seen" row. |
 | `performance-optimization` | A run measured with `perf-budget:benchmark-route` shows a miss and the engine is Godot, Unity, Unreal or Roblox. It carries no browser tooling. |
 | `procedural-gen` | Generated content must come out the same for the same seed, so a before and after can be compared. |
@@ -45,7 +45,7 @@ name (`godot:`, `disciplines:`, `workflows:` and so on) when a smaller upstream 
 | `input-systems` | Named actions, deadzones, buffered presses or rebinding. First skill of the "command is lost" row. |
 | `physics-tuning` | Bodies jitter or tunnel: fixed timestep, continuous collision, damping, layer matrices, engine-neutral. |
 | `shader-programming` | A shader has to be written. Other skills send shader math and custom shaders here. |
-| `game-ui-ux` | HUD and menu layout. Other skills send layout questions here. |
+| `game-ui-ux` | HUD and menu layout, and moving through menus with a controller. Other skills send layout questions here. |
 | `game-ai` | Game AI in general. **(name)** |
 | `ai-behavior-trees-utility-ai` | Behaviour trees or utility AI. **(name)** |
 | `dialogue-systems` | Dialogue. **(name)** |

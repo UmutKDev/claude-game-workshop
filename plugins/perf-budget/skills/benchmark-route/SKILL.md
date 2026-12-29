@@ -3,7 +3,7 @@ name: benchmark-route
 description: >-
   Sets up a repeatable performance run and records it: same device, resolution, route and seed, a
   warm-up, then a fixed-length capture of frame times and draw calls. Use when a before/after
-  performance claim needs numbers, or when two runs disagree. Not for choosing the target and its
+  performance claim needs numbers, two runs disagree, or the game hitches now and then. Not for choosing the target and its
   budget (perf-budget:frame-budget).
 ---
 

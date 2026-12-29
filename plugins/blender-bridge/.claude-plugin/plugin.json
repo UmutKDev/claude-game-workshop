@@ -1,6 +1,6 @@
 {
   "name": "blender-bridge",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Checks that keep a Blender model usable in a game engine: scale, axes, pivot, material mapping, density and naming, before export and after import, plus a staged way to build a scene through the Blender MCP server you already have. It ships no MCP server; you choose and install one.",
   "author": {
     "name": "Umut Kızıloğlu"

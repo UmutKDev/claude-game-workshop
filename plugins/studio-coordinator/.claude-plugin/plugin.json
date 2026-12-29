@@ -1,6 +1,6 @@
 {
   "name": "studio-coordinator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "For the project conversation of a Claude Code project that makes a game: splits what the user asks into work orders, sends each to a thread in the cloud or on the user's computer, keeps two threads off the same files and gathers what a person has to judge. Turned on for the claude.ai account, not installed in threads.",
   "author": {
     "name": "Umut Kızıloğlu"

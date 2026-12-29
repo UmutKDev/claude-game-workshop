@@ -63,7 +63,8 @@ yes covers that one call, and a `batch_execute` that contains one of them needs 
 2. If no `mcp__plugin_engine-unity_unity__` tool is listed, the server is not connected: the
    editor is closed, the server was not started in Window > MCP for Unity, or the address differs.
    Say so, tell the user they can run `/engine-unity:unity-mcp-setup`, and continue without the
-   bridge by asking the user to paste the Console output. Do not start Unity or the server. If the
+   bridge: ask the user to save the scene, because an unsaved change is not in the `.unity` file, and to paste the
+   Console output. Do not start Unity or the server. If the
    same tools are also listed under `mcp__UnityMCP__`, tell the user about the second registration
    and use one prefix only.
 3. Confirm which editor answers. Read `mcpforunity://project/info` and compare its root path and

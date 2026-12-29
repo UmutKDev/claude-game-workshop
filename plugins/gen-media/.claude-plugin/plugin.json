@@ -1,7 +1,7 @@
 {
   "name": "gen-media",
-  "version": "0.2.1",
-  "description": "Working notes and a hardware preflight for the two GPU tools the source guide names: ACE-Step 1.5 for game music and MotionBricks for character motion. It installs neither tool and reaches no network host; you install and run them, and every output is recorded as generated.",
+  "version": "0.3.0",
+  "description": "Working notes for tools that make media outside the engine: music with ACE-Step, motion with MotionBricks (NVIDIA), a model from a picture with TRELLIS.2 (NVIDIA), a rig with UniRig (NVIDIA), voices with Kokoro and trailers with HyperFrames, and a hardware preflight. It installs none of them and reaches no network host; you install and run them, and every output is recorded as generated.",
   "author": {
     "name": "Umut Kızıloğlu"
   },

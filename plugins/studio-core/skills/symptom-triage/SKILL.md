@@ -21,7 +21,7 @@ Source notes: post 01 (00:18.3; 00:26.5), post 02 (00:05.4), post 03 (00:15.8; 0
 | # | Symptom the player meets | First attempt | It worked when | Source | Next step in this marketplace | Engine detail upstream |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | The car seems to float above the ground | Check wheel contact, then the directional shadow. Add contact darkening at the base of rocks and kerbs. | From the same camera angle the vehicle sits on the ground both in shade and in sun. | post 01 (00:18.3), post 04 (00:20.6) | `render-pipeline:light-and-grounding` | `gamedev:game-visuals`; in three.js `gamedev:threejs-materials-lighting` |
-| 2 | Corners are hard to read | Fix road width and the follow camera with plain volumes first. Add fog and particles afterwards. | The next turn is visible before the point where the driver has to decide. | post 02 (00:05.4), post 04 (00:23.1) | `render-pipeline:staged-scene-build` for the blockout stage, `render-pipeline:follow-camera-readability` for the camera | `gamedev:camera-systems`, `gamedev:level-design` |
+| 2 | Corners are hard to read | Fix road width and the follow camera with plain volumes first. Add fog and particles afterwards. | The next turn is visible before the point where the driver has to decide. | post 02 (00:05.4), post 04 (00:23.1) | `render-pipeline:follow-camera-readability` for the camera, `render-pipeline:staged-scene-build` for the blockout stage | `gamedev:camera-systems`, `gamedev:level-design` |
 | 3 | The forest is sparse or slow | Decide where plants grow with slope and scatter rules. Try instancing for similar models. | On the same route with the same tree count, frame time and draw calls can be compared. | post 03 (00:15.8), post 04 (00:31.1) | sparse: `render-pipeline:procedural-worlds`; slow: `perf-budget:draw-calls-and-instancing`, measured with `perf-budget:benchmark-route` | `gamedev:performance-optimization`, `gamedev:procedural-gen` |
 | 4 | In flight, speed and depth cannot be read | Try rocks nearby that give scale, haze in the distance, a cloud layer on the pass-through. | Flight direction and the approaching obstacle stay readable inside the cloud pass. | post 01 (00:26.5), post 03 (00:37.6) | `render-pipeline:atmosphere-depth` | `gamedev:game-visuals` |
 | 5 | It is unclear whether a hit landed | Bind damage, the target's reaction and the contact sound to the same hit event. | A miss plays no contact sound. One hit applies damage once. | post 14 (00:05.9 to 00:13.9), post 15 (00:08.8) | `hit-feel:hit-event-contract` | `gamedev:game-feel`, `gamedev:audio-design` |
@@ -32,6 +32,28 @@ Rows 2, 3, 5 and 6 match rows of the document's task table. Row 7 borrows the ro
 does not fit its environment (posts 02 and 13). Rows 1 and 4 have no row there: the upstream skill
 shown is the nearest match by its own description. Offer it as a suggestion and say that it is the
 nearest match.
+
+Symptoms the document has no row for, and the skill that owns each:
+
+| Symptom | Skill |
+| --- | --- |
+| The hit lands but feels weak | `hit-feel:impact-layers`; a thin sound: `game-audio:impact-sound-layers` |
+| The final blow feels like any other | `hit-feel:finisher-conditions` |
+| The hit sound comes late or early | `game-audio:contact-sync-check` |
+| Health, score or controls keep their old state after a restart | `studio-core:restart-and-state-reset` |
+| A model lies on its side or has the wrong size | downloaded: `asset-pipeline:import-checklist`; from your own Blender file: `blender-bridge:blender-export-check` |
+| A press is lost or counts twice around a hit | `hit-feel:input-through-freeze` |
+| Time is wrong after pause and resume | `hit-feel:hitstop-and-time` |
+| An arrow or another fast body passes through a wall | upstream `gamedev:physics-tuning` |
+| A target takes damage after it died, or from an attacker that died | `hit-feel:hit-event-contract` |
+| The phone gets hot or the battery drains | `perf-budget:frame-budget` |
+| Shadows flicker | `render-pipeline:light-and-grounding` |
+| A repeated sound, such as footsteps, is monotonous | upstream `gamedev:audio-design` |
+| The camera goes into a wall | upstream `gamedev:camera-systems` |
+| A jump hangs in the air or falls too fast | upstream `gamedev:platformer` |
+| A menu does not answer to a controller | upstream `gamedev:game-ui-ux` |
+| Camera shake is too strong or makes the player sick | lower it first, then give the player a setting that turns it off; upstream `gamedev:game-feel` |
+| The game hitches now and then | `perf-budget:benchmark-route` |
 
 ## Checks from the task table
 
@@ -45,10 +67,11 @@ nearest match.
 
 Three cases from the same part of the document that have no symptom row:
 
-- A three.js flight scene is too dark: with direction and camera fixed, change the light first, then
-  the material. Check the jet's silhouette and the approaching rock in the same frame. Upstream:
-  `gamedev:threejs-scene-setup`, `gamedev:threejs-materials-lighting`.
-- A web build must restart cleanly: start, fail and restart with real key or touch input. Check score,
+- A scene is too dark (the document's case is a three.js flight scene): with direction and camera fixed, change
+  the light first, then the material. Check the silhouette of what the player must see in the same frame. Here:
+  `render-pipeline:light-and-grounding`. Upstream for three.js: `gamedev:threejs-scene-setup`,
+  `gamedev:threejs-materials-lighting`.
+- A game must restart cleanly: start, fail and restart with real key or touch input. Check score,
   control state and browser errors. Here: `studio-core:restart-and-state-reset`; with the engine-web
   plugin installed, `engine-web:web-real-input-playtest`, and the user can run `/engine-web:playtest`.
   Upstream: `gamedev:web-game-playtest`.
@@ -65,12 +88,14 @@ Three cases from the same part of the document that have no symptom row:
 2. Reproduce the symptom before changing anything. Note the scene, position and camera where it shows.
    Use `game-records/baseline.json` when it exists (`studio-core:one-variable-iteration`).
 3. Find the row in the table above. If the user's words match none, restate the problem as what the
-   player sees or feels and look again. If it still matches none, say so and use
-   `studio-core:skill-routing`. Do not force a row.
+   player sees or feels and look again. If it still matches none, do not force a row. Take the skill in your skill list whose name says it, ours
+   first and then `gamedev:`, and keep it only if its "Use when" and "Not for" fit. When no name fits, load
+   `studio-core:skill-routing`.
 4. Make the row's first attempt as one change.
 5. Check the row's sign of success under the same conditions as the reproduction.
 6. Start with the first skill of the row. Move to a second skill only when a separate need appears.
-   Example: the hit now counts once, but its sound arrives late. That is a new need. A skill from
+   Example: the hit now counts once, but its sound arrives late. That is a new need
+   (`game-audio:contact-sync-check`). A skill from
    another plugin of this marketplace is loaded only when it is in this session's skill list; if
    it is not, name it as a suggestion and continue with the row's first attempt.
 7. For engine detail: if the gamedev plugin is installed, load the upstream skill named in the row. If

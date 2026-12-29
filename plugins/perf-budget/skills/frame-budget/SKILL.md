@@ -3,8 +3,8 @@ name: frame-budget
 description: >-
   Turns the project's target frame rate into a time budget per frame and judges a measured run on
   its 95th percentile, not its average. Use when the user asks whether the game is fast enough,
-  reports stutter or low FPS, or quotes a frame rate seen in a video. Not for capturing the numbers
-  (perf-budget:benchmark-route).
+  reports a low frame rate, or quotes one seen in a video. Not for capturing the numbers or for a
+  hitch now and then (perf-budget:benchmark-route).
 ---
 
 # Frame budget
@@ -65,6 +65,9 @@ rounded to 1 ms at a 90 or 120 FPS target: such a run can read as over budget wh
 7. If the budget is missed, find the cost before changing anything. For many copies of one mesh use
    `perf-budget:draw-calls-and-instancing`. If the gamedev plugin is installed, also load
    `gamedev:performance-optimization`; if it is not, name it to the user as a suggestion and continue.
+   A phone that gets hot can meet its budget and still do too much. Cap the frame rate at the target, then lower the
+   render resolution, one change each. Let the user play for the same time, ten minutes for example, before and after,
+   and compare the last minute's frame times and what the hand feels. This tool measures no temperature.
 8. A fix is one change, measured before and after on the same device, resolution, route and seed.
    The user can run `/perf-budget:compare-runs` on the two recorded runs.
 

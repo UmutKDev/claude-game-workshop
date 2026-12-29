@@ -178,6 +178,7 @@ test('hooks.json points only at scripts that exist', () => {
 
 test('session start says where the session runs only when that changes the work', () => {
   const at = (env) => { const s = scenario(GODOT); try { return runHook(H('session-start'), { session_id: 's1', cwd: s.cwd, scratchpad_dir: s.cwd }, { cwd: s.cwd, env }).context } finally { s.done() } }
+  assert.match(at({}), /load studio-core:gamedev-method first, unless the message is a work order/)
   assert.doesNotMatch(at({}), /This session runs/)
   assert.match(at({ CLAUDE_CODE_REMOTE: 'true' }), /runs in the cloud\. No game editor.*commit and push it.*studio-core:where-work-runs/)
   assert.match(at({ CLAUDE_CODE_BRIDGE_SESSION_ID: 'session_1' }), /Remote Control is on for this session.*If this is a thread of a project.*studio-core:where-work-runs/)

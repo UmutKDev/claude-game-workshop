@@ -22,7 +22,7 @@ Claude loads these on its own when the situation fits.
 | Skill | What it does |
 | --- | --- |
 | `web-real-input-playtest` | The playtest method: start, fail on purpose and restart with real key or touch input, then score, control state and console errors. Keeps real input, synthetic checks and unrun checks apart, lists the template's URL parameters, and says where a web build leaks state across a restart. |
-| `web-version-facts` | Reads the installed three.js revision from the lockfile or the import map, keeps it, and checks every API taken from guidance for another revision before it is used. |
+| `web-version-facts` | Reads the installed three.js revision from the lockfile or the import map, keeps it, and checks every API taken from guidance for another revision before it is used. Its `references/language-server.md` says how to add a language server for TypeScript and JavaScript errors after an edit. |
 | `web-hit-events` | The web side of the hit contract: a per-frame box overlap test feeds a per-swing ledger, so one swing gives one hit event. The ledger kit itself is in the `hit-feel` plugin. |
 | `web-frame-capture` | The web side of a benchmark run: a probe the dev build loads, which times animation frames and adds up three.js draw calls and triangles over every render pass of a frame. A second file counts draws on the WebGL2 context when the renderer is not reachable. |
 | `web-layer-switches` | Where each visual layer's on and off switch lives in three.js, with the composer passes that r188 removed marked, and what a switch must put back. |

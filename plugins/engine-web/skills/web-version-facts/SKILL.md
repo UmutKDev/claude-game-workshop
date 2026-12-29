@@ -57,6 +57,12 @@ is one tool, not two.
    skill, starting with `threejs-skills:threejs-fundamentals`; if the gamedev plugin is installed,
    `gamedev:threejs-scene-setup`. If neither is installed, name them to the user as suggestions and
    continue. Both target r188, so step 4 applies to a project on any other revision.
+7. After an edit, if the `typescript-lsp` plugin of the official marketplace is installed, read the
+   errors it returns. It covers `.ts` files, and `.js` files that start with `// @ts-check`. An
+   answer that no definition was found for a name from `node_modules` proves nothing, because Claude
+   Code leaves git-ignored files out; step 4 is the check for a name. If the plugin is not
+   installed, name it to the user as a suggestion and continue. Conditions:
+   `references/language-server.md`.
 
 ## Differences the linked skills report
 

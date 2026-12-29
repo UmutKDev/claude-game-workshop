@@ -80,7 +80,7 @@ from `studio-core:engine-version-check`, and the editor loop logs its changes in
 | Skill | Triggered by | What it does |
 | --- | --- | --- |
 | `unrealclaude-setup` | you (`/engine-unreal:unrealclaude-setup`) | Checks the engine version against the `.uproject`, states the security and licence facts, lists the build and install steps for you to run. |
-| `unreal-editor-loop` | Claude or you | Checks `unreal_status`, then makes one editor change at a time with a viewport capture before and after and a read of the output log. |
+| `unreal-editor-loop` | Claude or you | Checks `unreal_status`, then makes one editor change at a time with a viewport capture before and after and a read of the output log. Its `references/language-server.md` says how to add a language server for C++ errors after an edit. |
 | `unreal-hit-overlaps` | Claude or you | The Unreal form of the hit contract, with the weapon component: begin-overlap with a per-swing set of hit actors, one delegate, effects spawned at the hit point along the hit normal. |
 | `unreal-frame-capture` | Claude or you | Captures frame times and draw calls with console commands only: `stat unit`, `stat scenerendering` and the CSV profiler. |
 | `unreal-layer-switches` | Claude or you | Where the on and off switch of each visual layer lives in Unreal Engine 5, for the off and on capture of the same frame. |

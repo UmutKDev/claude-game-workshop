@@ -1,7 +1,8 @@
 # Working in this repository
 
 A Claude Code plugin marketplace for making games. Our plugins live in `plugins/`. Two skill
-catalogs are linked from other repositories by pinned commit and are never copied here.
+catalogs and one language server plugin are linked from other repositories by pinned commit and are
+never copied here.
 
 The full rules are in `CONTRIBUTING.md`. Read it before you add or change a skill, agent, hook,
 script or plugin. The points below are the ones that are easy to break.
@@ -48,7 +49,7 @@ A plugin belongs to exactly one layer. The table of what goes where is in `CONTR
 | Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` |
 | Tools | `blender-bridge`, `gen-media` |
 | Bundles | `game-workshop`, `game-workshop-full`, `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web` |
-| Linked | `gamedev`, `threejs-skills` |
+| Linked | `gamedev`, `threejs-skills`, `gdscript-lsp` |
 
 - Content about one engine lives in that engine's plugin: the editor bridge (MCP), the editor loop
   and the engine's form of each discipline's method. Content that is the same in every engine lives
@@ -69,6 +70,12 @@ A plugin belongs to exactly one layer. The table of what goes where is in `CONTR
   or an engine plugin. `studio-team:design-documents` is the single source for those documents.
 - A bundle has no skill, agent, hook, script or workflow; its `dependencies` are the plugins it
   installs. `npm run validate` tells a bundle by its folders, not by its name.
+- Language servers come from existing plugins; this repository writes none. A bundle names the one for
+  its engine as a dependency, one skill of the engine plugin names it conditionally, and that
+  skill's `references/language-server.md` holds the commands and the conditions. A plugin of
+  Anthropic's official marketplace is written
+  `name@claude-plugins-official`, which works because `allowCrossMarketplaceDependenciesOn` in
+  `.claude-plugin/marketplace.json` lists that marketplace.
 - A renamed plugin gets an entry in the `renames` map of `.claude-plugin/marketplace.json`, old
   name to new name. `npm run validate` reports an entry that points at a plugin the marketplace does
   not offer or that names a plugin that still exists.
@@ -111,7 +118,8 @@ A plugin belongs to exactly one layer. The table of what goes where is in `CONTR
 - Every plugin except `studio-core` and the bundles (which have no skills, agents, hooks, scripts
   or workflows) lists `"dependencies": ["studio-core"]` in `plugin.json`, and its README says that
   installing it installs `studio-core` too. Every name in `dependencies` is a plugin of this
-  marketplace; `npm run validate` reports one it does not know. A reference to any other plugin of
+  marketplace, and `npm run validate` reports one it does not know, or it is written
+  `name@marketplace`, which the linter cannot check. A reference to any other plugin of
   this marketplace stays conditional, in both directions between a discipline and an engine plugin:
   "if `perf-budget` is installed ...; if it is not, name it as a suggestion and continue".
 - Raise `version` in `plugin.json` in every change to a plugin's files or its `dependencies`, a

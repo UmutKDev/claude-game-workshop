@@ -20,7 +20,7 @@ const KINDS = {
   'asset-site': 'asset site',
   'extra-not-in-source-document': 'not in the source document',
 }
-const LINKS = { 'marketplace-entry': 'marketplace entry', 'bridge-plugin': 'bridge plugin', 'guide-only': 'guide only' }
+const LINKS = { 'marketplace-entry': 'marketplace entry', 'bundle-dependency': 'dependency of our bundles', 'bridge-plugin': 'bridge plugin', 'guide-only': 'guide only' }
 
 // The layers in catalog order, each with what it holds.
 const LAYERS = [
@@ -111,7 +111,7 @@ export function buildCatalog(root) {
   ]
   if (linked.length) {
     parts.push('## Linked',
-      'Upstream catalogs. The content of these plugins stays in their own repositories. The marketplace does not copy them; it points at each one by a pinned commit.',
+      'Upstream plugins. The content of these plugins stays in their own repositories. The marketplace does not copy them; it points at each one by a pinned commit.',
       table(['Plugin', 'Repository', 'Pinned commit', 'Licence'], linked.map((e) => {
         const r = registryEntryFor(e.source, registry)
         const url = r?.url ?? (e.source.repo ? `https://github.com/${e.source.repo}` : e.source.url)
@@ -123,7 +123,7 @@ export function buildCatalog(root) {
     parts.push('## Reference repositories and sites',
       `None of these sources is a marketplace entry. Their pinned commit ids and known caveats are in \`${REGISTRY}\`.`,
       table(['Source', 'Kind', 'How it is linked', 'Used by', 'Licence'],
-        references.map((e) => [`[${e.name}](${e.url})`, KINDS[e.kind] ?? e.kind, LINKS[e.link] ?? e.link, e.used_by ? code(e.used_by) : 'none', e.license])))
+        references.map((e) => [`[${e.name}](${e.url})`, KINDS[e.kind] ?? e.kind, LINKS[e.link] ?? e.link, [].concat(e.used_by ?? []).map(code).join(', ') || 'none', e.license])))
   }
   return `${parts.join('\n\n')}\n`
 }

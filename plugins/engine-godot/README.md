@@ -66,7 +66,7 @@ Installing this plugin installs `studio-core` too. Every skill here starts from
 | Skill | Triggered by | What it does |
 | --- | --- | --- |
 | `godot-mcp-setup` | you (`/engine-godot:godot-mcp-setup`) | Explains the vulnerability, lists the build steps for you to run, shows where the path goes. |
-| `godot-run-fix-loop` | Claude or you | Runs the project, reads the debug output, makes one fix, runs the same scene again, stops the project. |
+| `godot-run-fix-loop` | Claude or you | Runs the project, reads the debug output, makes one fix, runs the same scene again, stops the project. Its `references/language-server.md` says how to add a language server for GDScript errors after an edit. |
 | `godot-hit-signals` | Claude or you | The Godot form of the hit contract, with the hitbox script: a hitbox that monitors only during active frames, a per-swing set of hit targets, one signal with the hit data. |
 | `godot-frame-capture` | Claude or you | Captures frame times and draw calls with a GDScript probe that skips a warm-up and writes one millisecond value per line. |
 | `godot-layer-switches` | Claude or you | Where the on and off switch of each visual layer lives in Godot 4, for the off and on capture of the same frame. |
@@ -129,7 +129,7 @@ One server, `godot`, started as `node <godot_mcp_entry>` with `GODOT_PATH` set f
 
 A fact from outside the source document: the official marketplace `claude-plugins-official` lists an
 Epic Games plugin for Unreal (`unreal-engine-skills-for-claude-code`) and a Unity Technologies plugin
-(`unity`). It was not checked for an official Godot plugin. For Unreal or Unity you may prefer those.
+(`unity`). It listed no Godot plugin on 2026-12-29. For Unreal or Unity you may prefer those.
 
 ## Upstream
 

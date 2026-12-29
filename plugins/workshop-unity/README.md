@@ -7,6 +7,7 @@ marketplace and the Unity plugin in one step. It has no skills, agents, hooks or
 | --- | --- |
 | `game-workshop` | the engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` |
 | `engine-unity` | everything about Unity: the editor bridge through MCP for Unity, the editor loop, and the Unity side of hit events, frame capture and visual layers |
+| `csharp-lsp` | C# errors after an edit and go to definition, from Anthropic's official marketplace |
 
 ## Before you use it
 
@@ -35,6 +36,24 @@ owner's request.
 ```
 
 After the install, `/engine-unity:unity-mcp-setup` repeats the steps with the facts and the checks.
+
+## The language server
+
+`csharp-lsp` comes from another marketplace, `claude-plugins-official`, which Claude Code adds in
+your first interactive terminal session. If that marketplace is missing, or if you update this
+bundle with a Claude Code older than 2.1.319, the plugin is not installed and `claude plugin list`
+shows this bundle as `failed to load`. The other plugins it installed still load. Install the
+missing one, then start a new session:
+
+```bash
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin install csharp-lsp@claude-plugins-official
+```
+
+The plugin starts `csharp-ls`, a program you install yourself. Without it Claude gets no
+diagnostics, and the Errors tab of `/plugin` names the missing program. The command and the
+conditions are in [language-server.md](../engine-unity/skills/unity-editor-loop/references/language-server.md)
+of `engine-unity`.
 
 ## What it leaves out
 

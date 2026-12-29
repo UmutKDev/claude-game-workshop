@@ -8,7 +8,7 @@ import { readJson } from '../../scripts/lib/repo.mjs'
 const repo = fileURLToPath(new URL('../../', import.meta.url))
 const registry = readJson(`${repo}references/registry.json`)
 const KINDS = ['claude-plugin-source', 'mcp-server', 'editor-plugin', 'project-template', 'gpu-tool', 'asset-site', 'extra-not-in-source-document']
-const LINKS = ['marketplace-entry', 'bridge-plugin', 'guide-only']
+const LINKS = ['marketplace-entry', 'bundle-dependency', 'bridge-plugin', 'guide-only']
 
 test('registry: the date it was checked and one unique kebab-case id per entry', () => {
   assert.match(registry.checked, /^\d{4}-\d{2}-\d{2}$/)
@@ -45,7 +45,7 @@ test('registry: repositories carry a full commit id, sites carry none', () => {
 test('registry: the plugins it names exist in the marketplace', { skip: !existsSync(`${repo}.claude-plugin/marketplace.json`) && 'no marketplace manifest yet' }, () => {
   const names = readJson(`${repo}.claude-plugin/marketplace.json`).plugins.map((p) => p.name)
   for (const e of registry.entries) {
-    if (e.used_by !== undefined) assert.ok(names.includes(e.used_by), `${e.id}: used_by ${e.used_by}`)
+    for (const name of [].concat(e.used_by ?? [])) assert.ok(names.includes(name), `${e.id}: used_by ${name}`)
     assert.equal(e.link === 'marketplace-entry', e.marketplace_entry !== undefined, `${e.id}: only a marketplace entry names one`)
     if (e.marketplace_entry) assert.ok(names.includes(e.marketplace_entry), `${e.id}: marketplace_entry ${e.marketplace_entry}`)
     if (e.link === 'bridge-plugin') assert.ok(e.used_by, `${e.id}: a bridge names the plugin that uses it`)

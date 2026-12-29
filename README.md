@@ -12,6 +12,7 @@ A Claude Code plugin marketplace for making games. It gives Claude the method to
 - **A studio roster.** Ten roles in three tiers, each keeping one design document in the game project.
 - **Runnable tools.** Reference code that tests that one swing deals damage once, a frame-time log, audio measurement, a licence checker, and a three.js starter template that runs in the browser.
 - **Linked catalogs.** It does not rewrite broad engine knowledge. It links the `gamedev` plugin, which carries 83 skills for 12 engines, and the `threejs-skills` plugin, which carries 18 three.js skills, each at a pinned commit.
+- **Language servers.** Each engine bundle also installs an existing language server plugin, which shows Claude the errors in a file after an edit. Three of the four need a server program that you install. The table is under [Language servers](#language-servers).
 
 ## A worked example: Duskway
 
@@ -65,14 +66,14 @@ Every installed skill and agent adds its description to every session. Before th
 
 ## Install by engine
 
-Each engine bundle installs `game-workshop` and the one plugin that holds everything about that engine.
+Each engine bundle installs `game-workshop`, the one plugin that holds everything about that engine, and a [language server plugin](#language-servers).
 
 | Engine | Bundle | Installs | Prepare first |
 | --- | --- | --- | --- |
-| Godot | `workshop-godot` | `game-workshop`, `engine-godot` | Build godot-mcp from source. `engine-godot` asks for the path of its `build/index.js` when it is installed. |
-| Unity | `workshop-unity` | `game-workshop`, `engine-unity` | Nothing at install time. Before use, add MCP for Unity to the Unity project and start its local server from the Unity window. |
-| Unreal Engine | `workshop-unreal` | `game-workshop`, `engine-unreal` | Build UnrealClaude and copy it into your Unreal project. `engine-unreal` asks for that folder when it is installed. |
-| three.js in the browser | `workshop-web` | `game-workshop`, `engine-web` | Nothing. |
+| Godot | `workshop-godot` | `game-workshop`, `engine-godot`, `gdscript-lsp` | Build godot-mcp from source. `engine-godot` asks for the path of its `build/index.js` when it is installed. |
+| Unity | `workshop-unity` | `game-workshop`, `engine-unity`, `csharp-lsp` | Nothing at install time. Before use, add MCP for Unity to the Unity project and start its local server from the Unity window. |
+| Unreal Engine | `workshop-unreal` | `game-workshop`, `engine-unreal`, `clangd-lsp` | Build UnrealClaude and copy it into your Unreal project. `engine-unreal` asks for that folder when it is installed. |
+| three.js in the browser | `workshop-web` | `game-workshop`, `engine-web`, `typescript-lsp` | Nothing. |
 
 ```
 /plugin install workshop-godot@claude-game-workshop
@@ -100,15 +101,29 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Tools | `blender-bridge` | Export checks from Blender to a game engine | none | none |
 | Tools | `gen-media` | Music with ACE-Step, motion with MotionBricks, a hardware preflight | none | `gpu-preflight` |
 | Bundles | `game-workshop` | The engine-neutral core: the two base plugins and the five disciplines | none | none |
-| Bundles | `game-workshop-full` | `game-workshop`, `engine-web` and the two linked catalogs | none | none |
-| Bundles | `workshop-godot` | `game-workshop` and `engine-godot` | none | none |
-| Bundles | `workshop-unity` | `game-workshop` and `engine-unity` | none | none |
-| Bundles | `workshop-unreal` | `game-workshop` and `engine-unreal` | none | none |
-| Bundles | `workshop-web` | `game-workshop` and `engine-web` | none | none |
+| Bundles | `game-workshop-full` | `game-workshop`, `engine-web`, the two linked catalogs and `typescript-lsp` | none | none |
+| Bundles | `workshop-godot` | `game-workshop`, `engine-godot` and `gdscript-lsp` | none | none |
+| Bundles | `workshop-unity` | `game-workshop`, `engine-unity` and `csharp-lsp` | none | none |
+| Bundles | `workshop-unreal` | `game-workshop`, `engine-unreal` and `clangd-lsp` | none | none |
+| Bundles | `workshop-web` | `game-workshop`, `engine-web` and `typescript-lsp` | none | none |
 | Linked | `gamedev` | 83 skills for 12 engines, from its own repository at a pinned commit | none; upstream's session-start hook is left out | none of ours |
 | Linked | `threejs-skills` | 18 three.js skills, from its own repository at a pinned commit | none | none of ours |
+| Linked | `gdscript-lsp` | The GDScript language server of the open Godot editor, from its own repository at a pinned commit | none | none of ours |
 
 A discipline works with no engine plugin installed. Where an engine has its own form of a rule, the discipline skill points at the engine plugin's skill if that plugin is installed, and names it as a suggestion if it is not. The list of each plugin's skills, agents and settings is in [docs/CATALOG.md](docs/CATALOG.md). The rule for where content goes is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Language servers
+
+A language server gives Claude the errors and warnings of a file after an edit, and lets it go to the definition of a name. This repository writes none. Each engine bundle installs an existing plugin:
+
+| Bundle | Language | Plugin | What you install yourself | Conditions |
+| --- | --- | --- | --- | --- |
+| `workshop-godot` | GDScript | `gdscript-lsp`, linked here | Nothing beyond Node 18. The Godot 4 editor must be open on the project. | [GDScript](plugins/engine-godot/skills/godot-run-fix-loop/references/language-server.md) |
+| `workshop-unity` | C# | `csharp-lsp`, from Anthropic's official marketplace | `csharp-ls`, with the .NET 11 SDK | [C#](plugins/engine-unity/skills/unity-editor-loop/references/language-server.md) |
+| `workshop-unreal` | C++ | `clangd-lsp`, from Anthropic's official marketplace | `clangd`, and a `compile_commands.json` for the project | [C++](plugins/engine-unreal/skills/unreal-editor-loop/references/language-server.md) |
+| `workshop-web`, `game-workshop-full` | TypeScript and JavaScript | `typescript-lsp`, from Anthropic's official marketplace | `typescript-language-server` with TypeScript 6 | [TypeScript](plugins/engine-web/skills/web-version-facts/references/language-server.md) |
+
+A language server reads code; it does not run the game, and the engine's own compiler has the last word. Claude Code does not start language servers in cloud sessions.
 
 ## The studio team
 
@@ -142,6 +157,8 @@ The roster is an addition made at the owner's request. It is not in the source n
 | --- | --- | --- |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Marketplace entry `gamedev`, pinned commit | Apache-2.0 |
 | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | Marketplace entry `threejs-skills`, pinned commit | MIT |
+| [CDickensonGMaker/gdscript-lsp](https://github.com/CDickensonGMaker/gdscript-lsp) | Marketplace entry `gdscript-lsp`, pinned commit. Not in the source notes; added on request. | MIT |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Three language server plugins, installed by the engine bundles. Not in the source notes; added on request. | Apache-2.0 |
 | [Coding-Solo/godot-mcp](https://github.com/Coding-Solo/godot-mcp) | The `engine-godot` plugin | MIT |
 | [Natfii/UnrealClaude](https://github.com/Natfii/UnrealClaude) | The `engine-unreal` plugin | MIT; its bridge has an attribution condition |
 | [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) | The `engine-unity` plugin. Not in the source notes; added on request. | MIT |
@@ -174,7 +191,7 @@ Only you can start the commands in the table. You can also work without typing a
 
 ## Requirements
 
-- Claude Code 2.1.275 or later
+- Claude Code 2.1.275 or later; 2.1.319 or later for an update to install a plugin that a bundle has added
 - Node 18 or later for the hooks and scripts. The scripts have no other dependency.
 - FFmpeg for audio measurement
 - For `engine-godot`, `engine-unity` and `engine-unreal`, the editor in question and the server the user installs

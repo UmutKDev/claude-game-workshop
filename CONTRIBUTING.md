@@ -58,7 +58,7 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` | The editor bridge (MCP), the editor loop, and the engine-specific side of each discipline |
 | Tools | `blender-bridge`, `gen-media` | Tools outside a game engine |
 | Bundles | `game-workshop`, `game-workshop-full`, `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web` | One-step installs, no content |
-| Linked | `gamedev`, `threejs-skills` | Upstream catalogs, each pinned to a commit |
+| Linked | `gamedev`, `threejs-skills`, `gdscript-lsp` | Upstream plugins, each pinned to a commit |
 
 `docs/CATALOG.md` lists the plugins in this order.
 
@@ -69,6 +69,7 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | A method, a check or a tool that is the same in every engine | The discipline it belongs to, or `studio-core` when every discipline needs it |
 | The form a method takes in one engine: API names, editor steps, a capture procedure, a probe | That engine's plugin, as a knowledge skill or a file in its `references/` |
 | The connection to an engine's editor (MCP) and the editor loop | That engine's plugin |
+| A language server for an engine's language | Not in this repository. The engine's bundle names an existing plugin as a dependency, from `claude-plugins-official` when it has one, otherwise as a linked entry with a pinned commit. The commands and the conditions go in `references/language-server.md` of the engine plugin's loop or version skill. |
 | A role of the studio roster, or a design document that a role writes | `studio-team` |
 | A tool that runs outside a game engine | A tools plugin |
 | A new engine | A new plugin named `engine-<engine>` |

@@ -62,7 +62,13 @@ action in this conversation.
    level that is open.
 10. After a Blueprint edit through `unreal_ue`, read the result back with `unreal_blueprint_query`.
     Upstream's README says Blueprint editing still has bugs and should not be relied on fully.
-11. If the gamedev plugin is installed, load `gamedev:unreal-blueprints` or
+11. For a C++ edit, if the `clangd-lsp` plugin of the official marketplace is installed, look for
+    `compile_commands.json` in the folders above the edited file and in the `build/` subfolder of
+    each. With it, read the diagnostics. Without it, clangd does not know Unreal's include paths and
+    reports errors that are not real: do not act on them, and tell the user. The engine's own build
+    decides in both cases. If the plugin is not installed, name it to the user as a suggestion and
+    continue. Conditions: `references/language-server.md`.
+12. If the gamedev plugin is installed, load `gamedev:unreal-blueprints` or
     `gamedev:unreal-cpp-gameplay` for API detail. If it is not, name the skill to the user as a
     suggestion and continue.
 

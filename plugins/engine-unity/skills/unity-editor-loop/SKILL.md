@@ -81,7 +81,11 @@ yes covers that one call, and a `batch_execute` that contains one of them needs 
 7. Make one change: one script edit, one component, one property or one object. Split a request
    with several parts and run this loop once per part. Do not merge several changes into one
    `batch_execute`. After a script edit call `refresh_unity` with a compile request and read the
-   console for compile errors before going on.
+   console for compile errors before going on. If the `csharp-lsp` plugin of the official
+   marketplace is installed, its diagnostics also arrive after a C# edit. They rest on the
+   `.csproj` files Unity generated, so where the two differ Unity's compile decides. If it is not
+   installed, name it to the user as a suggestion and continue. Conditions:
+   `references/language-server.md`.
 8. Run the check the frame names.
    - Tests: activate the `testing` group with `manage_tools`, call `run_tests`, then poll
      `get_test_job` with `wait_timeout` (upstream recommends 30 to 60 seconds). Upstream documents

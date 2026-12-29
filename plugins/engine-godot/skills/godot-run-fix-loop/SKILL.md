@@ -67,7 +67,11 @@ game looks or feels; that needs the user's eyes.
    arguments the server itself uses), and to paste what it prints.
 7. Read the output from the top. Pick the first error, not the loudest. Later errors are often
    consequences. Quote its file and line.
-8. Make one fix for that error.
+8. Make one fix for that error. If the `gdscript-lsp` plugin is installed, the Godot editor the
+   user has open returns the errors of an edited `.gd` file, often one turn later: read them before
+   the next run. No answer is not a pass. The plugin stays silent when no editor is open, when the
+   editor has another project open, and for `.gdshader` files. If it is not installed, name it to
+   the user as a suggestion and continue. Conditions: `references/language-server.md`.
 9. Run the same scene with the same steps. Compare: is the chosen error gone, did a new one appear.
    Then add one entry to `game-records/iterations.md` in the format `studio-core:one-variable-iteration`
    gives: the fix as Change, the error that should disappear as Check, what this run printed as

@@ -461,52 +461,53 @@ Also installs: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `gam
 
 ### game-workshop-full
 
-Installs the engine-neutral core of the claude-game-workshop marketplace, the engine-web plugin and the two linked skill catalogs, gamedev and threejs-skills. It has no content of its own.
+Installs the engine-neutral core of the claude-game-workshop marketplace, the engine-web plugin, the two linked skill catalogs, gamedev and threejs-skills, and typescript-lsp, the TypeScript and JavaScript language server plugin of Anthropic's official marketplace. It has no content of its own.
 
 Install: `/plugin install game-workshop-full --marketplace UmutKDev/claude-game-workshop`
 
-Also installs: `game-workshop`, `engine-web`, `gamedev`, `threejs-skills`
+Also installs: `game-workshop`, `engine-web`, `gamedev`, `threejs-skills`, `typescript-lsp@claude-plugins-official`
 
 ### workshop-godot
 
-Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-godot, the plugin that holds everything about Godot. It has no content of its own.
+Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-godot, the plugin that holds everything about Godot, and gdscript-lsp, which brings the GDScript errors of the open Godot editor to Claude. It has no content of its own.
 
 Install: `/plugin install workshop-godot --marketplace UmutKDev/claude-game-workshop`
 
-Also installs: `game-workshop`, `engine-godot`
+Also installs: `game-workshop`, `engine-godot`, `gdscript-lsp`
 
 ### workshop-unity
 
-Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-unity, the plugin that holds everything about Unity. It has no content of its own.
+Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-unity, the plugin that holds everything about Unity, and csharp-lsp, the C# language server plugin of Anthropic's official marketplace. It has no content of its own.
 
 Install: `/plugin install workshop-unity --marketplace UmutKDev/claude-game-workshop`
 
-Also installs: `game-workshop`, `engine-unity`
+Also installs: `game-workshop`, `engine-unity`, `csharp-lsp@claude-plugins-official`
 
 ### workshop-unreal
 
-Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-unreal, the plugin that holds everything about Unreal Engine. It has no content of its own.
+Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-unreal, the plugin that holds everything about Unreal Engine, and clangd-lsp, the C++ language server plugin of Anthropic's official marketplace. It has no content of its own.
 
 Install: `/plugin install workshop-unreal --marketplace UmutKDev/claude-game-workshop`
 
-Also installs: `game-workshop`, `engine-unreal`
+Also installs: `game-workshop`, `engine-unreal`, `clangd-lsp@claude-plugins-official`
 
 ### workshop-web
 
-Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-web, the plugin that holds everything about three.js games in the browser. It has no content of its own.
+Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-web, the plugin that holds everything about three.js games in the browser, and typescript-lsp, the TypeScript and JavaScript language server plugin of Anthropic's official marketplace. It has no content of its own.
 
 Install: `/plugin install workshop-web --marketplace UmutKDev/claude-game-workshop`
 
-Also installs: `game-workshop`, `engine-web`
+Also installs: `game-workshop`, `engine-web`, `typescript-lsp@claude-plugins-official`
 
 ## Linked
 
-Upstream catalogs. The content of these plugins stays in their own repositories. The marketplace does not copy them; it points at each one by a pinned commit.
+Upstream plugins. The content of these plugins stays in their own repositories. The marketplace does not copy them; it points at each one by a pinned commit.
 
 | Plugin | Repository | Pinned commit | Licence |
 | --- | --- | --- | --- |
 | `gamedev` | https://github.com/gamedev-skills/awesome-gamedev-agent-skills | `07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1` | Apache-2.0 |
 | `threejs-skills` | https://github.com/CloudAI-X/threejs-skills | `9dd1234d3a3bbc23be6d0d46bce63c2962b940c6` | MIT |
+| `gdscript-lsp` | https://github.com/CDickensonGMaker/gdscript-lsp | `c6d75ccf6ffb0cb93bf6d07410edee1383b1d565` | MIT |
 
 ## Reference repositories and sites
 
@@ -528,3 +529,4 @@ None of these sources is a marketplace entry. Their pinned commit ids and known 
 | [MCP for Unity](https://github.com/CoplayDev/unity-mcp) | not in the source document | bridge plugin | `engine-unity` | MIT |
 | [Unity (Unity's official Claude Code plugin)](https://github.com/Unity-Technologies/unity-agent-plugin) | not in the source document | guide only | none | Not read |
 | [Unreal Engine Skills for Claude Code (Epic Games)](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | not in the source document | guide only | none | Not read |
+| [Code intelligence plugins of Anthropic's official marketplace](https://github.com/anthropics/claude-plugins-official) | not in the source document | dependency of our bundles | `workshop-unity`, `workshop-unreal`, `workshop-web`, `game-workshop-full` | Apache-2.0 |

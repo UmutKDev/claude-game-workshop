@@ -1,5 +1,5 @@
 {
-  "description": "Every repository and site the source document names, plus the extras found while checking them. Facts were read from primary sources on the checked date. Nothing listed here was run. The two marketplace entries, gamedev and threejs-skills, were installed once into an isolated configuration to confirm that they resolve to their pins: 83 and 18 skills were listed (see their caveats). Nothing else was installed.",
+  "description": "Every repository and site the source document names, plus the extras found while checking them. Facts were read from primary sources on the checked date. Nothing listed here was run. The marketplace entries and the plugins the bundles name as dependencies were installed into isolated configurations to confirm that they resolve (see their caveats). Nothing else was installed.",
   "checked": "2026-12-28",
   "source_document": "docs/source/source-notes.md",
   "entries": [
@@ -320,6 +320,52 @@
       "caveats": [
         "Not named in the source document. Anthropic's official plugin marketplace lists it as \"unreal-engine-skills-for-claude-code\", and no plugin in this marketplace uses it.",
         "The pin is the commit that marketplace listed on the checked date. The repository itself was not read, so its licence, commit date and current HEAD are unknown."
+      ]
+    },
+    {
+      "id": "gdscript-lsp",
+      "name": "gdscript-lsp",
+      "url": "https://github.com/CDickensonGMaker/gdscript-lsp",
+      "kind": "extra-not-in-source-document",
+      "link": "marketplace-entry",
+      "marketplace_entry": "gdscript-lsp",
+      "used_by": "engine-godot",
+      "pin": "c6d75ccf6ffb0cb93bf6d07410edee1383b1d565",
+      "pinned_ref": "main",
+      "commit_date": "2026-12-11T01:09:46Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. A language server for Godot was added at the owner's request on 2026-12-29.",
+        "The repository has no plugin.json. The entry in this marketplace carries the language server configuration of upstream's own marketplace.json.",
+        "Its one script was read in full at the pinned commit. It connects to 127.0.0.1:6005 unless an environment variable names another address, reads project files, writes none and starts no program. It was not run here.",
+        "Installed from this marketplace into isolated configurations on 2026-12-29, alone and through workshop-godot: the entry resolved to the pinned commit and was listed as enabled.",
+        "It reports only while a Godot 4 editor is open on the same project, and it does not cover .gdshader files.",
+        "Upstream states that it has been run with Godot 4.7 on Windows only, and that the code was written by Claude Code agents under its author's direction. It has no tests in the repository.",
+        "Its project guard compares paths without resolving symbolic links, so a project opened through a link may get no diagnostics. This was read from the source, not tried.",
+        "Three other bridges were read and not chosen: Sods2/claude-code-gdscript-lsp needs a build and npm link and has no project guard, code-xhyun/godot-lsp-stdio-bridge is not a Claude Code plugin and has no project guard, and ChrisLundquist/gdscript-lsp-bridge starts Godot in the background and leaves it running."
+      ]
+    },
+    {
+      "id": "claude-plugins-official-lsp",
+      "name": "Code intelligence plugins of Anthropic's official marketplace",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "kind": "extra-not-in-source-document",
+      "link": "bundle-dependency",
+      "used_by": ["workshop-unity", "workshop-unreal", "workshop-web", "game-workshop-full"],
+      "pin": "c9308d8f85c0dd11919e9c9620743e5246980241",
+      "pinned_ref": "main",
+      "commit_date": "2026-12-18T20:29:08Z",
+      "license": "Apache-2.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. Three of its plugins are used: typescript-lsp by workshop-web and game-workshop-full, csharp-lsp by workshop-unity and clangd-lsp by workshop-unreal.",
+        "The pin is the commit that was read. It fixes nothing: the bundles name the plugins as dependencies without a version, so an installation follows what that marketplace offers.",
+        "allowCrossMarketplaceDependenciesOn in this marketplace's manifest allows the install. When the marketplace claude-plugins-official is not registered, the bundle itself shows as failed to load and the plugins it installed still load. Both cases were seen in isolated configurations on 2026-12-29.",
+        "Each plugin only names a server program; the user installs csharp-ls, clangd or typescript-language-server. None of the three was started here.",
+        "Two of its READMEs lag behind the programs: csharp-ls asks for the .NET 11 SDK, and typescript-language-server asks for typescript@6 while npm installs TypeScript 7 by default (both read on 2026-12-29)."
       ]
     }
   ],

@@ -15,7 +15,7 @@ A plugin belongs to exactly one layer. The marketplace manifest lists the plugin
 | Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` | The editor bridge (an MCP server the user installs), the editor loop, and the engine-specific side of each discipline. `engine-web` has no editor bridge: it holds the three.js starter slice and the playtest instead. | Under `plugins/` |
 | Tools | `blender-bridge`, `gen-media` | Tools outside a game engine | Under `plugins/` |
 | Bundles | `game-workshop`, `game-workshop-full`, `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web` | One-step installs. A bundle has a manifest and a README and no content. | Under `plugins/` |
-| Linked | `gamedev`, `threejs-skills` | Upstream skill catalogs | In their own repositories. The marketplace points at them with a pinned commit. |
+| Linked | `gamedev`, `threejs-skills`, `gdscript-lsp` | Two upstream skill catalogs and one language server plugin | In their own repositories. The marketplace points at them with a pinned commit. |
 
 Outside the layers are the reference repositories: the servers the engine plugins connect to, generation tools, templates and asset sites. They are not plugins. They are recorded in `references/registry.json`.
 
@@ -51,11 +51,11 @@ Two skills that sat in the web plugin were engine-neutral and moved the other wa
 | Bundle | Installs |
 | --- | --- |
 | `game-workshop` | The engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` |
-| `workshop-godot` | `game-workshop`, `engine-godot` |
-| `workshop-unity` | `game-workshop`, `engine-unity` |
-| `workshop-unreal` | `game-workshop`, `engine-unreal` |
-| `workshop-web` | `game-workshop`, `engine-web` |
-| `game-workshop-full` | `game-workshop`, `engine-web`, `gamedev`, `threejs-skills` |
+| `workshop-godot` | `game-workshop`, `engine-godot`, `gdscript-lsp` |
+| `workshop-unity` | `game-workshop`, `engine-unity`, `csharp-lsp` from `claude-plugins-official` |
+| `workshop-unreal` | `game-workshop`, `engine-unreal`, `clangd-lsp` from `claude-plugins-official` |
+| `workshop-web` | `game-workshop`, `engine-web`, `typescript-lsp` from `claude-plugins-official` |
+| `game-workshop-full` | `game-workshop`, `engine-web`, `gamedev`, `threejs-skills`, `typescript-lsp` from `claude-plugins-official` |
 
 `game-workshop` used to install the web plugin. It no longer does, so that the core stays engine-neutral. The tools (`blender-bridge`, `gen-media`) are in no bundle, because each depends on software the user installs.
 
@@ -63,7 +63,7 @@ Two skills that sat in the web plugin were engine-neutral and moved the other wa
 
 The repositories in the notes are already comprehensive. The `gamedev` plugin carries 83 skills for 12 engines, and `threejs-skills` carries 18 skills. Copying them here would have caused three problems. The content would have started to go stale the moment it was cut off from its source. Two different instructions on the same subject would have left Claude undecided. Someone else's work would have looked like this repository's content.
 
-Linking has a cost too. Linked content is not under our control. For that reason every link is pinned with a full commit id and written to `references/registry.json` with its licence, its date and its known caveats.
+Linking has a cost too. Linked content is not under our control. For that reason every linked marketplace entry is pinned with a full commit id and written to `references/registry.json` with its licence, its date and its known caveats.
 
 ## How were the repositories linked?
 
@@ -71,6 +71,8 @@ Linking has a cost too. Linked content is not under our control. For that reason
 | --- | --- | --- |
 | gamedev-skills/awesome-gamedev-agent-skills | Marketplace entry, `github` source, pinned commit | The repository is already in the form of a Claude Code plugin. Upstream's own session-start hook was left out of the entry, because it runs in every session, even where there is no game project. |
 | CloudAI-X/threejs-skills | Marketplace entry, `github` source, pinned commit | The repository has only a `skills/` directory. Claude Code recognises this layout on its own. In an isolated installation 18 skills were loaded. |
+| CDickensonGMaker/gdscript-lsp | Marketplace entry, `github` source, pinned commit | No plugin for GDScript is in Anthropic's official marketplace. Godot's own server speaks TCP and Claude Code speaks standard input and output, so a piece between the two is needed. Of the four that were read this one needs no build, never starts Godot and skips files of a project the editor does not have open. |
+| anthropics/claude-plugins-official | Dependency of the engine bundles, no pin | It already has language server plugins for C#, C++ and TypeScript. A second entry here would claim the same file extensions, and Claude Code uses only the first of two. The cost: where that marketplace is not registered, the bundle shows as failed to load, although the plugins it installed still load. |
 | Coding-Solo/godot-mcp | The editor bridge of the `engine-godot` plugin | An MCP server. The published npm version still carries a vulnerability that was fixed in the repository. For that reason the plugin does not start it with `npx`; it asks the user for the path of the file built from source. |
 | Natfii/UnrealClaude | The editor bridge of the `engine-unreal` plugin | An Unreal editor plugin and a Node bridge attached to it. The plugin points at the user's own installation and carries none of its files. |
 | CoplayDev/unity-mcp | The editor bridge of the `engine-unity` plugin | An existing MCP server for the Unity editor. The source notes do not name it; it was added at the owner's request. The plugin connects to the local server the user starts from the Unity window, and installs and starts nothing. |
@@ -199,7 +201,7 @@ This section describes the state on 28 December 2026.
 
 The rename to claude-game-workshop and the translation of the repository into English ran after the two review rounds. After that pass these were run again, under the new names: the repository checks, the manifest validation, the isolated installation (with the description-token estimate in the README measured again) and the template self-test in a real browser. The workflow run and the two review rounds were not repeated, so the translated text has been through the repository's own checks only.
 
-The layer restructure came after every row above it. The worked example came after the restructure, and its row is the last one; its audit and its last check ran a day later, on 29 December. The counts in the earlier rows describe the repository as it was when each row was written. Those rows name the engine plugins by their present names; at the time they were `godot-bridge`, `unity-bridge`, `unreal-bridge` and `browser-game`.
+The layer restructure came after every row above it. The worked example came after the restructure; its audit and its last check ran a day later, on 29 December, and the rows below it are from that day too. The counts in the earlier rows describe the repository as it was when each row was written. Those rows name the engine plugins by their present names; at the time they were `godot-bridge`, `unity-bridge`, `unreal-bridge` and `browser-game`.
 
 | What was tested? | How? | Result |
 | --- | --- | --- |
@@ -216,6 +218,7 @@ The layer restructure came after every row above it. The worked example came aft
 | The layer restructure, after the rows above: the four engine plugins renamed and filled with the engine side of each discipline, `studio-team` added, four engine bundles added. | `npm run check` and `claude plugin validate --strict` for every plugin | `npm run check` passed with 275 tests, and `claude plugin validate --strict` passed for 19 plugins and the marketplace. One review of the moved content, the studio team and the layout confirmed 28 findings, none of high severity, and they were fixed. An isolated installation of `workshop-web` resolved its 9 dependencies; `studio-team` showed 3 skills and 10 agents, `engine-web` 7 skills and 1 agent, `engine-unity` 5 skills and 1 MCP server. The `preproduction` workflow was run once on a small browser-game idea in an empty folder: all 7 roles wrote their documents inside their page limits and none chose an engine for the user. The repository now holds 19 plugins, 84 skills, 20 agents and 10 hooks. After the push, CI passed on Node 18, 20 and 22, and an isolated installation of `workshop-unity` from GitHub resolved its 9 dependencies. The update path was followed in an isolated configuration, from an installation made before the restructure. With every `version` still at 0.1.0, `claude plugin update` left the plugins that kept their name on their old files and `game-workshop` on its old dependency list, so every manifest was raised to 0.2.0. With 0.2.0, a marketplace update and one `claude plugin update` per plugin brought the new files, moved the four renamed plugins to their new names and installed `studio-team` as a new dependency of `game-workshop`. The 0.2.0 run used the working tree copied over the marketplace clone, before the push. Not done: no role or skill was run in a live session with the plugin installed, the engine snippets that moved were not run in an engine, and whether a session start installs a renamed plugin by itself was not tested. |
 | The worked example `examples/duskway/`, built on 2026-12-28 after the rows above: a three.js game written by four builders from nine design documents, each part following the skills that own it, then read by three auditor agents of the plugins | `npm run check`; the scripted demo, the self-test and record mode in one Chromium-based browser pane on one macOS laptop; key events sent through that pane's key action | `npm run check` passed with 430 tests, 155 of them the example's. The demo wins at step 2700 and gives one event digest at stages 1 to 6, in node and in the page. Sets recorded twice were the same files byte for byte. With real key events: start, retry, a swing that hits, fails on a husk, a stone block and the road edge, steering, stage switches and the sound switch; for steering, the block and the edge a script drove the ticks. The four README media were made from recorded sets with the example's `tools/make-media.mjs`, and making them again from those sets on 2026-12-29 gave the same four files. The build produced 30 findings about the plugins, listed in `examples/duskway/plugin-findings.md`. No plugin was changed, so no `version` was raised and `claude plugin validate` was not run. Not done: no person played the game, and no run was won with real keys in real time.  After a code review on 2026-12-29 changed `src/input.js`, the digest was read again in the page at stages 1 to 6 and the nine sets were recorded again, 264 frames, with the same bytes. Nobody listened to the sound, and no loudness was measured. No frame time was measured, so the example has no `perf-log.jsonl`. Touch input, other browsers, other machines and Node 18 and 20 were not tried. |
 | The plugins after the 30 findings of `examples/duskway/plugin-findings.md`, on 2026-12-29: nine plugins changed, one new skill (`engine-web:web-audio`), `draw-count.mjs` and `wav.mjs` added | `npm run check`; one independent review of the changes; the new browser code run as the skills print it, in one Chromium-based browser pane on one macOS laptop, three.js 0.188.0 | `npm run check` passed with 444 tests, and `claude plugin validate --strict` for the nine changed plugins and the marketplace. The review found 13 defects, all fixed. In the page `draw-count.mjs` gave the same number as `renderer.info` for a plain render and all nine draws of a composer chain; the sound woke on a real key press and stopped on restart; the rendered WAV file was read by `audio-measure.mjs`; the template's self-test passed with the second import-map entry. Not done: no skill was run in a live session, the sound was not listened to, touch and other browsers were not tried. |
+| The language servers, on 2026-12-29: `gdscript-lsp` linked, `csharp-lsp`, `clangd-lsp` and `typescript-lsp` of Anthropic's official marketplace named by the bundles | `npm run check`; `claude plugin validate --strict` for the nine changed plugins and the marketplace; installations in isolated configurations with Claude Code 2.1.356; one independent review of the change | `npm run check` passed with 444 tests. With the official marketplace registered, the four engine bundles and `game-workshop-full` each brought their language server plugin and nothing failed to load. An update of `game-workshop-full` from the published 0.2.0 added `typescript-lsp`. Without that marketplace `workshop-web` showed as failed to load while the nine plugins it had installed were listed as enabled. The review found 22 defects, all fixed. |
 
 ## What was not tested?
 
@@ -223,9 +226,10 @@ The layer restructure came after every row above it. The worked example came aft
 - The fixes of the second round passed the tests and the linters, but they did not go through a third review.
 - The engine code snippets were not run inside Godot, Unity or Unreal. Each one states the version it was written against and asks to be confirmed against the installed version.
 - The MCP servers that `engine-godot`, `engine-unreal` and `engine-unity` connect to were not started. The tool names were read from the source code.
+- No language server was started, and neither was the script of `gdscript-lsp`. It was read at the pinned commit. Whether errors reach Claude after an edit was not observed for any of the four languages.
 - How Claude Code asks for a required setting when `engine-godot` or `engine-unreal` is installed as a dependency of an engine bundle (`workshop-godot`, `workshop-unreal`) was not observed.
 - In the template, the failure and win paths were tested only by the self-test, that is, with synthetic input. Touch input was not tested at all.
-- On a developer machine the tests ran only on Node 24. Node 18, 20 and 22 are covered by CI alone. CI has not run since the worked example was added, so the example's tests have run on Node 24 only.
+- On a developer machine the tests ran only on Node 24. Node 18, 20 and 22 are covered by CI alone.
 - The worked example was not played by a person: no run won with real keys in real time, no listening and no frame-time measurement. Its README lists what was run and what was not.
 
 ## Known limits

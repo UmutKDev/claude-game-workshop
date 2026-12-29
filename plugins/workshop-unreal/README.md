@@ -8,6 +8,7 @@ own.
 | --- | --- |
 | `game-workshop` | the engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` |
 | `engine-unreal` | everything about Unreal: the editor bridge through UnrealClaude, the editor loop, and the Unreal side of hit events, frame capture and visual layers |
+| `clangd-lsp` | C++ errors after an edit and go to definition, from Anthropic's official marketplace |
 
 ## Before you install
 
@@ -42,6 +43,24 @@ running for the editor tools to appear. After the install,
 How Claude Code asks for the required path when `engine-unreal` arrives as a dependency of this
 bundle was not observed. If the install does not ask, set `unrealclaude_dir` with the configure step
 under `/plugin`, or install `engine-unreal` by itself as its README describes.
+
+## The language server
+
+`clangd-lsp` comes from another marketplace, `claude-plugins-official`, which Claude Code adds in
+your first interactive terminal session. If that marketplace is missing, or if you update this
+bundle with a Claude Code older than 2.1.319, the plugin is not installed and `claude plugin list`
+shows this bundle as `failed to load`. The other plugins it installed still load. Install the
+missing one, then start a new session:
+
+```bash
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin install clangd-lsp@claude-plugins-official
+```
+
+The plugin starts `clangd`, a program you install yourself. Without it Claude gets no
+diagnostics, and the Errors tab of `/plugin` names the missing program. The command and the
+conditions are in [language-server.md](../engine-unreal/skills/unreal-editor-loop/references/language-server.md)
+of `engine-unreal`.
 
 ## What it leaves out
 

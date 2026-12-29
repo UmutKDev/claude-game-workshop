@@ -54,7 +54,7 @@ Installing this plugin installs `studio-core` too. Every skill here starts from
 | Skill | Triggered by | What it does |
 | --- | --- | --- |
 | `unity-mcp-setup` | you (`/engine-unity:unity-mcp-setup`) | States what MCP for Unity sends and can do, lists the steps for you to perform, checks the connection and the duplicate registration. |
-| `unity-editor-loop` | Claude or you | Confirms which editor answers and that it is idle, reads the console, makes one change, runs tests or play mode, reads the result and records it. |
+| `unity-editor-loop` | Claude or you | Confirms which editor answers and that it is idle, reads the console, makes one change, runs tests or play mode, reads the result and records it. Its `references/language-server.md` says how to add a language server for C# errors after an edit. |
 | `unity-hit-triggers` | Claude or you | The Unity side of the hit contract: a trigger hitbox enabled only during active frames, a per-swing set of targets, one event with the hit data. Holds the `WeaponHitbox` script. |
 | `unity-frame-capture` | Claude or you | The Unity side of a benchmark run: a `FrameProbe` component that skips a warm-up, samples frame time, draw calls and triangles, and writes one frame time per line. |
 | `unity-layer-switches` | Claude or you | Where each visual layer's on and off switch lives in Unity, per render pipeline, so a layer can be toggled for a before and after frame. |

@@ -7,6 +7,7 @@ marketplace and the Godot plugin in one step. It has no skills, agents, hooks or
 | --- | --- |
 | `game-workshop` | the engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` |
 | `engine-godot` | everything about Godot: the editor bridge through godot-mcp, the run-and-fix loop, and the Godot side of hit events, frame capture and visual layers |
+| `gdscript-lsp` | the GDScript language server of the open Godot editor, linked from CDickensonGMaker/gdscript-lsp (MIT) |
 
 ## Before you install
 
@@ -35,6 +36,14 @@ Godot versions the server targets and what the source build still leaves open ar
 
 Give the path of `build/index.js` when the install asks for it. After the install,
 `/engine-godot:godot-mcp-setup` repeats the build steps with reasons and checks.
+
+## The language server
+
+`gdscript-lsp` needs Node 18 or later on PATH and asks for nothing. It works while the Godot 4 editor
+is open on your project; with no editor open it stays silent. The conditions are in
+[language-server.md](../engine-godot/skills/godot-run-fix-loop/references/language-server.md) of
+`engine-godot`. If you update this bundle with a Claude Code older than 2.1.319, install it yourself:
+`claude plugin install gdscript-lsp@claude-game-workshop`.
 
 ## Not tested
 

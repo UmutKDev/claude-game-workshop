@@ -11,7 +11,7 @@ This folder holds no file of another repository. The marketplace links; it does 
 | `id`, `name`, `url` | The identifier, name and address of the source |
 | `kind` | The kind of source |
 | `link` | How the marketplace links the source |
-| `used_by` | The plugin of ours that uses the source. The field is absent when no plugin uses it. |
+| `used_by` | The plugin of ours that uses the source, or a list of them. The field is absent when no plugin uses it. |
 | `marketplace_entry` | The name of the marketplace entry. Only marketplace entries have it. |
 | `pin` | The full 40-character id of the commit the entry is pinned to. In most entries it is the commit that was reviewed. In the `unity-agent-plugin` and `unreal-engine-skills-for-claude-code` entries the repository was not read. The id there is the commit that Anthropic's official marketplace listed. Sites do not have this field. |
 | `pinned_ref`, `commit_date` | Where the commit was taken from, and its date |
@@ -33,13 +33,14 @@ This folder holds no file of another repository. The marketplace links; it does 
 
 The `cited_only` list holds the addresses the document only cites: licence texts, the tools the document used for its own measurements, and technical reference pages. The marketplace does not link these.
 
-The facts in the registry were read from primary sources on the date in the `checked` field. None of the sources in the registry was run. Only the two marketplace entries, `gamedev` and `threejs-skills`, were installed once from this marketplace into an isolated configuration. In both cases the installation brought the pinned commit of the registry. The `claude plugin details` command listed 83 skills for `gamedev` and 18 for `threejs-skills`. None of these skills was run in a session. None of the other sources was installed. The details are in the `caveats` field of those two entries. A fact that could not be read stands in the registry as "Not read".
+The facts in the registry were read from primary sources on the date in the `checked` field. None of the sources in the registry was run. The two entries on language servers were added on 2026-12-29; what was read and seen for them is in their `caveats`. Before that, only the two marketplace entries `gamedev` and `threejs-skills` were installed once from this marketplace into an isolated configuration. In both cases the installation brought the pinned commit of the registry. The `claude plugin details` command listed 83 skills for `gamedev` and 18 for `threejs-skills`. None of these skills was run in a session. None of the other sources was installed. The details are in the `caveats` field of those two entries. A fact that could not be read stands in the registry as "Not read".
 
-## Three ways of linking
+## Four ways of linking
 
 | `link` value | What it means | Example |
 | --- | --- | --- |
-| `marketplace-entry` | The repository is an entry with a pinned commit in `.claude-plugin/marketplace.json`. The user installs it from this marketplace, and the content comes from its own repository. | `gamedev`, `threejs-skills` |
+| `marketplace-entry` | The repository is an entry with a pinned commit in `.claude-plugin/marketplace.json`. The user installs it from this marketplace, and the content comes from its own repository. | `gamedev`, `threejs-skills`, `gdscript-lsp` |
+| `bundle-dependency` | Our bundles name a plugin of another marketplace as a dependency. The installation follows the version that marketplace offers; the pin in the registry only says which commit was read. | `workshop-web` with `typescript-lsp` of Anthropic's official marketplace |
 | `bridge-plugin` | One of our plugins connects to a tool the user installed. No file of the tool is in this repository. | `engine-godot` with Godot MCP |
 | `guide-only` | We only describe the source. A skill explains its limits and how it is used. The marketplace installs nothing and connects to nothing. | `gen-media` with ACE-Step 1.5 |
 

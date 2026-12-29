@@ -5,6 +5,9 @@
   "owner": {
     "name": "Umut Kızıloğlu"
   },
+  "allowCrossMarketplaceDependenciesOn": [
+    "claude-plugins-official"
+  ],
   "renames": {
     "godot-bridge": "engine-godot",
     "unity-bridge": "engine-unity",
@@ -166,7 +169,7 @@
     {
       "name": "game-workshop-full",
       "source": "./plugins/game-workshop-full",
-      "description": "Bundle: the engine-neutral core (game-workshop), engine-web and the two linked skill catalogs, gamedev (83 skills for 12 engines) and threejs-skills (18 three.js skills).",
+      "description": "Bundle: the engine-neutral core (game-workshop), engine-web, the two linked skill catalogs, gamedev (83 skills for 12 engines) and threejs-skills (18 three.js skills), and the TypeScript language server plugin of Anthropic's official marketplace (typescript-lsp).",
       "category": "game-dev",
       "tags": [
         "bundle"
@@ -175,7 +178,7 @@
     {
       "name": "workshop-godot",
       "source": "./plugins/workshop-godot",
-      "description": "Bundle for Godot: the engine-neutral core (game-workshop) and engine-godot. engine-godot asks at install time for the path of a godot-mcp build that you make from source first.",
+      "description": "Bundle for Godot: the engine-neutral core (game-workshop), engine-godot and the GDScript language server plugin (gdscript-lsp). engine-godot asks at install time for the path of a godot-mcp build that you make from source first.",
       "category": "game-dev",
       "tags": [
         "bundle",
@@ -185,7 +188,7 @@
     {
       "name": "workshop-unity",
       "source": "./plugins/workshop-unity",
-      "description": "Bundle for Unity: the engine-neutral core (game-workshop) and engine-unity, which connects to the MCP for Unity server that you start from the Unity window.",
+      "description": "Bundle for Unity: the engine-neutral core (game-workshop), engine-unity, which connects to the MCP for Unity server that you start from the Unity window, and the C# language server plugin of Anthropic's official marketplace (csharp-lsp).",
       "category": "game-dev",
       "tags": [
         "bundle",
@@ -195,7 +198,7 @@
     {
       "name": "workshop-unreal",
       "source": "./plugins/workshop-unreal",
-      "description": "Bundle for Unreal Engine: the engine-neutral core (game-workshop) and engine-unreal. engine-unreal asks at install time for the folder of the UnrealClaude copy that you build and copy into your project first.",
+      "description": "Bundle for Unreal Engine: the engine-neutral core (game-workshop), engine-unreal and the C++ language server plugin of Anthropic's official marketplace (clangd-lsp). engine-unreal asks at install time for the folder of the UnrealClaude copy that you build and copy into your project first.",
       "category": "game-dev",
       "tags": [
         "bundle",
@@ -205,7 +208,7 @@
     {
       "name": "workshop-web",
       "source": "./plugins/workshop-web",
-      "description": "Bundle for three.js games in the browser: the engine-neutral core (game-workshop) and engine-web. Nothing has to be built or started first.",
+      "description": "Bundle for three.js games in the browser: the engine-neutral core (game-workshop), engine-web and the TypeScript language server plugin of Anthropic's official marketplace (typescript-lsp). Nothing has to be built or started first.",
       "category": "game-dev",
       "tags": [
         "bundle",
@@ -338,6 +341,42 @@
         "skills",
         "threejs"
       ]
+    },
+    {
+      "name": "gdscript-lsp",
+      "description": "Linked from CDickensonGMaker/gdscript-lsp (MIT): connects Claude Code to the GDScript language server of the Godot 4 editor you have open, so errors and warnings in a .gd file come back after an edit. It never starts Godot and skips files of another project. Pinned to a reviewed commit.",
+      "source": {
+        "source": "github",
+        "repo": "CDickensonGMaker/gdscript-lsp",
+        "ref": "main",
+        "sha": "c6d75ccf6ffb0cb93bf6d07410edee1383b1d565"
+      },
+      "strict": false,
+      "author": {
+        "name": "Caleb Dickenson"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/CDickensonGMaker/gdscript-lsp",
+      "category": "game-dev",
+      "tags": [
+        "linked",
+        "lsp",
+        "godot"
+      ],
+      "lspServers": {
+        "gdscript": {
+          "command": "node",
+          "args": [
+            "${CLAUDE_PLUGIN_ROOT}/bridge/gdscript-lsp-bridge.mjs"
+          ],
+          "extensionToLanguage": {
+            ".gd": "gdscript"
+          },
+          "startupTimeout": 10000,
+          "restartOnCrash": true,
+          "maxRestarts": 3
+        }
+      }
     }
   ]
 }

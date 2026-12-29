@@ -1,18 +1,11 @@
-// The view's frame: the renderer, the scene and the follow camera; the world position of a
-// distance and an offset along the bends; one drawn frame. It holds no rule and no game state.
+// The view's frame: the renderer, the scene and the camera; the world position of a distance and an
+// offset along the bends; one drawn frame. It holds no rule and no game state. Where the camera
+// stands is worked out in shot.js.
 // Written against three.js r188 (0.188.0), the revision the import map in index.html pins.
 import * as THREE from 'three'
 import { centreAt } from './route.js'
+import { FIELD_OF_VIEW, shotFor } from './shot.js'
 
-// The follow camera. Change one value at a time and compare the same frame: capture point P2 of
-// design/levels.md, whose step tools/capture-points.mjs prints (render-pipeline:follow-camera-readability).
-// Set on that frame at 1280 by 720: nearer than 8 m the runner's base leaves the frame and farther
-// it covers the husk in reach; 6.5 m up, each husk in the read zone stands against the road; aiming
-// 10 m ahead keeps the runner clear of the bottom edge with the horizon still in the upper third.
-export const FOLLOW_DISTANCE = 8 // metres behind the runner, along the road
-export const FOLLOW_HEIGHT = 6.5 // metres above the road surface
-export const LOOK_AHEAD = 10 // the camera aims at the road this far ahead of the runner
-export const FIELD_OF_VIEW = 50 // vertical, in degrees
 const NEAR = 0.5
 const FAR = 2000
 export const ROAD_HEIGHT = 0.25 // the road surface stands this far above the verge, which is y = 0
@@ -25,7 +18,7 @@ export function createScene({ canvas, options, route }) {
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(FIELD_OF_VIEW, 1, NEAR, FAR)
   const size = { width: 1, height: 1 }
-  const cameraOffset = new THREE.Vector3() // stage 5 writes it; it is added only while options.shake is true
+  const cameraOffset = new THREE.Vector3() // stage 7 writes it; it is added only while options.shake is true
 
   // route.js counts x to the right and z forward; three.js looks down -z, so z is negated here and nowhere else.
   function worldPosition(distance, offset = 0, target = new THREE.Vector3()) {
@@ -40,6 +33,12 @@ export function createScene({ canvas, options, route }) {
   }
 
   // Under ?capture= the size comes from the address, so the frame is the same in a window of any size.
+  let sharp = true
+  function setQuality(quality) {
+    sharp = quality === 'high'
+    if (!options.capture) renderer.setPixelRatio(sharp ? Math.min(window.devicePixelRatio, 2) : 1)
+    resize()
+  }
   function resize() {
     Object.assign(size, options.capture ?? { width: window.innerWidth, height: window.innerHeight })
     camera.aspect = size.width / size.height
@@ -49,17 +48,16 @@ export function createScene({ canvas, options, route }) {
   resize()
 
   const aim = new THREE.Vector3()
-  // Places the camera behind and above the runner, on the centre line, and draws. renderLayer
-  // returns true when a stage layer drew the final image itself.
-  // The camera stays over the centre line and does not follow the runner's offset: both kerbs keep
-  // their place in the frame, and how near the runner is to one reads as its place between them.
-  function draw(state, renderLayer) {
-    const { distance } = state.runner
-    worldPosition(distance - FOLLOW_DISTANCE, 0, camera.position).y += FOLLOW_HEIGHT
-    camera.lookAt(worldPosition(distance + LOOK_AHEAD, 0, aim))
+  const put = (point, target) => { worldPosition(point.distance, point.offset, target).y += point.height; return target }
+  // Places the camera for the moment shot.js is handed, and draws. renderLayer returns true when a
+  // stage layer drew the final image itself.
+  function draw(moment, renderLayer) {
+    const shot = shotFor({ ...moment, aspect: camera.aspect })
+    put(shot.eye, camera.position)
+    camera.lookAt(put(shot.aim, aim))
     if (options.shake) camera.position.add(cameraOffset)
     if (!renderLayer()) renderer.render(scene, camera)
   }
 
-  return { THREE, renderer, scene, camera, size, cameraOffset, roadHeight: ROAD_HEIGHT, worldPosition, place, resize, draw }
+  return { THREE, renderer, scene, camera, size, cameraOffset, roadHeight: ROAD_HEIGHT, worldPosition, place, resize, setQuality, draw }
 }

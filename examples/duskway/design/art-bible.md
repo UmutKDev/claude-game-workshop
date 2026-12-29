@@ -1,5 +1,7 @@
 # Art bible: Duskway
 
+> Written for the first build: six stages, 270 m, no outside assets. The second build is in [finished-game.md](finished-game.md), which is right where the two disagree.
+
 Owner: art-director · Scope: the first playable slice and milestone 2, at the six stages · Reads: every document under design/ (design/owner-answers.md is the owner's word), the stage, visual and feel modules under src/, index.html, README.md, the four builders' reports and the lead's observations of 2026-12-28 · This page describes a built game and is no longer a plan: a [decided] line names the file that shows it. What it says about readability was judged on captured stills only, by the builders and the lead. No frame time was measured, nothing was watched in motion at stages 2 to 6, and nobody played the game as a person would.
 
 ## Readability first

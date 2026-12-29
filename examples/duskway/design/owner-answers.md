@@ -1,5 +1,7 @@
 # Owner's answers: Duskway
 
+> Written for the first build: six stages, 270 m, no outside assets. The second build is in [finished-game.md](finished-game.md), which is right where the two disagree.
+
 Given on 2026-12-28 by the lead of this build, for the owner, who asked for the example and left its
 design choices to the lead. Each line settles a question or a conflict that the role documents in
 this folder left open. A role that reads this file may mark the matching statement [decided] and

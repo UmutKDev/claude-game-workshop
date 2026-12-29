@@ -1,25 +1,30 @@
-// The six stages and their switches.
+// The eight stages and their switches.
 //
 // THE STAGE AND LAYER CONTRACT (design/tdd.md, with the owner's answers 7 to 10, 25 and 28)
 //
 // A stage is a module under src/stages/ that exports `name` and `layers`. A stage is a list of
 // layers and nothing else. Stages switch as 1 to N: `?stage=<n>` on load, `setStage(n)` or the keys
-// 1 to 6 while the game runs. A layer is a plain object:
+// 1 to 8 while the game runs. A layer is a plain object:
 //
 //   id                       a string, unique over all stages: the row number of the layer table in
 //                            design/art-bible.md ("2" to "16"), "hit-stop", or a sound layer name of
 //                            design/audio-direction.md ("sound", "body", "attack", "tail", "fall",
-//                            "ambience"). "1" is the blockout and has no switch.
+//                            "ambience", "music", "steps"), or a named layer of stages 4 and 5
+//                            ("warden", "foes", "ground", "scenery"), or "lanterns" of stage 6. "1" is the blockout and has no switch.
 //   enter(ctx)               adds what the layer owns and changes what it must.
 //   exit(ctx)                removes what enter added and puts back every property enter changed,
 //                            so the frame after exit is the frame from before enter.
 //   update(ctx, tickSeconds) optional. Called once a tick, after the run has advanced.
-//   on(event, ctx)           optional. Called for each of the six events, in order, before the next
+//   on(event, ctx)           optional. Called for each event of the run, in order, before the next
 //                            step runs. The event is frozen: read it, never change it.
 //   resize(ctx)              optional. Called when ctx.size has changed.
+//   pause(on, ctx)           optional. Called when the game is paused and when it goes on, also while the layer
+//                            is off. No update runs between.
 //   gesture(ctx)             optional. Called on every key press and pointer press, inside the
 //                            browser's own handler: the one place a sound layer can resume its
 //                            audio context.
+//   alone                    optional, true for a layer nothing later builds on: switching it leaves
+//                            the later layers as they are.
 //   render(ctx)              optional, for the one layer that owns the final image (a composer).
 //                            When an entered layer has it, scene.js calls it in place of
 //                            renderer.render(scene, camera). The last entered one wins.
@@ -51,8 +56,17 @@
 //                                    tuning.blockWidth across it and tuning.blockDepth along it.
 //   state                            the current state of the run, to read: step, phase,
 //                                    runner { distance, offset }, swing,
-//                                    enemies[{ id, kind, distance, offset, hp, thrownUntil }].
+//                                    enemies[{ id, kind, distance, offset, hp, wokeAt, thrownUntil, felledAt }]:
+//                                    only the enemies ahead of where the run started are listed.
+//   view                             the same state between two steps, for a display that draws more often than 60
+//                                    times a second: positions, step and swing.age are carried on by the part
+//                                    of a step that has passed. Draw from view; decide from state.
 //   clock                            tick seconds since run-started (run.js counts it).
+//   airTime                          the same, but it runs on from the title into the first run.
+//   moment                           { runner, phase, seconds, fromTitle }: phase is 'title' before the first
+//                                    run, then the run's phase; seconds is the tick time spent in it.
+//   assets                           the packed models (src/assets.js): warden, husk, stalker, keeper, clips
+//                                    by name, props by name. Clone before use; never change the original.
 //   size                             { width, height } of the frame in pixels.
 //   worldPosition(distance, offset, target)  the world position of a point of the route, on the
 //                                    road surface; fills and returns `target` (a new Vector3 when
@@ -68,13 +82,16 @@
 //                                    each of route.blocks, in that order), keeper,
 //                                    husks { id: figure }, enemies { id: figure }.
 //                                    A figure is { root, body, torso, head, marks[], bar, contactHeight }:
+//                                    With stage 4 on, readStaff(into) and figure.parts (the meshes that
+//                                    flash). With stage 5 on, flames[{ distance, offset, height, position,
+//                                    small }], and road has a material of its own.
 //                                    hit.point carries distance and offset, and contactHeight is
 //                                    the world y the view adds for that body (its chest).
 //   materials                        every material by role: verge, road, kerb, block, gate, runner,
-//                                    staff, enemy, iron, mark. Change a property in enter, put it back in exit.
+//                                    staff, enemy, iron, mark, and flame from stage 5 on. Change a property in enter, put it back in exit.
 //   lights                           every light by role: fill, key. Stage 1 has no shadow, and it
 //                                    sets scene.background to one flat Color.
-// For stage 5 only:
+// For stage 7 only:
 //   freeze(seconds)                  hit stop: no step runs for that much tick time. freeze(0) ends it.
 //   slow(scale, seconds)             slow motion at a scale from 0 to 1. slow(1, 0) ends it.
 //                                    Both belong to run.js, the one owner of time; a restart clears
@@ -88,11 +105,13 @@
 import * as blockout from './stages/1-blockout.js'
 import * as light from './stages/2-light.js'
 import * as surface from './stages/3-surface.js'
-import * as atmosphere from './stages/4-atmosphere.js'
-import * as feel from './stages/5-feel.js'
-import * as finishing from './stages/6-finishing.js'
+import * as characters from './stages/4-characters.js'
+import * as world from './stages/5-world.js'
+import * as atmosphere from './stages/6-atmosphere.js'
+import * as feel from './stages/7-feel.js'
+import * as finishing from './stages/8-finishing.js'
 
-export const STAGES = Object.freeze([blockout, light, surface, atmosphere, feel, finishing].map((module, i) => Object.freeze({ number: i + 1, name: module.name, layers: module.layers })))
+export const STAGES = Object.freeze([blockout, light, surface, characters, world, atmosphere, feel, finishing].map((module, i) => Object.freeze({ number: i + 1, name: module.name, layers: module.layers })))
 
 // off: the layer ids switched off from the start. stageList is handed in by the tests.
 export function createStages(ctx, { stage = 1, off = [], stageList = STAGES } = {}) {
@@ -129,6 +148,11 @@ export function createStages(ctx, { stage = 1, off = [], stageList = STAGES } = 
       else offIds.add(id)
       const entry = byId.get(id)
       if (entry.entered === wanted(entry)) return true
+      if (entry.layer.alone) { // no later layer builds on it, so none has to be made again
+        if (entry.entered) exit(entry)
+        else enter(entry)
+        return true
+      }
       const after = all.slice(all.indexOf(entry) + 1).filter((other) => other.entered)
       for (const other of [...after].reverse()) exit(other)
       if (entry.entered) exit(entry)
@@ -140,6 +164,10 @@ export function createStages(ctx, { stage = 1, off = [], stageList = STAGES } = 
     emit: (event) => each('on', event, ctx),
     update: (tickSeconds) => each('update', ctx, tickSeconds),
     resize: () => each('resize', ctx),
+    // Every layer hears it, switched on or not: one that is switched on later has to know.
+    pause: (on) => { for (const { layer } of all) layer.pause?.(on, ctx) },
+    // Back to the title: every layer drops what it spawned, as it does when a run starts.
+    restart: () => each('on', Object.freeze({ name: 'run-left' }), ctx),
     gesture: () => each('gesture', ctx),
     // True when a layer drew the final image.
     render() {

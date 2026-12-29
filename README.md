@@ -16,30 +16,38 @@ A Claude Code plugin marketplace for making games. It gives Claude the method to
 
 ## A worked example: Duskway
 
-![The same frame of Duskway at its six stages, from a gray blockout to the finished dusk scene](docs/media/duskway/stages.gif)
+![The title screen of Duskway: the warden before a closed gate in an autumn wood at dusk](docs/media/duskway/title.jpg)
 
-[Duskway](examples/duskway/README.md) is a small three.js game in `examples/duskway/`: a warden runs by itself along a road at dusk. The player steers it round stone blocks and swings its staff at the husks, the dark figures on the road. The run is won when the keeper, the large figure before the gate, has fallen to its third hit and the runner passes the gate. The game exists to show the method, and the method is the product here. The keys 1 to 6 switch the same game through six stages: blockout, light, surface, atmosphere, hit feel with sound, and finishing. Every layer above the gray blockout has its own switch, and every recorded frame can be made again from an address such as `?stage=4&record=p2&post=http://127.0.0.1:8766&fromStep=1487&frames=1` while the capture server of the example runs. A stage changes how the run looks and sounds, never what happens: the scripted demo raises the same events at the same steps at all six. The six stills are also [one sheet](docs/media/duskway/stages.jpg).
+[Duskway](examples/duskway/README.md) is a small finished three.js game in `examples/duskway/`. The dead are walking again: a warden runs along an old road, through an autumn wood, a graveyard and a ruined court, strikes what gets up and opens the gate behind the keeper. It has rigged characters, enemies that leap, dodge, shoot and raise a shield, three regions with their own light, checkpoints, a boss, a full set of menus and music.
 
-![The final blow on the keeper twice, side by side: at stage 4 the keeper only falls, at stage 5 it flashes, sparks fly and time slows](docs/media/duskway/final-blow.gif)
+![A stretch of the finished run in each of the three regions, and the keeper's fall](docs/media/duskway/run.webp)
 
-The final blow on the keeper, without stage 5 on the left and with it on the right. The rules raise the same hit event on both sides. On the right that event also starts the flash, the sparks, the hit stop (the run stands still for a few frames) and the slow motion.
+**From skeleton to finished game.** The keys 1 to 8 switch the running game through the stages it was built in: blockout, light, surface, characters and animation, world, atmosphere, hit feel and sound, finishing. A stage changes how the run looks and sounds, never what happens: the scripted demo raises the same events at the same steps at all eight.
 
-![A stretch of the finished run at stage 6: the runner steers round stone blocks and strikes husks](docs/media/duskway/run.gif)
+![The same moment at the eight stages, from a cone and boxes on a gray plane to the finished game](docs/media/duskway/stages.gif)
+
+The eight stills are also [one sheet](docs/media/duskway/stages.jpg).
+
+![The final blow on the keeper twice, side by side: without hit feel, and with trail, flash, sparks, hit stop and slow motion](docs/media/duskway/final-blow.webp)
+
+The final blow without the last two stages on the left and with them on the right. The rules raise the same hit event on both sides.
 
 | Plugin | What it did in this build | Shown in `examples/duskway/` |
 | --- | --- | --- |
-| `studio-team` | Nine role documents that the builders worked from, revised after the build, and the owner's answers to what they left open | [design/production-plan.md](examples/duskway/design/production-plan.md) |
-| `studio-core` | The smallest playable loop first, then one change per entry: 51 entries with their check, result and decision, and a baseline of fixed test conditions | [game-records/iterations.md](examples/duskway/game-records/iterations.md) |
-| `engine-web` | The page started from the `new-slice` template, three.js stays pinned at 0.188.0 in the import map, and every layer has an enter and an exit switch | [index.html](examples/duskway/index.html), [src/stages.js](examples/duskway/src/stages.js) |
-| `render-pipeline` | The scene as layers added one step at a time, each step compared on the same frame, and the follow camera set one constant at a time | [src/stages/](examples/duskway/src/stages), [src/scene.js](examples/duskway/src/scene.js) |
-| `hit-feel` | One swing gives one hit event, and damage, flash, sparks, shake, hit stop and sound all read it. One module owns the time scale, the freeze and the input buffer | [src/state.js](examples/duskway/src/state.js), [src/run.js](examples/duskway/src/run.js), [src/stages/5-feel.js](examples/duskway/src/stages/5-feel.js) |
-| `game-audio` | The contact sound in layers (body, attack, tail, fall), each behind a switch and started by the hit event alone. It is synthesised, so there is no sound file | [src/audio.js](examples/duskway/src/audio.js) |
-| `perf-budget` | Repeated pieces drawn as instanced batches, with `?instancing=0` to count the difference: by the builder's count, 79 draw calls against 224 on the same frame at stage 4. No frame time was measured | [src/visual/kit.js](examples/duskway/src/visual/kit.js) |
-| `asset-pipeline` | The licence ledger, which is empty: no asset comes from outside the project | [game-records/asset-ledger.json](examples/duskway/game-records/asset-ledger.json) |
+| `studio-team` | The design documents the builders worked from, and the page that says what a finished game still needed | [design/finished-game.md](examples/duskway/design/finished-game.md) |
+| `studio-core` | The smallest playable loop first, then one change per entry: 65 entries with their check, result and decision | [game-records/iterations.md](examples/duskway/game-records/iterations.md) |
+| `engine-web` | The page started from the `new-slice` template, three.js stays pinned at 0.188.0, and every layer has an enter and an exit switch | [src/stages.js](examples/duskway/src/stages.js) |
+| `render-pipeline` | The scene as layers added one at a time and compared on the same frame, a mood for each region, and the follow camera | [src/stages/](examples/duskway/src/stages), [src/visual/moods.js](examples/duskway/src/visual/moods.js) |
+| `hit-feel` | One swing gives one hit event, and damage, trail, flash, sparks, shake, hit stop and sound all read it. One module owns the time scale, the freeze and the input buffer | [src/state.js](examples/duskway/src/state.js), [src/stages/7-feel.js](examples/duskway/src/stages/7-feel.js) |
+| `game-audio` | The contact sound in layers, steps, wind and music, all synthesised and measured for loudness | [src/audio.js](examples/duskway/src/audio.js) |
+| `perf-budget` | Rigged models merged into two meshes each and repeated pieces instanced: 152 draw calls at the median of the whole run, shadows included | [tools/pack-assets.mjs](examples/duskway/tools/pack-assets.mjs) |
+| `asset-pipeline` | Three CC0 packs, their licences read first, and a ledger entry for each file | [game-records/asset-ledger.json](examples/duskway/game-records/asset-ledger.json) |
 
-- **Checked.** `npm run check` passes with the example's 155 tests in it. In one browser on one machine the scripted demo wins and raises the same events at the same steps at all six stages, sets of frames recorded twice are the same files byte for byte, and real key events start, retry, strike, steer, fail on a husk, a block and the road edge, and switch stages. For steering, the block and the edge a script moved the time on.
-- **Not checked.** No person played the game, no run was won with real keys in real time, nobody listened to the sound, and no frame time was measured.  The full lists are in the [example's README](examples/duskway/README.md#what-was-verified-and-what-was-not).
-- **Findings.** Building it produced [30 findings about the plugins](examples/duskway/plugin-findings.md): gaps and unclear lines in skills, the template and the hit kit. The page also says what was changed in the plugins afterwards.
+- **Checked.** `npm run check` passes with the example's 331 tests in it. In one browser on one machine the scripted demo wins with the same events at all eight stages, and four independent reviews were worked through.
+- **Not checked.** No person has reported playing it from start to gate in real time, and nobody has judged the sound by ear. The full lists are in the [example's README](examples/duskway/README.md#what-was-verified-and-what-was-not).
+- **Findings.** Building it produced [34 findings about the plugins](examples/duskway/plugin-findings.md): gaps and unclear lines in skills, the template and the hit kit, and what was changed afterwards.
+
+The characters and the pieces of the world are by [Kay Lousberg](https://www.kaylousberg.com) (KayKit, CC0).
 
 ## Installation
 

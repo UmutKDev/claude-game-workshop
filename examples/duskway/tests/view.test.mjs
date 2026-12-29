@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs'
 import { STEP, tuning } from '../src/state.js'
 import { createRoute } from '../src/route.js'
 import { createRun } from '../src/run.js'
+import { demoPresses } from '../src/demo.js'
 import { STAGES, createStages } from '../src/stages.js'
 import { RECORD_TICK, recordLoop } from '../src/record.js'
 import { createInput } from '../src/input.js'
@@ -22,21 +23,21 @@ function fakeStages() {
   const stageList = [
     { number: 1, name: 'one', layers: [layer('1', { update: (ctx, tick) => calls.push(`update 1 ${tick}`) })] },
     { number: 2, name: 'two', layers: [layer('a', { on: (event) => calls.push(`on a ${event.name}`) }), layer('b', { render: () => calls.push('render b') })] },
-    { number: 3, name: 'three', layers: [layer('c', { gesture: () => calls.push('gesture c'), resize: () => calls.push('resize c') }), layer('d', { render: () => calls.push('render d') })] },
+    { number: 3, name: 'three', layers: [layer('c', { gesture: () => calls.push('gesture c'), resize: () => calls.push('resize c'), pause: (on) => calls.push(`pause c ${on}`) }), layer('d', { render: () => calls.push('render d') })] },
   ]
   const take = () => calls.splice(0)
   return { stageList, take }
 }
 
-test('the six stages declare the layer ids of the contract, each once', () => {
-  assert.deepEqual(STAGES.map((s) => `${s.number} ${s.name}`), ['1 blockout', '2 light and grounding', '3 surface', '4 atmosphere', '5 hit feel and sound', '6 finishing'])
+test('the eight stages declare the layer ids of the contract, each once', () => {
+  assert.deepEqual(STAGES.map((s) => `${s.number} ${s.name}`), ['1 blockout', '2 light and grounding', '3 surface', '4 characters and animation', '5 world', '6 atmosphere', '7 hit feel and sound', '8 finishing'])
   assert.deepEqual(STAGES.map((s) => s.layers.map((l) => l.id)), [
-    ['1'], ['2', '3', '4'], ['5', '6'], ['7', '8', '9'],
-    ['10', '11', '12', '13', 'hit-stop', 'sound', 'body', 'attack', 'tail', 'fall', 'ambience'],
+    ['1'], ['2', '3', '4'], ['5', '6'], ['warden', 'foes'], ['ground', 'scenery'], ['7', '8', 'lanterns', '9'],
+    ['10', '11', '12', '13', 'dust', 'bones', 'hit-stop', 'sound', 'body', 'attack', 'tail', 'fall', 'ambience', 'music', 'steps'],
     ['14', '15', '16'],
   ])
   for (const layer of STAGES.flatMap((s) => s.layers)) assert.ok(typeof layer.enter === 'function' && typeof layer.exit === 'function', layer.id)
-  assert.match(read('src/stages.js'), /^\/\/ The six stages[\s\S]*THE STAGE AND LAYER CONTRACT[\s\S]*\nimport /, 'the contract is the comment at the top of stages.js')
+  assert.match(read('src/stages.js'), /^\/\/ The eight stages[\s\S]*THE STAGE AND LAYER CONTRACT[\s\S]*\nimport /, 'the contract is the comment at the top of stages.js')
 })
 
 test('stages switch as 1 to n: layers enter in order and exit in reverse order', () => {
@@ -101,17 +102,31 @@ test('events, ticks, gestures and resizes reach the entered layers only, and the
   assert.deepEqual(take(), ['render b'])
 })
 
-test('stages 2 to 6 and the sound layers run with nothing built: every switch works on the real list', () => {
+test('a pause reaches every layer, switched on or not, and the way back to the title the entered ones', () => {
+  const { stageList, take } = fakeStages()
+  const stages = createStages({}, { stage: 2, stageList })
+  take()
+  stages.pause(true)
+  assert.deepEqual(take(), ['pause c true'], 'the layer that listens is not on, and has to know when it is switched on later')
+  stages.setStage(3)
+  take()
+  stages.pause(true)
+  stages.pause(false)
+  stages.restart()
+  assert.deepEqual(take(), ['pause c true', 'pause c false', 'on a run-left'])
+})
+
+test('stages 2 to 8 and the sound layers run with nothing built: every switch works on the real list', () => {
   const blockout = { number: 1, name: 'blockout', layers: [{ id: '1', enter() {}, exit() {} }] } // the real one needs three.js
-  const stages = createStages({}, { stage: 6, off: ['sound', '3'], stageList: [blockout, ...STAGES.slice(1)] })
+  const stages = createStages({}, { stage: STAGES.length, off: ['sound', '3'], stageList: [blockout, ...STAGES.slice(1)] })
   assert.deepEqual(stages.unknown, [])
-  assert.equal(stages.layers().filter((l) => l.entered).length, 23 - 2)
+  assert.equal(stages.layers().filter((l) => l.entered).length, STAGES.flatMap((s) => s.layers).length - 2)
   assert.equal(stages.setLayer('sound', true), true)
   assert.equal(stages.setLayer('hit-stop', false), true)
   stages.emit({ name: 'run-started' })
   stages.update(STEP)
   assert.equal(stages.render(), false)
-  for (let n = 5; n >= 1; n--) stages.setStage(n)
+  for (let n = STAGES.length - 1; n >= 1; n--) stages.setStage(n)
   assert.equal(stages.layers().filter((l) => l.entered).length, 1)
 })
 
@@ -158,13 +173,13 @@ function keyboard({ demo = null } = {}) {
   const route = createRoute()
   const run = createRun(route, tuning)
   const listeners = {}
-  const seen = { stage: [], sound: 0, gestures: 0 }
+  const seen = { stage: [], sound: 0, pause: 0, gestures: 0 }
   const button = (input) => ({ dataset: { input }, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn } })
-  const buttons = ['left', 'right', 'restart', 'swing'].map(button)
+  const buttons = ['left', 'right', 'swing'].map(button)
   createInput({
     run, demo, buttons,
     target: { addEventListener: (type, fn) => { listeners[type] = fn } },
-    onStage: (n) => seen.stage.push(n), onSound: () => seen.sound++, onGesture: () => seen.gestures++,
+    onStage: (n) => seen.stage.push(n), onSound: () => seen.sound++, onPause: () => seen.pause++, onGesture: () => seen.gestures++,
   })
   // Returns true when the page called preventDefault on the event.
   const key = (type, code, extra = {}) => {
@@ -175,32 +190,51 @@ function keyboard({ demo = null } = {}) {
   return { run, seen, key, listeners, buttons, presses: () => run.log.presses.map((p) => `${p.action}${p.value ?? ''} ${p.by}`) }
 }
 
-test('keys are matched by position: Space and J swing, Enter and R restart, and a held key acts once', () => {
+test('keys are matched by position: Space and J swing, R restarts, and a held key acts once', () => {
   const k = keyboard()
-  for (const code of ['Enter', 'Space', 'KeyJ', 'KeyR']) assert.equal(k.key('keydown', code), true, `${code} does not scroll or type`)
-  assert.deepEqual(k.presses(), ['restart Enter', 'swing Space', 'swing KeyJ', 'restart KeyR'])
+  for (const code of ['Space', 'KeyJ', 'KeyR']) assert.equal(k.key('keydown', code), true, `${code} does not scroll or type`)
+  assert.deepEqual(k.presses(), ['swing Space', 'swing KeyJ', 'restart KeyR'])
   for (let i = 0; i < 30; i++) assert.equal(k.key('keydown', 'Space', { repeat: true }), true, 'key repeat is swallowed')
-  for (let i = 0; i < 30; i++) k.key('keydown', 'Enter', { repeat: true })
-  assert.equal(k.presses().length, 4)
-  assert.equal(k.seen.gestures, 4, 'every key press is handed on as a gesture, a repeat is not')
+  for (let i = 0; i < 30; i++) k.key('keydown', 'KeyR', { repeat: true })
+  assert.equal(k.presses().length, 3)
+  assert.equal(k.seen.gestures, 3, 'every key press is handed on as a gesture, a repeat is not')
+})
+
+test('Escape and P pause, once for a held key, and that is no press of the run', () => {
+  const k = keyboard()
+  for (const code of ['Escape', 'KeyP']) {
+    assert.equal(k.key('keydown', code), true)
+    assert.equal(k.key('keydown', code, { repeat: true }), true)
+  }
+  assert.equal(k.seen.pause, 2)
+  assert.deepEqual(k.presses(), [])
 })
 
 test('other keys and browser shortcuts are left alone', () => {
   const k = keyboard()
   assert.equal(k.key('keydown', 'KeyW'), false)
-  assert.equal(k.key('keydown', 'Digit7'), false)
+  assert.equal(k.key('keydown', 'Enter'), false, 'it chooses in a menu and does nothing in a run')
+  assert.equal(k.key('keydown', 'Digit9'), false)
   assert.equal(k.key('keydown', 'KeyR', { metaKey: true }), false, 'reload stays the browser\'s')
   assert.equal(k.key('keydown', 'KeyR', { ctrlKey: true }), false)
   assert.deepEqual(k.presses(), [])
-  assert.equal(k.seen.gestures, 4, 'and each still counts as a gesture for the sound')
+  assert.equal(k.seen.gestures, 5, 'and each still counts as a gesture for the sound')
 })
 
-test('the keys 1 to 6 switch the stage and M the sound, and neither is a press of the run', () => {
+test('N restarts from the first region, and R from the last checkpoint', () => {
   const k = keyboard()
-  for (const n of [1, 2, 3, 4, 5, 6]) assert.equal(k.key('keydown', `Digit${n}`), true)
+  const asked = []
+  k.run.restart = (by, options) => { asked.push([by, Boolean(options?.fresh)]) }
+  for (const code of ['KeyR', 'KeyN']) assert.equal(k.key('keydown', code), true)
+  assert.deepEqual(asked, [['KeyR', false], ['KeyN', true]])
+})
+
+test('the keys 1 to 8 switch the stage and M the sound, and neither is a press of the run', () => {
+  const k = keyboard()
+  for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) assert.equal(k.key('keydown', `Digit${n}`), true)
   k.key('keydown', 'KeyM')
   k.key('keydown', 'KeyM', { repeat: true })
-  assert.deepEqual(k.seen.stage, [1, 2, 3, 4, 5, 6])
+  assert.deepEqual(k.seen.stage, [1, 2, 3, 4, 5, 6, 7, 8])
   assert.equal(k.seen.sound, 1)
   assert.deepEqual(k.presses(), [])
 })
@@ -225,36 +259,56 @@ test('steering is held: arrows and A, D give -1, 0 or 1, and a restart or a lost
 
 test('the touch buttons give the same actions as the keys', () => {
   const k = keyboard()
-  const [left, , restart, swing] = k.buttons
+  const [left, , swing] = k.buttons
   const tap = (b) => b.listeners.pointerdown({ preventDefault() {} })
-  tap(restart)
   tap(swing)
   for (const end of ['pointerup', 'pointercancel', 'pointerleave']) {
     tap(left); assert.equal(k.run.record.steer, -1)
     left.listeners[end](); assert.equal(k.run.record.steer, 0, `${end} lets go`)
   }
-  assert.deepEqual(k.presses(), ['restart touch', 'swing touch', ...Array(3).fill(['steer-1 touch', 'steer0 touch']).flat()])
+  assert.deepEqual(k.presses(), ['swing touch', ...Array(3).fill(['steer-1 touch', 'steer0 touch']).flat()])
   k.listeners.pointerdown()
   assert.equal(k.seen.gestures, 1)
 })
 
 test('with the demo list the swing and steer keys are not read, and the list presses and steers by step', () => {
   const k = keyboard({ demo: [{ step: 3, action: 'swing' }, { step: 4, action: 'steer', value: -1 }] })
-  k.key('keydown', 'Enter')
+  k.key('keydown', 'KeyR')
   k.key('keydown', 'Space')
   k.key('keydown', 'ArrowRight')
   for (let i = 0; i < 6; i++) { k.run.tick(STEP); k.listeners.blur() }
-  assert.deepEqual(k.presses(), ['restart Enter', 'swing demo', 'steer-1 demo'])
-  assert.deepEqual(k.run.log.events.map((e) => [e.name, e.step]), [['run-started', 0], ['swing-started', 3]])
+  assert.deepEqual(k.presses(), ['restart KeyR', 'swing demo', 'steer-1 demo'])
+  assert.deepEqual(k.run.log.events.filter((e) => e.name !== 'enemy-woke').map((e) => [e.name, e.step]), [['run-started', 0], ['swing-started', 3]])
   assert.equal(k.run.record.steer, -1, 'the list steers: the right arrow did not, and a lost focus does not cut its hold')
   assert.ok(k.run.record.state.runner.offset < 0)
+})
+
+test('a button answers a click without a pointer, as a screen reader gives it, and does not count a tap twice', () => {
+  const k = keyboard()
+  const swing = k.buttons.find((b) => b.dataset.input === 'swing')
+  swing.listeners.click({ detail: 1 })
+  assert.deepEqual(k.presses(), [])
+  swing.listeners.click({ detail: 0 })
+  assert.deepEqual(k.presses(), ['swing click'])
+})
+
+test('in the demo a retry starts at the first step of the road, which the list is written from', () => {
+  const route = createRoute()
+  const k = keyboard({ demo: demoPresses(route) })
+  k.key('keydown', 'KeyR')
+  const steps = Math.ceil(route.checkpoints[1] / tuning.runSpeed / STEP) + 1 // no more are needed, and a lost run would never get there
+  for (let i = 0; i < steps && k.run.checkpoint < 1; i++) k.run.tick(STEP)
+  assert.equal(k.run.checkpoint, 1)
+  k.key('keydown', 'KeyR')
+  k.run.tick(STEP)
+  assert.equal(k.run.record.state.from, 0)
 })
 
 test('index.html has what main.js asks for, and the import map pins three.js and its addons to one version', () => {
   const html = read('index.html')
   const main = read('src/main.js')
   for (const [, id] of main.matchAll(/byId\('([\w-]+)'\)/g)) assert.match(html, new RegExp(`\\sid="${id}"`), id)
-  assert.deepEqual([...html.matchAll(/data-input="(\w+)"/g)].map((m) => m[1]).sort(), ['left', 'restart', 'right', 'swing'])
+  assert.deepEqual([...new Set([...html.matchAll(/<button[^>]*data-input="(\w+)"/g)].map((m) => m[1]))].sort(), ['left', 'right', 'swing'], 'a button for each thing a thumb does in a run: the rest is in the menus')
   const map = JSON.parse(/<script type="importmap">([\s\S]*?)<\/script>/.exec(html)[1]).imports
   assert.deepEqual(map, {
     three: 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js',

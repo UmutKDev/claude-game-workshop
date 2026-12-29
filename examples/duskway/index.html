@@ -8,21 +8,29 @@
     No build step. Serve this folder with any static file server and open it over http:
     module scripts do not load from a file:// address. README.md has the commands.
 
+    Keys: Space or J swings, the arrows or A and D steer, Escape or P pauses, R retries from the last
+    checkpoint, N starts again from the first region, M switches the sound, 1 to 8 switch the stage.
+    In a menu the arrows move, Enter chooses and Escape goes back.
+
     Options in the address, parsed in src/options.js:
-      ?stage=<1 to 6>            the stages switched on, as 1 to n: 1 blockout, 2 light and grounding,
-                                 3 surface, 4 atmosphere, 5 hit feel and sound, 6 finishing. Default 6.
-                                 The keys 1 to 6 switch it while the game runs.
+      ?stage=<1 to 8>            the stages switched on, as 1 to n: 1 blockout, 2 light and grounding,
+                                 3 surface, 4 characters and animation, 5 world, 6 atmosphere, 7 hit
+                                 feel and sound, 8 finishing. Default 8. The keys 1 to 8 switch it
+                                 while the game runs.
       ?off=<layer ids>           layers switched off alone, separated by commas: a row number of the
-                                 layer table in design/art-bible.md ("2" to "16"), "hit-stop", or a
-                                 sound layer ("sound", "body", "attack", "tail", "fall", "ambience").
+                                 layer table in design/art-bible.md ("2" to "16"), a layer of stages 4
+                                 and 5 ("warden", "foes", "ground", "scenery"), "dust", "bones", "hit-stop", or a sound
+                                 layer ("sound" for all of it, "body", "attack", "tail", "fall",
+                                 "ambience", "music", "steps").
       ?demo=1                    plays the scripted demo list in place of the swing and steer keys.
                                  The run starts on load. It is synthetic input, not a playtest.
       ?selftest=1                plays the demo before the first frame and shows the counted events
                                  against the expected ones, with a digest of the event list.
       ?shake=0                   camera shake off. Without it the browser's reduced-motion setting decides.
       ?sound=0                   all sound off. The M key switches it while the game runs.
-      ?shadows=0, ?instancing=0  plain flags, read by the stage that owns that layer.
-      ?capture=<width>x<height>  fixes the canvas to that size at pixel ratio 1 and hides the plates,
+      ?shadows=0                 no shadow map.
+      ?instancing=0              the contact patches of stage 2 as separate meshes, to compare draw calls.
+      ?capture=<width>x<height>  fixes the canvas to that size at pixel ratio 1 and hides the screens,
                                  the stage label and the touch buttons, so a frame does not depend on
                                  the window.
       ?record=<set>&post=<origin of tools/capture-server.mjs>
@@ -47,31 +55,278 @@
     }
   </script>
   <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #14121c; }
-    [hidden] { display: none !important; } /* #touch and #plate set display, which would otherwise win over the hidden attribute */
+    /* Interface colours of design/art-bible.md: light text over the dark of the sky's upper edge, and the amber of its lower one for what counts. */
+    :root {
+      --text: #f4efe6; --soft: #cfc6bd; --dark: 20, 18, 28; --amber: #f0a55c; --ember: #ff7a4a;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --edge: max(1rem, env(safe-area-inset-left));
+    }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: rgb(var(--dark)); }
+    [hidden] { display: none !important; } /* many of these set display, which would otherwise win over the hidden attribute */
     canvas { display: block; touch-action: none; }
-    /* Interface colours of design/art-bible.md: light text on a dark plate, a system font, the same in every stage. */
-    #hud, #selftest, #touch { position: fixed; font: 1rem/1.4 system-ui, sans-serif; color: #f4efe6; }
-    #hud { inset: 0; pointer-events: none; }
-    #stage-label, #plate, #selftest { background: rgba(20, 18, 28, 0.75); }
-    #stage-label { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.2rem 0.6rem; }
-    /* In the upper third, so the runner, the road ahead and whatever ended the run stay in view. */
-    #plate { position: absolute; top: 12%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 0.8rem 1.4rem; text-align: center; white-space: nowrap; }
-    #plate strong { font-size: 1.5rem; }
-    #selftest { top: 0.5rem; right: 0.5rem; margin: 0; padding: 0.4rem 0.6rem; max-width: 46vw; max-height: 80vh; overflow: auto; white-space: pre-wrap; font: 0.75rem/1.4 ui-monospace, Menlo, Consolas, monospace; }
-    #touch { left: 0; right: 0; bottom: 0.75rem; display: flex; justify-content: space-between; padding: 0 0.75rem; pointer-events: none; }
+    #loading, #hud, #selftest, #touch { position: fixed; font: 1rem/1.45 system-ui, sans-serif; color: var(--text); }
+    #loading { inset: 0; display: grid; place-items: center; font: italic 1.25rem/1.4 var(--serif); }
+    #hud { inset: 0; pointer-events: none; overflow: hidden; }
+    #hud p, #hud dl, #hud h1, #hud h2, #hud dd { margin: 0; }
+    #selftest { top: 0.5rem; right: 0.5rem; margin: 0; padding: 0.4rem 0.6rem; max-width: 46vw; max-height: 80vh; overflow: auto; white-space: pre-wrap; font: 0.75rem/1.4 ui-monospace, Menlo, Consolas, monospace; background: rgba(var(--dark), 0.75); }
+
+    kbd { display: inline-block; box-sizing: border-box; min-width: 1.9em; padding: 0.1em 0.5em; border: 1px solid rgba(244, 239, 230, 0.55); border-bottom-width: 3px; border-radius: 0.35em; font: 600 0.85em/1.5 system-ui, sans-serif; text-align: center; background: rgba(var(--dark), 0.75); }
+    /* What a key does is written for a hand on keys or for a thumb on the screen. */
+    .if-touch { display: none; }
+    @media (hover: none) { .if-keys { display: none !important; } .if-touch { display: revert; } }
+
+    /* A screen is there while #hud names it in data-top. It can take the focus at once and fades in; it fades out before it is gone. */
+    .screen { position: absolute; inset: 0; box-sizing: border-box; opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s 0.25s; }
+    #hud[data-top="title"] [data-screen="title"], #hud[data-top="pause"] [data-screen="pause"], #hud[data-top="settings"] [data-screen="settings"],
+    #hud[data-top="controls"] [data-screen="controls"], #hud[data-top="stages"] [data-screen="stages"], #hud[data-top="plate"] [data-screen="plate"],
+    #hud[data-phase="run"] #run { opacity: 1; visibility: visible; transition: opacity 0.35s; }
+    #hud[data-phase="lost"][data-top="plate"] #plate { transition-delay: 0.45s; }
+    #hud[data-phase="won"][data-top="plate"] #plate { transition-delay: 1.3s; } /* the camera turns round the warden first */
+
+    /* Every menu stands on the left, the side the title shot leaves free: the warden is right of the middle (src/shot.js). */
+    .menu {
+      display: flex; flex-direction: column; justify-content: center; gap: 1.6rem; overflow: auto;
+      padding: 1.5rem max(54%, calc(100% - 34rem)) 1.5rem max(5.5vw, var(--edge));
+      background: linear-gradient(to right, rgba(var(--dark), 0.93) 0%, rgba(var(--dark), 0.86) 30%, rgba(var(--dark), 0.62) 45%, rgba(var(--dark), 0) 66%);
+    }
+    #hud:is([data-top="title"], [data-top="pause"], [data-top="settings"], [data-top="controls"], [data-top="stages"], [data-top="plate"]) .menu { pointer-events: auto; }
+    .menu h1 { font: 400 clamp(3.2rem, 8.2vw, 8rem)/0.95 var(--serif); letter-spacing: -0.015em; margin-left: -0.04em; }
+    .menu h2 { font: 400 clamp(2.1rem, 3.9vw, 3.6rem)/1.08 var(--serif); text-wrap: balance; }
+    .menu p { max-width: 27rem; font: italic clamp(1.05rem, 1.4vw, 1.35rem)/1.45 var(--serif); text-wrap: pretty; }
+
+    /* The choices: lines of text. The one with the focus carries the mark of the road, a small diamond. */
+    .choices { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+    .menu button {
+      position: relative; min-height: 2.75rem; margin: 0; padding: 0.2rem 0.75rem 0.2rem 1.7rem; border: 0; border-radius: 0.4rem; background: none; cursor: pointer;
+      font: 400 clamp(1.25rem, 1.75vw, 1.6rem)/1.25 var(--serif); text-align: left; color: var(--text); touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    }
+    .menu button::before { content: ""; position: absolute; left: 0.35rem; top: 50%; width: 9px; height: 9px; background: var(--amber); transform: translateY(-50%) rotate(45deg) scale(0); transition: transform 0.15s; }
+    .menu button:focus, .menu button:hover { color: var(--amber); outline: none; background: linear-gradient(to right, rgba(240, 165, 92, 0.16), rgba(240, 165, 92, 0)); }
+    .menu button:focus::before { transform: translateY(-50%) rotate(45deg) scale(1); }
+    .menu button:disabled { color: rgba(207, 198, 189, 0.6); cursor: default; }
+    .menu .keys { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.9rem; color: var(--soft); }
+    .menu .keys span { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+
+    /* Settings: a name, then its slider or its switch. */
+    .settings { display: grid; grid-template-columns: minmax(8rem, max-content) minmax(0, 13rem); gap: 0.25rem 1.4rem; align-items: center; }
+    .settings dt { font-size: 1.05rem; }
+    .settings dd { display: flex; align-items: center; gap: 0.8rem; min-height: 2.75rem; }
+    .settings input { flex: 1; min-width: 0; height: 1.6rem; margin: 0; accent-color: var(--amber); cursor: pointer; }
+    .settings input:focus { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 0.4rem; }
+    .settings output { min-width: 3.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .settings button { margin-left: -1.7rem; font: 600 1.05rem/1.3 system-ui, sans-serif; }
+
+    .rules { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.55rem 1.1rem; align-items: baseline; }
+    .rules dt { display: flex; gap: 0.3rem; font: 400 1.15rem/1.4 var(--serif); color: var(--amber); }
+    .rules dt kbd { color: var(--text); }
+
+    .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 0.1rem 0.6rem; }
+    .stages button { font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
+    .stages b { font-weight: 400; color: var(--soft); }
+    .stages button[aria-current] { color: var(--amber); text-decoration: underline; text-underline-offset: 0.3em; }
+
+    /* The run goes on behind a pause: the whole of it goes dark, not the left alone. */
+    #hud[data-phase="run"] .menu { background: linear-gradient(to right, rgba(var(--dark), 0.93) 0%, rgba(var(--dark), 0.84) 40%, rgba(var(--dark), 0.55) 100%); }
+
+    /* The road: how far the runner is, with a mark at each checkpoint and the gate at its end. */
+    #road { position: absolute; top: 1.35rem; left: 50%; width: min(26rem, 42vw); height: 4px; margin-left: calc(min(26rem, 42vw) / -2); border-radius: 2px; background: rgba(var(--dark), 0.72); box-shadow: 0 0 0 1px rgba(var(--dark), 0.45); }
+    #road .fill { position: absolute; inset: 0; border-radius: 2px; background: var(--text); transform: scaleX(0); transform-origin: left; }
+    #road i { position: absolute; top: 50%; width: 9px; height: 9px; box-sizing: border-box; background: var(--text); border: 2px solid rgb(var(--dark)); transform: translate(-50%, -50%) rotate(45deg); }
+    #road .gate { left: 100%; width: 13px; height: 13px; background: var(--amber); }
+
+    #hearts { position: absolute; top: 0.75rem; left: max(1rem, env(safe-area-inset-left)); display: flex; gap: 0.3rem; }
+    #hearts svg { width: 1.7rem; height: 1.6rem; fill: var(--ember); stroke: rgb(var(--dark)); stroke-width: 1.5; filter: drop-shadow(0 1px 2px rgba(var(--dark), 0.8)); transition: fill 0.3s, transform 0.3s; }
+    #hearts[data-left="2"] svg:nth-of-type(n + 3), #hearts[data-left="1"] svg:nth-of-type(n + 2), #hearts[data-left="0"] svg { fill: rgba(var(--dark), 0.7); stroke: var(--soft); transform: scale(0.82); }
+
+    #pause { position: absolute; top: 0.4rem; right: max(0.6rem, env(safe-area-inset-right)); display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.8rem; border: 0; border-radius: 0.5rem; font: 0.9rem/1 system-ui, sans-serif; color: var(--text); background: rgba(var(--dark), 0.55); cursor: pointer; pointer-events: auto; }
+    #pause:hover { background: rgba(70, 44, 40, 0.92); }
+    #pause kbd { font-size: 0.75rem; }
+    #hud:not([data-top="run"]) #pause { visibility: hidden; }
+
+    #boss { position: absolute; top: 2.3rem; left: 50%; width: min(26rem, 78vw); transform: translateX(-50%); padding: 0.35rem 0.9rem 0.6rem; box-sizing: border-box; text-align: center; background: radial-gradient(closest-side, rgba(var(--dark), 0.85) 40%, rgba(var(--dark), 0)); opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s; }
+    #boss.on { opacity: 1; visibility: inherit; }
+    #boss strong { font: 400 1.2rem/1.4 var(--serif); }
+    #boss .bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 0.2rem; }
+    #boss .bar b { height: 8px; border: 1px solid rgba(244, 239, 230, 0.6); background: var(--amber); transition: background 0.25s; }
+    #boss[data-left="3"] b:nth-child(n + 4), #boss[data-left="2"] b:nth-child(n + 3), #boss[data-left="1"] b:nth-child(n + 2), #boss[data-left="0"] b { background: rgba(var(--dark), 0.8); }
+
+    #banner { position: absolute; top: 17%; left: 0; right: 0; text-align: center; }
+    #banner .fade { display: inline-flex; flex-direction: column; padding: 1.1rem 4.5rem; background: radial-gradient(closest-side, rgba(var(--dark), 0.82) 60%, rgba(var(--dark), 0)); opacity: 0; animation: come-and-go 3s 0.35s ease-in-out; }
+    #banner strong { font: 400 clamp(1.8rem, 3.4vw, 2.7rem)/1.2 var(--serif); }
+    #banner span { color: var(--amber); }
+    @keyframes come-and-go { 0% { opacity: 0; } 18%, 72% { opacity: 1; } 100% { opacity: 0; } }
+
+    #hint { position: absolute; bottom: 1.4rem; left: 0; right: 0; display: grid; justify-items: center; }
+    #hint p { grid-area: 1 / 1; display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 1rem; border-radius: 0.5rem; background: rgba(var(--dark), 0.8); opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
+    #hint p.on { opacity: 1; visibility: inherit; }
+
+    #hud:not([data-top="run"]) :is(#banner, #hint) { visibility: hidden; }
+
+    /* A blow: the edges of the picture go red for a moment. */
+    #blow .fade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(168, 30, 20, 0) 48%, rgba(168, 30, 20, 0.72) 100%); opacity: 0; animation: blow 0.7s ease-out; }
+    @keyframes blow { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* Both ends of a run. */
+    #plate { gap: 1.2rem; }
+    #plate dl { display: grid; grid-template-columns: max-content minmax(0, max-content); gap: 0.3rem 1.8rem; }
+    #plate dd { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--amber); }
+    #plate[data-checkpoint="false"] [data-do="fresh"] { display: none; }
+
+    /* For readers of the repository: which build stage is on, when it is not the last. */
+    #stage-label { position: absolute; left: 0.75rem; bottom: 0.75rem; display: flex; gap: 0.9rem; padding: 0.2rem 0.6rem; border-radius: 0.35rem; font-size: 0.8rem; background: rgba(var(--dark), 0.8); }
+    #toast { position: absolute; right: 1rem; bottom: 1rem; }
+    #toast .fade { padding: 0.4rem 0.9rem; border-radius: 0.4rem; background: rgba(var(--dark), 0.85); opacity: 0; animation: come-and-go 1.8s ease-in-out; }
+
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* The buttons for a touch screen, in a run alone: the menus have their own. */
+    #touch { left: 0; right: 0; bottom: max(1.1rem, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: flex-end; padding: 0 1rem; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s; }
+    #hud[data-top="run"] ~ #touch { opacity: 1; visibility: visible; }
+    @media not all and (any-pointer: coarse) { #touch { display: none; } }
+    #touch span { display: flex; gap: 0.7rem; }
     #touch button {
-      min-width: 3.5rem; height: 3.5rem; margin: 0 0.2rem; padding: 0 0.75rem; border: 1px solid rgba(244, 239, 230, 0.7); border-radius: 0.5rem;
-      font: inherit; color: #f4efe6; background: rgba(20, 18, 28, 0.75);
+      width: 4.25rem; height: 4.25rem; padding: 0; border: 1px solid rgba(240, 165, 92, 0.75); border-radius: 50%;
+      font: 1.4rem/1 system-ui, sans-serif; color: var(--text); background: rgba(var(--dark), 0.72);
       pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none;
+    }
+    #touch button:active { background: rgba(120, 72, 48, 0.92); }
+    #touch [data-input="swing"] { width: 5.25rem; height: 5.25rem; font: 1.15rem/1 var(--serif); }
+
+    /* Much taller than wide: the words above, the choices below, and the figure between them. */
+    @media (max-aspect-ratio: 3/4) {
+      .menu { padding: 2.4rem 1.4rem max(1.6rem, env(safe-area-inset-bottom)); justify-content: flex-start; background: linear-gradient(to bottom, rgba(var(--dark), 0.88), rgba(var(--dark), 0.74)); }
+      #title { background: linear-gradient(to bottom, rgba(var(--dark), 0.86) 0%, rgba(var(--dark), 0.66) 28%, rgba(var(--dark), 0) 42%, rgba(var(--dark), 0) 56%, rgba(var(--dark), 0.8) 68%, rgba(var(--dark), 0.92) 100%); }
+      #title .choices { margin-top: auto; }
+      #plate { background: linear-gradient(to bottom, rgba(var(--dark), 0.9) 0%, rgba(var(--dark), 0.8) 46%, rgba(var(--dark), 0) 66%); }
+      .menu h1 { font-size: clamp(3.2rem, 17vw, 6.4rem); }
+      .rules { gap: 0.4rem 0.8rem; }
+      #road { top: 3.7rem; width: auto; left: 1.25rem; right: 1.25rem; margin: 0; }
+      #boss { top: 4.4rem; }
+      #banner .fade { padding: 1.1rem 2.5rem; }
+      #hint { bottom: auto; top: 28%; } /* above the warden, who fills the lower middle of a tall frame */
+    }
+    @media (max-height: 34rem) { .menu { gap: 0.7rem; justify-content: flex-start; } .menu h1 { font-size: 2.8rem; } .menu h2 { font-size: 1.7rem; } .menu button, .settings dd { min-height: 2.2rem; } #hint { bottom: 0.6rem; } } /* a phone held sideways */
+    @media (prefers-reduced-motion: reduce) {
+      .screen, #touch, #boss, #boss .bar b, #hint p, #hearts svg, .menu button::before { transition: none !important; }
     }
   </style>
 </head>
 <body>
   <canvas id="game"></canvas>
+  <div id="loading" role="status">Loading</div>
+  <script>
+    // Before the game: if three.js does not arrive or WebGL 2 is missing, no module of the game runs to say so.
+    const failed = () => { const plate = document.getElementById('loading'); if (!plate.hidden) plate.textContent = 'Duskway could not start. It needs WebGL 2 and, the first time, a network connection.' }
+    addEventListener('error', failed, true)
+    addEventListener('unhandledrejection', failed)
+  </script>
+  <!-- Every screen of the game. src/menu.js names the one on top in data-top and the phase in data-phase; src/hud.js fills in what changes. -->
   <div id="hud">
+    <section id="run" class="screen">
+      <div data-hud="blow" id="blow"></div>
+      <div id="hearts" data-hud="hearts" data-left="3">
+        <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15.5 1 11.6 1 7.2 1 3.8 3.6 1 7 1c2 0 3.9 1 5 2.6C13.1 2 15 1 17 1c3.4 0 6 2.8 6 6.2 0 4.4-4 8.3-11 13.8z"/></svg>
+        <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15.5 1 11.6 1 7.2 1 3.8 3.6 1 7 1c2 0 3.9 1 5 2.6C13.1 2 15 1 17 1c3.4 0 6 2.8 6 6.2 0 4.4-4 8.3-11 13.8z"/></svg>
+        <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15.5 1 11.6 1 7.2 1 3.8 3.6 1 7 1c2 0 3.9 1 5 2.6C13.1 2 15 1 17 1c3.4 0 6 2.8 6 6.2 0 4.4-4 8.3-11 13.8z"/></svg>
+        <span class="sr" role="status" data-hud="hearts-left"></span>
+      </div>
+      <div id="road" data-hud="road" role="progressbar" aria-label="The road to the gate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="fill" data-hud="fill"></div>
+        <div data-hud="marks"></div>
+        <i class="gate"></i>
+      </div>
+      <button type="button" id="pause" data-do="pause" tabindex="-1"><span>Pause</span><kbd class="if-keys">Esc</kbd></button>
+      <div id="boss" data-hud="boss" role="status">
+        <strong>The Keeper</strong> <span class="sr" data-hud="boss-left"></span>
+        <div class="bar"><b></b><b></b><b></b><b></b></div>
+      </div>
+      <div id="banner" data-hud="banner" role="status"></div>
+      <div id="hint" data-hud="hint" role="status">
+        <p data-hint="swing"><kbd class="if-keys">Space</kbd><span class="if-touch"><strong>Swing</strong></span> Strike when it comes within reach</p>
+        <p data-hint="steer"><kbd class="if-keys">&larr;</kbd><kbd class="if-keys">&rarr;</kbd><span class="if-touch"><strong>&larr; &rarr;</strong></span> Steer round what lies on the road</p>
+        <p data-hint="bolt">An archer takes aim. Step off the bright line, or strike the bolt away</p>
+        <p data-hint="guard">Its shield is up. Wait until it comes down, then strike</p>
+      </div>
+    </section>
+
+    <section id="title" class="screen menu" data-screen="title">
+      <h1>Duskway</h1>
+      <p>The dead are walking again. Take the road through the dusk, fell its keeper, and open the gate.</p>
+      <div class="choices">
+        <button type="button" data-do="start">Take the road</button>
+        <button type="button" data-open="controls">How to play</button>
+        <button type="button" data-open="settings">Settings</button>
+        <button type="button" data-open="stages">How it was built</button>
+      </div>
+      <div class="keys if-keys">
+        <span><kbd>Space</kbd> strike</span>
+        <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> steer</span>
+        <span><kbd>Enter</kbd> choose</span>
+      </div>
+    </section>
+
+    <section id="paused" class="screen menu" data-screen="pause">
+      <h2>Paused</h2>
+      <div class="choices">
+        <button type="button" data-do="resume">Go on</button>
+        <button type="button" data-do="retry">Back to the last checkpoint</button>
+        <button type="button" data-open="controls">How to play</button>
+        <button type="button" data-open="settings">Settings</button>
+        <button type="button" data-open="stages">How it was built</button>
+        <button type="button" data-do="quit">Leave the road</button>
+      </div>
+    </section>
+
+    <section class="screen menu" data-screen="settings">
+      <h2>Settings</h2>
+      <dl class="settings">
+        <dt id="set-sound">Sound</dt><dd><button type="button" role="switch" data-setting="sound" aria-labelledby="set-sound"></button></dd>
+        <dt id="set-effects">Effects</dt><dd><input type="range" min="0" max="100" step="5" data-setting="effects" aria-labelledby="set-effects"><output></output></dd>
+        <dt id="set-music">Music</dt><dd><input type="range" min="0" max="100" step="5" data-setting="music" aria-labelledby="set-music"><output></output></dd>
+        <dt id="set-shake">Camera shake</dt><dd><button type="button" role="switch" data-setting="shake" aria-labelledby="set-shake"></button></dd>
+        <dt id="set-calm">Less motion</dt><dd><button type="button" role="switch" data-setting="calm" aria-labelledby="set-calm"></button></dd>
+        <dt id="set-quality">Picture</dt><dd><button type="button" id="quality" data-setting="quality" aria-labelledby="set-quality quality"></button></dd>
+      </dl>
+      <div class="choices"><button type="button" data-do="back">Back</button></div>
+    </section>
+
+    <section class="screen menu" data-screen="controls">
+      <h2>How to play</h2>
+      <dl class="rules if-keys">
+        <dt><kbd>Space</kbd></dt><dd>Strike. A key pressed a moment early still counts.</dd>
+        <dt><kbd>&larr;</kbd><kbd>&rarr;</kbd></dt><dd>Steer, also with <kbd>A</kbd> <kbd>D</kbd></dd>
+        <dt><kbd>Esc</kbd></dt><dd>Pause. <kbd>R</kbd> goes back to the checkpoint, <kbd>M</kbd> switches the sound.</dd>
+      </dl>
+      <p class="if-touch">Hold the arrows to steer. Tap Swing to strike.</p>
+      <dl class="rules">
+        <dt>Husk</dt><dd>Walks at you and leaps at the end. It cannot turn in the air.</dd>
+        <dt>Stalker</dt><dd>Runs, and jumps aside once if you strike too early.</dd>
+        <dt>Archer</dt><dd>Draws a line on the road where its bolt will fly. Bolts can be struck away.</dd>
+        <dt>Keeper</dt><dd>Takes four hits and raises a shield before the last two.</dd>
+      </dl>
+      <div class="choices"><button type="button" data-do="back">Back</button></div>
+    </section>
+
+    <section class="screen menu" data-screen="stages">
+      <h2>How it was built</h2>
+      <p>The same game in eight stages, each with one more layer. Choose one and play it.</p>
+      <div class="stages" data-list></div>
+      <div class="choices"><button type="button" data-do="back">Back</button></div>
+    </section>
+
+    <section id="plate" class="screen menu" data-screen="plate">
+      <h2 data-hud="head" role="status"></h2>
+      <p data-hud="line"></p>
+      <dl data-hud="stats"></dl>
+      <div class="choices">
+        <button type="button" data-do="retry" data-hud="again"></button>
+        <button type="button" data-do="fresh">From the start of the road</button>
+        <button type="button" data-open="settings">Settings</button>
+        <button type="button" data-do="quit">Leave the road</button>
+      </div>
+    </section>
     <div id="stage-label"></div>
-    <div id="plate" role="status" hidden></div>
+    <div id="toast" data-hud="toast" role="status"></div>
   </div>
   <pre id="selftest" hidden></pre>
   <!-- Each button gives the action named in data-input. Steering is held: it acts for as long as the button is down. -->
@@ -81,7 +336,6 @@
       <button type="button" data-input="right" aria-label="Steer right">&rarr;</button>
     </span>
     <span>
-      <button type="button" data-input="restart">Start / retry</button>
       <button type="button" data-input="swing">Swing</button>
     </span>
   </div>

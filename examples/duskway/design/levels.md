@@ -1,5 +1,7 @@
 # Level plan: Duskway, the road to the gate
 
+> Written for the first build: six stages, 270 m, no outside assets. The second build is in [finished-game.md](finished-game.md), which is right where the two disagree.
+
 Owner: level-designer · Scope: one road with the rules of milestones 1 and 2, the same at the six stages · Reads: every document under design/, README.md, index.html, the files of src/, tests/ and tools/ this page names, the four builders' reports and the lead's observations of 2026-12-28 · Owner's answers: design/owner-answers.md · State: this page describes a built game and is no longer a plan. This revision ran, played and captured nothing. Marks: [decided] names the owner's answers or a project file; a result that only a builder's or the lead's report shows is [assumed] and names the reporter; [open] is a question or a check nobody ran.
 
 ## Purpose

@@ -384,3 +384,14 @@ and `engine-unreal` 0.2.1. Duskway itself was not changed: it keeps what its bui
 | 26, 30 | `one-variable-iteration` says what a builder hands over when someone else keeps the records. |
 | 27 | `finishing-pass` says how to set bloom when a lit surface is brighter than the emitter. |
 | 28, 29 | New skill `engine-web:web-audio`, with a WAV encoder that `audio-measure.mjs` can read. The two `game-audio` skills point to it. |
+
+## The second build, 2026-12-29
+
+Four more findings, from adding characters, a world and sound. No plugin was changed for them.
+
+| # | Plugin | What was missing or worked | What the build did |
+| --- | --- | --- | --- |
+| 31 | `engine-web` | No skill says how to animate a character so that hit stop, slow motion and a recording come out right | The pose is a pure function of the step count, and the mixer is set and never advanced (`src/cast/poses.js`) |
+| 32 | `engine-web`, `perf-budget` | Nothing warns that a rigged model from a pack can be ten meshes. 33 of them would be over 600 draw calls with shadows | `tools/pack-assets.mjs` merges each into two meshes and drops the unused clips: 19 MB became 2.1 MB |
+| 33 | `render-pipeline` | `staged-scene-build` has no step for characters or for a world with regions, so the six stages ended before the game looked finished | Two stages between surface and atmosphere, and one mood for each region |
+| 34 | `asset-pipeline` | Worked as written: the licence was read before the download, one entry a file, and the checker passes | `game-records/asset-ledger.json` |

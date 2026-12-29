@@ -1,5 +1,7 @@
 # Vision: Duskway
 
+> Written for the first build: six stages, 270 m, no outside assets. The second build is in [finished-game.md](finished-game.md), which is right where the two disagree.
+
 Owner: game-director · Scope: first playable slice, and the game built on it · Describes a built game (src/, tests/, tools/, README.md), no longer a plan; revised 2026-12-28. It was checked in node and in one browser on one machine. Nobody played it as a person would, nobody listened, and no frame time was measured. This revision ran nothing itself: it reports what the four builders and the lead ran, and what the audit of 2026-12-29 added to game-records/iterations.md.
 
 ## Player fantasy

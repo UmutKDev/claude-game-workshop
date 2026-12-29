@@ -1,11 +1,11 @@
 // The route of design/levels.md, made in node by the same route.js the browser loads.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { SEED, MIN_GAP, LANE_OFFSET, SLOTS, mulberry32, createRoute, centreAt } from '../src/route.js'
-import { tuning } from '../src/state.js'
+import { SEED, MIN_GAP, LANE_OFFSET, GROUPS, REGIONS, STOPS, mulberry32, createRoute, centreAt, regionAt } from '../src/route.js'
+import { STEPS_PER_SECOND, tuning, createState, step, walkOf } from '../src/state.js'
 
 const route = createRoute()
-const husks = route.enemies.filter((e) => e.kind === 'husk')
+const foes = route.enemies.filter((e) => e.kind !== 'keeper')
 
 test('the generator is pinned: seed 1 starts with the same numbers on every machine', () => {
   const rand = mulberry32(1)
@@ -15,50 +15,102 @@ test('the generator is pinned: seed 1 starts with the same numbers on every mach
 test('the route is plain frozen data in the shape the technical design names', () => {
   assert.equal(SEED, 7341)
   assert.equal(route.seed, SEED)
-  assert.deepEqual(Object.keys(route).sort(), ['blocks', 'centre', 'enemies', 'keeperPost', 'laneOffset', 'length', 'seed'])
+  assert.deepEqual(Object.keys(route).sort(), ['blocks', 'centre', 'checkpoints', 'enemies', 'keeperPost', 'laneOffset', 'length', 'regions', 'seed', 'stops'])
   assert.equal(route.laneOffset, LANE_OFFSET)
   assert.deepEqual(route, JSON.parse(JSON.stringify(route)), 'nothing but numbers, strings, arrays and plain objects')
-  for (const e of route.enemies) assert.deepEqual(Object.keys(e), ['id', 'kind', 'distance', 'offset'])
+  for (const e of route.enemies) assert.deepEqual(Object.keys(e), ['id', 'kind', 'meet', 'distance', 'offset'])
   for (const b of route.blocks) assert.deepEqual(Object.keys(b), ['id', 'distance', 'offset'])
   assert.ok(Object.isFrozen(route) && Object.isFrozen(route.enemies) && Object.isFrozen(route.enemies[0]) && Object.isFrozen(route.centre[0]) && Object.isFrozen(route.blocks) && Object.isFrozen(route.blocks[0]), 'the route is made once and never written to')
 })
 
 test('the same seed gives the same route, another seed another one', () => {
   assert.deepEqual(createRoute(), createRoute(SEED))
-  assert.notDeepEqual(createRoute(SEED + 1).enemies, route.enemies)
   assert.notDeepEqual(createRoute(SEED + 1).centre, route.centre)
+  assert.deepEqual(createRoute(SEED + 1).enemies, route.enemies, 'where an enemy is met is level design: no seed moves it')
 })
 
-test('placement: 18 husks in the slots of the level plan, each slot shifted as a whole by at most 2 m, and the keeper at its post', () => {
-  assert.deepEqual(husks.map((e) => e.id), Array.from({ length: 18 }, (_, i) => `husk-${i + 1}`))
-  assert.deepEqual(route.enemies.at(-1), { id: 'keeper', kind: 'keeper', distance: route.length - route.keeperPost, offset: 0 })
+test('placement: the groups in road order, each enemy asleep as far beyond its meeting place as it walks, and the keeper at its post', () => {
+  const counts = { husk: 0, stalker: 0, archer: 0 }
+  assert.deepEqual(foes.map((e) => [e.id, e.kind, e.meet, e.offset]), GROUPS.flat().map(([meet, line, kind]) => [`${kind}-${++counts[kind]}`, kind, meet, line * LANE_OFFSET]))
+  for (const e of foes) assert.ok(Math.abs(e.distance - e.meet - walkOf(e.kind)) <= 0.05 + 1e-9, `${e.id}: ${e.distance}`)
+  const post = route.length - route.keeperPost
+  assert.deepEqual(route.enemies.at(-1), { id: 'keeper', kind: 'keeper', meet: post, distance: post, offset: 0 })
   assert.equal(route.enemies.filter((e) => e.kind === 'keeper').length, 1, 'one keeper, so one hit of a run is the final blow (isFinalBlow in src/state.js)')
-  let n = 0
-  for (const slot of SLOTS) {
-    const placed = slot.map(() => husks[n++].distance)
-    const shift = placed[0] - slot[0]
-    assert.ok(Math.abs(shift) <= 2, `slot at ${slot[0]}: shift ${shift}`)
-    placed.forEach((d, i) => assert.ok(Math.abs(d - slot[i] - shift) < 1e-9, `the spacing inside the slot at ${slot[0]} stays as written`))
+  assert.ok(foes.every((e) => e.distance < post), 'nobody sleeps beyond the keeper\'s post')
+})
+
+test('the meeting places come in road order and no two are nearer than MIN_GAP', () => {
+  const meets = route.enemies.map((e) => e.meet)
+  const gaps = meets.slice(1).map((meet, i) => meet - meets[i])
+  assert.ok(Math.min(...gaps) >= MIN_GAP, `the smallest is ${Math.min(...gaps)} m`)
+  // One swing has to be over before the next enemy is in reach, or a group on one line could not be struck.
+  const swing = tuning.swingWindup + tuning.swingActive + tuning.swingRecovery
+  assert.ok((MIN_GAP * STEPS_PER_SECOND) / tuning.runSpeed >= swing, 'MIN_GAP leaves time for a whole swing')
+})
+
+test('regions: three of 180 m one after the other, each starting at a checkpoint, and regionAt names the one a point lies in', () => {
+  assert.deepEqual(route.regions, REGIONS)
+  assert.deepEqual(REGIONS.map((r) => [r.id, r.from, r.to]), [['forest', 0, 180], ['graveyard', 180, 360], ['court', 360, route.length]])
+  assert.ok(REGIONS.every((r) => route.checkpoints.includes(r.from)))
+  assert.ok(REGIONS.every((r) => r.title.length > 0))
+  assert.deepEqual([-10, 0, 179.9, 180, 359.9, 360, route.length + 30].map((d) => regionAt(d).id), ['forest', 'forest', 'forest', 'graveyard', 'graveyard', 'court', 'court'])
+  for (const region of REGIONS) {
+    const { from, to, turn } = route.centre.find((range) => region.from < range.to)
+    assert.ok(turn === 0 && from <= region.from && to > region.from, `${region.id} starts on a straight: its arch stands there`)
   }
 })
 
-test('every seed keeps the smallest gap, the order of the beats and the clear stretch before the keeper', () => {
-  for (let seed = 1; seed <= 200; seed++) {
-    const r = createRoute(seed)
-    const d = r.enemies.map((e) => e.distance)
-    for (let i = 1; i < d.length; i++) assert.ok(d[i] - d[i - 1] >= MIN_GAP - 1e-9, `seed ${seed}: gap ${d[i] - d[i - 1]} before ${r.enemies[i].id}`)
-    assert.ok(d.at(-2) < d.at(-1), `seed ${seed}: no husk stands beyond the keeper's post`)
-  }
+test('stops: a retry starts at the first metre of a region or before the keeper, and each has a title for the screen', () => {
+  assert.deepEqual(route.stops, STOPS)
+  assert.deepEqual(route.checkpoints, STOPS.map((stop) => stop.at))
+  assert.deepEqual(STOPS.slice(0, -1), REGIONS.map((r) => ({ at: r.from, title: r.title })))
+  assert.ok(STOPS.every((stop, i) => stop.title.length > 0 && (i === 0 || stop.at > STOPS[i - 1].at)))
+  assert.equal(new Set(STOPS.map((stop) => stop.title)).size, STOPS.length)
+  assert.deepEqual(route.enemies.filter((e) => e.meet > STOPS.at(-1).at).map((e) => e.id), ['keeper'], 'the last one has the keeper alone before it')
 })
 
-test('centre line: the ranges of the level plan, neighbouring bends turn opposite ways, start and finish are straight', () => {
-  assert.deepEqual(route.centre.map((s) => [s.from, s.to]), [[0, 35], [35, 65], [65, 95], [95, 125], [125, 150], [150, 180], [180, 205], [205, 270]])
-  const turns = route.centre.map((s) => s.turn)
-  assert.deepEqual(turns.map((t) => Math.sign(t)).map(Math.abs), [0, 1, 0, 1, 0, 1, 1, 0])
-  const bends = turns.filter(Boolean)
-  for (let i = 1; i < bends.length; i++) assert.equal(Math.sign(bends[i]), -Math.sign(bends[i - 1]))
-  assert.equal(route.centre.at(-1).to, route.length)
-  for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) assert.equal(Math.sign(createRoute(seed).centre[1].turn) !== 0, true)
+// Each enemy as a runner meets it who never strikes, keeps to its line and cannot be stopped: a
+// touch distance and a bolt width of -1 leave no touch, every enemy stands on the runner's line and
+// the blocks are taken away. The place is the first one at which the enemy is no longer ahead.
+function metAt(from) {
+  const onOneLine = { ...route, blocks: [], enemies: route.enemies.map((e) => ({ ...e, offset: 0 })) }
+  const state = createState(onOneLine, { ...tuning, touchDistance: -1, boltHalfWidth: -1 }, from)
+  const met = new Map()
+  const woke = [] // the id of each enemy-woke
+  while (state.phase === 'running' && state.runner.distance < route.length) {
+    for (const event of step(state, {})) if (event.name === 'enemy-woke') woke.push(event.enemyId)
+    for (const e of state.enemies) if (!met.has(e.id) && e.distance <= state.runner.distance) met.set(e.id, state.runner.distance)
+  }
+  return { met, woke, ahead: route.enemies.filter((e) => e.meet > from) }
+}
+
+for (const from of route.checkpoints) {
+  test(`a run from ${from} m meets every enemy ahead at its meeting place, within 0.2 m`, () => {
+    const { met, ahead } = metAt(from)
+    const off = ahead.filter((e) => !(Math.abs(met.get(e.id) - e.meet) <= 0.2)).map((e) => `${e.id} is met at ${met.get(e.id)?.toFixed(1)} m, not at ${e.meet} m`)
+    assert.deepEqual(off, [])
+  })
+}
+
+for (const from of route.checkpoints) {
+  test(`in a run from ${from} m each enemy still to be met wakes once, and one met before it not at all`, () => {
+    const { woke, ahead } = metAt(from)
+    assert.deepEqual([...woke].sort(), ahead.map((e) => e.id).sort())
+  })
+}
+
+test('centre line: ranges without a hole, straights and bends in turn, neighbouring bends turn opposite ways, start and finish are straight', () => {
+  for (const seed of [SEED, 1, 2, 3, 4, 5, 6, 7, 8]) {
+    const { centre } = createRoute(seed)
+    assert.equal(centre[0].from, 0)
+    assert.equal(centre.at(-1).to, route.length)
+    for (let i = 1; i < centre.length; i++) assert.equal(centre[i].from, centre[i - 1].to)
+    assert.deepEqual(centre.map((range) => range.turn !== 0), centre.map((_, i) => i % 2 === 1), 'a straight, a bend, and so on to the last straight')
+    const bends = centre.map((range) => range.turn).filter(Boolean)
+    assert.equal(bends.length, 8)
+    for (const turn of bends) assert.ok(Math.abs(turn) >= 0.4 && Math.abs(turn) <= 0.7, `seed ${seed}: a bend of ${turn}`)
+    for (let i = 1; i < bends.length; i++) assert.equal(Math.sign(bends[i]), -Math.sign(bends[i - 1]))
+  }
   assert.ok(new Set([1, 2, 3, 4, 5, 6, 7, 8].map((seed) => Math.sign(createRoute(seed).centre[1].turn))).size === 2, 'the seed decides the side of bend 1')
 })
 
@@ -88,27 +140,26 @@ const L = -LANE_OFFSET
 const C = 0
 const R = LANE_OFFSET
 
-test('lines: every enemy stands on the line the game design gives its slot, the keeper on the centre line', () => {
-  assert.deepEqual(husks.map((e) => e.offset), [C, C, R, L, C, R, C, L, L, R, C, L, R, C, R, C, L, C])
-  assert.equal(route.enemies.at(-1).offset, C)
-})
-
-test('blocks: four stone blocks at the distances of the level plan, with no shift, and the seed\'s last draw picks the side of block 2', () => {
-  assert.deepEqual(route.blocks.map((b) => [b.id, b.distance]), [['block-1', 70], ['block-2', 97], ['block-3', 126], ['block-4', 142]])
-  const sides = new Set()
+test('blocks: every seed has them at the same distances, and its last draws pick the side of the ones with no line of their own', () => {
+  const drawn = new Map() // block id -> the offsets seen
   for (let seed = 1; seed <= 40; seed++) {
     const r = createRoute(seed)
-    assert.deepEqual(r.blocks.map((b) => [b.distance, b.offset]).filter((_, i) => i !== 1), [[70, C], [126, R], [142, C]], `seed ${seed}`)
-    // The draw order: the side of bend 1, four bend sizes, nine slot shifts, then this one.
-    const rand = mulberry32(seed)
-    for (let i = 0; i < 14; i++) rand()
-    assert.equal(r.blocks[1].offset, rand() < 0.5 ? L : R, `seed ${seed}: the 15th number drawn`)
-    sides.add(r.blocks[1].offset)
+    assert.deepEqual(r.blocks.map((b) => [b.id, b.distance]), route.blocks.map((b, i) => [`block-${i + 1}`, b.distance]), `seed ${seed}`)
+    for (const b of r.blocks) drawn.set(b.id, new Set([...(drawn.get(b.id) ?? []), b.offset]))
   }
-  assert.equal(sides.size, 2, 'the seed decides the side of block 2')
+  const sided = route.blocks.filter((b) => drawn.get(b.id).size > 1).map((b) => b.id)
+  assert.deepEqual(sided, ['block-2', 'block-6', 'block-8'], 'one in each region')
+  for (const id of sided) assert.deepEqual([...drawn.get(id)].sort((a, b) => a - b), [L, R], `${id} never stands on the centre line`)
+  // The draw order: the side of bend 1, one size for each bend, then these.
+  const bends = route.centre.filter((range) => range.turn).length
+  for (let seed = 1; seed <= 40; seed++) {
+    const rand = mulberry32(seed)
+    for (let i = 0; i < 1 + bends; i++) rand()
+    for (const id of sided) assert.equal(createRoute(seed).blocks.find((b) => b.id === id).offset, rand() < 0.5 ? L : R, `seed ${seed}: ${id}`)
+  }
 })
 
-test('every seed keeps what the route must keep: three lines, a free line beside every block, no block in an enemy\'s walk, none beyond the keeper\'s post', () => {
+test('every seed keeps what the route must keep: three lines, a free line beside every block, none beyond the keeper\'s post', () => {
   const T = tuning
   for (let seed = 1; seed <= 200; seed++) {
     const r = createRoute(seed)
@@ -117,11 +168,17 @@ test('every seed keeps what the route must keep: three lines, a free line beside
       const abreast = r.blocks.filter((other) => Math.abs(other.distance - b.distance) < T.blockDepth)
       assert.ok(new Set(abreast.map((other) => other.offset)).size < 3, `seed ${seed}: no line is free at ${b.distance}`)
       assert.ok(b.distance < r.length - r.keeperPost, `seed ${seed}: ${b.id} stands beyond the keeper's post`)
-      for (const e of r.enemies.filter((enemy) => enemy.offset === b.offset)) {
-        // Where the enemy would touch a runner who never swings: a husk walks to meet it, the keeper waits at its post.
-        const met = e.kind === 'husk' ? ((e.distance - T.touchDistance) * T.runSpeed) / (T.runSpeed + T.huskSpeed) + T.touchDistance : e.distance
-        assert.ok(b.distance + T.blockDepth / 2 < met || b.distance - T.blockDepth / 2 > e.distance, `seed ${seed}: ${b.id} stands in the walk of ${e.id}`)
-      }
     }
   }
+})
+
+test('on every seed no block stands between an enemy\'s post and its meeting place on its own line: it would walk through the stone', () => {
+  const inTheWalk = new Set()
+  for (let seed = 1; seed <= 200; seed++) {
+    const { blocks, enemies } = createRoute(seed)
+    for (const b of blocks) {
+      for (const e of enemies) if ((e.kind === 'stalker' || e.offset === b.offset) && b.distance + tuning.blockDepth / 2 >= e.meet && b.distance - tuning.blockDepth / 2 <= e.distance) inTheWalk.add(`${b.id} at ${b.distance} m stands in the walk of ${e.id}, ${e.distance} to ${e.meet} m`)
+    }
+  }
+  assert.deepEqual([...inTheWalk], [])
 })

@@ -19,7 +19,10 @@ const RUNNER = { height: 1.8, radius: 0.5, head: 0.2 }
 const STAFF = { length: 2.4, radius: 0.04, grip: 0.5 } // the hand holds it `grip` from the butt
 const HAND = { x: 0.28, y: 1.05 }
 const HUSK = { height: 1.7, shoulder: 0.8, foot: 0.45, depth: 0.4, head: 0.3, markSize: 0.24, marks: [1.1] }
-const KEEPER = { height: 2.6, shoulder: 2.4, foot: 1.35, depth: 0.7, head: 0.45, markSize: 0.3, marks: [1.15, 1.6, 2.05], bar: { width: 3.2, height: 0.3, depth: 0.5 } }
+const STALKER = { ...HUSK, height: 1.55, shoulder: 0.6, foot: 0.3 } // thinner than a husk
+const KEEPER = { height: 2.6, shoulder: 2.4, foot: 1.35, depth: 0.7, head: 0.45, markSize: 0.3, marks: [0.85, 1.25, 1.65, 2.05], bar: { width: 3.2, height: 0.3, depth: 0.5 } }
+const BOLT = { height: 1.15, length: 1.3, width: 0.09, pool: 4 }
+const AIM = { pool: 3, parts: 20, height: 0.05, thin: 0.05, wide: 0.17 } // the line an archer aims along, drawn on the road
 const LEAN = 0.12 // radians: an enemy leans towards the runner
 const VERGE_SIZE = 6000 // wider than the camera sees
 
@@ -139,7 +142,7 @@ function build(ctx) {
   // height. The keeper is the same shape, larger, with an iron bar across the shoulders and three
   // marks in a column. The marks face the runner, which is local +Z.
   const torso = (d) => new THREE.CylinderGeometry((d.shoulder / 2) * Math.SQRT2, (d.foot / 2) * Math.SQRT2, d.height - d.head * 0.8, 4).rotateY(Math.PI / 4).scale(1, 1, d.depth / d.shoulder).translate(0, (d.height - d.head * 0.8) / 2, 0)
-  const shapes = { husk: { ...HUSK, torso: torso(HUSK) }, keeper: { ...KEEPER, torso: torso(KEEPER) } }
+  const shapes = { husk: { ...HUSK, torso: torso(HUSK) }, archer: { ...STALKER, torso: torso(STALKER) }, stalker: { ...STALKER, torso: torso(STALKER) }, keeper: { ...KEEPER, torso: torso(KEEPER) } }
   for (const d of Object.values(shapes)) {
     d.headGeometry = new THREE.BoxGeometry(d.head, d.head, d.head)
     d.markGeometry = new THREE.BoxGeometry(d.markSize, d.markSize, 0.06)
@@ -168,25 +171,76 @@ function build(ctx) {
     else o.husks[enemy.id] = figure
     root.add(figure.root)
   }
+  // The bolts in the air, and for each archer that aims the line its bolt will take: thin while the
+  // aim still follows the runner, wide and bright once it is held.
+  o.bolts = Array.from({ length: BOLT.pool }, () => {
+    const bolt = new THREE.Group()
+    bolt.streak = mesh(new THREE.BoxGeometry(BOLT.width, BOLT.width, BOLT.length), m.mark, bolt)
+    root.add(bolt)
+    return bolt
+  })
+  o.aims = Array.from({ length: AIM.pool }, () => {
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array((AIM.parts + 1) * 6), 3))
+    geometry.setIndex(Array.from({ length: AIM.parts }, (_, i) => [0, 1, 2, 2, 1, 3].map((v) => i * 2 + v)).flat())
+    const strip = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: 0xff8a4c, transparent: true, depthWrite: false, side: THREE.DoubleSide }))
+    strip.frustumCulled = false // rewritten every tick
+    root.add(strip)
+    return strip
+  })
   return root
+}
+
+function showAim(ctx, strip, archer) {
+  const { view: state, tuning } = ctx
+  strip.visible = Boolean(archer)
+  if (!archer) return
+  const steps = state.step - archer.since
+  const held = steps > tuning.archerAim - tuning.archerLock
+  const half = (held ? AIM.wide : AIM.thin) / 2
+  strip.material.opacity = held ? 0.95 : 0.2 + 0.3 * (steps / tuning.archerAim)
+  const at = strip.geometry.attributes.position
+  const [from, to] = [archer.distance - 0.6, state.runner.distance + 0.8]
+  const point = new ctx.THREE.Vector3()
+  for (let i = 0; i <= AIM.parts; i++) {
+    const gone = ((from - to) * i) / AIM.parts
+    const across = archer.line - archer.offset
+    const offset = archer.offset + Math.sign(across) * Math.min(Math.abs(across), (gone * tuning.boltTurn) / tuning.boltSpeed)
+    for (const side of [0, 1]) {
+      ctx.worldPosition(from - gone, offset + (side * 2 - 1) * half, point)
+      at.setXYZ(i * 2 + side, point.x, ctx.roadHeight + AIM.height, point.z)
+    }
+  }
+  at.needsUpdate = true
 }
 
 // Copies the state onto the scene. Nothing here is remembered between ticks.
 function show(ctx) {
-  const { state, objects: o } = ctx
+  const { view: state, objects: o, tuning } = ctx
   ctx.place(o.runner, state.runner.distance, state.runner.offset)
   const [pitch, roll, forward] = staffPose(state.swing, ctx.tuning)
   o.staff.position.set(HAND.x, HAND.y, -forward)
   o.staff.rotation.set(-pitch, 0, roll)
+  for (const figure of Object.values(o.enemies)) figure.root.visible = false // one behind the checkpoint is not part of this run
   for (const enemy of state.enemies) {
     const figure = o.enemies[enemy.id]
+    figure.root.visible = true
     const fallen = enemy.hp === 0
     ctx.place(figure.root, enemy.distance, enemy.offset)
     // The fallen pose: the same volume lying flat along the road, away from the runner, marks out.
-    figure.body.rotation.x = fallen ? -Math.PI / 2 : LEAN
-    figure.body.position.y = fallen ? figure.restHeight : 0
+    const down = fallen || !enemy.wokeAt // a sleeper lies as a fallen one does, with its marks lit
+    figure.body.rotation.x = down ? -Math.PI / 2 : LEAN
+    figure.body.position.y = down ? figure.restHeight : 0
     figure.marks.forEach((mark, i) => { mark.visible = i < enemy.hp }) // one mark for each hit point left
+    if (figure.bar) figure.bar.position.z = enemy.mode === 'guard' ? 0.9 : 0 // the keeper's shield, up
   }
+  o.bolts.forEach((bolt, i) => {
+    const flying = state.bolts[i]
+    bolt.visible = Boolean(flying)
+    if (flying) ctx.place(bolt, flying.distance, flying.offset, BOLT.height)
+  })
+  const aiming = state.phase === 'running' ? state.enemies.filter((enemy) => enemy.mode === 'aim' && enemy.distance - state.runner.distance > tuning.archerNear) : []
+  o.aims.forEach((strip, i) => showAim(ctx, strip, aiming[i]))
 }
 
 let root = null
@@ -205,6 +259,7 @@ export const layers = [{
   exit(ctx) {
     ctx.scene.remove(root)
     root.traverse((object) => object.geometry?.dispose())
+    for (const strip of ctx.objects.aims) strip.material.dispose()
     for (const made of Object.values(ctx.materials)) made.dispose()
     for (const bag of [ctx.objects, ctx.materials, ctx.lights]) for (const role of Object.keys(bag)) delete bag[role]
     ctx.scene.background = backgroundBefore

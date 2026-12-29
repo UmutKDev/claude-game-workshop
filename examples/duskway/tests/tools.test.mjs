@@ -8,7 +8,7 @@ import { join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { deflateSync } from 'node:zlib'
 import { DEFAULT_PORT, MAX_BODY_BYTES, parseArgs as serverArgs, parseRoute, originAllowed, framePath, donePath, isPng, createCaptureServer } from '../tools/capture-server.mjs'
-import { GAP, parseArgs as mediaArgs, gifArgs, holdArgs, sideArgs, sheetArgs, stillArgs, pngSize, sequenceOf, sizeReport, compareSets } from '../tools/make-media.mjs'
+import { GAP, parseArgs as mediaArgs, clipArgs, gifArgs, holdArgs, sideArgs, sheetArgs, stillArgs, pngSize, sequenceOf, sizeReport, compareSets } from '../tools/make-media.mjs'
 
 // A one-colour PNG, written here so the tests need no picture file. zlib.crc32 only exists from Node 22, hence the table.
 const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0 })
@@ -229,6 +229,7 @@ test('hold: each still is one frame that lasts the given time', () => {
   const half = holdArgs({ stills: ['a.png', 'b.png'], out: 'x.gif', seconds: 0.5, width: 400 })
   assert.equal(half[half.indexOf('-framerate') + 1], '1000/500')
   assert.match(graphOf(half), /scale=400:-2.*concat=n=2:v=1:a=0,setpts=N\*0\.5\/TB/)
+  assert.match(graphOf(holdArgs({ stills: Array(8).fill('a.png'), out: 'stages.gif' })), /\[7:v\].*\[s7\];(\[s\d\]){8}concat=n=8:v=1:a=0/, 'one for each of the eight stages')
 })
 
 test('side: two sequences, a gap between them, cut to the shorter, and the halves add up to the width', () => {
@@ -247,8 +248,10 @@ test('side: two sequences, a gap between them, cut to the shorter, and the halve
 test('sheet: a grid with enough rows for every still and no more columns than stills', () => {
   const args = builders.sheet
   assert.deepEqual(inputsOf(args), ['a.png', 'b.png', 'c.png', 'd.png', 'e.png'])
-  // Three cells and two gaps in 1200 pixels: (1200 - 2 * 4) / 3, rounded down.
-  assert.match(graphOf(args), /\[4:v\]format=rgb24,scale=397:-2.*concat=n=5:v=1:a=0,tile=3x2:padding=4:color=white$/)
+  // Four cells and three gaps in 1600 pixels: (1600 - 3 * 4) / 4.
+  assert.match(graphOf(args), /\[4:v\]format=rgb24,scale=397:-2.*concat=n=5:v=1:a=0,tile=4x2:padding=4:color=white$/)
+  const eight = graphOf(sheetArgs({ stills: Array(8).fill('a.png'), out: 'stages.jpg' }))
+  assert.match(eight, /\[7:v\].*concat=n=8:v=1:a=0,tile=4x2:/, 'the eight stages fill the sheet')
   assert.deepEqual(args.slice(-7), ['-frames:v', '1', '-update', '1', '-q:v', '3', 'sheet.jpg'])
   assert.match(graphOf(sheetArgs({ stills: ['a.png', 'b.png'], out: 'x.jpg', columns: 5, width: 500 })), /scale=248:-2.*tile=2x1:/)
   assert.match(graphOf(sheetArgs({ stills: Array(7).fill('a.png'), out: 'x.jpg', columns: 2 })), /tile=2x4:/)
@@ -459,4 +462,14 @@ test('ffmpeg makes a GIF from three PNG frames, and the other files from the sam
     assert.deepEqual(pngSize(readFileSync(still)), { width: 32, height: 18 })
     assert.ok(existsSync(stills[0]), 'the input is left in place')
   } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('clip and side as WebP: every set is an input, no palette, and the quality reaches the encoder', () => {
+  const set = (name) => ({ pattern: `/rec/${name}/%04d.png`, start: 0 })
+  const args = clipArgs({ sets: [set('a'), set('b')], out: 'run.webp', quality: 45 })
+  assert.equal(args.filter((a) => a === '-i').length, 2)
+  assert.match(args[args.indexOf('-filter_complex') + 1], /concat=n=2:v=1:a=0$/)
+  assert.deepEqual(args.slice(args.indexOf('-c:v'), args.indexOf('-c:v') + 4), ['-c:v', 'libwebp_anim', '-quality', '45'])
+  const side = (out) => sideArgs({ left: set('a'), right: set('b'), out }).join(' ')
+  assert.ok(!side('x.webp').includes('palette') && side('x.webp').includes('libwebp_anim') && side('x.gif').includes('palettegen'))
 })

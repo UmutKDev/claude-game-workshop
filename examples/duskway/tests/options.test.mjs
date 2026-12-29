@@ -4,27 +4,27 @@ import assert from 'node:assert/strict'
 import { readOptions, STAGES, RECORD_SIZE } from '../src/options.js'
 
 const DEFAULTS = {
-  stage: STAGES, off: [], demo: false, selftest: false, shake: true, sound: true, shadows: true, instancing: true,
+  stage: STAGES, off: [], demo: false, selftest: false, shake: true, shakeAsked: false, calm: false, sound: true, shadows: true, instancing: true,
   capture: null, record: null, caption: '', fromStep: 0, frames: null, every: 1, problems: [],
 }
 
 test('no options: the finished game in a window-sized canvas, with nothing recorded', () => {
   assert.deepEqual(readOptions(''), DEFAULTS)
   assert.deepEqual(readOptions(), DEFAULTS)
-  assert.equal(STAGES, 6)
+  assert.equal(STAGES, 8)
 })
 
 test('a value an option does not take changes nothing and is named as a problem', () => {
-  const o = readOptions('?stage=7&capture=big&fromStep=-1&frames=0&every=1.5&record=Stage_1&post=http://localhost:8766')
+  const o = readOptions('?stage=9&capture=big&fromStep=-1&frames=0&every=1.5&record=Stage_1&post=http://localhost:8766')
   assert.deepEqual({ ...o, problems: [] }, DEFAULTS)
   assert.equal(o.problems.length, 6)
-  assert.match(o.problems.join('\n'), /\?stage=7/)
+  assert.match(o.problems.join('\n'), /\?stage=9/)
   assert.match(o.problems.join('\n'), /\?record=Stage_1/)
 })
 
 test('stage, off, demo, selftest, sound and the plain flags', () => {
   for (let n = 1; n <= STAGES; n++) assert.equal(readOptions(`?stage=${n}`).stage, n)
-  for (const bad of ['0', '7', '2.5', 'two', '']) assert.equal(readOptions(`?stage=${bad}`).stage, STAGES, bad)
+  for (const bad of ['0', '9', '2.5', 'two', '']) assert.equal(readOptions(`?stage=${bad}`).stage, STAGES, bad)
   assert.deepEqual(readOptions('?off=3,hit-stop, tail ,,16').off, ['3', 'hit-stop', 'tail', '16'])
   assert.equal(readOptions('?demo=1').demo, true)
   assert.equal(readOptions('?demo=yes').demo, false)

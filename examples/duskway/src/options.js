@@ -1,6 +1,6 @@
 // The page's query string, read by one pure function into one checked options object, so node can
 // test it. index.html lists what each option is for.
-export const STAGES = 6
+export const STAGES = 8
 // The frame of a recording when the address names no size: the owner's measuring frame.
 export const RECORD_SIZE = Object.freeze({ width: 1280, height: 720 })
 const MAX_FRAMES = 10000 // the capture server numbers frames 0 to 9999
@@ -50,7 +50,9 @@ export function readOptions(search = '', { reducedMotion = false } = {}) {
     demo: params.get('demo') === '1' || selftest || Boolean(record),
     selftest,
     // The address wins, then the browser's setting. A recording reads the address only, so one set records the same on every machine.
+    shakeAsked: ['0', '1'].includes(shake), // in the address: it wins over what the player has set
     shake: shake === '0' ? false : shake === '1' || Boolean(record) || !reducedMotion,
+    calm: reducedMotion && !record, // no decorative camera move: the title, the way into a run and the win stand still
     sound: params.get('sound') !== '0',
     // Plain flags for the stage that owns the layer: stage 1 reads neither.
     shadows: params.get('shadows') !== '0',

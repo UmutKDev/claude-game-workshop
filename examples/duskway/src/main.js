@@ -7,11 +7,16 @@ import { tuning } from './state.js'
 import { createRun, createRecord } from './run.js'
 import { demoPresses, demoExpected } from './demo.js'
 import { createInput } from './input.js'
-import { createScene, FOLLOW_DISTANCE, FOLLOW_HEIGHT, LOOK_AHEAD, FIELD_OF_VIEW } from './scene.js'
-import { createStages } from './stages.js'
+import { createScene } from './scene.js'
+import { FOLLOW_DISTANCE, FOLLOW_HEIGHT, LOOK_AHEAD, FIELD_OF_VIEW } from './shot.js'
+import { loadAssets } from './assets.js'
+import { STAGES as STAGE_LIST, createStages } from './stages.js'
 import { createHud } from './hud.js'
+import { createMenu } from './menu.js'
 import { record } from './record.js'
 import { runSelftest, stageDigests } from './selftest.js'
+import { createSettings } from './settings.js'
+import { setLevels } from './audio.js'
 
 const MAX_TICK = 0.1 // seconds: a hidden tab or a long hitch must not turn into a burst of catch-up steps
 const EFFECT_SEED = 7342 // the seeded effect generator of the stages; run-started puts it back to its start
@@ -24,13 +29,35 @@ const route = createRoute()
 const run = createRun(route, tuning)
 const view = createScene({ canvas: byId('game'), options, route })
 
+// The models arrive before the first frame, whatever the stage: the keys 1 to 8 switch at any time.
+const loading = byId('loading')
+const assets = await loadAssets((part) => { loading.textContent = `Loading ${Math.round(part * 100)} %` })
+  .catch((error) => { console.error('The models did not load: the game goes no further than stage 3.', error); return null })
+loading.hidden = true
+
+// Time outside a run: seconds of tick time in the title shot, and since a run ended. A recording and
+// the demo start their run on load and never see the title shot.
+let idle = 0
+let endedAt = null // run.record.clock when the run ended
+let fromTitle = null // how long the title had been on when the run in progress began, or null
+let paused = false
+const moment = () => {
+  const { state, clock } = run.record
+  const phase = run.started ? state.phase : 'title'
+  return { runner: run.view.runner, phase, seconds: phase === 'title' ? idle : endedAt === null ? clock : clock - endedAt, fromTitle, calm: options.calm }
+}
+
 // What every stage layer is handed. The contract is the comment at the top of stages.js.
 let effects = mulberry32(EFFECT_SEED)
 const ctx = {
   THREE: view.THREE, scene: view.scene, camera: view.camera, renderer: view.renderer,
   options, route, tuning,
   get state() { return run.record.state },
+  get view() { return run.view }, // the same between two steps: what is drawn reads this
   get clock() { return run.record.clock },
+  get moment() { return moment() },
+  get airTime() { return idle + run.record.clock }, // runs on from the title into the first run, for what drifts and flickers
+  assets,
   size: view.size,
   roadHeight: view.roadHeight,
   worldPosition: view.worldPosition,
@@ -44,19 +71,69 @@ const ctx = {
 }
 
 // ?sound=0 is the layer "sound" switched off from the start; M switches the same layer.
-const stages = createStages(ctx, { stage: options.stage, off: [...options.off, ...(options.sound ? [] : ['sound'])] })
+const lastStage = assets ? STAGES : 3
+const stages = createStages(ctx, { stage: Math.min(options.stage, lastStage), off: [...options.off, ...(options.sound ? [] : ['sound'])] })
 if (stages.unknown.length) console.warn(`?off= names no layer with a switch: ${stages.unknown.join(', ')}`)
 
-const hud = createHud({ plate: byId('plate'), label: byId('stage-label'), demo: options.demo })
-const showStatus = () => hud.setStatus({ stage: stages.label, sound: stages.isOn('sound') })
+// What a player sets in the menu. ?shake= and ?shadows=0 in the address win over it, for this visit.
+const shadowsAllowed = options.shadows
+const settings = createSettings({
+  start: { shake: options.shake, calm: options.calm },
+  fixed: options.shakeAsked ? { shake: options.shake } : {},
+  storage: () => (options.capture ? null : window.localStorage), // a recording has a capture size too
+  apply({ music, effects, shake, calm, quality }) {
+    setLevels({ music, effects })
+    options.shake = shake && !calm
+    options.calm = calm
+    const shadows = shadowsAllowed && quality === 'high'
+    view.setQuality(quality)
+    if (shadows !== options.shadows) {
+      options.shadows = shadows
+      if (stages.isOn('3')) { stages.setLayer('3', false); stages.setLayer('3', true) }
+    }
+    stages.resize()
+  },
+})
+
+// Everything the screens may ask of the game. They change nothing in any other way.
+const game = {
+  start: () => { setPaused(false); run.restart('menu', { fresh: true }) },
+  retry: () => { setPaused(false); run.restart('menu', { fresh: options.demo }) },
+  pause: () => { if (run.started && run.record.state.phase === 'running') setPaused(true) },
+  resume: () => setPaused(false),
+  quit: () => { run.leave(); idle = 0; fromTitle = endedAt = null; setPaused(false); stages.restart(); menu.phase('title') },
+  get paused() { return paused },
+  settings,
+  sound: { get on() { return stages.isOn('sound') }, set: (on) => setLayer('sound', on) },
+  stages: { names: STAGE_LIST.map((stage) => stage.name), get now() { return stages.stage }, last: lastStage, set: (n) => setStage(n) },
+}
+function setPaused(on) {
+  if (paused === on) return
+  paused = on
+  stages.pause(on)
+  menu.paused()
+}
+
+const menu = createMenu({ root: byId('hud'), game })
+menu.phase(options.demo ? 'run' : 'title')
+const hud = createHud({ plate: byId('plate'), label: byId('stage-label'), screen: menu.phase })
+const showStatus = () => {
+  hud.setStatus({ stage: stages.label, whole: stages.stage === lastStage && Boolean(assets), note: assets ? '' : 'The models did not load. Reload to try again.' })
+  menu.sync()
+}
 showStatus()
-const setStage = (n) => { const done = stages.setStage(n); showStatus(); return done }
+const setStage = (n) => { const done = n <= lastStage && stages.setStage(n); showStatus(); return done }
 const setLayer = (id, on) => { const done = stages.setLayer(id, on); showStatus(); return done }
 
 const copy = (value) => JSON.parse(JSON.stringify(value))
+let titleShown = false // the title is on, or was until this moment
 let recordAtStart = null // the run record as the last run-started found it, for the retry check in the browser
 run.subscribe((event) => {
+  if (event.name === 'run-failed' || event.name === 'run-won') endedAt = run.record.clock
   if (event.name === 'run-started') {
+    fromTitle = titleShown ? idle : null
+    titleShown = false
+    endedAt = null
     effects = mulberry32(EFFECT_SEED)
     recordAtStart = copy(run.record)
   }
@@ -69,16 +146,25 @@ const demo = options.demo ? demoList : null
 createInput({
   run, demo,
   buttons: document.querySelectorAll('[data-input]'),
-  onStage: setStage,
-  onSound: () => setLayer('sound', !stages.isOn('sound')),
+  onStage: (n) => { if (setStage(n)) hud.say(`Stage ${stages.label}`) },
+  onSound: () => { setLayer('sound', !stages.isOn('sound')); hud.say(stages.isOn('sound') ? 'Sound on' : 'Sound off') },
+  onPause: () => (paused ? game.resume() : game.pause()), // under ?capture= no screen is there to go on from
+  menu: options.capture ? null : menu, // a screen with a choice takes the keys first
   onGesture: () => stages.gesture(),
 })
 
 // One tick: the run first, so every event of its steps has reached the stages, then the stages.
-const advance = (seconds) => { run.tick(seconds); stages.update(seconds) }
-const draw = () => view.draw(run.record.state, () => stages.render())
+const advance = (seconds) => {
+  if (!run.started && !options.demo) { idle += seconds; titleShown = true }
+  run.tick(seconds)
+  stages.update(seconds)
+  hud.update(ctx)
+}
+const draw = () => view.draw(moment(), () => stages.render())
 
 window.addEventListener('resize', () => { view.resize(); stages.resize() })
+// A player who looks away does not lose a heart for it.
+document.addEventListener('visibilitychange', () => { if (document.hidden && !options.demo && !options.capture) game.pause() })
 // Nothing but the scene belongs in a captured frame. Keys still work.
 if (options.capture) for (const id of ['hud', 'touch']) byId(id).hidden = true
 
@@ -88,7 +174,7 @@ if (options.capture) for (const id of ['hud', 'touch']) byId(id).hidden = true
 window.__duskway = {
   options, route, tuning, demo,
   get record() { return copy(run.record) }, // the run record now
-  get fresh() { return copy(createRecord(route, tuning)) }, // what a restart must give back
+  get fresh() { return copy(createRecord(route, tuning, route.checkpoints[run.checkpoint])) }, // what a restart must give back
   get recordAtStart() { return recordAtStart }, // what the last restart did give back, before its first step
   get runNumber() { return run.runNumber },
   get timeScale() { return run.timeScale },
@@ -97,18 +183,18 @@ window.__duskway = {
   get layers() { return stages.layers() },
   get cameraOffset() { return view.cameraOffset.toArray() },
   camera: { distance: FOLLOW_DISTANCE, height: FOLLOW_HEIGHT, lookAhead: LOOK_AHEAD, fieldOfView: FIELD_OF_VIEW }, // the follow camera's constants, for the baseline
-  get drawCalls() { return view.renderer.info.render.calls }, // of the last render call: the whole frame at stages 1 to 5, the output pass alone at stage 6
+  get drawCalls() { return view.renderer.info.render.calls }, // of the last render call: the whole frame at stages 1 to 7, the output pass alone at stage 8
   setStage, setLayer,
   draw, // draws the current state now, for a frame asked for while the browser holds animation frames back
   advance, // one tick of the given length in seconds, as the animation loop gives it: for a check in a page whose animation frames are held back
   // The stage parity check, for whoever builds a stage. Synthetic: it plays the demo list on this
-  // page's run, with the stages subscribed, once at each stage from 1 to 6 in fixed ticks, and
+  // page's run, with the stages subscribed, once at each stage from 1 to 8 in fixed ticks, and
   // returns { same, stages: [{ stage, ok, digest, steps, ticks }] }. `same` must be true: a stage
   // changes no rule. It ends the run in progress, puts the stage back and leaves a fresh run
   // started. Not for a page in record mode. A fresh load shows the same digest under ?selftest=1.
   eventsDigest() {
     const stage = stages.stage
-    const result = stageDigests({ run, list: demoList, stages: Array.from({ length: STAGES }, (_, i) => i + 1), setStage, advance, fresh: () => createRecord(route, tuning) })
+    const result = stageDigests({ run, list: demoList, expected: demoExpected(demoList, route), stages: Array.from({ length: lastStage }, (_, i) => i + 1), setStage, advance, fresh: () => createRecord(route, tuning) })
     setStage(stage)
     return result
   },
@@ -117,7 +203,7 @@ window.__duskway = {
 if (options.selftest) {
   // Synthetic input only. It plays the demo on this page's own run, with the stages subscribed,
   // before the first frame, and leaves a second run started behind.
-  window.__selftest = { stage: stages.stage, ...runSelftest({ run, advance, expected: demoExpected(demoList), fresh: () => createRecord(route, tuning) }) }
+  window.__selftest = { stage: stages.stage, ...runSelftest({ run, advance, expected: demoExpected(demoList, route), fresh: () => createRecord(route, tuning) }) }
   const report = byId('selftest')
   report.textContent = JSON.stringify(window.__selftest, null, 2)
   report.hidden = false
@@ -131,7 +217,7 @@ if (options.record) {
   let last = performance.now()
   view.renderer.setAnimationLoop(() => {
     const now = performance.now()
-    advance(Math.min((now - last) / 1000, MAX_TICK))
+    if (!paused) advance(Math.min((now - last) / 1000, MAX_TICK))
     last = now
     draw()
   })

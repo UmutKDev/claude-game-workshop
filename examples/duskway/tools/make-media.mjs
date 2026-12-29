@@ -44,17 +44,30 @@ export function holdArgs({ stills, out, seconds = 1.2, width = 800 }) {
   ]
 }
 
+// A picture that changes in every pixel of every frame, as a textured world under a moving camera
+// does, is several times smaller as an animated WebP than as a GIF, and keeps its colours.
+const webp = (quality) => ['-c:v', 'libwebp_anim', '-quality', String(quality), '-compression_level', '6', '-loop', '0']
+
+// One clip out of one or more recorded sets, played one after the other.
+export const clipArgs = ({ sets, out, fps = 20, width = 640, quality = 60 }) => [
+  ...BASE, ...sets.flatMap((frames) => sequence(frames, fps)),
+  '-filter_complex', `${sets.map((_, i) => `[${i}:v]${scale(width)},setsar=1[s${i}]`).join(';')};${labels(sets.length)}concat=n=${sets.length}:v=1:a=0`,
+  ...webp(quality), out,
+]
+
 // The left half is padded on its right by the gap, so the two halves add up to the width exactly.
-export function sideArgs({ left, right, out, fps = 20, width = 800 }) {
+export function sideArgs({ left, right, out, fps = 20, width = 800, quality = 60 }) {
   const half = Math.floor((width - GAP) / 2)
+  const moving = out.endsWith('.webp')
   return [
     ...BASE, ...sequence(left, fps), ...sequence(right, fps),
-    '-filter_complex', `[0:v]${scale(half)},pad=${width - half}:ih:0:0:${GAP_COLOR}[l];[1:v]${scale(half)}[r];[l][r]hstack=shortest=1,${palette(256)}`,
-    '-loop', '0', out,
+    '-filter_complex', `[0:v]${scale(half)},pad=${width - half}:ih:0:0:${GAP_COLOR}[l];[1:v]${scale(half)}[r];[l][r]hstack=shortest=1${moving ? '' : `,${palette(256)}`}`,
+    ...(moving ? webp(quality) : ['-loop', '0']), out,
   ]
 }
 
-export function sheetArgs({ stills, out, columns = 3, width = 1200 }) {
+// Four columns: the eight stages fill two rows, and a cell is 397 pixels wide.
+export function sheetArgs({ stills, out, columns = 4, width = 1600 }) {
   const across = Math.min(columns, stills.length)
   const cell = Math.floor((width - GAP * (across - 1)) / across)
   return [
@@ -108,12 +121,13 @@ export function compareSets(a, b) {
   }
 }
 
-const FLAGS = { gif: ['fps', 'width', 'colors'], hold: ['seconds', 'width'], side: ['fps', 'width'], sheet: ['columns', 'width'], still: ['width'], report: ['max-file-mb', 'max-total-mb'], compare: [] }
+const FLAGS = { gif: ['fps', 'width', 'colors'], clip: ['fps', 'width', 'quality'], hold: ['seconds', 'width'], side: ['fps', 'width', 'quality'], sheet: ['columns', 'width'], still: ['width'], report: ['max-file-mb', 'max-total-mb'], compare: [] }
 const USAGE = `Usage:
   make-media.mjs gif    <framesDir> <out.gif> [--fps 20] [--width 640] [--colors 128]
+  make-media.mjs clip   <framesDir>... <out.webp> [--fps 20] [--width 640] [--quality 60]
   make-media.mjs hold   <out.gif> <png>... [--seconds 1.2] [--width 800]
-  make-media.mjs side   <leftDir> <rightDir> <out.gif> [--fps 20] [--width 800]
-  make-media.mjs sheet  <out.jpg> <png>... [--columns 3] [--width 1200]
+  make-media.mjs side   <leftDir> <rightDir> <out.gif or .webp> [--fps 20] [--width 800] [--quality 60, WebP only]
+  make-media.mjs sheet  <out.jpg> <png>... [--columns 4] [--width 1600]
   make-media.mjs still  <in.png> <out.png> [--width 960]
   make-media.mjs report <file>... [--max-file-mb 2.5] [--max-total-mb 8]
   make-media.mjs compare <framesDirA> <framesDirB>`
@@ -187,6 +201,12 @@ function main(argv) {
     const o = { fps: fps(), width: width(640), colors: whole('colors', 128, 2, 256, 'colours') }
     return ffmpeg(gifArgs({ frames: readFrames(p[0]), out: p[1], ...o }), p[1], ['.gif'])
   }
+  const quality = () => whole('quality', 60, 1, 100, 'quality')
+  if (command === 'clip' && p.length >= 2) {
+    const sets = p.slice(0, -1).map(readFrames)
+    sameSize(sets)
+    return ffmpeg(clipArgs({ sets, out: p.at(-1), fps: fps(), width: width(640), quality: quality() }), p.at(-1), ['.webp'])
+  }
   if (command === 'hold' && p.length >= 2) {
     const o = { seconds: number('seconds', 1.2, (v) => v >= 0.02 && v <= 60, 'a time in seconds from 0.02 to 60'), width: width(800) }
     const [out, ...stills] = p
@@ -194,13 +214,13 @@ function main(argv) {
     return ffmpeg(holdArgs({ stills, out, ...o }), out, ['.gif'])
   }
   if (command === 'side' && p.length === 3) {
-    const o = { fps: fps(), width: width(800) }
+    const o = { fps: fps(), width: width(800), quality: quality() }
     const [left, right] = [readFrames(p[0]), readFrames(p[1])]
     sameSize([left, right])
-    return ffmpeg(sideArgs({ left, right, out: p[2], ...o }), p[2], ['.gif'])
+    return ffmpeg(sideArgs({ left, right, out: p[2], ...o }), p[2], ['.gif', '.webp'])
   }
   if (command === 'sheet' && p.length >= 2) {
-    const o = { columns: whole('columns', 3, 1, 12, 'columns'), width: width(1200) }
+    const o = { columns: whole('columns', 4, 1, 12, 'columns'), width: width(1600) }
     const [out, ...stills] = p
     sameSize(stills.map(readPng))
     return ffmpeg(sheetArgs({ stills, out, ...o }), out, ['.jpg', '.jpeg'])

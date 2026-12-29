@@ -1,5 +1,7 @@
 # Audio direction: Duskway
 
+> Written for the first build: six stages, 270 m, no outside assets. The second build is in [finished-game.md](finished-game.md), which is right where the two disagree.
+
 Owner: audio-director · Scope: the sound of stage 5; the first playable slice, stage 1, is silent · Reads: design/vision.md, design/gdd.md, design/owner-answers.md, src/audio.js, tests/audio.test.mjs, the four builders' reports and the lead's observations of 2026-12-28 · This page describes a built game, not a plan: the sound exists in src/audio.js. It was checked by node tests on a fake audio context, by sample peaks of offline renders and by event counts in one browser pane. Nobody listened to it, and no loudness, true peak or contact offset on a device was measured. No line below says how anything sounds.
 
 ## Sonic palette

@@ -1,6 +1,6 @@
 // The staff arc as numbers: the recent positions of the staff's tip, kept in a fixed pool and
 // written out as a strip. No three.js, no clock: the caller hands in the poses and the time.
-// src/stages/5-feel.js reads the staff's pose once a step, hands in the two poses the strike lies
+// src/stages/7-feel.js reads the staff's pose once a step, hands in the two poses the strike lies
 // between, and draws `positions` with `index`.
 //
 // The follow camera looks along the swing's own plane, so a strip lying in that plane would be seen

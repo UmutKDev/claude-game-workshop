@@ -1051,3 +1051,134 @@ tools/capture-server.mjs and tools/make-media.mjs, which change no frame and hav
   Space, D and the stage keys 4 and 5 answered. The other browser checks in this file are from
   before this change. Not run: a real loss of focus during a recording.
 - Decision: keep
+
+# The second build, 2026-12-29
+
+The owner saw the first build and said that its last stage is not a finished game. Entries 52 to 60
+are the answer. They are larger than one variable: each adds one stage or one rule, and the frames
+hold the same moment, step 1269, before and after. "Looked at" means captured frames, by the lead.
+
+## 52 · 2026-12-29 · three regions, checkpoints and enemies that wake
+- Change: The road is 540 m in three regions. Each region starts with a checkpoint. An enemy sleeps
+  until the runner is 42 m away, and is placed by where it is met. The stalker is new.
+- Player should notice: A journey with a beginning, a middle and an end, and a loss that costs one
+  region and not the whole road.
+- Check: node: the demo wins; an enemy is met at its place from 0, 180 and 360 m; 200 seeds.
+- Result: Digest 02a0c461, run-won at step 5400. The first version met enemies up to 3.3 m late after
+  a checkpoint and had a stone in a stalker's way; five failing tests showed both, and both are fixed.
+- Decision: keep
+
+## 53 · 2026-12-29 · rigged characters
+- Change: The cone and the slabs give way to four rigged characters. The pose is worked out from the
+  step count (src/cast/poses.js). The legs keep running while the arms and hips swing.
+- Player should notice: Who the warden is, who the enemies are, and what each is about to do.
+- Check: frames/53-characters-before.png and -after.png; the staff's path measured from the bones.
+- Result: The staff reaches 1.3 m and the rule strikes at 3 m, so entry 56 adds a trail that long.
+- Decision: keep
+
+## 54 · 2026-12-29 · the world
+- Change: Ground with banks and hills, three pavings, 50 models placed as an autumn wood, a graveyard
+  and a ruined court, arches at the checkpoints, a gate with doors that open.
+- Player should notice: A place, and which part of the road this is.
+- Check: frames/54-world-before.png and -after.png; tests that nothing solid stands on the road and
+  nothing tall comes between the camera and the runner.
+- Result: 75 more draw calls at most, without shadows. The obstacle at 277 m had the colour of the
+  flagstones and could not be read in time: it is a coffin now.
+- Decision: keep
+
+## 55 · 2026-12-29 · the air of each region
+- Change: Sky with cloud and moon, fog and light that follow the region, lantern light, leaves, wisps
+  and embers.
+- Player should notice: Gold in the wood, blue over the graves, red before the gate.
+- Check: frames/55-atmosphere-before.png and -after.png; nine frames over the three regions.
+- Result: The first clouds had a seam behind the start, where the title looks: they are two pictures
+  now. Leaves close to the camera were too large and start 2 m behind the runner.
+- Decision: keep
+
+## 56 · 2026-12-29 · a trail as long as the rule
+- Change: The swing drags a crescent of light from 1 m to 2.9 m. The staff is in front of the body in
+  the first step that can strike. The bones of a felled enemy fly to its own side of the road.
+- Player should notice: What looks in reach is in reach.
+- Check: frames/56-hit-feel-before.png and -after.png; the frames of three swings.
+- Result: At first the leading end lay on the road like a sheet of paper: both ends run out to a point.
+- Decision: keep
+
+## 57 · 2026-12-29 · finishing for the new scene
+- Change: Bloom on eyes, flames, the trail and the moon. The flash of a struck body stays below the
+  threshold.
+- Player should notice: Light that glows, and a keeper that does not burn out the frame when struck.
+- Check: frames/57-finishing-before.png and -after.png; the keeper's three hits.
+- Result: With the old flash colour the keeper turned into a white blaze a third of the frame high.
+- Decision: keep
+
+## 58 · 2026-12-29 · title, loss and win
+- Change: Camera shots for the title, the way into the run, a loss and the win (src/shot.js); screens
+  for each; a road line, region names and the keeper's bar.
+- Player should notice: That the game begins and ends.
+- Check: page screenshots at 1280x720 and 390x844; frames of the camera moves.
+- Result: The first move into the run went through the warden's hat and the first win shot lost the
+  warden for half a second. Both go round the warden now. Entries of the page in real time: not run.
+- Decision: keep
+
+## 59 · 2026-12-29 · music, steps and wind
+- Change: A loop at 72 beats a minute in D minor with a part for danger and a pulse for the keeper,
+  footsteps tied to the run clip, wind with a colour for each region.
+- Player should notice: Where the danger is, before it is seen.
+- Check: offline renders measured with the script of game-audio.
+- Result: The whole demo run at -25.4 LUFS, true peak -3.0 dBTP. Not run: listening. Nobody has judged
+  how it sounds.
+- Decision: keep, until a person has listened
+
+## 60 · 2026-12-29 · enemies that strike
+- Change: An enemy in reach raises its weapon, timed so that the blow lands at the touch. After a loss
+  the others stand guard.
+- Player should notice: A hit is being faster, and a loss is being struck.
+- Check: node: each moment shows its own clip; frames of a loss and of the keeper fight.
+- Result: Before, no enemy attacked until it had already won. No rule changed: the digest is the same.
+- Decision: keep
+
+## 61 · 2026-12-29 · a faster run
+- Change: runSpeed 6 to 7.5, steerSpeed 3 to 4.5, reach 3 to 3.4 m, one step more in which a swing can
+  strike, two steps less recovery. The picture is drawn between two steps (viewOf in src/run.js).
+- Player should notice: Speed, with the same time to answer.
+- Check: node: the demo wins on the seed and on 60 others; simulated players.
+- Result: 72 seconds from start to gate. Not run: a person's judgement of the speed.
+- Decision: keep
+
+## 62 · 2026-12-29 · minds and hearts
+- Change: A state machine for each kind (MINDS in src/state.js), the archer and its bolts, a keeper with
+  four hits and a shield, three hearts.
+- Player should notice: That an enemy answers what they do.
+- Check: simulated players with 50, 83, 117 and 167 ms of error; every mix of hits and blows taken in the
+  keeper fight.
+- Result: Before hearts, a player with 83 ms of error needed 11 tries at the median: too hard. With them
+  the second. The keeper could still have been standing at the gate after a long fight, so it moved 18 m
+  up the road: the longest fight now ends 14 m before the gate.
+- Decision: keep
+
+## 63 · 2026-12-29 · movement
+- Change: Seventeen more clips from the same pack, three strikes in turn, a full turn for the last hit
+  point, lean, capes moved in the vertex shader, dust, bones.
+- Player should notice: That no two exchanges look the same.
+- Check: frames of a leap, a dodge, a bolt, the shield, a blow taken and the last strike.
+- Result: The last strike did not turn at first: the pack keeps that turn on the root joint, which the
+  mask for the upper body left out. The first bolt was too small to see and the first dust had the colour
+  of the road. The digest is the same at all eight stages.
+- Decision: keep
+
+## 64 · 2026-12-29 · menus
+- Change: src/menu.js, a stack of screens with title, pause, settings, how to play, stages, loss and win;
+  src/settings.js. The stage line left the corner: it shows only when a stage below the last is on.
+- Player should notice: One place for everything, with keys or mouse.
+- Check: real key presses at 846x907, screenshots at three sizes, node tests on a small fake page.
+- Result: The end screens put the warden behind the words in a window as high as it is wide. The camera
+  aims beside the figure now. Not run: a screen reader, a phone.
+- Decision: keep
+
+## 65 · 2026-12-29 · sounds for the new events
+- Change: A string, the crack of a bolt, the ring of the shield, a rush of air, a blow; music and effects
+  each on a level of their own.
+- Player should notice: An archer before it is seen.
+- Check: offline render measured with the script of game-audio.
+- Result: The whole demo run at -24.9 LUFS, true peak -3.3 dBTP. Not run: listening.
+- Decision: keep, until a person has listened

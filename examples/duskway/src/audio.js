@@ -1,109 +1,79 @@
-// The sound of stage 5: the Web Audio graph and the synthesised voices of design/audio-direction.md.
-// No sound file: noise bursts from two buffers filled once from a fixed seed, sine and triangle
-// oscillators with pitch drops, and gain envelopes. No random number is drawn when a sound plays;
-// what varies between two hits is picked from the swing's id.
+// The sound of stage 7: the Web Audio graph and the synthesised voices of design/audio-direction.md.
+// No sound file: noise from a fixed seed, oscillators, filters and gain envelopes (src/sound/voices.js).
+// No random number is drawn when a sound plays; what varies between two hits is picked from the
+// swing's id, and between two steps from the step's number.
 //
 // createSound(context) builds the graph on whatever audio context it is handed and starts each
 // sound at a given time, so a test can hand in a fake context and a page can render a run through
-// an OfflineAudioContext. It is a reader of the six events and changes no rule:
-//   run-started    silent as a cue: every voice stops and the wind starts once
+// an OfflineAudioContext. It is a reader of the run and changes no rule. By event:
+//   run-started    silent as a cue: every voice of the last run stops, the wind and the music play on
+//   enemy-woke     a dry rattle of bones on the enemy's side of the road, quieter the farther it is
+//   checkpoint     a small bell
 //   swing-started  the staff cutting air, hit or miss
 //   hit            the contact: body, attack and tail, and a fall when the hit felled its target.
 //                  All layers start in the same call, at the context's current time, with no wait.
 //   swing-missed   silent: the air sound has played, and the missing contact is the message
-//   run-failed     one dull falling thud, and the wind drops under it
-//   run-won        two rising tones with a long decay, and the wind drops under them
-// Sound runs on the audio clock: a hit stop or a slow motion neither pauses nor stretches it.
+//   bolt-loosed    a string let go, and the bolt on its way
+//   bolt-struck    a dry crack of wood
+//   blocked        the ring of a shield
+//   enemy-dodged   a short rush of air
+//   hurt           a blow against the body, lower and duller than any contact of the staff
+//   run-failed     one dull falling thud, the wind drops, and the music falls
+//   run-won        two rising tones, the wind drops, and the music resolves
+// and by tick, in update(): the footsteps, the colour of the wind, and the next notes of the music.
+// Sound runs on the audio clock: a hit stop or a slow motion neither pauses nor stretches it. Only
+// the footsteps follow the road, so a runner held by a hit stop is silent.
 //
-// `layers` at the end are the stage 5 layers of the page, one switch each (contract: src/stages.js).
-import { mulberry32 } from './route.js'
+// `layers` at the end are the sound layers of stage 7, one switch each (contract: src/stages.js).
+import { regionAt } from './route.js'
 import { STEPS_PER_SECOND, isFinalBlow } from './state.js'
+import { FOOT_DOWN, STRIDE } from './cast/poses.js'
+import { createVoices, FADE } from './sound/voices.js'
+import { createAmbience } from './sound/ambience.js'
+import { createMusic, LOST, WON } from './sound/music.js'
 
-const NOISE_SEED = 9157
 // Levels are set, not squeezed: no compressor and no limiter. The master keeps the loudest moment
-// of a run (the keeper's fall over the air sound and the wind) below full scale. Measured on
-// 2026-12-28 on renders through an OfflineAudioContext at 48 kHz, as sample peaks: that moment
-// 0.70 at the most, one husk hit 0.49 at the most. Render again after changing a level here.
+// of a run (the keeper's fall over the music, the pulse and the wind) below full scale: a true peak of
+// -3.3 dBTP on 2026-12-29, in a render of the demo run through an OfflineAudioContext at 48 kHz.
+// Render and measure again after changing a level here or in src/sound/.
 const MASTER = 0.5
-const WIND = { loop: 8, level: 0.18, cutoff: 420, under: 0.3 } // seconds a loop, gain, hertz, the bus gain after the run has ended
-const FADE = 0.02 // seconds: how fast every voice goes quiet on run-started, short and without a click
-const SILENT = 0.0001 // an envelope ends here: an exponential ramp cannot reach 0
-const LARGEST_SOUND = 6 // voices of the keeper's fall: body, attack, two for the ring, two for the fall
+const LARGEST_SOUND = 8 // voices of the largest one, with room: the keeper waking has seven
 // A sound that would take the live voices past this is not started. Play never comes near it; a
 // check that plays whole runs in one instant of audio time does.
 const MAX_VOICES = 32
+// What the warden runs on: a thump of the heel, and the floor's own noise through a filter.
+const FLOORS = {
+  forest: { thump: 92, peak: 0.19, type: 'bandpass', cutoff: 2300, Q: 0.6, noise: 0.29, decay: 0.1 }, // leaves
+  graveyard: { thump: 80, peak: 0.26, type: 'lowpass', cutoff: 620, Q: 0.7, noise: 0.5, decay: 0.08 }, // earth
+  court: { thump: 128, peak: 0.19, type: 'highpass', cutoff: 1900, Q: 0.7, noise: 0.13, decay: 0.035 }, // stone
+}
+const BONES = [0, 0.052, 0.088, 0.151, 0.187, 0.262] // seconds: when each click of the rattle comes
 
-const allOn = () => ({ body: true, attack: true, tail: true, fall: true, ambience: true })
+const allOn = () => ({ body: true, attack: true, tail: true, fall: true, ambience: true, music: true, steps: true })
 
-// switches: { body, attack, tail, fall, ambience }, read each time a sound starts.
+// switches: one boolean for each layer but 'sound', read each time a sound starts.
 export function createSound(context, switches = allOn()) {
-  const random = mulberry32(NOISE_SEED)
-  const buffer = (seconds, level) => {
-    const made = context.createBuffer(1, Math.round(context.sampleRate * seconds), context.sampleRate)
-    const data = made.getChannelData(0)
-    for (let i = 0; i < data.length; i++) data[i] = (random() * 2 - 1) * level(i / data.length)
-    return made
+  const tools = createVoices(context, MASTER)
+  const { master, filter, tone, hiss, group, voice: play, bell } = tools
+  const ambience = createAmbience(tools)
+  const music = createMusic(tools)
+  // What a run leaves behind when it is over: its effects and its bells. Each run gets a new pair.
+  let effects = group()
+  let bells = group({ hall: 0.5 })
+  const clear = (when) => {
+    effects.close(when)
+    bells.close(when)
+    effects = group()
+    bells = group({ hall: 0.5 })
   }
-  const noise = buffer(1, () => 1)
-  // The wind: noise with one slow swell a loop, so its level has no seam where the loop closes.
-  const gusts = buffer(WIND.loop, (t) => 0.65 + 0.35 * Math.sin(2 * Math.PI * t))
+  const voice = (...args) => play(effects, ...args)
 
-  const master = context.createGain()
-  master.gain.value = MASTER
-  master.connect(context.destination)
-  // Two buses into the master. Each run gets a new pair, so the last run's voices fade out as one.
-  let effects = null
-  let ambience = null
-  const buses = () => {
-    ;[effects, ambience] = [context.createGain(), context.createGain()]
-    effects.connect(master)
-    ambience.connect(master)
-  }
-  buses()
+  const counts = { 'enemy-woke': 0, checkpoint: 0, 'swing-started': 0, hit: 0, 'bolt-loosed': 0, 'bolt-struck': 0, blocked: 0, 'enemy-dodged': 0, hurt: 0, 'run-failed': 0, 'run-won': 0 } // sounds started, by event
+  const started = { air: 0, body: 0, attack: 0, tail: 0, fall: 0, string: 0, crack: 0, ring: 0, rush: 0, blow: 0, fail: 0, win: 0, rattle: 0, bell: 0, step: 0, wind: 0 } // and by layer
+  let foot = null // the number of the last footfall, counted from the start of the road
 
-  const live = new Set() // every source that was started and has not ended or been stopped
-  let wind = null // { source, level } while the wind sounds
-  const counts = { 'run-started': 0, 'swing-started': 0, 'swing-missed': 0, hit: 0, 'run-failed': 0, 'run-won': 0 } // sounds started, by event
-  const started = { air: 0, body: 0, attack: 0, tail: 0, fall: 0, fail: 0, win: 0, wind: 0 } // and by layer
-
-  const tone = (type, when, from, to, glide) => {
-    const made = context.createOscillator()
-    made.type = type
-    made.frequency.setValueAtTime(from, when)
-    if (to) made.frequency.exponentialRampToValueAtTime(to, when + glide)
-    return made
-  }
-  const hiss = (from = noise) => {
-    const made = context.createBufferSource()
-    made.buffer = from
-    made.loop = true
-    return made
-  }
-  const filter = (type, frequency, Q = 0.7) => {
-    const made = context.createBiquadFilter()
-    made.type = type
-    made.frequency.value = frequency
-    made.Q.value = Q
-    return made
-  }
-  // Where in the noise a burst starts, in seconds: another place for each swing and each layer.
-  const pick = (swingId, layer) => (swingId * 0.173 + layer * 0.29) % 1
-
-  // One voice: a source, through a filter when one is given, under its own gain envelope, into the
-  // effects bus. The envelope rises to `peak` in `attack` seconds and dies away over `decay`. A
-  // filter leaves little of white noise, so a noise voice carries a larger peak than a tone.
-  function voice(source, when, { peak, attack = 0.003, decay, through = null, offset }) {
-    const envelope = context.createGain()
-    envelope.gain.setValueAtTime(0, when)
-    envelope.gain.linearRampToValueAtTime(peak, when + attack)
-    envelope.gain.exponentialRampToValueAtTime(SILENT, when + attack + decay)
-    ;(through ? source.connect(through) : source).connect(envelope).connect(effects)
-    if (offset === undefined) source.start(when)
-    else source.start(when, offset)
-    source.stop(when + attack + decay)
-    live.add(source)
-    source.onended = () => live.delete(source)
-  }
+  // Where in the noise a burst starts, in seconds: another place for each swing or step and each layer.
+  const pick = (id, layer) => (id * 0.173 + layer * 0.29) % 1
 
   // The staff cutting air: one noise sweep as long as the windup and the active window together.
   function air(event, when) {
@@ -116,7 +86,7 @@ export function createSound(context, switches = allOn()) {
   }
 
   // The contact. A husk is dry, hollow and light; the keeper is lower and heavier, with a dull ring
-  // tuned by hpLeft (2, 1, 0), the last the lowest and the longest. Every contact but the keeper's
+  // tuned by hpLeft (3, 2, 1, 0), the last the lowest and the longest. Every contact but the keeper's
   // fall is over within 0.5 s; two hits can come no closer than 34 steps (0.567 s), on two husks MIN_GAP apart.
   function contact(event, when) {
     const keeper = event.targetKind === 'keeper'
@@ -142,123 +112,226 @@ export function createSound(context, switches = allOn()) {
       if (isFinalBlow(event)) { // the finisher of the run: the same predicate as the slow motion
         voice(tone('sine', when, 72, 30, 0.6), when, { peak: 0.9, attack: 0.02, decay: 1.4 })
         voice(hiss(), when, { peak: 1.2, attack: 0.06, decay: 1.1, through: filter('lowpass', 300), offset: pick(event.swingId, 3) })
+        music.duck(when)
       } else voice(hiss(), when, { peak: 1.2, attack: 0.04, decay: 0.4, through: filter('lowpass', 480), offset: pick(event.swingId, 3) })
       started.fall++
     }
   }
 
-  const under = (when) => ambience.gain.setTargetAtTime(WIND.under, when, 0.12)
+  // Where an enemy is heard: { pan, near }, from -1 left to 1 right, and quieter the farther it is.
+  const placeOf = (enemy, state) => (enemy ? { pan: (enemy.offset - state.runner.offset) / 4, near: 1 / (1 + Math.max(0, enemy.distance - state.runner.distance) / 30) } : { pan: 0, near: 1 })
+
+  function loosed(event, when, state) {
+    const { pan, near } = placeOf(state?.enemies.find((one) => one.id === event.enemyId), state)
+    voice(tone('triangle', when, 330, 120, 0.07), when, { peak: 0.6 * near, attack: 0.002, decay: 0.16, pan })
+    const band = filter('bandpass', 1300, 4)
+    band.frequency.setValueAtTime(1300, when)
+    band.frequency.exponentialRampToValueAtTime(2500, when + 0.7)
+    voice(hiss(), when, { peak: 0.9 * near, attack: 0.5, decay: 0.35, through: band, offset: pick(event.step, 6), pan })
+    started.string++
+  }
+  function struck(event, when) {
+    voice(tone('sine', when, 460, 170, 0.05), when, { peak: 0.45, attack: 0.001, decay: 0.09 })
+    voice(hiss(), when, { peak: 0.5, attack: 0.001, decay: 0.04, through: filter('highpass', 2600), offset: pick(event.swingId, 7) })
+    started.crack++
+  }
+  function rung(event, when) {
+    for (const [times, peak, decay] of [[1, 0.26, 0.5], [2.76, 0.13, 0.3], [5.4, 0.05, 0.14]]) voice(tone('triangle', when, 392 * times), when, { peak, attack: 0.001, decay })
+    voice(hiss(), when, { peak: 0.4, attack: 0.001, decay: 0.04, through: filter('highpass', 2200), offset: pick(event.swingId, 8) })
+    started.ring++
+  }
+  function rushed(event, when, state) {
+    const { pan, near } = placeOf(state?.enemies.find((one) => one.id === event.enemyId), state)
+    const band = filter('bandpass', 900, 1.2)
+    band.frequency.setValueAtTime(900, when)
+    band.frequency.exponentialRampToValueAtTime(380, when + 0.22)
+    voice(hiss(), when, { peak: 0.8 * near, attack: 0.05, decay: 0.18, through: band, offset: pick(event.step, 9), pan })
+    started.rush++
+  }
+  function hurt(event, when) {
+    voice(tone('sine', when, 190, 52, 0.14), when, { peak: 0.75, attack: 0.002, decay: 0.26 })
+    voice(hiss(), when, { peak: 0.9, attack: 0.002, decay: 0.12, through: filter('lowpass', 850), offset: pick(event.step, 10) })
+    started.blow++
+  }
+
+  // Bones that knock together as an enemy gets up. The keeper's are larger, over a low swell.
+  function rattle(event, when, state) {
+    const enemy = state?.enemies.find((one) => one.id === event.enemyId)
+    if (state?.from > 0 && enemy?.wokeAt < 0) return // at a checkpoint: it got up long before, and was heard then
+    const { pan, near } = placeOf(enemy, state)
+    const keeper = event.enemyKind === 'keeper'
+    const size = keeper ? 0.5 : event.enemyKind === 'stalker' ? 1.25 : 1
+    BONES.forEach((late, i) => {
+      const through = filter('bandpass', (1500 + 370 * ((i * 3) % 4)) * size, 7)
+      voice(hiss(), when + late * (keeper ? 1.6 : 1), { peak: near * (keeper ? 2.4 : 1.7) * (i % 2 ? 0.6 : 1), attack: 0.001, decay: 0.045, through, offset: pick(i, 4), pan })
+    })
+    if (keeper) voice(tone('sine', when, 41, 62, 1.1), when, { peak: 0.3, attack: 0.9, decay: 0.8 })
+    started.rattle++
+  }
+
+  function checkpoint(event, when) {
+    bell(bells, when, 587.33, { peak: 0.17, decay: 2.4 })
+    started.bell++
+  }
+
   // None of the contact layers, so it cannot be taken for a hit.
   function fail(event, when) {
     voice(tone('sine', when, 150, 36, 0.45), when, { peak: 0.7, attack: 0.005, decay: 0.55 })
-    under(when)
     started.fail++
   }
   function win(event, when) {
-    voice(tone('sine', when, 392), when, { peak: 0.3, attack: 0.01, decay: 1.2 })
-    voice(tone('sine', when + 0.16, 587.33), when + 0.16, { peak: 0.3, attack: 0.01, decay: 1.4 })
-    under(when)
+    voice(tone('sine', when, 440), when, { peak: 0.26, attack: 0.01, decay: 1.2 })
+    voice(tone('sine', when + 0.16, 587.33), when + 0.16, { peak: 0.26, attack: 0.01, decay: 1.4 })
     started.win++
   }
-  const SOUNDS = { 'swing-started': air, hit: contact, 'run-failed': fail, 'run-won': win }
+  const SOUNDS = { 'enemy-woke': rattle, checkpoint, 'swing-started': air, hit: contact, 'bolt-loosed': loosed, 'bolt-struck': struck, blocked: rung, 'enemy-dodged': rushed, hurt, 'run-failed': fail, 'run-won': win }
 
-  // The one bed: looped noise through a low-pass. It belongs to the place, not to an event. True
-  // when it started; false when it already sounds or its layer is switched off.
+  // One footfall. Softer than any contact, and no two alike in a row: left and right, and a pitch
+  // and a place in the noise that come from its number.
+  function step(number, region, when) {
+    const floor = FLOORS[region]
+    const vary = 1 + (((number * 5) % 7) - 3) * 0.025
+    const pan = number % 2 ? 0.14 : -0.14
+    voice(tone('sine', when, floor.thump * vary, floor.thump * 0.55, 0.06), when, { peak: floor.peak * vary, attack: 0.004, decay: 0.075, pan })
+    voice(hiss(), when, { peak: floor.noise * (2 - vary), attack: 0.006, decay: floor.decay, through: filter(floor.type, floor.cutoff * vary, floor.Q), offset: pick(number, 5), pan })
+    started.step++
+  }
+
+  const sounding = (when) => effects.count(when) + bells.count(when)
+  const room = (when) => sounding(when) + LARGEST_SOUND <= MAX_VOICES
   function startWind(when = context.currentTime) {
-    if (wind || !switches.ambience) return false
-    wind = { source: hiss(gusts), level: context.createGain() }
-    wind.level.gain.setValueAtTime(0, when)
-    wind.level.gain.setTargetAtTime(WIND.level, when, 0.15)
-    wind.source.connect(filter('lowpass', WIND.cutoff)).connect(wind.level).connect(ambience)
-    wind.source.start(when)
-    live.add(wind.source)
-    started.wind++
-    return true
-  }
-  function stopWind(when = context.currentTime) {
-    if (!wind) return
-    wind.level.gain.setTargetAtTime(0, when, FADE / 4)
-    wind.source.stop(when + FADE)
-    live.delete(wind.source)
-    wind = null
-  }
-  // Every voice, the wind included: the run's two buses fade out and a new pair takes their place.
-  function stopAll(when = context.currentTime) {
-    for (const bus of [effects, ambience]) bus.gain.setTargetAtTime(0, when, FADE / 4)
-    for (const source of live) source.stop(when + FADE)
-    live.clear()
-    wind = null
-    buses()
+    if (switches.ambience && ambience.start(when)) started.wind++
   }
 
   return {
     context,
     counts,
     started,
-    get voices() { return live.size },
+    get notes() { return music.started },
+    get voices() { return effects.count() + bells.count() + ambience.count() + music.count() },
     startWind,
-    stopWind,
-    stopAll,
-    // The reader of the six events. `when` is audio time: the context's own now unless a render names another.
-    on(event, when = context.currentTime) {
-      const before = live.size
+    stopWind: ambience.stop,
+    setLevels: tools.setLevels,
+    startMusic(when = context.currentTime) { if (switches.music && !music.playing) music.start(when) },
+    stopMusic: music.stop,
+    // What sounds outside a run as well: the wind and the music. Neither is doubled by a second call.
+    begin(when = context.currentTime) {
+      master.gain.setTargetAtTime(MASTER, when, FADE)
+      startWind(when)
+      this.startMusic(when)
+    },
+    // Everything, at once. The master closes too, because the hall would ring on.
+    stopAll(when = context.currentTime) {
+      clear(when)
+      ambience.stop(when)
+      music.stop(when, FADE)
+      master.gain.setTargetAtTime(0, when, FADE / 4)
+    },
+    // The reader of the events. `when` is audio time: the context's own now unless a render names
+    // another. state: the run's state, for the place of an enemy.
+    on(event, when = context.currentTime, state = null) {
       if (event.name === 'run-started') {
-        stopAll(when)
+        clear(when)
+        foot = null
         startWind(when)
-      } else if (SOUNDS[event.name] && before + LARGEST_SOUND <= MAX_VOICES) SOUNDS[event.name](event, when)
-      if (live.size > (event.name === 'run-started' ? 0 : before)) counts[event.name]++
+        ambience.under(false, when)
+        if (switches.music) music.start(when)
+      } else if (event.name === 'run-left') {
+        clear(when)
+        ambience.under(false, when)
+      } else if (SOUNDS[event.name] && room(when)) {
+        const before = sounding(when)
+        SOUNDS[event.name](event, when, state)
+        if (sounding(when) > before) counts[event.name]++
+      }
+      if (event.name === 'run-failed' || event.name === 'run-won') {
+        ambience.under(true, when)
+        if (music.playing) music.phrase(event.name === 'run-won' ? WON : LOST, when)
+      }
+    },
+    // Once a tick. phase: 'title', 'running', 'failed' or 'won'. state: the run's state.
+    update(phase, state, when = context.currentTime) {
+      const { distance } = state.runner
+      const region = regionAt(distance).id
+      ambience.update(region, bells, when)
+      const landed = Math.floor((distance / STRIDE - FOOT_DOWN) * 2)
+      if (foot !== null && landed > foot && phase === 'running' && switches.steps && room(when)) step(landed, region, when)
+      foot = landed
+      // The parts of the music are read from the run and not remembered, so they are right at once
+      // when the sound is switched on in the middle of one.
+      const awake = phase === 'running' ? state.enemies.filter((one) => one.wokeAt) : []
+      music.update(when, { second: awake.length > 0, pulse: awake.some((one) => one.kind === 'keeper' && one.hp > 0) })
     },
   }
 }
 
-// ---- The page's sound: one createSound on the page's own audio context, behind six layer switches.
-const switches = { sound: false, body: false, attack: false, tail: false, fall: false, ambience: false }
+// ---- The page's sound: one createSound on the page's own audio context, behind the layer switches.
+const switches = { sound: false, body: false, attack: false, tail: false, fall: false, ambience: false, music: false, steps: false }
 let page = null // made in the first key or pointer press: a browser gives no running context before one
 
-const running = (ctx) => ctx.state?.phase === 'running' && ctx.state.step > 0
-
-// Makes the page's audio context if there is none, wakes it, and starts what run-started would have
-// started when a run is already in progress.
-function wake(ctx) {
+// Makes the page's audio context if there is none, wakes it, and starts the wind and the music.
+function wake() {
   const Context = globalThis.AudioContext
   if (!switches.sound || !Context) return
-  page ??= createSound(new Context(), switches)
-  if (page.context.state === 'suspended') page.context.resume()
-  if (running(ctx)) page.startWind()
+  if (!page) {
+    // A browser may refuse a context. The keys call this first, so a throw here would end the game.
+    try { page = createSound(new Context(), switches) } catch (error) {
+      console.warn('No sound: the browser gave no audio context.', error)
+      switches.sound = false
+      return
+    }
+    // No tick runs in a hidden tab, so nothing would feed the music there: the sound waits with the game.
+    globalThis.document?.addEventListener('visibilitychange', () => (document.hidden || waiting ? page.context.suspend() : page.context.resume()))
+    page.setLevels(levels)
+  }
+  if (waiting) page.context.suspend() // switched on in the menu of a pause: it is heard when the game goes on
+  else if (page.context.state === 'suspended') page.context.resume()
+  page.begin()
+}
+
+// The levels a player has set, from 0 to 1. Kept here until there is a sound to give them to.
+let levels = { music: 1, effects: 1 }
+let waiting = false // the game is paused
+export function setLevels(next) {
+  levels = { ...levels, ...next }
+  page?.setLevels(levels)
 }
 
 // What the page's sound has started and holds now, or null before the first key or pointer press.
-export const soundStats = () => page && { state: page.context.state, counts: { ...page.counts }, started: { ...page.started }, voices: page.voices }
+export const soundStats = () => page && { state: page.context.state, counts: { ...page.counts }, started: { ...page.started }, notes: page.notes, voices: page.voices }
 
-const contactLayer = (id) => ({ id, enter() { switches[id] = true }, exit() { switches[id] = false } })
+const switchLayer = (id, start, stop) => ({
+  id,
+  enter() { switches[id] = true; if (switches.sound) start?.() },
+  exit() { switches[id] = false; stop?.() },
+})
 
 export const layers = [
-  { // the sound module as a whole: the graph, the air sound, the fail and win sounds. ?sound=0 and the M key switch it
+  { // the sound module as a whole: the graph, and every sound with no switch of its own. ?sound=0 and the M key switch it
     id: 'sound',
-    enter(ctx) {
+    alone: true,
+    enter() {
       switches.sound = true
-      if (globalThis.navigator?.userActivation?.hasBeenActive) wake(ctx) // switched on by a key in mid-run
+      if (globalThis.navigator?.userActivation?.hasBeenActive) wake() // switched on by a key
     },
     gesture: wake, // inside the browser's own key or pointer handler
-    on(event) { page?.on(event) },
+    on(event, ctx) { page?.on(event, undefined, ctx.state) },
+    update(ctx) { page?.update(ctx.moment.phase, ctx.state) },
+    pause(on) {
+      waiting = on
+      if (on) page?.context.suspend()
+      else if (switches.sound) wake()
+    },
     exit() {
       switches.sound = false
       page?.stopAll()
     },
   },
-  contactLayer('body'), // contact: the low thud
-  contactLayer('attack'), // contact: the short bright crack of wood
-  contactLayer('tail'), // contact: the crumble or the ring
-  contactLayer('fall'), // only when the hit felled its target
-  { // the wind
-    id: 'ambience',
-    enter(ctx) {
-      switches.ambience = true
-      if (switches.sound && running(ctx)) page?.startWind()
-    },
-    exit() {
-      switches.ambience = false
-      page?.stopWind()
-    },
-  },
+  switchLayer('body'), // contact: the low thud
+  switchLayer('attack'), // contact: the short bright crack of wood
+  switchLayer('tail'), // contact: the crumble or the ring
+  switchLayer('fall'), // only when the hit felled its target
+  switchLayer('ambience', () => page?.startWind(), () => page?.stopWind()), // the wind and its colour by region
+  switchLayer('music', () => page?.startMusic(), () => page?.stopMusic()), // the loop, its parts and its two phrases
+  switchLayer('steps'), // the warden's feet
 ]

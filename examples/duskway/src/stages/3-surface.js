@@ -34,6 +34,9 @@ const SHARPNESS = 8 // anisotropy, so the joints of the road hold at a flat angl
 
 let colour = null
 let surface = null
+// Kept for the life of the page: three.js holds on to the last map its shadow pass saw, so one that
+// is disposed of here would be uploaded once more and never freed.
+const textures = {}
 
 export const layers = [
   drawn('5', { // base colours of the palette, ember marks included
@@ -53,22 +56,22 @@ export const layers = [
   drawn('6', { // canvas textures and roughness
     enter(ctx) {
       const { THREE, materials } = ctx
-      surface = { undo: changes(), textures: [] }
+      surface = changes()
       const pictures = {}
       const sharpness = Math.min(SHARPNESS, ctx.renderer.capabilities.getMaxAnisotropy())
       for (const [role, { roughness, picture, repeat }] of Object.entries(SURFACE)) {
-        surface.undo.set(materials[role], 'roughness', roughness)
+        surface.set(materials[role], 'roughness', roughness)
         if (!picture) continue
-        pictures[picture] ??= PICTURES[picture](ctx.seeded)
-        const texture = canvasTexture(THREE, pictures[picture], repeat)
-        texture.anisotropy = sharpness
-        surface.textures.push(texture)
-        surface.undo.set(materials[role], 'map', texture)
+        if (!textures[role]) {
+          pictures[picture] ??= PICTURES[picture](ctx.seeded)
+          textures[role] = canvasTexture(THREE, pictures[picture], repeat)
+          textures[role].anisotropy = sharpness
+        }
+        surface.set(materials[role], 'map', textures[role])
       }
     },
     exit() {
-      surface.undo.undo()
-      for (const texture of surface.textures) texture.dispose()
+      surface.undo()
       surface = null
     },
   }),

@@ -1,1 +1,81 @@
-{ "assets": [] }
+{
+  "assets": [
+    {
+      "path": "assets/warden.glb",
+      "title": "KayKit : Adventurers Character Pack (1.0)",
+      "author": "Kay Lousberg (www.kaylousberg.com)",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Packed by tools/pack-assets.mjs: every part merged into one skinned mesh for each material, bone weights stored as bytes, all animation clips of the file dropped. The spellbooks and the wand left out. How freely the cape hangs added for each vertex (_SWAY).",
+      "retrieved": "2026-12-29",
+      "notes": "Licence read from LICENSE.txt in the root of the pack at that commit: \"License: (Creative Commons Zero, CC0)\" and \"This content is free to use in personal, educational and commercial projects.\" Made from Mage.glb."
+    },
+    {
+      "path": "assets/husk.glb",
+      "title": "KayKit Character Pack : Skeletons (1.0)",
+      "author": "Kay Lousberg (www.kaylousberg.com)",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/tree/15b62b9bad122f72926c10fb14d622c73819fa54",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Packed by tools/pack-assets.mjs: every part merged into one skinned mesh for each material, bone weights stored as bytes, all animation clips of the file dropped. The axe merged into the right hand.",
+      "retrieved": "2026-12-29",
+      "notes": "Licence read from LICENSE.txt in the root of the pack at that commit: \"License: (Creative Commons Zero, CC0)\" and \"This content is free to use in personal, educational and commercial projects.\" Made from Skeleton_Minion.glb and Skeleton_Axe.gltf."
+    },
+    {
+      "path": "assets/stalker.glb",
+      "title": "KayKit Character Pack : Skeletons (1.0)",
+      "author": "Kay Lousberg (www.kaylousberg.com)",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/tree/15b62b9bad122f72926c10fb14d622c73819fa54",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Packed by tools/pack-assets.mjs: every part merged into one skinned mesh for each material, bone weights stored as bytes, all animation clips of the file dropped. The blade merged into the right hand. How freely the cape hangs added for each vertex (_SWAY).",
+      "retrieved": "2026-12-29",
+      "notes": "Licence read from LICENSE.txt in the root of the pack at that commit: \"License: (Creative Commons Zero, CC0)\" and \"This content is free to use in personal, educational and commercial projects.\" Made from Skeleton_Rogue.glb and Skeleton_Blade.gltf."
+    },
+    {
+      "path": "assets/archer.glb",
+      "title": "KayKit Character Pack : Skeletons (1.0)",
+      "author": "Kay Lousberg (www.kaylousberg.com)",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/tree/15b62b9bad122f72926c10fb14d622c73819fa54",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Packed by tools/pack-assets.mjs: every part merged into one skinned mesh for each material, bone weights stored as bytes, all animation clips of the file dropped. The cape left out, the crossbow merged into the right hand and the quiver onto the back.",
+      "retrieved": "2026-12-29",
+      "notes": "Licence read from LICENSE.txt in the root of the pack at that commit: \"License: (Creative Commons Zero, CC0)\" and \"This content is free to use in personal, educational and commercial projects.\" Made from Skeleton_Rogue.glb, Skeleton_Crossbow.gltf and Skeleton_Quiver.gltf."
+    },
+    {
+      "path": "assets/keeper.glb",
+      "title": "KayKit Character Pack : Skeletons (1.0)",
+      "author": "Kay Lousberg (www.kaylousberg.com)",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/tree/15b62b9bad122f72926c10fb14d622c73819fa54",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Packed by tools/pack-assets.mjs: every part merged into one skinned mesh for each material, bone weights stored as bytes, all animation clips of the file dropped. The axe merged into the right hand and the shield into the left.",
+      "retrieved": "2026-12-29",
+      "notes": "Licence read from LICENSE.txt in the root of the pack at that commit: \"License: (Creative Commons Zero, CC0)\" and \"This content is free to use in personal, educational and commercial projects.\" Made from Skeleton_Warrior.glb, Skeleton_Axe.gltf and Skeleton_Shield_Large_A.gltf."
+    },
+    {
+      "path": "assets/clips.glb",
+      "title": "KayKit Character Pack : Skeletons (1.0)",
+      "author": "Kay Lousberg (www.kaylousberg.com)",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/tree/15b62b9bad122f72926c10fb14d622c73819fa54",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Packed by tools/pack-assets.mjs: 30 of its 95 clips kept, without a mesh; tracks of the control bones dropped, tracks that never move cut to one key, rotations stored as 16-bit numbers.",
+      "retrieved": "2026-12-29",
+      "notes": "Licence read from LICENSE.txt in the root of the pack at that commit: \"License: (Creative Commons Zero, CC0)\" and \"This content is free to use in personal, educational and commercial projects.\" Made from the animation clips of Skeleton_Warrior.glb."
+    },
+    {
+      "path": "assets/world.glb",
+      "title": "KayKit : Halloween Bits (1.0)",
+      "author": "Kay Lousberg (www.kaylousberg.com)",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Halloween-Bits-1.0/tree/6dc69bf6b2fa766a985754f35ec6a0324090e6c6",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Packed by tools/pack-assets.mjs: the 50 models joined in one file with one material and one texture, and the arrow of the Skeletons pack with its own. Shapes and textures unchanged.",
+      "retrieved": "2026-12-29",
+      "notes": "Licence read from LICENSE.txt in the root of the pack at that commit: \"License: (Creative Commons Zero, CC0)\" and \"This content is free to use in personal, educational and commercial projects.\" Made from 50 of the pack's .gltf models and halloweenbits_texture.png, and from Skeleton_Arrow.gltf of KayKit Character Pack : Skeletons (1.0) by the same author, also CC0, at the commit named for husk.glb."
+    }
+  ]
+}

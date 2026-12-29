@@ -249,7 +249,7 @@ The design documents of `studio-team` are not records. They live in `design/` in
 
 - Its tests are `*.test.mjs` files in the example's own folder. `npm test`, the fourth step of `npm run check`, runs them with the rest. Like every other test they need no dependency and must run on Node 18 or later.
 - It copies nothing from a linked repository. "Link, do not copy" holds here as it does in a plugin. A library such as three.js is loaded at one pinned version and is not stored in the example.
-- It adds no asset without a ledger entry. Every asset file the example holds (a model, a texture or other image, a sound, a font) has an entry in the example's own `game-records/asset-ledger.json`. Check it with `node plugins/asset-pipeline/scripts/asset-ledger.mjs check --root examples/<name>`. Duskway holds no such file, so its ledger is an empty list.
+- It adds no asset without a ledger entry. Every asset file the example holds (a model, a texture or other image, a sound, a font) has an entry in the example's own `game-records/asset-ledger.json`. Check it with `node plugins/asset-pipeline/scripts/asset-ledger.mjs check --root examples/<name>`. Duskway's ledger has an entry for each of its six packed model files.
 - It keeps its plans in `design/` and its records in `game-records/`, as any game project does (see [Project records](#project-records)), and its README says what was run and what was not.
 - The stills and clips that a README shows live in `docs/media/<name>/`. They are made from the example's own recorded frames, and a README beside them gives the commands that remake them.
 

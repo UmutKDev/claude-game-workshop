@@ -1,6 +1,6 @@
-// The one composer of stage 6: render pass, bloom, one small shader pass for the grade and the
+// The one composer of stage 8: render pass, bloom, one small shader pass for the grade and the
 // vignette, output pass (design/tdd.md). The three layers of the stage share it: it is made when
-// the first of them enters and disposed of when the last one exits, so without stage 6 scene.js
+// the first of them enters and disposed of when the last one exits, so without stage 8 scene.js
 // draws straight to the canvas.
 // Written against three.js r188. Each class was confirmed in the file the import map loads
 // (three@0.188.0/examples/jsm/postprocessing/): EffectComposer(renderer, renderTarget),
@@ -13,8 +13,8 @@ const addons = typeof document === 'undefined' ? {} : Object.assign({}, ...await
 
 // Bloom. The threshold is a luminance in linear light. On capture point P2 the lightest lit
 // surface, the staff, is at about 0.55, so no stone, kerb or cloak blooms. The hit accent of stage
-// 5 (#fff3d0, drawn unlit) is at 0.90 and does; the marks and the horizon are raised above the
-// threshold by row 14 itself (src/stages/6-finishing.js).
+// 7 (#fff3d0, drawn unlit) is at 0.90 and does; the marks and the horizon are raised above the
+// threshold by row 14 itself (src/stages/8-finishing.js).
 export const BLOOM = Object.freeze({ strength: 0.42, radius: 0.5, threshold: 0.85 })
 const SAMPLES = 4 // the composer draws into its own target, which needs its own edge smoothing
 
@@ -49,6 +49,8 @@ export function take(ctx) {
     const { EffectComposer, RenderPass, UnrealBloomPass, ShaderPass, OutputPass } = addons
     const target = new THREE.WebGLRenderTarget(size.width, size.height, { type: THREE.HalfFloatType, samples: SAMPLES })
     const composer = new EffectComposer(renderer, target)
+    // The scene is drawn into the second of the composer's two targets. The first only takes full-screen passes, so it needs no edge smoothing and no depth: that is most of its memory.
+    Object.assign(composer.renderTarget1, { samples: 0, depthBuffer: false })
     const bloom = new UnrealBloomPass(new THREE.Vector2(size.width, size.height), BLOOM.strength, BLOOM.radius, BLOOM.threshold)
     bloom.enabled = false
     const finish = new ShaderPass(FINISH)

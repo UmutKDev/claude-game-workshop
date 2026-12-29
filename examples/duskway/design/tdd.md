@@ -1,5 +1,7 @@
 # Technical design document: Duskway
 
+> Written for the first build: six stages, 270 m, no outside assets. The second build is in [finished-game.md](finished-game.md), which is right where the two disagree.
+
 Owner: technical-director · Scope: first playable slice, then milestone 2 and the six stages on the same road · Reads: design/owner-answers.md (the owner's word), the other documents under design/, index.html, package.json, README.md, src/, tests/, tools/ · This page describes a built game, as its code read on 2026-12-29. This role ran no test, no page and no measurement: every result below is quoted from the four builders' reports or the lead's observations, and "Checked" and "Not checked" under Test strategy keep the two apart. The other role documents and game-records/ were written in the same hour: this page cites them as they stood at 00:05 on 2026-12-29.
 
 ## Engine and version

@@ -42,7 +42,7 @@ function bodies(ctx) {
 // a shadow does not crawl as the runner moves.
 function follow(ctx) {
   const { light, toLight, right, up, at } = key
-  ctx.worldPosition(ctx.state.runner.distance + SHADOW.ahead, 0, at)
+  ctx.worldPosition(ctx.view.runner.distance + SHADOW.ahead, 0, at)
   const texel = (SHADOW.half * 2) / SHADOW.mapSize
   const snapped = (axis) => Math.round(at.dot(axis) / texel) * texel
   const [x, y, z] = [snapped(right), snapped(up), at.dot(toLight)]
@@ -63,9 +63,14 @@ function patch(ctx, i, size, distance, offset, fallen = false, drop = 0) {
 }
 // The runner and the enemies move, so their patches are placed again every tick.
 function showPatches(ctx) {
-  const { state } = ctx
+  const { view: state } = ctx
   patch(ctx, 0, contact.runner, state.runner.distance, state.runner.offset)
-  state.enemies.forEach((enemy, i) => patch(ctx, 1 + i, contact.enemies[i], enemy.distance, enemy.offset, enemy.hp === 0))
+  // By route order: an enemy behind the checkpoint has no patch, so its piece is put under the ground.
+  const present = new Map(state.enemies.map((enemy) => [enemy.id, enemy]))
+  ctx.route.enemies.forEach(({ id, distance }, i) => {
+    const enemy = present.get(id)
+    patch(ctx, 1 + i, contact.enemies[i], enemy?.distance ?? distance, enemy?.offset ?? 0, !enemy?.wokeAt || enemy.hp === 0, enemy && !(enemy.hp === 0 && ctx.objects.enemies[id].parts) ? 0 : 5) // nor has a rigged body that was thrown aside
+  })
 }
 
 export const layers = [

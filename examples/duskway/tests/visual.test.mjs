@@ -1,18 +1,24 @@
-// The pure helpers of stages 2, 3, 4 and 6: the palette and its value ladder, the texture pixels
-// and the 10-point rule, the placement of patches, posts, ridges and dust, and the list that puts a
-// layer's changes back. node runs these without a browser and without three.js. They say nothing
-// about the picture: a layer is judged on a captured frame.
+// The pure helpers of stages 2, 3, 6 and 8: the palette and its value ladder, the texture pixels
+// and the 10-point rule, the contact patches, the ridges, the mood of each region and what drifts in
+// it, and the list that puts a layer's changes back. node runs these without a browser and without
+// three.js. They say nothing about the picture: a layer is judged on a captured frame.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { STEP, tuning } from '../src/state.js'
-import { centreAt, createRoute, mulberry32 } from '../src/route.js'
+import { REGIONS, ROUTE_LENGTH, centreAt, createRoute, mulberry32, regionAt } from '../src/route.js'
 import { createRun } from '../src/run.js'
 import { demoPresses, playList } from '../src/demo.js'
-import { READ_ZONE_SECONDS, capturePoints } from '../tools/capture-points.mjs'
+import { followShot } from '../src/shot.js'
+import { createField } from '../src/world/ground.js'
+import { createLayout } from '../src/world/layout.js'
+import { READ_ZONE_SECONDS } from '../tools/capture-points.mjs'
+import { readAccessor, readModel } from '../tools/pack-assets.mjs'
 import { BASE, GRAY, LADDER, MATERIAL_ROLE, SKY, channels, lightness, lightnessUnder, skyAt } from '../src/visual/palette.js'
 import { FLOOR, grainPixels, patchPixels, roadPixels, skyPixels, stonePixels, streakPixels } from '../src/visual/textures.js'
-import { DUST, PATCH_SPREAD, POST, dustAt, dustField, patchFor, postPlacements, ridgeProfile } from '../src/visual/placement.js'
+import { PATCH_SPREAD, patchFor, ridgeProfile } from '../src/visual/placement.js'
+import { DRIFT, MOODS, driftAt, driftField, flicker, moodAt } from '../src/visual/moods.js'
 import { changes, drawn, repeated } from '../src/visual/kit.js'
 import { SURFACE, PICTURES } from '../src/stages/3-surface.js'
 
@@ -121,94 +127,6 @@ test('a contact patch is never wider than the body above it, and a fallen body g
   }
 })
 
-test('the lantern posts stand off the road, alternate sides, and leave the gate clear', () => {
-  const route = createRoute()
-  const posts = postPlacements(route, tuning.roadWidth)
-  assert.deepEqual(posts, postPlacements(route, tuning.roadWidth), 'the same every time')
-  assert.ok(posts.length > 20)
-  for (const post of posts) {
-    assert.equal(Math.abs(post.offset), tuning.roadWidth / 2 + POST.clear, 'beyond the kerb')
-    assert.ok(Math.abs(post.offset) - POST.head / 2 > tuning.roadWidth / 2, 'no part of a post is over the road')
-    assert.ok(Math.abs(post.distance - route.length) >= POST.gateClear, 'none beside the gate')
-  }
-  const sides = posts.slice(0, 8).map((post) => Math.sign(post.offset))
-  assert.deepEqual(sides, [-1, 1, -1, 1, -1, 1, -1, 1])
-  assert.equal(posts[1].distance - posts[0].distance, POST.spacing)
-  assert.ok(posts[0].distance < 0 && posts.at(-1).distance > route.length, 'from behind the start to beyond the gate')
-})
-
-// The follow camera of src/scene.js as plain arithmetic on the measuring frame of 1280 by 720, in
-// route coordinates (x right, y up, z forward). scene.js imports three.js, which node does not
-// have, so its constants are read from its source.
-const sceneSource = readFileSync(new URL('../src/scene.js', import.meta.url), 'utf8')
-const CAMERA = Object.fromEntries(['FOLLOW_DISTANCE', 'FOLLOW_HEIGHT', 'LOOK_AHEAD', 'FIELD_OF_VIEW', 'ROAD_HEIGHT'].map((name) => [name, Number(new RegExp(`${name} = ([\\d.]+)`).exec(sceneSource)[1])]))
-const FRAME = { width: 1280, height: 720 }
-const TOUCH = 1 // pixels: nearer than this, two dark shapes read as one
-const pointAt = (route, distance, offset, y) => { const c = centreAt(route, distance); return [c.x + Math.cos(c.heading) * offset, y, c.z - Math.sin(c.heading) * offset] }
-const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-
-// Returns the frame position of a point for the camera that follows a runner at `distance`.
-function followCamera(route, distance) {
-  const eye = pointAt(route, distance - CAMERA.FOLLOW_DISTANCE, 0, CAMERA.ROAD_HEIGHT + CAMERA.FOLLOW_HEIGHT)
-  const aim = pointAt(route, distance + CAMERA.LOOK_AHEAD, 0, CAMERA.ROAD_HEIGHT).map((value, i) => value - eye[i])
-  const forward = aim.map((value) => value / Math.hypot(...aim))
-  const right = [forward[2], 0, -forward[0]].map((value) => value / Math.hypot(forward[0], forward[2]))
-  const up = [forward[1] * right[2] - forward[2] * right[1], forward[2] * right[0] - forward[0] * right[2], forward[0] * right[1] - forward[1] * right[0]]
-  const half = Math.tan((CAMERA.FIELD_OF_VIEW * Math.PI) / 360)
-  return (point) => {
-    const from = point.map((value, i) => value - eye[i])
-    const depth = dot(from, forward)
-    return { x: (dot(from, right) / (depth * half * (FRAME.width / FRAME.height)) + 1) * FRAME.width / 2, y: (1 - dot(from, up) / (depth * half)) * FRAME.height / 2, depth }
-  }
-}
-// The frame rectangle of a box that stands at a point of the route, or null when it is behind the camera.
-function frameBox(project, route, distance, offset, base, { width, height, depth }) {
-  const corners = [-1, 1].flatMap((across) => [0, 1].flatMap((level) => [-1, 1].map((along) => project(pointAt(route, distance + along * depth / 2, offset + across * width / 2, base + level * height)))))
-  if (corners.some((corner) => corner.depth < 0.5)) return null
-  return { x0: Math.min(...corners.map((c) => c.x)), x1: Math.max(...corners.map((c) => c.x)), y0: Math.min(...corners.map((c) => c.y)), y1: Math.max(...corners.map((c) => c.y)) }
-}
-// Pixels between two rectangles: 0 or less when they overlap.
-const apart = (a, b) => Math.max(Math.max(a.x0, b.x0) - Math.min(a.x1, b.x1), Math.max(a.y0, b.y0) - Math.min(a.y1, b.y1))
-
-test('no lantern post meets a live enemy or a block inside the read zone, at any step of the demo run', () => {
-  const route = createRoute()
-  const posts = postPlacements(route, tuning.roadWidth)
-  // Boxes round the shapes of src/stages/1-blockout.js. An enemy's is deep enough to hold its lean and its marks.
-  const SIZE = { husk: { width: 0.8, height: 1.7, depth: 0.8 }, keeper: { width: 3.2, height: 2.6, depth: 1 }, block: { width: tuning.blockWidth, height: 0.9, depth: tuning.blockDepth } }
-  const readZone = READ_ZONE_SECONDS * tuning.runSpeed
-  const P2 = capturePoints(route, tuning).find((point) => point.point === 'P2').step
-  const beyondAtP2 = []
-  let nearest = Infinity
-  const run = createRun(route, tuning)
-  playList(run, demoPresses(route, tuning))
-  run.restart('demo')
-  do {
-    run.tick(STEP)
-    const { step, runner, enemies } = run.record.state
-    const project = followCamera(route, runner.distance)
-    const parts = posts.flatMap((post) => [[0, { width: POST.width, height: POST.height, depth: POST.width }], [POST.height, { width: POST.head, height: POST.headHeight, depth: POST.head }]]
-      .map(([base, size]) => ({ post, box: frameBox(project, route, post.distance, post.offset, base, size) }))).filter((part) => part.box)
-    const things = [...enemies.filter((enemy) => enemy.hp > 0).map((enemy) => ({ ...enemy, size: SIZE[enemy.kind] })), ...route.blocks.map((block) => ({ ...block, size: SIZE.block }))]
-    for (const thing of things) {
-      const ahead = thing.distance - runner.distance
-      if (ahead <= 0) continue
-      const body = frameBox(project, route, thing.distance, thing.offset, CAMERA.ROAD_HEIGHT, thing.size)
-      for (const { post, box } of parts) {
-        const pixels = apart(box, body)
-        if (ahead > readZone) { if (step === P2 && pixels <= TOUCH) beyondAtP2.push(`${post.distance} ${thing.id}`) } else {
-          nearest = Math.min(nearest, pixels)
-          assert.ok(pixels > TOUCH, `step ${step}: the post at ${post.distance} m is ${pixels.toFixed(1)} px from ${thing.id}, ${ahead.toFixed(1)} m ahead`)
-        }
-      }
-    }
-  } while (run.record.state.phase === 'running')
-  assert.equal(run.record.state.phase, 'won')
-  assert.ok(nearest < 50, `the nearest a post came was ${nearest.toFixed(1)} px: the check looked at posts beside the read zone`)
-  // The check finds a meeting where there is one. Beyond the read zone one is allowed: on the comparison
-  // frame the post at 170 m stands against husk 15, 41 m ahead (game-records/iterations.md, entry 33).
-  assert.ok(beyondAtP2.includes('170 husk-15'), beyondAtP2.join(', '))
-})
-
 test('a ridge is the same for the same seed, stays between its bounds and sinks at the gate', () => {
   const options = { points: 90, low: 10, high: 25, dipAt: 1, dip: 0.35 }
   const ridge = ridgeProfile(mulberry32(7348), options)
@@ -221,32 +139,150 @@ test('a ridge is the same for the same seed, stays between its bounds and sinks 
   assert.ok(Math.max(...ridge) > 15, 'away from the dip it stands')
 })
 
-test('dust stays in its box ahead of the runner and below the marks, and fades where it comes and goes', () => {
-  const motes = dustField(mulberry32(7350))
-  assert.equal(motes.length, DUST.count)
-  assert.deepEqual(motes, dustField(mulberry32(7350)))
-  let [faded, full] = [0, 0]
-  for (const clock of [0, 0.4, 7.25, 31, 44.9]) {
-    for (const runner of [0, 12.3, 148.7, 269.9]) {
-      for (const mote of motes) {
-        const at = dustAt(mote, clock, runner)
+// ---- the mood of each region
+
+test('each region has a mood of its own with the same entries, and every colour is a colour', () => {
+  assert.deepEqual(Object.keys(MOODS), REGIONS.map((region) => region.id))
+  const entries = Object.keys(MOODS.forest).sort()
+  for (const [id, mood] of Object.entries(MOODS)) {
+    assert.deepEqual(Object.keys(mood).sort(), entries, id)
+    for (const [key, value] of Object.entries(mood)) assert.ok(Array.isArray(value) ? value.length === 3 && value.every((c) => c >= 0 && c <= 1) : value > 0, `${id}.${key}`)
+    assert.ok(mood.near < mood.far, `${id}: the fog has a beginning and an end`)
+  }
+  assert.notDeepEqual(MOODS.forest.fog, MOODS.graveyard.fog)
+})
+
+test('the mood changes only near a border, half way at the arch and without a jump', () => {
+  for (const { id, from, to } of REGIONS) assert.equal(moodAt(REGIONS, (from + to) / 2), MOODS[id], `the middle of ${id} is wholly its own`)
+  assert.equal(moodAt(REGIONS, -10), MOODS.forest)
+  assert.equal(moodAt(REGIONS, ROUTE_LENGTH + 50), MOODS.court)
+  for (const [i, { id, from }] of REGIONS.entries()) if (i > 0) assert.ok(Math.abs(moodAt(REGIONS, from).far - (MOODS[id].far + MOODS[REGIONS[i - 1].id].far) / 2) < 1e-9, `${id}: half way at ${from} m`)
+  let before = moodAt(REGIONS, 0)
+  const pace = tuning.runSpeed * STEP // the metres of one step
+  for (let d = pace; d <= ROUTE_LENGTH; d += pace) {
+    const mood = moodAt(REGIONS, d)
+    for (const key of ['fog', 'key', 'skyLow']) mood[key].forEach((c, i) => assert.ok(Math.abs(c - before[key][i]) < 0.01, `${key} jumps at ${d.toFixed(1)} m`))
+    before = mood
+  }
+})
+
+test('a flame flickers round its full light and never goes out', () => {
+  const values = Array.from({ length: 6000 }, (_, i) => flicker(i / 60, 3))
+  assert.ok(Math.min(...values) > 0.7 && Math.max(...values) < 1.3)
+  assert.ok(Math.abs(values.reduce((a, b) => a + b) / values.length - 1) < 0.01)
+  assert.notEqual(flicker(1, 0), flicker(1, 1), 'two flames do not flicker together')
+})
+
+test('what drifts stays on its stretch round the runner, is of the region it is in, and is dark where it comes to an end', () => {
+  const pieces = driftField(mulberry32(7350))
+  assert.equal(pieces.length, DRIFT.count)
+  assert.deepEqual(pieces, driftField(mulberry32(7350)))
+  const seen = new Set()
+  for (const seconds of [0, 0.4, 7.25, 31, 89.9]) {
+    for (const runner of [0, 12.3, 170, 187, 268.7, 355, 420, ROUTE_LENGTH]) {
+      for (const piece of pieces) {
+        const at = driftAt(piece, seconds, runner, REGIONS, {})
         const ahead = at.distance - runner
-        assert.ok(ahead >= DUST.near - 1e-9 && ahead <= DUST.far + 1e-9, `ahead ${ahead}`) // behind the runner for the follow camera
-        assert.ok(Math.abs(at.offset) <= DUST.half + 1e-9)
-        assert.ok(at.height >= DUST.floor - 1e-9 && at.height <= DUST.ceiling + 1e-9, `height ${at.height}`)
-        assert.ok(at.fade >= 0 && at.fade <= 1)
-        if (ahead < 0.01 + DUST.near || ahead > DUST.far - 0.01) assert.ok(at.fade < 0.01)
-        if (at.fade < 1) faded++
-        else full++
+        assert.ok(ahead >= -DRIFT.behind - 1e-9 && ahead <= DRIFT.length - DRIFT.behind + 1e-9, `ahead ${ahead}`)
+        assert.equal(at.kind, { forest: 'leaf', graveyard: 'wisp', court: 'ember' }[regionAt(at.distance).id])
+        assert.ok(Math.abs(at.offset) < DRIFT.side + 1.5 && at.height >= 0 && at.height <= 5, `${at.kind} at ${at.offset}, ${at.height}`)
+        assert.ok(at.light >= 0 && at.light <= 1)
+        if (at.kind === 'leaf' && at.height < 0.05) assert.ok(at.light < 0.1, 'a leaf is gone when it reaches the ground')
+        if (at.kind === 'ember' && (at.height > 4.95 || at.height < 0.05)) assert.ok(at.light < 0.11, 'an ember starts and dies dark')
+        seen.add(at.kind)
       }
     }
   }
-  assert.ok(faded > 0 && full > faded, 'most motes are at full strength')
-  // The ceiling is below the lowest mark (1.1 m, on a husk), so no mote is between the camera and a mark.
-  assert.ok(DUST.ceiling < 1.1)
+  assert.equal(seen.size, 3)
   // Stateless: the same clock and distance give the same place, so run-started needs no reset.
-  assert.deepEqual(dustAt(motes[3], 0, 0), dustAt(motes[3], 0, 0))
-  assert.notDeepEqual(dustAt(motes[3], 0, 0), dustAt(motes[3], 1, 0), 'it drifts')
+  assert.deepEqual(driftAt(pieces[3], 0, 0, REGIONS, {}), driftAt(pieces[3], 0, 0, REGIONS, {}))
+  assert.notDeepEqual(driftAt(pieces[3], 0, 0, REGIONS, {}), driftAt(pieces[3], 1, 0, REGIONS, {}), 'it moves')
+})
+
+// ---- the road reads first (design/finished-game.md)
+
+// Undoes the turn of a piece: 5-world.js turns it by yaw, pitch and roll, in the order 'YXZ'.
+const spin = (a, b, angle) => [a * Math.cos(angle) - b * Math.sin(angle), a * Math.sin(angle) + b * Math.cos(angle)]
+function back([x, y, z], { yaw, pitch, roll }) {
+  ;[x, z] = spin(x, z, yaw)
+  ;[y, z] = spin(y, z, -pitch)
+  ;[x, y] = spin(x, y, -roll)
+  return [x, y, z]
+}
+const minus = (a, b) => a.map((v, i) => v - b[i])
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+// Does the way from `eye` along `way` (its whole length) go through the triangle?
+function cuts(eye, way, [a, b, c]) {
+  const [e1, e2, s] = [minus(b, a), minus(c, a), minus(eye, a)]
+  const [p, q] = [cross(way, e2), cross(s, e1)]
+  const size = dot(e1, p)
+  const [u, v, t] = [dot(s, p) / size, dot(way, q) / size, dot(e2, q) / size]
+  return u >= 0 && v >= 0 && u + v <= 1 && t > 0 && t < 1 // false too when size is 0
+}
+
+// The triangles of each model of world.glb. The parts of a model are only moved, never turned.
+function worldModels() {
+  const world = readModel(fileURLToPath(new URL('../assets/world.glb', import.meta.url)))
+  const { nodes, meshes, scenes } = world.json
+  const trianglesOf = (n, from = [0, 0, 0]) => {
+    const { translation = [0, 0, 0], rotation, scale, mesh, children = [] } = nodes[n]
+    assert.ok(!rotation && !scale, `${nodes[n].name} is only moved`)
+    const at = from.map((v, i) => v + translation[i])
+    const own = (mesh === undefined ? [] : meshes[mesh].primitives).flatMap(({ attributes, indices }) => {
+      const [points, index] = [readAccessor(world, attributes.POSITION), readAccessor(world, indices)]
+      const corner = (i) => [0, 1, 2].map((axis) => points[index[i] * 3 + axis] + at[axis])
+      return Array.from({ length: index.length / 3 }, (_, i) => [corner(i * 3), corner(i * 3 + 1), corner(i * 3 + 2)])
+    })
+    return [...own, ...children.flatMap((child) => trianglesOf(child, at))]
+  }
+  return Object.fromEntries(scenes[0].nodes.map((n) => [nodes[n].name, trianglesOf(n)]))
+}
+
+test('no model of the world comes between the follow camera and a live enemy or a block in the read zone, on the whole demo run', () => {
+  const route = createRoute()
+  const models = worldModels()
+  // three.js looks down -z, as scene.js places things.
+  const place = (distance, offset, y) => { const c = centreAt(route, distance); return [c.x + Math.cos(c.heading) * offset, y, Math.sin(c.heading) * offset - c.z] }
+  const stand = (piece) => ({ ...piece, at: place(piece.distance, piece.offset, piece.base), yaw: piece.yaw - centreAt(route, piece.distance).heading, reach: Math.max(...models[piece.prop].flat().map((v) => Math.hypot(...v.map((c, i) => c * piece.scale[i])))) })
+  const pieces = createLayout(createField(route), mulberry32).pieces.filter((p) => p.prop in models && p.role !== 'block').map(stand)
+  assert.ok(pieces.length > 200, 'the world was read')
+  const hides = (piece, eye, to) => {
+    const way = minus(to, eye)
+    const near = Math.max(0, Math.min(1, dot(minus(piece.at, eye), way) / dot(way, way)))
+    if (Math.hypot(...minus(piece.at, eye.map((v, i) => v + way[i] * near))) > piece.reach) return false
+    const [from, end] = [eye, to].map((point) => back(minus(point, piece.at), piece).map((v, i) => v / piece.scale[i]))
+    return models[piece.prop].some((triangle) => cuts(from, minus(end, from), triangle))
+  }
+  const HEIGHTS = { husk: [0.3, 0.9, 1.5], stalker: [0.3, 0.9, 1.4], archer: [0.3, 0.9, 1.5], keeper: [0.6, 1.4, 2.2], block: [0.2, 0.6] } // above the road, on the body
+  const readZone = READ_ZONE_SECONDS * tuning.runSpeed
+  const longest = Math.ceil(route.length / (tuning.runSpeed * STEP))
+  const hidden = (list) => {
+    const found = new Set()
+    const run = createRun(route)
+    playList(run, demoPresses(route))
+    run.restart('demo')
+    do {
+      run.tick(STEP)
+      const { step, runner, enemies } = run.record.state
+      assert.ok(step <= longest, 'the demo run ends at the gate')
+      if (step % 5) continue
+      const shot = followShot(runner).eye
+      const eye = place(shot.distance, shot.offset, shot.height + 0.25)
+      const around = list.filter((p) => Math.abs(p.distance - runner.distance) < readZone + 10)
+      for (const thing of [...enemies.filter((e) => e.hp > 0), ...route.blocks.map((b) => ({ ...b, kind: 'block' }))]) {
+        const ahead = thing.distance - runner.distance
+        if (ahead <= 0 || ahead > readZone) continue
+        for (const height of HEIGHTS[thing.kind]) for (const p of around) if (hides(p, eye, place(thing.distance, thing.offset, height + 0.25))) found.add(`${p.prop} at ${p.distance.toFixed(0)} m, ${p.offset.toFixed(1)} m to the side, before ${thing.id}`)
+      }
+    } while (run.record.state.phase === 'running')
+    return [...found]
+  }
+  assert.deepEqual(hidden(pieces), [])
+  // The check finds a thing that stands in the way: a pillar on the road before the first archer, which holds its post.
+  const archer = route.enemies.find((e) => e.kind === 'archer')
+  const pillar = { prop: 'pillar', distance: archer.distance - 5, offset: archer.offset, yaw: 0.4, pitch: 0, roll: 0, scale: [1.2, 1.2, 1.2], base: 0 }
+  assert.ok(hidden([stand(pillar)]).some((line) => line.startsWith('pillar') && line.endsWith(`before ${archer.id}`)))
 })
 
 // ---- kit
@@ -312,15 +348,15 @@ test('repeated pieces are one instanced mesh, or with ?instancing=0 one mesh eac
 
 // ---- repeatable frames
 
-test('nothing in stages 2, 3, 4 and 6 reads the wall clock or Math.random, and no stage file imports three.js', () => {
+test('nothing that draws reads the wall clock or Math.random, and no stage file imports three.js', () => {
   const src = new URL('../src/', import.meta.url)
-  const files = [...readdirSync(new URL('visual/', src)).map((file) => `visual/${file}`), ...['2-light', '3-surface', '4-atmosphere', '6-finishing'].map((file) => `stages/${file}.js`)]
-  assert.ok(files.length >= 9)
+  const files = ['visual', 'stages', 'world', 'cast'].flatMap((folder) => readdirSync(new URL(`${folder}/`, src)).map((file) => `${folder}/${file}`))
+  assert.ok(files.length >= 16)
   for (const file of files) {
     const code = readFileSync(new URL(file, src), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
     assert.equal(/Math\s*\.\s*random|\bDate\b|\bperformance\b|requestAnimationFrame|setTimeout|setInterval/.exec(code)?.[0], undefined, file)
     // node loads the stage list without three.js: the addons are the one import of it, and only in a page.
     const imports = [...code.matchAll(/\bfrom\s+['"]([^'"]+)['"]/g)].map((m) => m[1])
-    for (const specifier of imports) assert.ok(specifier.startsWith('../visual/') || specifier.startsWith('./'), `${file} imports ${specifier}`)
+    for (const specifier of imports) assert.ok(specifier.startsWith('../') || specifier.startsWith('./'), `${file} imports ${specifier}`)
   }
 })

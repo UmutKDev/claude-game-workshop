@@ -1,5 +1,7 @@
 # UX: Duskway
 
+> Written for the first build: six stages, 270 m, no outside assets. The second build is in [finished-game.md](finished-game.md), which is right where the two disagree.
+
 Owner: ux-designer · Scope: milestones 1 and 2 and the six stages, as built · Reads: every document under design/ (design/owner-answers.md is the owner's word), index.html, src/, tests/, tools/, README.md, the four builders' reports and the lead's observations of 2026-12-28 · This page describes a built game: each line marked decided names the file, the owner's answer or the report that shows it. It is not a playtest result. What was run stands under "Checked" in each section and what was not under "Not checked"; in the lead's words, "Nobody played the game as a person would" and "Nobody listened to the sound".
 
 ## Control map

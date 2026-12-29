@@ -1,5 +1,7 @@
 # Game design document: Duskway
 
+> Written for the first build: six stages, 270 m, no outside assets. The second build is in [finished-game.md](finished-game.md), which is right where the two disagree.
+
 Owner: game-designer · Scope: first playable slice (milestone 1) and milestone 2 · Vision: design/vision.md · Owner's answers: design/owner-answers.md · Describes a built game (src/, tests/), revised on 2026-12-28 from the code, the four builders' reports and the lead's observations. The rules ran in node and, under a scripted demo and sent key events, in one browser on one machine. No person played a run, no start value was tried, and the owner of this page ran no check.
 
 [decided] How the marks read on this page: `[decided]` names the owner's words, an owner's answer or the project file that shows the statement. Named by a file alone, it says what the built game does, not that the owner confirmed the choice. `[assumed]` is a choice nobody confirmed, every start value included. `[open]` is a question.

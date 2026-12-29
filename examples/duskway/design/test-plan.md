@@ -1,5 +1,7 @@
 # Test plan: Duskway
 
+> Written for the first build: six stages, 270 m, no outside assets. The second build is in [finished-game.md](finished-game.md), which is right where the two disagree.
+
 Owner: qa-lead · Scope: the built game: the first playable slice, milestone 2 and the six stages · Reads: every document under design/, src/, tests/, tools/, index.html, README.md, and the four builders' reports and the lead's observations of 2026-12-28, which lie outside the project · State on 2026-12-29: the game is built, and this page describes how the built game is checked. This role ran no check: what others ran stands here as reported, with its reporter, and what nobody ran says "not run". The playtest of the "Done when" line has not been run. What the audit of 2026-12-29 ran again stands in game-records/iterations.md.
 
 ## What "works" means

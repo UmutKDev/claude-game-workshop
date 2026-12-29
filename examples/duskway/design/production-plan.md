@@ -1,5 +1,7 @@
 # Production plan: Duskway
 
+> Written for the first build: six stages, 270 m, no outside assets. The second build is in [finished-game.md](finished-game.md), which is right where the two disagree.
+
 Owner: producer · Scope: from the first playable slice · Reads: every document under design/ · Describes a built game, revised after the build of 2026-12-28: every milestone below has code or files, and none is counted as done, because nobody has played the game in real time or listened to it. The producer ran no check: every result here is copied from the lead's observations, a builder's report or game-records/iterations.md.
 
 ## Milestones

@@ -27,6 +27,12 @@ export const patchPixels = (size = 64) => picture(size, size, (x, y) => {
   return [0, 0, 0, Math.round(255 * (1 - smooth(0.5, 0.92, r)))]
 })
 
+// A soft round spot, white in the middle and nothing at the rim: halos, wisps, embers and sparks.
+export const spotPixels = (size = 64) => picture(size, size, (x, y) => {
+  const far = Math.hypot(x + 0.5 - size / 2, y + 0.5 - size / 2) / (size / 2)
+  return [255, 255, 255, Math.round(255 * Math.max(0, 1 - far) ** 2)]
+})
+
 // Soft grain: the verge and the keeper's iron. Random values on a grid of `cell` pixels, blended
 // between the grid points and wrapped at the edges, so the picture tiles without a seam.
 export function grainPixels(random, floor = FLOOR.grain, cell = 2, size = 64) {

@@ -217,10 +217,10 @@ test('the arrows, W and S go round the list and skip what is not shown', () => {
   assert.match(html, /#plate\[data-checkpoint="false"\] \[data-do="fresh"\] \{ display: none; \}/)
   const round = (code, steps) => Array.from({ length: steps }, () => { assert.equal(p.key(code), true); return p.focus })
   assert.deepEqual(round('ArrowDown', 4), [fresh, ...others, again])
-  assert.deepEqual(round('ArrowUp', 4), [...others.toReversed(), fresh, again])
+  assert.deepEqual(round('ArrowUp', 4), [...[...others].reverse(), fresh, again])
   fresh.hidden = true
   assert.deepEqual(round('KeyS', 3), [...others, again])
-  assert.deepEqual(round('KeyW', 3), [...others.toReversed(), again])
+  assert.deepEqual(round('KeyW', 3), [...[...others].reverse(), again])
   p.key('ArrowDown', { repeat: true })
   assert.equal(p.focus, others[0], 'a held arrow goes on')
   for (const [code, end] of [['ArrowDown', again], ['ArrowUp', others.at(-1)]]) {

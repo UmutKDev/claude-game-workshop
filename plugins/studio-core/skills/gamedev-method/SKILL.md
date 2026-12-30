@@ -56,7 +56,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 | Many played runs in an editor, to check one claim | `studio-core:playtest-with-autopilot` | in a browser: `engine-web:web-real-input-playtest` |
 | Low frame rate | `perf-budget:frame-budget` | a hitch now and then: `perf-budget:benchmark-route` first. Otherwise it comes second, then `perf-budget:draw-calls-and-instancing` when draw calls are the cost |
 | Enemy behaviour, saving, publishing: no skill here | upstream `gamedev:game-ai`, `gamedev:save-systems`, `gamedev:steam-publish` or `gamedev:itch-publish` | any other topic: `gamedev:router` |
-| Which skill fits, here or upstream | `studio-core:skill-routing` | |
+| Which skill fits, here or upstream | `studio-core:skill-routing` | nothing fits and the user wants one: `find-skills:find-skills` searches the open directory |
 | Find or undo an earlier change | `studio-core:one-variable-iteration` | its entries in `game-records/iterations.md`, then the project's git history |
 | Was it really tested, what was not checked | `studio-core:verification-report` | |
 | A promise made by a tool, repository or video | `studio-core:claim-check` | |

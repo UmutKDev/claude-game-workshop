@@ -1,6 +1,6 @@
 {
   "description": "Every repository and site the source document names, plus the extras found while checking them. Facts were read from primary sources on the checked date. Nothing listed here was run, except the TypeScript server that typescript-lsp starts. The marketplace entries and the plugins the bundles name as dependencies were installed into isolated configurations to confirm that they resolve (see their caveats). Nothing else was installed.",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "source_document": "docs/source/source-notes.md",
   "entries": [
     {
@@ -392,6 +392,29 @@
         "Upstream states that it has been run with Godot 4.7 on Windows only, and that the code was written by Claude Code agents under its author's direction. It has no tests in the repository.",
         "Its project guard compares paths without resolving symbolic links, so a project opened through a link may get no diagnostics. This was read from the source, not tried.",
         "Three other bridges were read and not chosen: Sods2/claude-code-gdscript-lsp needs a build and npm link and has no project guard, code-xhyun/godot-lsp-stdio-bridge is not a Claude Code plugin and has no project guard, and ChrisLundquist/gdscript-lsp-bridge starts Godot in the background and leaves it running."
+      ]
+    },
+    {
+      "id": "find-skills",
+      "name": "find-skills",
+      "url": "https://github.com/vercel-labs/skills",
+      "kind": "extra-not-in-source-document",
+      "link": "marketplace-entry",
+      "marketplace_entry": "find-skills",
+      "used_by": "studio-core",
+      "pin": "d39719a60cc463f507bec94c362b15b2bdd08a4e",
+      "pinned_ref": "main",
+      "commit_date": "2026-12-29T10:14:12Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added at the owner's request on 2026-12-30.",
+        "The repository is the source of the npx skills tool, version 1.13.1 at the pinned commit. The entry loads its one skill and none of its code.",
+        "The skill was read in full at the pinned commit. It asks for the user's yes before a skill is installed or updated and forbids the option that skips the question. Upstream added that on 2026-12-21 and 2026-12-29: an older copy, for example one installed with npx skills add, may still install without asking.",
+        "It runs npx skills, which npm fetches in its newest version on every use, so the tool itself is not pinned. It was not run here. Its code sends the words of a search to skills.sh, once to search and once as usage data together with the name of the agent; DISABLE_TELEMETRY=1 turns off the second. Upstream's page on telemetry names only repositories and skills.",
+        "Installed once from this marketplace into an isolated configuration on 2026-12-30: the entry resolved to the pinned commit and claude plugin details listed 1 skill. Claude Code says that packages of the repository were not installed; the skill needs none of them. The skill was not run in a session.",
+        "What the search finds was reviewed by nobody here. An install count says nothing about what a skill does."
       ]
     },
     {

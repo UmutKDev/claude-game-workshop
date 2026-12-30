@@ -388,6 +388,30 @@
           "maxRestarts": 3
         }
       }
+    },
+    {
+      "name": "find-skills",
+      "description": "Linked from vercel-labs/skills (MIT): one skill that searches the open skill directory skills.sh with the npx skills tool, checks a result's source and shows the install command. It installs nothing without your yes. Not about games, and optional. Pinned to a reviewed commit.",
+      "source": {
+        "source": "github",
+        "repo": "vercel-labs/skills",
+        "ref": "main",
+        "sha": "d39719a60cc463f507bec94c362b15b2bdd08a4e"
+      },
+      "strict": false,
+      "author": {
+        "name": "Vercel Labs"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/vercel-labs/skills",
+      "category": "productivity",
+      "tags": [
+        "linked",
+        "skills"
+      ],
+      "skills": [
+        "./skills/find-skills"
+      ]
     }
   ]
 }

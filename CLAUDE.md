@@ -1,8 +1,8 @@
 # Working in this repository
 
 A Claude Code plugin marketplace for making games. Our plugins live in `plugins/`. Two skill
-catalogs and one language server plugin are linked from other repositories by pinned commit and are
-never copied here.
+catalogs, one language server plugin and one skill for finding skills are linked from other
+repositories by pinned commit and are never copied here.
 
 The full rules are in `CONTRIBUTING.md`. Read it before you add or change a skill, agent, hook,
 script or plugin. The points below are the ones that are easy to break.
@@ -49,7 +49,7 @@ A plugin belongs to exactly one layer. The table of what goes where is in `CONTR
 | Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` |
 | Tools | `blender-bridge`, `gen-media` |
 | Bundles | `game-workshop`, `game-workshop-full`, `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web` |
-| Linked | `gamedev`, `threejs-skills`, `gdscript-lsp` |
+| Linked | `gamedev`, `threejs-skills`, `gdscript-lsp`, `find-skills` |
 
 - Content about one engine lives in that engine's plugin: the editor bridge (MCP), the editor loop
   and the engine's form of each discipline's method. Content that is the same in every engine lives

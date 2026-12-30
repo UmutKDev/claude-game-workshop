@@ -42,7 +42,11 @@ Source notes: the "Choosing a task with Awesome GameDev Agent Skills" section: i
    not, name it to the user as a suggestion and continue with what is reachable.
 6. Tell the user in one line which skills are in use and which are suggestions. Answer in the
    user's language.
-7. If the project files or a test environment cannot be reached, say which information is missing
+7. Nothing here or in the catalogs fits, and the user wants a skill for it: if the `find-skills` plugin is installed, load
+   `find-skills:find-skills`, which searches the open directory skills.sh; if it is not, name it to the user as a
+   suggestion. The search words leave the machine, so use general ones and never the name of the game or a client. Read
+   a result's `SKILL.md` and licence before you recommend it: nobody here has reviewed it. The user installs.
+8. If the project files or a test environment cannot be reached, say which information is missing
    and give a test plan the user can run. Do not present the plan as a result.
 
 ## Task table from the source document

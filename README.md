@@ -119,6 +119,7 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Linked | `gamedev` | 83 skills for 12 engines, from its own repository at a pinned commit | none; upstream's session-start hook is left out | none of ours |
 | Linked | `threejs-skills` | 18 three.js skills, from its own repository at a pinned commit | none | none of ours |
 | Linked | `gdscript-lsp` | The GDScript language server of the open Godot editor, from its own repository at a pinned commit | none | none of ours |
+| Linked | `find-skills` | Vercel's skill for finding other skills in the open directory skills.sh, from its own repository at a pinned commit. Optional; no bundle installs it | none | none of ours |
 
 A discipline works with no engine plugin installed. Where an engine has its own form of a rule, the discipline skill points at the engine plugin's skill if that plugin is installed, and names it as a suggestion if it is not. The list of each plugin's skills, agents and settings is in [docs/CATALOG.md](docs/CATALOG.md). The rule for where content goes is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -221,6 +222,7 @@ Two licences decide more than the hardware. The documented export of TRELLIS.2 u
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Marketplace entry `gamedev`, pinned commit | Apache-2.0 |
 | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | Marketplace entry `threejs-skills`, pinned commit | MIT |
 | [CDickensonGMaker/gdscript-lsp](https://github.com/CDickensonGMaker/gdscript-lsp) | Marketplace entry `gdscript-lsp`, pinned commit. Not in the source notes; added on request. | MIT |
+| [vercel-labs/skills](https://github.com/vercel-labs/skills) | Marketplace entry `find-skills`, pinned commit. Not in the source notes; added on request. | MIT |
 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Three language server plugins, installed by the engine bundles. Not in the source notes; added on request. | Apache-2.0 |
 | [Coding-Solo/godot-mcp](https://github.com/Coding-Solo/godot-mcp) | The `engine-godot` plugin | MIT |
 | [Natfii/UnrealClaude](https://github.com/Natfii/UnrealClaude) | The `engine-unreal` plugin | MIT; its bridge has an attribution condition |

@@ -58,7 +58,7 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` | The editor bridge (MCP), the editor loop, and the engine-specific side of each discipline |
 | Tools | `blender-bridge`, `gen-media` | Tools outside a game engine |
 | Bundles | `game-workshop`, `game-workshop-full`, `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web` | One-step installs, no content |
-| Linked | `gamedev`, `threejs-skills`, `gdscript-lsp` | Upstream plugins, each pinned to a commit |
+| Linked | `gamedev`, `threejs-skills`, `gdscript-lsp`, `find-skills` | Upstream plugins, each pinned to a commit |
 
 `docs/CATALOG.md` lists the plugins in this order.
 

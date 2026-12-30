@@ -532,6 +532,7 @@ Upstream plugins. The content of these plugins stays in their own repositories. 
 | `gamedev` | https://github.com/gamedev-skills/awesome-gamedev-agent-skills | `07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1` | Apache-2.0 |
 | `threejs-skills` | https://github.com/CloudAI-X/threejs-skills | `9dd1234d3a3bbc23be6d0d46bce63c2962b940c6` | MIT |
 | `gdscript-lsp` | https://github.com/CDickensonGMaker/gdscript-lsp | `c6d75ccf6ffb0cb93bf6d07410edee1383b1d565` | MIT |
+| `find-skills` | https://github.com/vercel-labs/skills | `d39719a60cc463f507bec94c362b15b2bdd08a4e` | MIT |
 
 ## Reference repositories and sites
 

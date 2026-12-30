@@ -39,7 +39,7 @@ The facts in the registry were read from primary sources on the date in the `che
 
 | `link` value | What it means | Example |
 | --- | --- | --- |
-| `marketplace-entry` | The repository is an entry with a pinned commit in `.claude-plugin/marketplace.json`. The user installs it from this marketplace, and the content comes from its own repository. | `gamedev`, `threejs-skills`, `gdscript-lsp` |
+| `marketplace-entry` | The repository is an entry with a pinned commit in `.claude-plugin/marketplace.json`. The user installs it from this marketplace, and the content comes from its own repository. | `gamedev`, `threejs-skills`, `gdscript-lsp`, `find-skills` |
 | `bundle-dependency` | Our bundles name a plugin of another marketplace as a dependency. The installation follows the version that marketplace offers; the pin in the registry only says which commit was read. | `workshop-web` with `typescript-lsp` of Anthropic's official marketplace |
 | `bridge-plugin` | One of our plugins connects to a tool the user installed. No file of the tool is in this repository. | `engine-godot` with Godot MCP |
 | `guide-only` | We only describe the source. A skill explains its limits and how it is used. The marketplace installs nothing and connects to nothing. | `gen-media` with ACE-Step 1.5 |

@@ -68,6 +68,11 @@ Source notes: post 14 (00:19, 00:26.8), post 15 (00:21.9), the melee hit test ta
    is one tick short.
 5. Request hit stop from the hit event, as one more listener: `request('hit-stop', 0, now, duration)`.
    Never from the animation timeline, or it freezes on a miss.
+
+   Some games, [Smash among them](https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/),
+   stop only the two who meet. Then nobody touches the global scale: both figures stop their clips and their movement for the
+   same count, and the drawn model may tremble while its hit area stays. In Godot an `AnimationTree` stops with
+   `process_mode = PROCESS_MODE_DISABLED`; its leg solvers and springs go on.
 6. Compare 0, 30 and 60 ms on the same attack, same target, same camera. A freeze is only visible
    in whole frames, so compute what each value means at the game's frame rate:
 

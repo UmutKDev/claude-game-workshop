@@ -47,7 +47,7 @@ counting, MCP for Unity, is not in the source notes; this plugin was added at th
 
 | Part | What the player notices | How | Test |
 | --- | --- | --- | --- |
-| Hitbox enabled only during active frames | A resting weapon never hurts anyone. | The hitbox collider is a trigger and is disabled in `Awake`. `BeginAttack()` enables it at the first active frame and `EndAttack()` disables it at the last, both called by Animation Events. The handler also tests a plain `active` flag. | Walk the idle weapon into the target: 0 events. |
+| Hitbox enabled only during active frames | A resting weapon never hurts anyone. | The hitbox collider is a trigger and is disabled in `Awake`. `BeginAttack()` enables it at the first active frame and `EndAttack()` disables it at the last, both called by the attack's own code; an Animation Event may ask for it. The handler also tests a plain `active` flag. | Walk the idle weapon into the target: 0 events. |
 | Per-swing set | One swing costs the target one hit, however long the blade stays inside. | A `HashSet<GameObject>`, cleared in `BeginAttack()` and `EndAttack()`. `Add` returns false for a target already in it, and the handler returns. | Hold the blade inside for several frames: 1 event. |
 | One event with data | Sound, sparks and the reaction agree on where the hit was. | One event, `HitLanded`, whose `HitInfo` holds attack id, target, damage, point and direction. Damage, contact sound, sparks and reaction are separate listeners. | A miss plays no contact sound. Sparks start at the reported point. |
 
@@ -67,8 +67,12 @@ counting, MCP for Unity, is not in the source notes; this plugin was added at th
      kinematic one is enough) and the hitbox collider has Is Trigger set. Check this first when
      `OnTriggerEnter` never fires.
    - An Animation Event reaches scripts on the GameObject that holds the Animator. When the hitbox
-     sits on a child weapon, put a small forwarding method on the animated object. Call
-     `EndAttack()` as well wherever the attack can be interrupted.
+     sits on a child weapon, put a small forwarding method on the animated object. An attack that is
+     broken off may never reach its closing event, and a blend tree sends the events of all its clips:
+     call `EndAttack()` in code wherever the attack can be interrupted. `OnStateExit` comes after the
+     blend out, so it is a net and not the end.
+   - A hitbox on a joint stands still when the Animator does not write joints. Set
+     `animator.cullingMode = AnimatorCullingMode.AlwaysAnimate` on every figure that can hit.
 7. Start the swing sound and the weapon trail in `BeginAttack()`, not in a `HitLanded` listener.
    They belong to the swing and also play on a miss.
 8. If the gamedev plugin is installed, also load `gamedev:unity-physics` for layers, the collision

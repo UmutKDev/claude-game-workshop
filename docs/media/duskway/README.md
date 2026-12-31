@@ -1,6 +1,6 @@
 # Duskway media
 
-Stills and clips of the worked example in [examples/duskway/](../../../examples/duskway/README.md), made on 2026-12-29 from frames the game sent in record mode: seed 7341, the scripted demo, one MacBook Pro, a Chromium-based browser pane. The models in them are CC0, by Kay Lousberg.
+Stills and clips of the worked example in [examples/duskway/](../../../examples/duskway/README.md), made on 2027-01-01, after the movement of the figures was repaired, from frames the game sent in record mode: seed 7341, the scripted demo, one MacBook Pro, Chromium 156 without a window. The models in them are CC0, by Kay Lousberg.
 
 - `title.jpg`: the title screen with its menu, a screenshot of the page at 1280x720.
 - `stages.gif`: the comparison frame (step 1025, the hit on husk 7) at stages 1 to 8, 1.3 s each, 800x450.

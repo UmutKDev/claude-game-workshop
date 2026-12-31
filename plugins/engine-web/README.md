@@ -21,7 +21,7 @@ Claude loads these on its own when the situation fits.
 
 | Skill | What it does |
 | --- | --- |
-| `web-real-input-playtest` | The playtest method: start, fail on purpose and restart with real key or touch input, then score, control state and console errors. Keeps real input, synthetic checks and unrun checks apart, lists the template's URL parameters, and says where a web build leaks state across a restart. Its `references/cutscene.md`, with `kit/scene.js`, says how a cutscene is played, left and reviewed in three.js, and `references/voxels.md` how a voxel game is built and tried. |
+| `web-real-input-playtest` | The playtest method: start, fail on purpose and restart with real key or touch input, then score, control state and console errors. Keeps real input, synthetic checks and unrun checks apart, lists the template's URL parameters, and says where a web build leaks state across a restart. With no browser tool its `kit/browser.mjs` plays the build in an installed Chromium. Its `references/cutscene.md`, with `kit/scene.js`, says how a cutscene is played, left and reviewed in three.js, and `references/voxels.md` how a voxel game is built and tried. |
 | `web-version-facts` | Reads the installed three.js revision from the lockfile or the import map, keeps it, and checks every API taken from guidance for another revision before it is used. Its `references/language-server.md` says how to add a language server for TypeScript and JavaScript errors after an edit. |
 | `web-hit-events` | The web side of the hit contract: a per-frame box overlap test feeds a per-swing ledger, so one swing gives one hit event. The ledger kit itself is in the `hit-feel` plugin. |
 | `web-frame-capture` | The web side of a benchmark run: a probe the dev build loads, which times animation frames and adds up three.js draw calls and triangles over every render pass of a frame. A second file counts draws on the WebGL2 context when the renderer is not reachable. |
@@ -41,7 +41,7 @@ You start these. Claude cannot run them on its own.
 | Action | What it does | Writes |
 | --- | --- | --- |
 | `/engine-web:new-slice [idea]` | Reduces the idea to one action, one goal, one fail condition and fast retry, copies the template, then settles controls and camera. Asks before copying over any file, before running a server, and before opening a page that downloads three.js. | the template files in the folder you choose |
-| `/engine-web:playtest [url]` | Runs the `web-real-input-playtest` sequence on one build with the browser tool the session has. With none, it gives you the steps and reports the playtest as not performed. | nothing |
+| `/engine-web:playtest [url]` | Runs the `web-real-input-playtest` sequence on one build with the browser tool the session has, or with `kit/browser.mjs` in an installed Chromium. With neither, it gives you the steps and reports the playtest as not performed. | nothing |
 
 ## The template
 
@@ -80,16 +80,25 @@ stand-in for the browser's frame loop and for `renderer.info`
 it and the WAV encoder `skills/web-audio/kit/wav.mjs`: both are tested in node, and FFmpeg reads the
 encoder's files.
 
+## The playtest driver
+
+`skills/web-real-input-playtest/kit/browser.mjs`, one file for Node 18 or later, plays a browser game when the session has no browser tool and the
+project no automation library. It finds a Chromium or Chrome in Playwright's cache or the usual places on macOS, Linux and Windows, or takes a path;
+it downloads nothing. The browser runs without a window, muted and with a profile of its own, and both are gone afterwards, also after an error. It
+holds keys, clicks, reads the page, takes pictures, sets the window size, times frames and collects console messages and page errors. On request it
+serves a folder on 127.0.0.1 while the script runs. A held key sends no repeats, and it emulates no touch.
+
 ## What was checked in a real browser
 
-The template was loaded in a real browser once, after it was built and before `?shadows=0`,
-`?capture=` and the `three/addons/` entry of the import map were added.
+The template was first loaded in a real browser after it was built and before `?shadows=0`, `?capture=` and the
+`three/addons/` entry of the import map were added. On 2026-12-31 the playtest driver played it on one Mac (Node 24, Chromium 156).
 
 | Checked there | Result |
 | --- | --- |
 | Loading, with real input | three.js 0.188.0 loads from the CDN, the scene renders, the console has no errors, a real Enter starts the run, real arrow keys move the box, a real R restarts to a fresh state |
-| Only through the self-test (synthetic input) | all 8 steps pass, which is the only browser evidence for the fail path and the win path |
-| Not checked in a browser | the on-screen touch buttons (the self-test writes the input object and never presses them; their wiring is tested in node against a fake page), `?shadows=0` and `?capture=` (tested in node against a stand-in for three.js), saving a captured frame, any second browser or a phone, the frame probe, and the code in `web-hit-events`, `web-layer-switches` and `web-audio` |
+| The driver, with real key and mouse events | rows 1 to 9 of the playtest at seed 1: start, a held key, a fail on an obstacle, a restart equal to the first state field by field with a key still held, the on-screen buttons under a mouse, no console message. `examples/duskway/` was started, lost and restarted the same way |
+| Only through the self-test (synthetic input) | all 8 steps pass, which is the only browser evidence for the win path |
+| Not checked in a browser | the on-screen buttons under a finger, the driver on Linux and Windows and with an installed Google Chrome, `?shadows=0` and `?capture=` (tested in node against a stand-in for three.js), saving a captured frame, any second browser or a phone, the frame probe, and the code in `web-hit-events`, `web-layer-switches` and `web-audio` |
 
 ## Agent
 
@@ -97,8 +106,8 @@ The template was loaded in a real browser once, after it was built and before `?
 | --- | --- | --- | --- |
 | `web-playtester` | Read, Grep, Glob, Bash | project path, URL of a served build, seed | a fixed report: real-input rows, synthetic results, checks not run with reasons, console output |
 
-It changes no file, installs nothing and starts no server. It can drive a browser only through an
-automation library the project already has; without one it reports the browser checks as not run.
+It changes no file, installs nothing and starts no server. It drives a browser through the project's automation
+library or `kit/browser.mjs`; without a browser it reports the browser checks as not run.
 
 ## Hooks and settings
 
@@ -106,14 +115,13 @@ None. This plugin adds no hook and has no settings.
 
 ## What it needs
 
-- The `studio-core` plugin of this marketplace. It is declared as a dependency and installed with
-  this plugin.
+- The `studio-core` plugin of this marketplace. It is declared as a dependency and installed with this plugin.
 - A current browser, and a static file server to open the slice over http. A `file://` address does
   not load module scripts.
 - Network access to `cdn.jsdelivr.net` when the page loads, because the template takes three.js from
   that CDN. This is the only host the plugin's files reach, and only from the user's browser. Claude
   asks before it opens the page.
-- Node 18 or newer for `node --test`. Optional: the page runs without it.
+- Node 18 or newer for `node --test` and the playtest driver, which also needs an installed Chromium or Chrome. Optional: the page runs without them.
 - Optional: the `render-pipeline`, `perf-budget`, `hit-feel` and `game-audio` plugins of this
   marketplace, and the linked `threejs-skills` and `gamedev` plugins. Without them Claude names
   their skills as suggestions and continues.

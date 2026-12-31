@@ -29,8 +29,8 @@ Build to test: $ARGUMENTS
 4. Settle the seed. Use `seed` from `game-records/baseline.json` when that file has one; otherwise use 1
    and say so. Remove `capture=` from the URL if it is there: capture mode hides the touch buttons.
 5. Run rows 1 to 9 of the skill in order, with the browser tool this session has and the tab
-   visible. With no browser tool, follow the skill's "Without a browser tool" section and report the
-   playtest as NOT PERFORMED.
+   visible. With no browser tool, follow the skill's "Without a browser tool" section: its driver plays
+   the rows in an installed Chromium, and only without one is the playtest NOT PERFORMED.
 6. Run the synthetic checks of the skill (`?selftest=1` and `node --test`) and label them synthetic.
 7. Return the report in the skill's format. Do not fix a failed row here. If the user asks for a
    fix, make one change and run the same sequence on the same seed again.

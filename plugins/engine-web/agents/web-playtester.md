@@ -2,8 +2,8 @@
 name: web-playtester
 description: >-
   Playtests a served web build in a separate context and returns what it observed, with real-input,
-  synthetic and unrun checks apart. Delegate for a second, independent run when the project has a
-  browser automation library.
+  synthetic and unrun checks apart. Delegate for a second, independent run where a Chromium or a
+  browser automation library is installed.
 tools: Read, Grep, Glob, Bash
 color: green
 ---
@@ -31,13 +31,16 @@ describe a check you did not run as if it had passed.
    and total.
 3. Find out whether a browser can be driven. From the project folder run
    `node --input-type=module -e "import('playwright').then(() => console.log('available'), () => console.log('missing'))"`.
-   Use another automation library only if the project already depends on one. If none is installed
-   or no URL was given, every browser check goes under NOT RUN with that reason. Go to step 7.
+   Use another automation library only if the project already depends on one. If there is none, use
+   `${CLAUDE_PLUGIN_ROOT}/skills/web-real-input-playtest/kit/browser.mjs`: it drives an installed
+   Chromium, and its first lines show how. Give it the URL, not `folder`, which would start a server.
+   If it finds no browser or no URL was given, every browser check goes under NOT RUN with that
+   reason. Go to step 7.
 4. Synthetic, in the page. Load `<url>?selftest=1&seed=<n>`, read `window.__selftest`, and record
    `ok`, the number of steps and the first failing step. This is a regression check with scripted
    input. It is not a playtest.
-5. Real input. Load `<url>?seed=<n>` and drive it only with the library's keyboard and touch or
-   pointer calls. Never add `capture=` to this URL: capture mode hides the on-screen buttons that
+5. Real input. Load `<url>?seed=<n>` and drive it only with the keyboard and touch or pointer
+   calls of the library or the driver. Never add `capture=` to this URL: capture mode hides the on-screen buttons that
    row 8 needs. Run the script inline from the project folder so the import resolves there, and
    leave no file behind. After each row read the state and write down what you saw.
 

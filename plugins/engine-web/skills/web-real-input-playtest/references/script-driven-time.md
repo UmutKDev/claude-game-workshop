@@ -1,7 +1,8 @@
 # Real key events, script-driven time
 
 A fallback for two cases: the tool sends key down and key up at the same instant, so no key can be
-held, or the browser holds back the animation frames of a pane that you cannot bring on screen. The
+held, or the browser holds back the animation frames of a pane that you cannot bring on screen. First try the driver
+`${CLAUDE_SKILL_DIR}/kit/browser.mjs`, which has neither limit; this page is for when it finds no browser. The
 tool still sends real key events. A script in the page runs the game's own fixed step while the key
 is down. This is weaker evidence than a playtest and is never reported as one.
 

@@ -30,7 +30,8 @@ or sound missing" (13 and 16).
 4. Fix the file type before searching (first table).
 5. Fix the acceptable licences before searching (second table).
 6. Pick the source that serves that type (third table). The facts behind that table, each with its
-   check date and whether it was verified, are in `references/source-terms.md`.
+   check date and whether it was verified, are in `references/source-terms.md`;
+   for a motion clip or a voice in `references/motion-and-voice-terms.md`.
 7. Ask before anything leaves the machine. Tell the user which site or API would be searched and
    with which words, and wait for a yes to that search. A page the user named can be read without
    asking. With no yes, return the search the user can run themselves and what to look for on the
@@ -63,6 +64,8 @@ delegating message which online lookups the user agreed to; without that it work
 | A sound tied to an event (door, footstep, engine) | sound effect | length, and whether it loops |
 | A sound tied to a place (wind) | ambience | loop length |
 | Music | music track | length, and whether it loops. A separate need from sound effects |
+| A figure that moves | animation clip | the skeleton it has to fit, root motion or not, loop or once |
+| Somebody who speaks | voice line | the language, who may use the voice for what, one file for each line |
 | Menus and HUD | UI pack | the pack's own terms |
 
 ### Licence
@@ -82,6 +85,7 @@ before taking one.
 | --- | --- | --- | --- |
 | Poly Haven | 3D models, textures, HDRIs | CC0 for every asset on the site | the site's licence page |
 | Freesound | sound effects and ambience | set per sound: CC0, CC BY or CC BY-NC, and an older Sampling Plus licence on some uploads. Its API needs a key | the licence line on the sound's own page |
+| Quaternius animation libraries | walking, fighting, talking and sitting clips for a humanoid | CC0 for these two and most others of the author; some newer packs differ | the pack's own page |
 | itch.io game assets | 2D, 3D, UI, music and sound packs | set per pack by its creator. The structured licence field is optional | the "Asset license" row under "More information". If it is absent: the description, then the archive |
 
 Three needs have their own skill in other plugins. If the blender-bridge plugin is installed and the

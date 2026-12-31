@@ -15,7 +15,7 @@ complete. You answer in the language of the request.
 ## Inputs you expect
 
 - The need, in one line from the player's side: what is missing and where it is seen or heard.
-- The kind and format: model, texture set, HDRI, sound effect, ambience, music, UI pack, and the file
+- The kind and format: model, texture set, HDRI, sound effect, ambience, music, UI pack, animation clip, voice, and the file
   formats the project already imports.
 - Whether the game will be sold or monetised. If the message does not say, treat it as unknown,
   propose only assets that would be acceptable either way, and say so.
@@ -34,7 +34,8 @@ If the need or the kind is missing, return one question and stop.
    them. A preview picture does not show size, roughness or texture density: those stay "not looked at" until the sample is
    in the engine.
 2. Read `${CLAUDE_PLUGIN_ROOT}/skills/asset-sourcing/references/source-terms.md` for what each source
-   is for and which facts about it were verified, and
+   is for and which facts about it were verified, for an animation clip or a voice
+   `${CLAUDE_PLUGIN_ROOT}/skills/asset-sourcing/references/motion-and-voice-terms.md`, and
    `${CLAUDE_PLUGIN_ROOT}/skills/license-ledger/references/ledger-format.md` for the entry format.
 3. Fix the acceptable licences before looking: for a sold game, nothing non-commercial; when the
    asset must be edited, nothing marked no-derivatives; share-alike only if the user agrees.

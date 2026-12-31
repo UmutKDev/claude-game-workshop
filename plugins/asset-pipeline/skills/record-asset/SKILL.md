@@ -40,7 +40,8 @@ the team's own work it can be left out.
 
    If two places disagree, record `custom`, put both statements in `notes`, and tell the user.
 4. Check the per-source facts in the `asset-sourcing` skill's reference,
-   `${CLAUDE_PLUGIN_ROOT}/skills/asset-sourcing/references/source-terms.md`:
+   `${CLAUDE_PLUGIN_ROOT}/skills/asset-sourcing/references/source-terms.md` (animation clips and voices:
+   `motion-and-voice-terms.md` beside it):
    - Poly Haven: every asset on the site is CC0. The source is the asset's page.
    - Freesound: the licence is on the sound's own page. Take the version from its licence link.
    - itch.io: the "Asset license" row under "More information", then the description, then the

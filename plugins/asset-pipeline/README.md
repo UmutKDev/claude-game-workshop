@@ -29,8 +29,9 @@ Installing it installs `studio-core` too: the skills use its engine check and it
 | `record-asset` | Adds one ledger entry after reading the licence at its source, and quotes where it was read | you: `/asset-pipeline:record-asset <path> <source url>` |
 | `credits` | Generates the credits text, shows it, writes `CREDITS.md` at the project root | you: `/asset-pipeline:credits` |
 
-Two reference files hold the facts: `skills/asset-sourcing/references/source-terms.md` (what was read
-about each source on 2026-12-28) and `skills/license-ledger/references/ledger-format.md` (the format).
+Three reference files hold the facts: in `skills/asset-sourcing/references/`, `source-terms.md` (what was read
+about each site on 2026-12-28) and `motion-and-voice-terms.md` (animation clips, voices and what the stores ask, read on
+2026-12-31), and `skills/license-ledger/references/ledger-format.md` (the format).
 
 ## Agent
 

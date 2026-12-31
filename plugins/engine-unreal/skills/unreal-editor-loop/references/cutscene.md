@@ -13,6 +13,10 @@ any picture were not tried. What is only read says so. Other versions differ: co
 With the editor's own server (`references/epic-mcp.md`) the sequence can be built and read back by tools. The names and the scripts
 here are those of 5.9. In 5.8 (read) take the Sequencer toolsets that `list_toolsets` shows and `describe_toolset`; the scripts were
 not tried there. UnrealClaude has no tool for Sequencer: with 5.7 the user sets the shots from the plan file.
+[ue-mcp](https://github.com/db-lyon/ue-mcp) (MIT, read, not run) has some for 5.4 to 5.9, and it writes pictures through the camera cuts.
+It puts a C++ plugin into the project, compiled there except on Windows with 5.7 to 5.9, it can run any Python, and its setup takes
+the entry of Epic's own server out of the client's settings (it keeps a backup, and `--dry-run` shows the plan). Name it to the user
+with these facts, and leave the choice there.
 
 1. Let the engine teach the tools. Its own skills are read with `ToolsetRegistry.AgentSkillToolset.GetSkills` and full paths; a short
    name gives an empty answer without an error:

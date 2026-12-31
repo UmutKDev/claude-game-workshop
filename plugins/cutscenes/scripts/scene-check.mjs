@@ -2,13 +2,16 @@
 // Reads a cutscene's scene file and reports what breaks a scene as software: time without a camera,
 // shots that overlap, names nobody declared, a voice longer than its line, and a lasting change that
 // a skip would lose. `compare` holds the game's state after a skip against the state after watching, and with
-// --plan also against what the plan's "finish" promises.
+// --plan also against what the plan's "finish" promises. `stills` lists the pictures a review needs and what each has to
+// show. `voices` measures the recorded lines and writes their lengths into the file.
 // The format is described in skills/cutscene-contract/references/scene-file.md.
-import { readFileSync, realpathSync, statSync } from 'node:fs'
+import { readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const USAGE = `usage: node scene-check.mjs <scene.json>... [--names <names.json>]
        node scene-check.mjs compare <watched.json> <left early.json>... [--plan <scene.json>] [--ignore <path,path>]
+       node scene-check.mjs stills <scene.json> [--fps <frames a second, 60>]
+       node scene-check.mjs voices <scene.json>... [--write]
 Run it from the project folder: sound files are looked up from there.`
 const SLACK = 0.002 // seconds: a start and a length rounded to milliseconds are no gap, and a frame at 240 a second is longer
 const ROW = 40 // characters of a subtitle row, and
@@ -228,31 +231,142 @@ export function againstPlan(finish, state, ignore = []) {
 // How many values of a state the comparison looks at.
 const looked = (value, ignore, path = '') => (ignored(path, ignore) ? 0 : value !== null && typeof value === 'object' ? Object.entries(value).reduce((sum, [key, v]) => sum + looked(v, ignore, path ? `${path}.${key}` : key), 0) : 1)
 
+// The pictures a review needs, from the plan alone: first, middle and last frame of each shot, which are also both sides
+// of each cut, the middle of a blend, and the first second of play. Every time is the middle of a frame that is drawn, so
+// that a start rounded to milliseconds does not land one frame early.
+export function stillsOf(scene, fps = 60) {
+  const frameOf = (time) => Math.ceil(round(time * fps - 0.5)) // the first frame whose middle is not before this time
+  const middle = (frame) => (frame + 0.5) / fps
+  const inOrder = (list) => [...(list ?? [])].sort((a, b) => a.start - b.start)
+  const [shots, lines, cues] = [scene.shots, scene.lines, scene.cues].map(inOrder)
+  const on = (list, at) => list.filter((entry) => entry.start <= at && at < entry.start + (entry.seconds ?? 0))
+  const still = (n, name, moment, at, shows) => ({
+    file: `${scene.id}-${String(n).padStart(2, '0')}-${name}-${moment}.png`.replace(/[\\/:*?"<>|\s]+/g, '_'), at: round(at), shows,
+    text: on(lines, at).map((line) => (line.speaker ? `${line.speaker}: ${line.text}` : line.text)),
+    clips: Object.fromEntries(on(cues, at).filter((cue) => cue.who && cue.clip).map((cue) => [cue.who, cue.clip])),
+  })
+  const pictures = shots.flatMap((shot, i) => {
+    const next = shots[i + 1]
+    const blend = shot.blend ?? 0
+    const until = next?.start ?? Math.min(shot.start + shot.seconds, scene.seconds)
+    const [first, last] = [frameOf(shot.start + blend), frameOf(until) - 1]
+    const who = [shot.subject, ...(shot.with ?? [])]
+    // A shot shorter than a frame is never drawn; its one still shows what is there in its place.
+    const frames = last < first ? [['first', (shot.start + until) / 2]] : [['first', middle(first)], ['middle', middle((first + last) >> 1)], ['last', middle(last)]]
+    const moments = frames.filter(([, at], j) => !frames.slice(0, j).some(([, before]) => before === at))
+    return [...(blend ? [still(i + 1, shot.id, 'blend', middle(frameOf(shot.start + blend / 2)), [...new Set([...who, shots[i - 1]?.subject].filter(Boolean))])] : []), ...moments.map(([name, at]) => still(i + 1, shot.id, name, at, who))]
+  })
+  const play = [['first', 0], ['half', 0.5], ['second', 1]].map(([name, after]) => ({ ...still(shots.length + 1, 'play', name, middle(frameOf(scene.seconds + after)), []), text: [], clips: {} }))
+  return [...pictures, ...play]
+}
+
+// Where one value stands in a JSON text, as [from, to]. Writing only there keeps the layout the author gave the file.
+function spanOf(text, path) {
+  let at = 0
+  const skip = () => { while (at < text.length && ' \t\r\n:,\uFEFF'.includes(text[at])) at++ }
+  const word = () => {
+    const from = at
+    if (text[at] === '"') { at++; while (text[at] !== '"') at += text[at] === '\\' ? 2 : 1; at++ } else while (at < text.length && !' \t\r\n:,]}'.includes(text[at])) at++
+    return text.slice(from, at)
+  }
+  const walk = (rest) => {
+    skip()
+    const from = at
+    let found
+    if (text[at] === '{' || text[at] === '[') {
+      const list = text[at++] === '['
+      for (let i = 0; skip(), text[at] !== (list ? ']' : '}'); i++) {
+        const key = list ? i : JSON.parse(word())
+        const inside = walk(rest?.[0] === key ? rest.slice(1) : null)
+        if (rest?.[0] === key) found = inside // a key that stands twice: the last one counts, as in JSON.parse
+      }
+      at++
+    } else word()
+    return rest && (rest.length ? found : [from, at])
+  }
+  return walk(path)
+}
+
+// Writes the measured length of each recorded line into the text of a scene file. sounds as in checkScene. Starts, shots
+// and everything else stay: whether the picture waits for a longer line or the line is cut is a decision, no arithmetic.
+export function fitVoices(text, sounds) {
+  const rows = []
+  for (const [i, line] of (JSON.parse(text.replace(/^\uFEFF/, '')).lines ?? []).entries()) {
+    if (!isText(line?.audio)) { rows.push({ id: line?.id, open: 'no "audio", its time stays an estimate' }); continue }
+    const long = own(sounds, line.audio)
+    const problem = long === undefined ? `there is no file ${line.audio}` : long === null ? `the length of ${line.audio} was not read, only uncompressed WAV files are` : long === 0 ? `${line.audio} holds no sound` : null
+    if (problem) { rows.push({ id: line.id, problem }); continue }
+    const seconds = Math.ceil(round(long * 1000)) / 1000
+    if (seconds !== line.seconds) {
+      const [there, start] = ['seconds', 'start'].map((key) => spanOf(text, ['lines', i, key]))
+      const [from, to] = there ?? start ?? []
+      if (from === undefined) { rows.push({ id: line.id, problem: 'no "start", so there is no place to write to' }); continue }
+      text = `${text.slice(0, from)}${there ? '' : `${text.slice(from, to)}, "seconds": `}${seconds}${text.slice(to)}`
+    }
+    rows.push({ id: line.id, was: line.seconds, seconds })
+  }
+  return { text, rows }
+}
+
 const soundSeconds = (path) => {
   if (!statSync(path, { throwIfNoEntry: false })?.isFile()) return undefined
   try { return wavSeconds(readFileSync(path)) } catch { return null } // too large, or no right to read it
 }
 const usage = (message) => Object.assign(new Error(`${message}\n\n${USAGE}`), { exitCode: 2 })
+const textOf = (path) => {
+  let bytes
+  try { bytes = readFileSync(path) } catch { throw usage(`cannot read ${path}`) }
+  // Another encoding would be read with replacement characters, and `voices` would write those back over the words.
+  try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes) } catch { throw Object.assign(new Error(`${path} is not UTF-8: save it in that encoding first`), { exitCode: 1 }) }
+}
 const read = (path) => {
-  let text
-  try { text = readFileSync(path, 'utf8') } catch { throw usage(`cannot read ${path}`) }
+  const text = textOf(path)
   try { return JSON.parse(text.replace(/^\uFEFF/, '')) } catch (error) { throw Object.assign(new Error(`${path} is not valid JSON: ${error.message}`), { exitCode: 1 }) }
 }
 
 function main(argv) {
-  const comparing = argv[0] === 'compare'
-  const options = comparing ? ['--ignore', '--plan'] : ['--names']
+  const MODES = { check: ['--names'], compare: ['--ignore', '--plan'], stills: ['--fps'], voices: ['--write'] }
+  const mode = argv[0] !== 'check' && Object.hasOwn(MODES, argv[0] ?? '') ? argv[0] : 'check'
+  const comparing = mode === 'compare'
   const files = []
   const given = {}
-  for (let i = comparing ? 1 : 0; i < argv.length; i++) {
-    if (options.includes(argv[i])) { const option = argv[i]; given[option] = argv[++i]; if (!given[option]) throw usage(`${option} needs a value`) }
+  for (let i = mode === 'check' ? 0 : 1; i < argv.length; i++) {
+    if (argv[i] === '--write' && mode === 'voices') given['--write'] = true
+    else if (MODES[mode].includes(argv[i])) { const option = argv[i]; given[option] = argv[++i]; if (!given[option]) throw usage(`${option} needs a value`) }
     else if (argv[i].startsWith('--')) throw usage(`unknown option ${argv[i]}`)
     else files.push(argv[i])
   }
   if (files.length < (comparing ? 2 : 1)) throw usage(comparing ? 'compare needs two dumps of the state' : 'no scene file given')
   let failed = false
 
-  if (comparing) {
+  const measured = (scene) => Object.fromEntries((Array.isArray(scene?.lines) ? scene.lines : []).filter((line) => isText(line?.audio)).map((line) => [line.audio, soundSeconds(line.audio)]))
+
+  if (mode === 'stills') {
+    if (files.length > 1) throw usage('stills takes one scene file')
+    const fps = Number(given['--fps'] ?? 60)
+    if (!(fps > 0 && fps <= 1000)) throw usage(`--fps has to be a number of frames, not ${given['--fps']}`)
+    const scene = read(files[0])
+    // A voice that is not recorded yet is no reason to have no pictures.
+    const { errors } = checkScene(scene, { sounds: Object.fromEntries(Object.keys(measured(scene)).map((path) => [path, null])) })
+    if (errors.length) throw Object.assign(new Error(`${files[0]} has errors, so its times cannot be trusted:\n${errors.map((error) => `  ${error}`).join('\n')}`), { exitCode: 1 })
+    console.log(`[\n${stillsOf(scene, fps).map((still) => `  ${show(still)}`).join(',\n')}\n]`)
+  } else if (mode === 'voices') {
+    for (const file of files) {
+      const scene = read(file)
+      const { text, rows } = fitVoices(textOf(file), measured(scene))
+      console.log(file)
+      for (const { id, open, problem, was, seconds } of rows) console.log(`  ${id}: ${open ?? problem ?? (was === seconds ? `${seconds} s, as in the file` : `${seconds} s, the file said ${was ?? 'nothing'}`)}`)
+      if (!rows.length) console.log('  no line')
+      failed ||= rows.some((row) => row.problem)
+      const changed = rows.some((row) => row.seconds !== row.was)
+      if (changed && given['--write']) { writeFileSync(file, text); console.log('  written. Look at the starts and the shots round the lines that grew') } else if (changed) console.log('  nothing was written, --write does that')
+      const { errors, notes } = checkScene(JSON.parse(text.replace(/^\uFEFF/, '')), { sounds: measured(scene) })
+      const now = changed ? ' with these lengths' : ''
+      for (const error of errors) console.log(`  error${now}: ${error}`)
+      for (const note of notes) if (rows.some((row) => note.startsWith(`${row.id} and `) || note.startsWith(`${row.id}: `))) console.log(`  note${now}: ${note}`)
+      failed ||= errors.length > 0
+    }
+  } else if (comparing) {
     const watched = read(files[0])
     const ignore = given['--ignore']?.split(',').map((path) => path.trim()).filter(Boolean) ?? []
     const size = looked(watched, ignore)
@@ -280,8 +394,7 @@ function main(argv) {
     if (given['--names'] && !Array.isArray(names)) throw Object.assign(new Error(`${given['--names']} has to be a list of names`), { exitCode: 1 })
     for (const file of files) {
       const scene = read(file)
-      const sounds = Object.fromEntries((Array.isArray(scene?.lines) ? scene.lines : []).filter((line) => isText(line?.audio)).map((line) => [line.audio, soundSeconds(line.audio)]))
-      const { errors, notes, summary } = checkScene(scene, { names, sounds })
+      const { errors, notes, summary } = checkScene(scene, { names, sounds: measured(scene) })
       console.log(`${file}\n${summary}`)
       for (const error of errors) console.log(`  error: ${error}`)
       for (const note of notes) console.log(`  note: ${note}`)

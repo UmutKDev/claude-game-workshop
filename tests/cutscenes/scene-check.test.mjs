@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { againstPlan, checkScene, compareStates, wavSeconds } from '../../plugins/cutscenes/scripts/scene-check.mjs'
+import { againstPlan, checkScene, compareStates, fitVoices, stillsOf, wavSeconds } from '../../plugins/cutscenes/scripts/scene-check.mjs'
 
 const script = fileURLToPath(new URL('../../plugins/cutscenes/scripts/scene-check.mjs', import.meta.url))
 const formatPage = fileURLToPath(new URL('../../plugins/cutscenes/skills/cutscene-contract/references/scene-file.md', import.meta.url))
@@ -191,6 +191,49 @@ test('a state is held against what the plan promises', () => {
   assert.equal(againstPlan({ height: 3.3 }, { height: 3.31 }).broken.length, 1)
 })
 
+test('the stills of a scene: both sides of each cut, what each has to show, and the first second of play', () => {
+  const scene = example()
+  const stills = stillsOf(scene, 30)
+  assert.deepEqual(stills.map((still) => still.at), [0.017, 1.25, 2.483, 2.517, 3.483, 4.483, 4.517, 5.75, 6.983, 7.017, 7.517, 8.017])
+  assert.deepEqual(stills[4], { file: 'drawbridge-02-guard-middle.png', at: 3.483, shows: ['guard', 'chain'], text: ['guard: Bridge is coming down!\nMind your feet!'], clips: { chain: 'Chain_Turn', guard: 'Guard_Shout' } })
+  assert.deepEqual(stills.at(-1), { file: 'drawbridge-04-play-second.png', at: 8.017, shows: [], text: [], clips: {} })
+  assert.equal(new Set(stills.map((still) => still.file)).size, stills.length)
+})
+
+test('the stills of a blend show both, and a shot of one frame gives one still', () => {
+  const scene = example()
+  Object.assign(scene.shots[1], { start: 2, seconds: 2.5, blend: 0.5 })
+  const blended = stillsOf(scene, 60).filter((still) => /chain-last|guard/.test(still.file))
+  assert.deepEqual(blended.map((still) => [still.file.split('-').at(-1), still.at]), [['last.png', 1.992], ['blend.png', 2.258], ['first.png', 2.508], ['middle.png', 3.492], ['last.png', 4.492]])
+  assert.deepEqual(blended[1].shows, ['guard', 'chain'])
+  const flash = { id: 'a/b', seconds: 1 / 30, shots: [{ id: 'x', start: 0, seconds: 1 / 30, subject: 'door' }] }
+  assert.deepEqual(stillsOf(flash, 30).filter((still) => still.shows.length).map((still) => still.file), ['a_b-01-x-first.png'])
+})
+
+test('a still lies in its own shot, and every shot has one, at any length and frame rate', () => {
+  const ms = (v) => Math.round(v * 1000) / 1000
+  for (const fps of [24, 30, 60]) for (const frames of [1, 2, 3, 7]) for (let from = 1; from < 120; from++) {
+    const cuts = [0, from, from + frames, from + frames + 40].map((frame) => ms(frame / fps))
+    const shots = ['a', 'b', 'c'].map((id, i) => ({ id, start: cuts[i], seconds: ms(cuts[i + 1] - cuts[i]), subject: id }))
+    const stills = stillsOf({ id: 's', seconds: cuts[3], shots }, fps).filter((still) => still.shows.length)
+    for (const { at, shows, file } of stills) assert.equal(shots.findLast((shot) => shot.start <= at).id, shows[0], `${file} at ${at}, ${fps} a second`)
+    assert.equal(stills.filter((still) => still.shows[0] === 'b').length, Math.min(3, frames), `${frames} frames from ${from}, ${fps} a second`)
+  }
+})
+
+test('measured voices are written into the file and nothing else moves', () => {
+  const text = `\uFEFF{ "lines": [\r\n  { "id": "a", "start": 1, "seconds": 2, "text": "She said \\"seconds\\": 9 }", "audio": "a.wav" },\r\n\t{"id":"b","start":4.5,"text":"[no]","audio":"b.wav"},\r\n  { "id": "c", "start": 7, "seconds": 1, "text": "silent" },\r\n  { "id": "d", "start": 9, "seconds": 1.5, "text": "same", "audio": "d.wav" }\r\n], "seconds": 12 }\n`
+  const { text: fitted, rows } = fitVoices(text, { 'a.wav': 2.4079166, 'b.wav': 0.551, 'd.wav': 1.5 })
+  assert.equal(fitted, text.replace('"seconds": 2,', '"seconds": 2.408,').replace('"start":4.5,', '"start":4.5, "seconds": 0.551,'))
+  assert.deepEqual(rows.map((row) => row.seconds), [2.408, 0.551, undefined, 1.5])
+  assert.match(rows[2].open, /estimate/)
+  for (const [sound, why] of [[undefined, /no file/], [null, /not read/], [0, /no sound/]]) {
+    const left = fitVoices(text, { 'a.wav': sound, 'b.wav': sound, 'd.wav': sound })
+    assert.equal(left.text, text)
+    assert.match(left.rows[0].problem, why)
+  }
+})
+
 test('the command line: exit codes, a linked folder, and no silent pass', () => {
   const dir = mkdtempSync(join(tmpdir(), 'scene-check-'))
   const file = (name, value) => { writeFileSync(join(dir, name), typeof value === 'string' ? value : JSON.stringify(value)); return name }
@@ -230,6 +273,32 @@ test('the command line: exit codes, a linked folder, and no silent pass', () => 
     assert.equal(go('compare', file('mark.json', `\uFEFF${JSON.stringify({ door: true, clock: 7 })}`), 'same.json').code, 0, 'a byte order mark is no fault')
     scene.lines[0].audio = '.'
     assert.match(go(file('folder.json', scene)).text, /there is no file \./)
+
+    const stills = go('stills', 'good.json', '--fps', '30')
+    assert.equal(stills.code, 0, stills.text)
+    assert.equal(JSON.parse(stills.text).length, 12)
+    assert.equal(go('stills', file('no-voice-yet.json', { ...scene, lines: [{ ...scene.lines[0], audio: 'later.wav' }] })).code, 0, 'pictures do not wait for a voice')
+    assert.equal(go('stills', file('gap.json', { ...scene, shots: scene.shots.slice(1) })).code, 1)
+    for (const args of [['stills', 'good.json', '--fps', 'x'], ['stills', 'good.json', 'good.json'], ['stills'], ['voices'], ['voices', 'good.json', '--fps', '30'], ['good.json', '--write']]) assert.equal(go(...args).code, 2, args.join(' '))
+
+    writeFileSync(join(dir, 'line.wav'), wav(1.25))
+    scene.lines[0].audio = 'line.wav'
+    const before = readFileSync(join(dir, file('spoken.json', JSON.stringify(scene, null, 2))), 'utf8')
+    assert.match(go('voices', 'spoken.json').text, /1.25 s, the file said 2[\s\S]*nothing was written/)
+    assert.equal(readFileSync(join(dir, 'spoken.json'), 'utf8'), before)
+    assert.equal(go('voices', 'spoken.json', '--write').code, 0)
+    assert.equal(JSON.parse(readFileSync(join(dir, 'spoken.json'), 'utf8')).lines[0].seconds, 1.25)
+    const talk = { ...scene, lines: [{ ...scene.lines[0], start: 2, seconds: 1, speaker: 'guard' }, { id: 'answer', start: 3, seconds: 1, speaker: 'chain', text: 'No.' }] }
+    const over = go('voices', file('talk.json', talk), '--write')
+    assert.equal(over.code, 0)
+    assert.match(over.text, /note with these lengths: drawbridge-01 and answer are on at the same time/)
+    writeFileSync(join(dir, 'old.json'), Buffer.from('{ "id": "t\u00fcr" }', 'latin1'))
+    assert.match(go('voices', 'old.json', '--write').text, /not UTF-8/)
+    assert.equal(readFileSync(join(dir, 'old.json')).length, 15, 'a file in another encoding stays as it is')
+    writeFileSync(join(dir, 'line.wav'), wav(9))
+    const tooLong = go('voices', 'spoken.json', '--write')
+    assert.equal(tooLong.code, 1)
+    assert.match(tooLong.text, /drawbridge-01 runs to 11.6 s, and the scene ends at 7 s/)
 
     const long = go('compare', file('long.json', { save: `${'x'.repeat(200)}awake` }), file('long2.json', { save: `${'x'.repeat(200)}asleep` })).text
     assert.match(long, /xawake"/)

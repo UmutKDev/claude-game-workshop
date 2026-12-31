@@ -61,7 +61,7 @@ it is not, name it to the user as a suggestion and continue.
 | --- | --- |
 | Which problem to fix first in an existing game | `studio-core:triage-lead` |
 | Checking a report before the user is told it is verified | `studio-core:evidence-auditor` |
-| One visual layer in engine code; judging the before and after frames | `render-pipeline:technical-artist`, `render-pipeline:frame-reviewer` |
+| One visual layer in engine code; judging the before and after frames, or the stills of a cutscene | `render-pipeline:technical-artist`, `render-pipeline:frame-reviewer` |
 | Hit code; a read-only audit of it | `hit-feel:combat-feel-engineer`, `hit-feel:hit-contract-auditor` |
 | A contact sound built and measured | `game-audio:sound-designer` |
 | Finding assets and reading their terms | `asset-pipeline:asset-librarian` |

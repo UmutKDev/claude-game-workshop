@@ -38,6 +38,17 @@ When a person made the scene in the editor, keep it, in one flat `AnimationPlaye
 - For the plan file a script reads the times back: true keys on a camera's `current` are shots, text and audio keys are lines,
   Animation keys are cues (`track_get_key_time`, `track_get_key_value`). The rest of the plan stays by hand.
 
+## Add-ons that may already be there
+
+Both are MIT and read, not run. The user adds them; neither is needed.
+
+- [Phantom Camera](https://github.com/ramokz/phantom-camera) (Godot 4.4 or later) moves the real camera between several set-up
+  ones. A change is a move of one second unless its tween has the duration 0: check every hard cut. Focus and exposure
+  animated on it play in the editor and not in the game.
+- [Dialogue Manager 4](https://github.com/nathanhoad/godot_dialogue_manager) (Godot 4.6 or later) runs talk with a fixed id for each
+  line: take these ids for `lines`. Its `skip_mutations()`, from 4.3.0 on, stops waiting for a running action and does not end
+  it, so what lasts belongs into `finish()` here too. Read the version in the add-on's `plugin.cfg`.
+
 ## Leave
 
 What each call does to a scene on an `AnimationPlayer`:
@@ -102,6 +113,8 @@ not reach animations, and they drop the output of a game that ends by itself, so
 godot --path . --write-movie /abs/out/frame.png --fixed-fps 30 --quit-after 240
 ```
 
+- PNG gives one numbered picture for each frame. For the stills that the contract's `scene-check.mjs stills --fps 30` lists, the one at
+  time `at` is number `floor(at * 30)` counted from the picture in which the scene begins.
 - Write PNG or AVI. The OGV writer [can write without end](https://github.com/godotengine/godot/issues/126240).
 - The size comes from the project settings or `override.cfg`, not from `--resolution`.
 - In a cloud thread without a graphics card the same command works under `xvfb-run` with `mesa-vulkan-drivers`, never with `--headless`.

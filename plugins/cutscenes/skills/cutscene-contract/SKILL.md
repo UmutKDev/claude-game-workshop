@@ -42,7 +42,8 @@ reference files. What was run, and what was only read, stands beside each engine
 3. List what this game cannot show (faces, hands, contact, missing clips) and plan the shots round it. Look at the clips and
    models that exist before you name one.
 4. Write the scene file as `${CLAUDE_SKILL_DIR}/references/scene-file.md` describes it, times taken from the voice or from
-   the lines read aloud. Check it, and repeat the check after every change:
+   the lines read aloud. Once a voice is recorded, `scene-check.mjs voices` writes its length in, before any shot is timed
+   (`scene-file.md`). Check the file, and repeat the check after every change:
 
    ```bash
    node "${CLAUDE_PLUGIN_ROOT}/scripts/scene-check.mjs" cutscenes/<id>.json --names cutscenes/names.json
@@ -62,11 +63,22 @@ reference files. What was run, and what was only read, stands beside each engine
    ```
 
    Keep the ones that need no engine as automated tests in the project's own runner.
-8. Look at stills: the first, middle and last frame of each shot and the frames on both sides of each cut, then the first
-   second of play, at each frame shape the game runs in, an upright phone too. In each: is the subject there, in front and
-   readable; does anyone stand in a rest pose, slide, or pass through something; is the HUD or a marker of play still on;
-   does the text cover the subject. A flash of one frame is in no still: where frames can be stepped, draw them all once
-   and let a script name those that differ most from both neighbours.
+8. Look at stills. This lists them from the plan, both sides of each cut and the first second of play among them, each
+   with its time, who has to be there, the words on the screen and what everyone is doing:
+
+   ```bash
+   mkdir -p game-records/frames/<id>
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/scene-check.mjs" stills cutscenes/<id>.json --fps 60 > game-records/frames/<id>/stills.json
+   ```
+
+   Take each at its time and under its name, into one folder for each frame shape the game runs in, an upright phone too:
+   `game-records/frames/<id>/16x9/`, `.../9x19/`. The three named `play` come from a run that has left the scene, not from the
+   scene drawn at a later time. If the `render-pipeline` plugin is installed, hand each folder, the list and the plan to its agent `render-pipeline:frame-reviewer`:
+   it has not built the scene and sees what you expect to see. If it is not, open every still by itself and ask: is
+   everyone there, in front and readable; does anyone stand in a rest pose, float, or pass through something; is anything of
+   play still on; does the text cover a face or the subject; does the still belong to its own shot. A flash of one frame is
+   in no still: where frames can be stepped, draw them all once and let a script name those that differ most from both
+   neighbours.
 9. Then improve one thing per round (`studio-core:one-variable-iteration`): sound, light, one camera move, a better clip.
    Check the file after each, and the stills of the shots it touched.
 10. Ask a person to watch it once, with sound, from the moment before it to the first seconds after it.
@@ -75,7 +87,7 @@ How this is built, left and tried in the project's engine stands in `references/
 `engine-godot:godot-run-fix-loop`, `engine-unity:unity-editor-loop`, `engine-unreal:unreal-editor-loop`, or for a browser game
 `engine-web:web-real-input-playtest`. If the plugin is installed, load the skill and read that page before step 4; if it is not, name
 it as a suggestion and follow the steps above. Other parts, each only if installed, else as a suggestion: ambience and music
-`game-audio:sfx-ambience-music`, a spoken line `gen-media:voice-with-kokoro`, a missing motion `gen-media:motion-with-motionbricks`, and
+`game-audio:sfx-ambience-music`, a spoken line `gen-media:voice-with-kokoro`, a missing motion or a voice in another language `asset-pipeline:asset-sourcing`, and
 `asset-pipeline:license-ledger` for every file that is added.
 
 ## Verify
@@ -88,7 +100,7 @@ it as a suggestion and follow the steps above. Other parts, each only if install
 | Retry, load and a second visit | the scene plays or not, as `plays` says, and the state holds what `finish` sets |
 | Pause during a line | picture, voice and text stop and go on together |
 | The game's own tests and recorded runs | the same results as before the scene was added |
-| Stills of each shot | the subject is there, and nothing of play is left in the frame |
+| Every still of the list, looked at one by one | the subject is there, nothing of play is left, and every "no" of the reviewer is repaired or answered |
 
 Report which of these ran and which did not. Say in words that nobody has watched it with sound, as long as nobody has.
 

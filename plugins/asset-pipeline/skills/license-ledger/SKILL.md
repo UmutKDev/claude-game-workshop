@@ -66,7 +66,8 @@ it.
    record `custom`, put both statements in `notes`, and tell the user. If the terms cannot be found,
    write no entry and no placeholder such as `unknown` or `tbd`, which the checker refuses: tell the
    user the file is unrecorded and why. What was read about each source,
-   with its check date: `${CLAUDE_PLUGIN_ROOT}/skills/asset-sourcing/references/source-terms.md`.
+   with its check date: `${CLAUDE_PLUGIN_ROOT}/skills/asset-sourcing/references/source-terms.md`, for
+   animation clips and voices `motion-and-voice-terms.md` beside it.
 5. Choose the `license` value. Use the SPDX id when the licence has one, with the version the
    licence link on the item shows. Use `LicenseRef-<name>` for a named licence with no SPDX id, such
    as Freesound's old Sampling Plus. Use `custom` for terms the creator wrote in prose, `generated`

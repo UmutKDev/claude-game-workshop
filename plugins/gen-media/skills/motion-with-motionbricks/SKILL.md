@@ -55,7 +55,8 @@ licence terms.
 
 A mesh without a skeleton comes first: `gen-media:rig-with-unirig`. For motion from text, HY-Motion 1.0 exists, but its
 licence forbids using or distributing the generated clips in the European Union, the United Kingdom and South Korea, so
-it does not fit a game sold worldwide.
+it does not fit a game sold worldwide. Ready clips and other tools, with what a sold game may do with each:
+`asset-pipeline:asset-sourcing`, if installed.
 
 ## Do this
 

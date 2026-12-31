@@ -99,7 +99,7 @@ everything under `game-records/`: the captures in `game-records/frames/` are rec
 licence entry.
 
 ```text
-models   .glb .gltf .fbx .obj .blend .dae .usdz .vox
+models   .glb .gltf .fbx .obj .blend .dae .usdz .vox .bvh
 images   .png .jpg .jpeg .webp .tga .bmp .exr .hdr .ktx2 .dds .psd .aseprite
 audio    .wav .ogg .mp3 .flac .aif .aiff .m4a
 fonts    .ttf .otf .woff .woff2          video   .mp4 .webm

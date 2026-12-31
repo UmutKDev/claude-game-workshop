@@ -91,8 +91,10 @@ For sound in general: `engine-web:web-audio`.
 ## Look at any moment
 
 Let the page open at a scene time, for example `if (ask.has('at')) show(Number(ask.get('at')))` in place of the loop. Then take
-the stills the contract asks for with the browser tool of the session: first, middle and last of each shot, both sides of each
-cut, at each frame shape.
+the stills that the contract's `scene-check.mjs stills` lists, each at its `at`, with the browser tool of the session, at each frame
+shape. The words and the HUD belong into the picture: take the page, not the canvas alone.
+The three stills named `play` are not to be had this way, because `show()` never leaves the scene: start it close to its end, let
+`finish()` run, and take them 0, 0.5 and 1 s afterwards.
 
 Without a graphics card, as in a cloud thread, Chrome draws WebGL 2 on the processor with `--use-angle=swiftshader
 --enable-unsafe-swiftshader`. The second flag lowers the browser's protection, so use it for the project's own page only. A

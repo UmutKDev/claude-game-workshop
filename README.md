@@ -105,7 +105,7 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Disciplines | `game-audio` | Impact sound layers, loudness measurement, comparison at equal level | none | `audio-measure` |
 | Disciplines | `asset-pipeline` | Asset sources, the licence record, the import check | 2 | `asset-ledger` |
 | Disciplines | `perf-budget` | The frame budget, repeatable measurement, comparison under the same conditions | 1 | `perf-log` |
-| Disciplines | `cutscenes` | Whether a scene is needed and in which form, one plan file per scene, one finish step for watching, skipping and loading | none | `scene-check` |
+| Disciplines | `cutscenes` | Whether a scene is needed and in which form, one plan file per scene, one finish step for watching, skipping and loading, stills held against the plan | none | `scene-check` |
 | Engines | `engine-godot` | Everything about Godot: the editor through godot-mcp, the run-and-fix loop, and the Godot side of hit events, frame capture, visual layers and cutscenes | none | none |
 | Engines | `engine-unity` | Everything about Unity: the editor through MCP for Unity, the editor loop, and the Unity side of hit events, frame capture, visual layers and cutscenes | none | none |
 | Engines | `engine-unreal` | Everything about Unreal: the editor through its own MCP server or UnrealClaude, the editor loop, and the Unreal side of hit events, frame capture, visual layers and cutscenes | none | none |
@@ -213,6 +213,11 @@ The plugins describe these tools, check their licences and say how the result is
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | Trailers | Windows, Linux, macOS 13 or newer; no graphics card needed | `gen-media:trailer-with-hyperframes` |
 | [LLMUnity](https://github.com/undreamai/LLMUnity) | Characters that answer free text | Windows, Linux, macOS; no browser build | `engine-unity:unity-local-dialogue` |
 | [Mirror](https://github.com/MirrorNetworking/Mirror) | Multiplayer in Unity | any computer with Unity, plus a server or a relay | `engine-unity:unity-multiplayer-mirror` |
+| [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | Mouth shapes for a recorded line | Windows, macOS, Linux; no graphics card needed | `cutscenes:cutscene-contract` |
+| [IRIS](https://github.com/electronicarts/IRIS) | Flashes in a recording, and stripes with an option of its Python port | Windows, Linux; on a Mac its Python port; no graphics card needed | `cutscenes:cutscene-contract` |
+| [GameDirector](https://github.com/Sttrevens/GameDirector) | Trying several cameras on one moment | Windows, macOS, Linux, with Unity, Godot or three.js | `cutscenes:cutscene-contract` |
+| [Phantom Camera](https://github.com/ramokz/phantom-camera) and [Dialogue Manager 4](https://github.com/nathanhoad/godot_dialogue_manager) | Cameras and talk in Godot | any computer with Godot | `engine-godot` |
+| [ue-mcp](https://github.com/db-lyon/ue-mcp) | Sequencer in Unreal 5.4 to 5.9 | Windows with 5.7 to 5.9; everything else with a C++ compiler | `engine-unreal` |
 | [Aura Autopilot](https://github.com/ramenvr/autopilot) | Playing and checking the game | Windows, macOS, plus a paid cloud model | `studio-core:playtest-with-autopilot` |
 
 Two licences decide more than the hardware. The documented export of TRELLIS.2 uses parts that are not cleared for a game that is sold. [HY-Motion 1.0](https://github.com/Tencent-Hunyuan/HY-Motion-1.0) and [HunyuanVideo-Foley](https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley), both for NVIDIA cards, exclude the European Union, the United Kingdom and South Korea, also for what they generate. They are recorded in the registry and have no skill.

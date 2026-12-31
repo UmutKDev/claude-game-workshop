@@ -141,7 +141,7 @@ A plugin belongs to exactly one layer. The table of what goes where is in `CONTR
 - Skills and tools keep their records in the user's game project, in the `game-records/` folder:
   `baseline.json`, `iterations.md`, `perf-log.jsonl`, `asset-ledger.json` and `frames/` (before
   and after captures named `NN-<change>-before.png` and `NN-<change>-after.png`, NN being the
-  entry number). Everything under `game-records/` is a record, never an asset that needs a licence
+  entry number, and one folder for each cutscene with its stills). Everything under `game-records/` is a record, never an asset that needs a licence
   entry.
 - `studio-core:one-variable-iteration` is the single source for this layout and for the
   `iterations.md` entry format (Change, Player should notice, Check, Result, Decision). Other

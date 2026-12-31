@@ -174,7 +174,7 @@ Also installs: `studio-core@claude-game-workshop`
 
 | Agent | What it is for |
 | --- | --- |
-| `render-pipeline:frame-reviewer` | Judges a before and after screenshot pair for readability only, by the art bible's readability rules or four fixed items, and says which frame it could not see. |
+| `render-pipeline:frame-reviewer` | Judges captured frames for readability and faults only: a before and after pair of one visual layer, or the stills of a cutscene against its plan file. |
 | `render-pipeline:technical-artist` | Implements exactly one visual layer (a shadow map, fog, a normal map, bloom) behind a switch and stops for the frame check. |
 
 #### Hooks
@@ -581,3 +581,9 @@ None of these sources is a marketplace entry. Their pinned commit ids and known 
 | [Mirror](https://github.com/MirrorNetworking/Mirror) | not in the source document | guide only | `engine-unity` | MIT |
 | [Aura Autopilot](https://github.com/ramenvr/autopilot) | not in the source document | guide only | `studio-core` | Apache-2.0; the services it needs have terms of their own |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | not in the source document | guide only | `gen-media` | Apache-2.0 for the local tool; HeyGen's hosted service has terms of its own |
+| [GameDirector](https://github.com/Sttrevens/GameDirector) | not in the source document | guide only | `cutscenes` | MIT |
+| [IRIS](https://github.com/electronicarts/IRIS) | not in the source document | guide only | `cutscenes` | BSD-3-Clause |
+| [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | not in the source document | guide only | `cutscenes` | MIT, with third-party parts under BSD and similar terms (GitHub reports NOASSERTION) |
+| [Dialogue Manager 4](https://github.com/nathanhoad/godot_dialogue_manager) | not in the source document | guide only | `engine-godot` | MIT |
+| [Phantom Camera](https://github.com/ramokz/phantom-camera) | not in the source document | guide only | `engine-godot` | MIT |
+| [ue-mcp](https://github.com/db-lyon/ue-mcp) | not in the source document | guide only | `engine-unreal` | MIT |

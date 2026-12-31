@@ -96,4 +96,7 @@ program.
   The speaker is named when the speaker changes.
 - A player who asked for less motion or no camera shake gets it here too: cut between still cameras in place of moves.
 - No flashing. There are [published limits](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-118-photosensitivity.md),
-  and this plugin does not measure them.
+  and this plugin does not measure them. [IRIS](https://github.com/electronicarts/IRIS) by Electronic Arts (BSD-3-Clause, the user
+  installs it) reads a recording and names flashes. It misses some, and a pass is no certificate. On a Mac its Python port
+  `iris-pse-detection` is the easier way. Stripes are looked at only when that is switched on, in the port with
+  `iris scene.mp4 --pattern-detection`; the ready programs for Windows and Linux are from 2024 and good for flashes only.

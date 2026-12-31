@@ -24,7 +24,7 @@ function project(files) {
 }
 
 test('asset files are recognised by extension, code and docs are not', () => {
-  for (const p of ['a.GLB', 'tex/rock_nor.png', 'sfx/step.ogg', 'font.woff2']) assert.ok(isAsset(p), p)
+  for (const p of ['a.GLB', 'tex/rock_nor.png', 'sfx/step.ogg', 'font.woff2', 'motion/walk.bvh']) assert.ok(isAsset(p), p)
   for (const p of ['main.js', 'README.md', 'scene.tscn', 'data.json']) assert.ok(!isAsset(p), p)
 })
 

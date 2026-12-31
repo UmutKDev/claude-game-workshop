@@ -44,6 +44,13 @@ Each of them has a shot that avoids it:
 | walk up steps, sit down, turn on the spot | the arrival, cut to the pose |
 | act a feeling | what the character does next, the pause before it, the light |
 
+If a mouth has to move all the same, [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) (MIT, the user installs it)
+turns a recorded line into mouth shapes with their times, as JSON. Every language but English takes `-r phonetic`, which is less
+precise, and two users report poor results with generated voices: try one line first.
+
+A clip the game does not have can come from outside. Which sources of motion a sold game may use stands in
+`asset-pipeline:asset-sourcing`, if installed; many tools that take motion from a video may not be used for one.
+
 ## What helps with little work
 
 - **Sound first.** Record or write the lines, lay them out, and take the times from them. A mobile game with over 2,000
@@ -51,7 +58,9 @@ Each of them has a shot that avoids it:
   Without a voice, read the line aloud and measure it.
 - **Never silent.** A bed of the place's own ambience under the whole scene, also across the cuts.
 - **Timing before pictures.** A drawn storyboard [says nothing about pacing](https://www.gcores.com/articles/147724). Grey
-  volumes with the real times and a scratch voice do, and at that point a change costs minutes.
+  volumes with the real times and a scratch voice do, and at that point a change costs minutes. For several cameras on one
+  moment in Unity, Godot or three.js there is [GameDirector](https://github.com/Sttrevens/GameDirector) (MIT, one early release
+  by one author): it films shots from a JSON file, outside the running game.
 - **The cut from play into the scene is the hard one**, says [the same article](https://gamedeveloper.com/art/how-to-build-a-better-cutscene):
   nobody knows the player's pose and place at that moment. Open on a clearly different angle, a detail or a cutaway. End on
   a shot close to the play camera, with the figure where the scene left it.

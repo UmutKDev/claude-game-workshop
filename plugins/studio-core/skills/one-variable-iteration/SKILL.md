@@ -25,7 +25,7 @@ that layout. The other skills of this marketplace refer to it and define no vari
 | --- | --- | --- |
 | `game-records/baseline.json` | the fixed test conditions | step 2 below, or the user's `/studio-core:baseline` |
 | `game-records/iterations.md` | one entry per change, in the format below | step 9 |
-| `game-records/frames/` | before and after captures, named `NN-<change>-before.png` and `NN-<change>-after.png`, where NN is the entry number | steps 3 and 6 |
+| `game-records/frames/` | before and after captures, named `NN-<change>-before.png` and `NN-<change>-after.png`, where NN is the entry number; and one folder for each cutscene, `<scene id>/`, with the stills its review needs | steps 3 and 6; `cutscenes:cutscene-contract` |
 | `game-records/perf-log.jsonl` | measurements | the perf-budget plugin |
 | `game-records/asset-ledger.json` | source and licence per asset | the asset-pipeline plugin |
 

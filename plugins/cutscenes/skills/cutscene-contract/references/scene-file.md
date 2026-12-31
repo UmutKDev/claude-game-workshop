@@ -86,6 +86,48 @@ checked: viewers who were told to look for a break noticed
 No source gives an ideal length for a shot, so the script prints the lengths and says nothing about them. It reads
 uncompressed WAV files only; for another format it notes that the length was not read.
 
+## The lengths of the voices
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/scripts/scene-check.mjs" voices cutscenes/drawbridge.json --write
+```
+
+Measures the file in `audio` of each line and writes its length into `seconds`. Nothing else in the file moves, and without
+`--write` it only says what it would write. Run it on the trimmed files, before the shots are timed: silence at the end of a
+recording is part of its length. Then it checks the plan with the new lengths. A line that now runs past
+the end or into the next one of the same speaker is an error, into another speaker's a note. What gives way is a decision: move the
+lines, hold the shot, or say less. It reads uncompressed WAV files, so
+measure before the engine's own format is made. Exit code 1 also when a file is missing. It does not matter who speaks: a scratch
+voice, an actor, or the user into a phone.
+
+## The stills
+
+```bash
+mkdir -p game-records/frames/drawbridge
+node "${CLAUDE_PLUGIN_ROOT}/scripts/scene-check.mjs" stills cutscenes/drawbridge.json --fps 30 > game-records/frames/drawbridge/stills.json
+```
+
+A list for whoever takes the pictures and whoever looks at them. For each shot the first, middle and last frame, for a blend its
+middle too, and three stills of the first second of play:
+
+```json
+{"file":"drawbridge-02-guard-middle.png","at":3.483,"shows":["guard","chain"],"text":["guard: Bridge is coming down!\nMind your feet!"],"clips":{"chain":"Chain_Turn","guard":"Guard_Shout"}}
+```
+
+`--fps` is the rate the scene is drawn at. `at` lies in the middle of a frame, so that a rounded time does not fall into the shot
+before. A figure in `shows` that is missing from `clips` has no clip at that moment, which is where rest poses are found. The page of
+the engine says how a scene is held at a time; for Unreal nobody has tried it. The stills named `play` need a run that has gone
+through `finish()`. From a recording that begins with the scene and runs on for a second or more after it, FFmpeg writes the frame
+that is on at that time:
+
+```bash
+ffmpeg -y -i drawbridge.mp4 -vf "select='lte(t,3.483)'" -fps_mode passthrough -update 1 game-records/frames/drawbridge/16x9/drawbridge-02-guard-middle.png
+```
+
+The usual `-ss 3.483 ... -frames:v 1` takes the frame after it, which at a cut is the wrong side, and `-to` does so in an AVI.
+
+Look at the files one by one. A sheet with all of them is good for showing the user the order, and too small to find a fault in.
+
 ## The comparison
 
 ```bash

@@ -47,8 +47,10 @@ tools table row for Freesound.
 - Every entry is listed except those marked `own`.
 - CC0 assets are listed too. CC0 asks for no credit, so those lines may be removed from the shipped
   credits if the user wants. Ask; do not decide.
-- Generated assets are listed with their tool and model. That is also where the use of a generation
-  tool is disclosed.
+- Generated assets are listed with their tool and model. A store asks for more: Steam wants what was made with the help of AI
+  and reaches players described in its content survey, by a press report marketing material too, itch.io on the project's edit page. Say so when the ledger holds a
+  `generated` entry; the user answers. What was read:
+  `${CLAUDE_PLUGIN_ROOT}/skills/asset-sourcing/references/motion-and-voice-terms.md`.
 - An empty ledger gives the single line "No third-party assets recorded."
 
 What CC BY 4.0 asks for, and how the line covers it: credit to the creator (`by`), a link to the

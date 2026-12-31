@@ -13,7 +13,7 @@ export const DEFAULT_LEDGER = 'game-records/asset-ledger.json'
 const RECORDS_DIR = 'game-records'
 
 const ASSET_EXTENSIONS = new Set([
-  '.glb', '.gltf', '.fbx', '.obj', '.blend', '.dae', '.usdz', '.vox',
+  '.glb', '.gltf', '.fbx', '.obj', '.blend', '.dae', '.usdz', '.vox', '.bvh',
   '.png', '.jpg', '.jpeg', '.webp', '.tga', '.bmp', '.exr', '.hdr', '.ktx2', '.dds', '.psd', '.aseprite',
   '.wav', '.ogg', '.mp3', '.flac', '.aif', '.aiff', '.m4a',
   '.ttf', '.otf', '.woff', '.woff2',

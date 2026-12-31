@@ -1,6 +1,6 @@
 {
   "name": "gen-media",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Working notes for tools that make media outside the engine: music with ACE-Step, motion with MotionBricks (NVIDIA), a model from a picture with TRELLIS.2 (NVIDIA), a rig with UniRig (NVIDIA), voices with Kokoro and trailers with HyperFrames, and a hardware preflight. It installs none of them and reaches no network host; you install and run them, and every output is recorded as generated.",
   "author": {
     "name": "Umut Kızıloğlu"

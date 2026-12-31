@@ -39,6 +39,8 @@ Its reference files:
 ```bash
 node scripts/scene-check.mjs cutscenes/opening.json --names cutscenes/names.json
 node scripts/scene-check.mjs compare watched.json left-first.json left-middle.json --plan cutscenes/opening.json --ignore clock
+node scripts/scene-check.mjs voices cutscenes/opening.json --write
+node scripts/scene-check.mjs stills cutscenes/opening.json --fps 60
 ```
 
 The first form reads the plan file. Errors, with exit code 1, are what breaks: a moment without a camera,
@@ -46,6 +48,9 @@ overlapping shots, a name the project does not have, a voice longer than its lin
 `finish` does not set. Subtitle length, reading speed and two nearly equal shots in a row are notes. The
 second form compares dumps of the game's state after watching and after leaving early, and with `--plan` holds the watched one
 against what `finish` promises.
+
+`voices` measures the recorded lines and writes their lengths into the plan, and nothing else. `stills` lists the pictures a review
+needs, with the time of each and what it has to show.
 
 It gives no mark. A file without an error can still be a dull scene.
 
@@ -68,7 +73,8 @@ the engine, and judging it needs a person with sound on.
 | `studio-team` | the narrative page that lists which moments get a scene, and the `cutscene` flow of a work order |
 | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` | one page each on building, leaving and trying a scene there, with scripts, and the editor loop or the browser playtest |
 | `game-audio`, `gen-media` | ambience and music, a spoken line, a missing motion |
-| `asset-pipeline` | the licence record of every file that is added |
+| `render-pipeline` | the agent `frame-reviewer`, which holds the stills against the plan |
+| `asset-pipeline` | the licence record of every file that is added, and the terms of sources for motion and voices |
 
 ## What one trial showed
 

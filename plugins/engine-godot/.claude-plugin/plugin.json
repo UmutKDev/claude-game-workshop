@@ -1,6 +1,6 @@
 {
   "name": "engine-godot",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Everything about Godot in this marketplace: editor control through a godot-mcp server that you build from the patched source, a run-and-fix loop, and the Godot side of hit events, frame capture, visual layers and cutscenes. It ships no server code and never launches the published npm package, which predates a security fix.",
   "author": {
     "name": "Umut Kızıloğlu"

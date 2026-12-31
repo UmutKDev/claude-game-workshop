@@ -42,7 +42,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 | Existing game, "improve it" with no named problem or quality | ask the user to run `/studio-core:fix-one-thing`, or use the `studio-core:triage-lead` agent | `studio-core:symptom-triage` |
 | A read-only review of the whole project | the user can run `/studio-core:audit-game` | |
 | One bug or one symptom | `studio-core:symptom-triage` | the skill named in its table or in the short list below it; reproduce first, retest under the same conditions |
-| Find a model, a texture or a pack | `asset-pipeline:asset-sourcing` | `asset-pipeline:license-ledger` |
+| Find a model, a texture, a pack or an animation clip, or a voice in a language Kokoro does not speak, such as Turkish | `asset-pipeline:asset-sourcing` | `asset-pipeline:license-ledger` |
 | Find a sound or music | `game-audio:sfx-ambience-music` | `asset-pipeline:license-ledger` |
 | Compare two sounds, or level files that differ in loudness | `game-audio:ab-listening` | the figures: `game-audio:loudness-measurement` |
 | Make an asset with a tool the user installs | spoken lines, in the few languages it speaks, `gen-media:voice-with-kokoro`; music `gen-media:music-with-ace-step`; a model from a picture `gen-media:model-from-image-with-trellis`; a rig `gen-media:rig-with-unirig`; motion `gen-media:motion-with-motionbricks`; furniture and rocks in many variations `blender-bridge:prop-with-infinigen`; one certain piece in Blender `blender-bridge:blockout-to-model` | `asset-pipeline:license-ledger` |

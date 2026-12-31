@@ -61,7 +61,7 @@ suggestion and find the switch in the project's own code.
 | Agent | Tools | Use it for |
 | --- | --- | --- |
 | `technical-artist` | Read, Grep, Glob, Edit, Write, Bash | Implementing one layer behind a switch in its own context. It stops for the frame check and does not decide whether the layer is kept. |
-| `frame-reviewer` | Read, Grep, Glob, Bash (read-only) | Judging a before and after pair for readability: the readability rules of `design/art-bible.md`, or road edge, target silhouette, grounding and depth cue. It never rates prettiness, and it says which frame it could not see. |
+| `frame-reviewer` | Read, Grep, Glob, Bash (read-only) | Judging a before and after pair for readability: the readability rules of `design/art-bible.md`, or road edge, target silhouette, grounding and depth cue. Or holding the stills of a cutscene against its plan file: right shot, subject, pose, text, nothing of play left. It never rates prettiness, and it says which frame it could not see. |
 
 ## Script
 

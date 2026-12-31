@@ -237,7 +237,7 @@ Skills and tools keep their records in the game project, in the `game-records/` 
 | `game-records/iterations.md` | One entry per change |
 | `game-records/perf-log.jsonl` | Measurements |
 | `game-records/asset-ledger.json` | The source and licence of every asset |
-| `game-records/frames/` | Captures from before and after a change |
+| `game-records/frames/` | Captures from before and after a change, and one folder for each cutscene with its stills |
 
 Captures are named `NN-<change>-before.png` and `NN-<change>-after.png`. `NN` is the number of the entry in `iterations.md`.
 

@@ -30,9 +30,11 @@ the audio itself are not spelled out upstream.
 ## Do this
 
 1. Ask in which language and what the voice is for: placeholder, narrator, machine, short barks, or a main character.
-   A language that is not in the list above, Turkish or German for example, ends the skill here: say so, and offer an
-   actor or the user's own recording. Say too that a main part in a sold game usually still needs an actor.
-2. Write the line table: id, character, text, voice, speed, file name. Read the engine from the project for the audio
+   A language that is not in the list above, Turkish or German for example, ends the skill here: say so, and offer another
+   model that lists it (`asset-pipeline:asset-sourcing`, if installed, holds the terms of some), an actor or the user's own recording; step 10 takes its lengths just the same. Say too that a main part in a sold game usually
+   still needs an actor.
+2. Write the line table: id, character, text, voice, speed, file name. For a cutscene it is there already: the `lines` of
+   `cutscenes/<id>.json` hold id, speaker, text and, in `audio`, the path the file has to get. Use the same ids. Read the engine from the project for the audio
    format it imports.
 3. Choose voices by the grades in upstream's `VOICES.md`: American `af_heart` (A) and `af_bella` (A-); the best male voices
    are graded C+ (`am_fenrir`, `am_michael`, `am_puck`); British `bf_emma` (B-). Two names with a comma between them are
@@ -57,7 +59,13 @@ the audio itself are not spelled out upstream.
    one request, on one line of text because a line break splits them again, and cut them apart.
 9. Trim the silence, match the loudness between characters, convert to the engine's format and put them on the voice bus.
    If the `game-audio` plugin is installed, load `game-audio:loudness-measurement`; if it is not, name it.
-10. Record every kept file in `game-records/asset-ledger.json` as `generated`: version, voice, text, speed, and a credit
+10. For a cutscene write the lengths back into its plan, from the trimmed WAV files and before any shot is timed: the picture
+    waits for the voice. If the `cutscenes` plugin is installed, load `cutscenes:cutscene-contract` and run its
+    `scene-check.mjs voices` as its page on the scene file says; if it is not, name it, and set `seconds` of each line by hand.
+    Only WAV files are measured: let `audio` name them until this is done, and the engine's own files after it.
+    Until the user says otherwise this is a scratch voice: whether a person, short voice sounds or text alone takes its place
+    is decided for each scene.
+11. Record every kept file in `game-records/asset-ledger.json` as `generated`: version, voice, text, speed, and a credit
     for the voices trained on CC BY recordings (`ff_siwis` and four of the Japanese ones).
 
 ## Verify
@@ -68,6 +76,7 @@ the audio itself are not spelled out upstream.
 | Each line, heard once by a person in the game | understood over music and effects, names said as listed, no word missing |
 | The end of long lines | there; text above 510 phoneme symbols is split or cut |
 | Loudness between characters | measured, not guessed |
+| Lines of a cutscene | while `audio` names the WAV files, `scene-check.mjs voices` ends with exit code 0 and has nothing to change |
 | Peaks | no clicks |
 | The build | audio files only: no Python package, no eSpeak library, no weights |
 

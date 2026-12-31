@@ -770,6 +770,133 @@
         "Usage telemetry is on after a first-run notice outside the EU, the EEA, the UK and Switzerland.",
         "It records no gameplay."
       ]
+    },
+    {
+      "id": "gamedirector",
+      "name": "GameDirector",
+      "url": "https://github.com/Sttrevens/GameDirector",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "cutscenes",
+      "pin": "5b1b3ddaa5f7edc857454c54ae5170e40a19ed89",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-10-14T09:18:34Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the cutscene work; the repository was read on 2026-12-31, nothing was installed or run.",
+        "An offline film tool for Unity 2022.3 or later, Godot 4.6 or later and three.js. It is no player for a scene in a shipped game: seeking is listed as unsupported, and in Godot it films a stage prepared for it.",
+        "Its review of the framing samples once a second, and in Unity it looks at the middle of the subject only.",
+        "One author, one release (v0.1.0), no commit since 2026-10-14.",
+        "No graphics card is asked for. FFmpeg is needed for video. A model service that the user connects receives the film plan."
+      ]
+    },
+    {
+      "id": "ea-iris",
+      "name": "IRIS",
+      "url": "https://github.com/electronicarts/IRIS",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "cutscenes",
+      "pin": "6b901dee2a3c9f1f22f2ac3848154e9dc8853f48",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-02T23:40:08Z",
+      "license": "BSD-3-Clause",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the cutscene work; the repository was read on 2026-12-31, nothing was installed or run.",
+        "It says of itself that a pass is no certificate and no proof that a video is safe.",
+        "It counts only changes over at least a quarter of the picture, and open issue 15 describes a strong flash over 30 percent of it that passes.",
+        "Ready programs exist for Windows and Linux only and date from 2024, before the present check for stripe patterns. On a Mac it has to be built, or the Python port iris-pse-detection (MIT, not by Electronic Arts, marked beta) is used. The port looks at stripes only with --pattern-detection.",
+        "It needs no graphics card and works on a video file on the user's own computer."
+      ]
+    },
+    {
+      "id": "rhubarb-lip-sync",
+      "name": "Rhubarb Lip Sync",
+      "url": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "cutscenes",
+      "pin": "db4fcbfa0c515ffff42148a5cce66cb5ab16e96e",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-30T17:14:49Z",
+      "license": "MIT, with third-party parts under BSD and similar terms (GitHub reports NOASSERTION)",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the cutscene work; the repository was read on 2026-12-31, nothing was installed or run.",
+        "It writes mouth shapes with their times, for a WAV or Ogg Vorbis file, as TSV, XML, JSON or DAT. It moves no face: the shapes are mapped to the character by hand.",
+        "The default recogniser knows English only. Every other language takes \"-r phonetic\", which upstream calls less precise.",
+        "Two users report poor results with generated voices, so one line is tried first.",
+        "Release 1.14.0 has builds for Windows, macOS and Linux and needs no graphics card. The macOS build is probably for Intel processors; that was concluded from its build settings and not tried."
+      ]
+    },
+    {
+      "id": "godot-dialogue-manager",
+      "name": "Dialogue Manager 4",
+      "url": "https://github.com/nathanhoad/godot_dialogue_manager",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "4a6d1707640e78fdb2d4cdf1b0397e8bf613829a",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-29T22:59:34Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the cutscene work; the repository was read on 2026-12-31, nothing was installed or run.",
+        "Version 4 needs Godot 4.6 or later; 3.10 is the line for 4.4 and 4.5.",
+        "It writes and runs dialogue. It has no timeline: cameras, clips and the playing of voices stay with the project.",
+        "skip_mutations() exists from 4.3.0 on. It stops waiting for actions that run and does not end them, and it reaches every dialogue that is on.",
+        "In the editor it asks GitHub for new releases unless check_for_updates is off."
+      ]
+    },
+    {
+      "id": "phantom-camera",
+      "name": "Phantom Camera",
+      "url": "https://github.com/ramokz/phantom-camera",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "83f3b1a780460bb484e0732dfede9a1f9f6f1e9f",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-06T13:18:43Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the cutscene work; the repository was read on 2026-12-31, nothing was installed or run.",
+        "It needs Godot 4.4 or later since version 0.12 and is below version 1.0.",
+        "A change of camera is a move of one second by default. A hard cut needs a tween duration of 0.",
+        "Depth of field and exposure animated on its 3D camera play in the editor and not in the running game (issue 388, open).",
+        "In the editor it asks GitHub for new releases unless its updater mode is off."
+      ]
+    },
+    {
+      "id": "ue-mcp",
+      "name": "ue-mcp",
+      "url": "https://github.com/db-lyon/ue-mcp",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unreal",
+      "pin": "8089ae133eeeda1020383a2594bae972b4409089",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-16T20:10:55Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the cutscene work; the repository was read on 2026-12-31, nothing was installed or run.",
+        "For Unreal 5.4 to 5.9 on Windows, macOS and Linux, with Node.js 20 or later. Ready plugin files exist for Windows with 5.7 to 5.9 only; everywhere else it is compiled in the project.",
+        "Its setup puts a C++ plugin into the project, switches on more engine plugins in the .uproject and replaces an existing Unreal entry in the client's settings after a backup. It has --dry-run.",
+        "It can run any Python in the editor. It listens on this computer only and wants a token from a file of the user.",
+        "Its optional feedback files public issues on GitHub. Class and actor names stay in them.",
+        "Its security page calls it a side project of one person."
+      ]
     }
   ],
   "cited_only": [

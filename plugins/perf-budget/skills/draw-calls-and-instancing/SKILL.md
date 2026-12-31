@@ -38,6 +38,7 @@ this project.
 | Many copies of the same geometry and the same material, differing in position, rotation, scale | Try it |
 | Several tree species | One batch per species; each geometry and material pair is its own batch |
 | Every object has its own geometry or its own material | Does not apply |
+| Figures with a skeleton, each in a pose of its own | Does not apply as it stands. Read `${CLAUDE_SKILL_DIR}/references/animated-figures.md` |
 | A handful of copies | Measure first; there is little to save |
 | Draw calls are already low and frame time is still high | Will not help; the cost is elsewhere |
 

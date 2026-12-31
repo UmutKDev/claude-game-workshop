@@ -75,6 +75,7 @@ tests in the `hit-feel` plugin.
      previous.copy(position)
      bladeBox.setFromObject(hitbox)
      for (const target of targets) {
+       target.mesh.updateWorldMatrix(true, false) // setFromObject does not ask the parents: a moved parent leaves the box behind
        targetBox.setFromObject(target.mesh)
        if (!bladeBox.intersectsBox(targetBox)) continue
        const point = overlap.copy(bladeBox).intersect(targetBox).getCenter(new THREE.Vector3())

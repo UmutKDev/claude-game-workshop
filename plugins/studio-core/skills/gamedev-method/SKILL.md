@@ -38,6 +38,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 | --- | --- | --- |
 | A game of a genre: racing, fighting, horror, stealth, strategy, city, factory, farming, sports, rhythm, horde, online with friends; or one that exists and does not feel like its genre ("my horror game is not scary") | `game-genres:genre-playbook` | new: `studio-core:playable-slice` with the first version of its page; existing: the first missing step of its page |
 | A game made of cubes: blocks to dig and build, walls that break into cubes, `.vox` models | `game-genres:voxel-game` | the voxel page of the engine plugin, which it names |
+| How a figure, an animal or a door moves: feet slide, moves jump into each other, no clips, a blow nobody sees coming | `character-motion:figure-motion` | the page `animation.md` of the engine plugin, which it names; clips from outside: `asset-pipeline:asset-sourcing` |
 | New prototype from an idea that is no known genre | `studio-core:playable-slice` | for a three.js build in the browser the user can run `/engine-web:new-slice` |
 | Better graphics, animations, reflections, NPCs, AI, menus, sound: one area or six, in everyday words; "it feels cheap", "it feels unfinished", a general "better" | `studio-core:make-it-better` | the skill the page of the area names |
 | One quality of one thing: a more epic blow, a more realistic car | `studio-core:technique-vocabulary` | a look: `render-pipeline:staged-scene-build`; a hit: `hit-feel:impact-layers`; the final blow: `hit-feel:finisher-conditions` |

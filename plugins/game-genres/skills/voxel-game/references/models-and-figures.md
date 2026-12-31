@@ -39,7 +39,11 @@ better than right proportions. Decide the cube size of figures and of the ground
 
 - **Draw each limb as an object of its own and give it a name:** `head`, `body`, `arm_l`, `arm_r`, `leg_l`, `leg_r`. Then a walk is four numbers that swing, and the
   figure needs no skeleton: legs against each other, arms against the legs, the body up and down once in each step, so twice while a leg swings there and back.
-- Tie the swing to the distance walked and not to the clock, or the feet slide.
+- Tie the swing to the distance walked and not to the clock, or the feet slide. Stride and swing belong together: with stiff legs of
+  length L that swing by A to each side, each on the ground for half of the time, one whole cycle covers 4 x L x sin(A).
+- Move the foot that is on the ground back at an even speed, not along a sine: a sine still slides by 0.23 L at 30 degrees, an even
+  angle by 0.02 L. Draw the foot in the air up a little, or it scrapes. More on figures of parts, animals and doors:
+  `character-motion:figure-motion`, if that plugin is installed; if it is not, name it to the user as a suggestion.
 - With a skeleton: every cube belongs to exactly one bone, with full weight. Automatic weights turn cubes at the elbow into wedges. Automatic rigs from the web
   stretch cube figures; keep the rigid parts and copy only the turns of a motion.
 - Whole models changed frame by frame look like stop motion. Fine for a coin or a slime, costly for a hero: each new move draws everything again.

@@ -1,0 +1,20 @@
+{
+  "name": "character-motion",
+  "version": "0.1.0",
+  "description": "How figures in a game move: feet that hold the ground, changes between moves that can be broken off without a jump, warnings a player can answer, weight, and movement for figures without clips. With a script that reads .glb clips and a log of the running game and names slides, jumps, odd frames and frozen poses.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "animation",
+    "character"
+  ],
+  "network": {
+    "hosts": []
+  },
+  "dependencies": [
+    "studio-core@claude-game-workshop"
+  ]
+}

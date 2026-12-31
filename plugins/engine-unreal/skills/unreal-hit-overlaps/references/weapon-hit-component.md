@@ -48,8 +48,8 @@ public:
 	UPROPERTY(BlueprintAssignable) FOnWeaponHit OnWeaponHit;
 	UPROPERTY(EditAnywhere) float Damage = 10.f;
 
-	UFUNCTION(BlueprintCallable) void BeginAttack();
-	UFUNCTION(BlueprintCallable) void EndAttack();
+	UFUNCTION(BlueprintCallable) int32 BeginAttack();      // returns the number of this attack
+	UFUNCTION(BlueprintCallable) void EndAttack(int32 Id);  // does nothing for an older attack
 
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
@@ -87,17 +87,22 @@ void UWeaponHitComponent::BeginPlay()
 	OnComponentBeginOverlap.AddDynamic(this, &UWeaponHitComponent::HandleBeginOverlap);
 }
 
-void UWeaponHitComponent::BeginAttack()
+int32 UWeaponHitComponent::BeginAttack()
 {
 	++AttackId;
 	HitActors.Reset();
 	bAttackActive = true;
 	PreviousLocation = GetComponentLocation();
 	SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	return AttackId;
 }
 
-void UWeaponHitComponent::EndAttack()
+void UWeaponHitComponent::EndAttack(int32 Id)
 {
+	if (Id != AttackId)
+	{
+		return;
+	}
 	bAttackActive = false;
 	SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	HitActors.Reset();
@@ -149,9 +154,13 @@ other file of this skill. Its Limits table covers the exact normal: a trace or s
 
 ## Active frames
 
-Call `BeginAttack()` and `EndAttack()` from the attack montage, for example from the begin and end of
-an Anim Notify State, and from every place the attack can be interrupted. Both functions are
-`BlueprintCallable`, so a Blueprint notify can call them.
+Call `BeginAttack()` at the first active frame and `EndAttack()` at the last, with the number the first one returned, and also from
+every place the attack can be interrupted. Let the attack's own count of time decide when. Both functions are `BlueprintCallable`, so an
+Anim Notify State can call them too.
+
+Do not trust the End of a notify state alone. Of an attack that is broken off a Branching Point state ends only after the blend out,
+perhaps inside the next attack: its old number then does nothing. And an attack that begins again at once can lose its second Begin,
+when the state begins at the very start of the montage.
 
 ## One event, many listeners
 

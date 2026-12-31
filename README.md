@@ -71,7 +71,7 @@ claude plugin marketplace add ./
 claude plugin install game-workshop@claude-game-workshop
 ```
 
-`game-workshop` installs the engine-neutral core: the two base plugins and the seven disciplines. It installs no engine plugin. To get the core and everything about your engine in one step, install an engine bundle instead; see [Install by engine](#install-by-engine). If you also want the linked catalogs, install `game-workshop-full`. Install the tools (`blender-bridge`, `gen-media`) one by one, according to the tool you use.
+`game-workshop` installs the engine-neutral core: the two base plugins and the eight disciplines. It installs no engine plugin. To get the core and everything about your engine in one step, install an engine bundle instead; see [Install by engine](#install-by-engine). If you also want the linked catalogs, install `game-workshop-full`. Install the tools (`blender-bridge`, `gen-media`) one by one, according to the tool you use.
 
 Every installed skill and agent adds its description to every session. Before the layer restructure `claude plugin details` estimated about 4,900 tokens for `game-workshop`. The bundle's contents changed in the restructure and the estimate has not been measured again.
 
@@ -108,13 +108,14 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Disciplines | `perf-budget` | The frame budget, repeatable measurement, comparison under the same conditions | 1 | `perf-log` |
 | Disciplines | `cutscenes` | Whether a scene is needed and in which form, one plan file per scene, one finish step for watching, skipping and loading, stills held against the plan | none | `scene-check` |
 | Disciplines | `game-genres` | What 22 genres need first: racing, horror, stealth, strategy, city, farming, rhythm and more; voxel games from chunks to breaking walls | none | `voxels` |
-| Engines | `engine-godot` | Everything about Godot: the editor through godot-mcp, the run-and-fix loop, and the Godot side of hit events, frame capture, visual layers and cutscenes | none | none |
-| Engines | `engine-unity` | Everything about Unity: the editor through MCP for Unity, the editor loop, and the Unity side of hit events, frame capture, visual layers and cutscenes | none | none |
-| Engines | `engine-unreal` | Everything about Unreal: the editor through its own MCP server or UnrealClaude, the editor loop, and the Unreal side of hit events, frame capture, visual layers and cutscenes | none | none |
-| Engines | `engine-web` | Everything about three.js in the browser: a starter template, playtesting with real input, and the web side of hit events, frame capture, visual layers, sound and cutscenes | none | the template and its self-test, `frame-probe`, `draw-count`, `wav`, `scene`, `browser` |
+| Disciplines | `character-motion` | Figures whose feet hold the ground and whose moves flow into each other: rates, changes, warnings, weight, and movement without clips | none | `motion-check` |
+| Engines | `engine-godot` | Everything about Godot: the editor through godot-mcp, the run-and-fix loop, and the Godot side of hit events, frame capture, visual layers, cutscenes and moving figures | none | none |
+| Engines | `engine-unity` | Everything about Unity: the editor through MCP for Unity, the editor loop, and the Unity side of hit events, frame capture, visual layers, cutscenes and moving figures | none | none |
+| Engines | `engine-unreal` | Everything about Unreal: the editor through its own MCP server or UnrealClaude, the editor loop, and the Unreal side of hit events, frame capture, visual layers, cutscenes and moving figures | none | none |
+| Engines | `engine-web` | Everything about three.js in the browser: a starter template, playtesting with real input, and the web side of hit events, frame capture, visual layers, sound, cutscenes and moving figures | none | the template and its self-test, `frame-probe`, `draw-count`, `wav`, `scene`, `browser` |
 | Tools | `blender-bridge` | Export checks from Blender to a game engine, and props from rules with Infinigen | none | none |
 | Tools | `gen-media` | Music, motion, a model from a picture, a rig, voices and trailers with tools you install, and a hardware preflight | none | `gpu-preflight` |
-| Bundles | `game-workshop` | The engine-neutral core: the two base plugins and the seven disciplines | none | none |
+| Bundles | `game-workshop` | The engine-neutral core: the two base plugins and the eight disciplines | none | none |
 | Bundles | `game-workshop-full` | `game-workshop`, `engine-web`, the two linked catalogs and `typescript-lsp` | none | none |
 | Bundles | `workshop-godot` | `game-workshop`, `engine-godot` and `gdscript-lsp` | none | none |
 | Bundles | `workshop-unity` | `game-workshop`, `engine-unity` and `csharp-lsp` | none | none |

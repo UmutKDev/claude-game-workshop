@@ -122,6 +122,16 @@
       ]
     },
     {
+      "name": "character-motion",
+      "source": "./plugins/character-motion",
+      "description": "How figures move: feet that hold the ground, changes between moves without a jump, warnings a player can answer, movement without clips. With a script that reads .glb clips and a log of the running game and names slides, jumps and odd frames.",
+      "category": "game-dev",
+      "tags": [
+        "animation",
+        "characters"
+      ]
+    },
+    {
       "name": "engine-godot",
       "source": "./plugins/engine-godot",
       "description": "Everything about Godot in one plugin: editor control through godot-mcp, wired to a server you build from the patched source, a run-and-fix loop, and the Godot side of hit events, frame capture, visual layers and cutscenes.",
@@ -191,7 +201,7 @@
     {
       "name": "game-workshop",
       "source": "./plugins/game-workshop",
-      "description": "Bundle: the engine-neutral core of this marketplace, two base plugins and seven disciplines (studio-core, studio-team, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget, cutscenes, game-genres). It installs no engine plugin.",
+      "description": "Bundle: the engine-neutral core of this marketplace, two base plugins and eight disciplines (studio-core, studio-team, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget, cutscenes, game-genres, character-motion). It installs no engine plugin.",
       "category": "game-dev",
       "tags": [
         "bundle"

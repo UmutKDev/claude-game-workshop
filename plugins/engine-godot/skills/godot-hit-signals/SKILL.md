@@ -36,7 +36,7 @@ table, and the engine-choice paragraph (Godot, `godot-physics`).
 
 | Part | What the player notices | How | Test |
 | --- | --- | --- | --- |
-| Monitor only during active frames | A resting weapon never hurts anyone. | The hitbox `Area3D` has `monitoring` off by default. The attack turns it on at the first active frame and off at the last, from code or a Call Method track. | Walk the idle weapon into the target: 0 events. |
+| Monitor only during active frames | A resting weapon never hurts anyone. | The hitbox `Area3D` has `monitoring` off by default. The attack turns it on at the first active frame and off at the last, from its own count of steps. A Call Method track may ask for it, but it is also called by a clip that is already fading. | Walk the idle weapon into the target: 0 events. |
 | Per-swing set | One swing costs the target one hit, however long the blade stays inside. | A dictionary keyed by target, cleared when a swing starts. The overlap handler returns early for a target already in it. | Hold the blade inside for several frames: 1 event. |
 | One signal with data | Sound, sparks and the reaction agree on where the hit was. | One signal, `hit_landed(hit)`, whose dictionary holds attack id, target, point and direction. Damage, contact sound, sparks and reaction are separate listeners. | A miss plays no contact sound. Sparks start at the reported point. |
 

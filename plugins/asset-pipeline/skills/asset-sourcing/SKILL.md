@@ -48,7 +48,7 @@ or sound missing" (13 and 16).
 When no source has it, it can be made. If the plugin named here is installed, load the skill; if it is not, name it:
 `gen-media:model-from-image-with-trellis` for a model from a picture (NVIDIA; not cleared for a sold game as documented),
 `blender-bridge:prop-with-infinigen` for furniture, rocks and indoor materials, `gen-media:voice-with-kokoro` for spoken
-lines, `gen-media:music-with-ace-step` for music, `gen-media:rig-with-unirig` for a skeleton (NVIDIA) and
+lines, `gen-media:music-with-ace-step` for music, `gen-media:rig-with-unirig` for a skeleton (NVIDIA; Mesh2Motion does it without, see the page on motion) and
 `gen-media:motion-with-motionbricks` for a narrow kind of motion (NVIDIA).
 
 Comparing several sources can be delegated to the `asset-pipeline:asset-librarian` agent. Say in the
@@ -85,7 +85,7 @@ before taking one.
 | --- | --- | --- | --- |
 | Poly Haven | 3D models, textures, HDRIs | CC0 for every asset on the site | the site's licence page |
 | Freesound | sound effects and ambience | set per sound: CC0, CC BY or CC BY-NC, and an older Sampling Plus licence on some uploads. Its API needs a key | the licence line on the sound's own page |
-| Quaternius animation libraries | walking, fighting, talking and sitting clips for a humanoid | CC0 for these two and most others of the author; some newer packs differ | the pack's own page |
+| Quaternius animation libraries, KayKit Character Animations, Mesh2Motion | walking, fighting, talking and sitting clips for a humanoid; the first and the last also for animals | CC0 for these; some newer packs of Quaternius differ | the pack's own page |
 | itch.io game assets | 2D, 3D, UI, music and sound packs | set per pack by its creator. The structured licence field is optional | the "Asset license" row under "More information". If it is absent: the description, then the archive |
 
 Three needs have their own skill in other plugins. If the blender-bridge plugin is installed and the

@@ -38,6 +38,7 @@ Either way `studio-core` comes with it: every skill here starts from `studio-cor
 | Unreal side of `render-pipeline` | `unreal-layer-switches` |
 | Unreal side of `cutscenes` | `references/cutscene.md` of `unreal-editor-loop`, with three scripts that ran in 5.9.0 |
 | Unreal side of `game-genres` | `references/voxels.md` of `unreal-editor-loop`: games made of cubes, with a fault of 5.9.0 that lets players fall through drawn ground, and its cure. What ran is marked |
+| Unreal side of `character-motion` | `references/animation.md` of `unreal-editor-loop`: figures that move, read in the source of 5.9.0 and not run |
 
 None of the discipline plugins is needed for these skills. When one is installed, the skill loads
 its engine-neutral method; when it is not, the skill names it as a suggestion and continues.

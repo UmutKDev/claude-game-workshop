@@ -53,6 +53,7 @@ for 02 and 13 (model and environment do not match); and the sound decision under
 | Texture size | A blurred surface up close, or memory and load time spent on detail nobody sees | the pixel size of each map, against how large the surface appears in the fixed frame | the smallest size that shows no blur in that frame |
 | Material mapping | A surface that is flat grey, too shiny, or lit from the wrong side | which map sits in which slot: colour, normal, roughness, metalness | it answers the scene light like the assets around it |
 | Fit with the look | One thing that seems to come from another game, also when it is better made than the rest | the sample beside one or two accepted assets of the same role, in the game's own light: size, pixel, voxel or polygon size, roughness, amount of detail, colour | it keeps the rules of `design/art-bible.md`; without that file, it does not stand out from its neighbours |
+| Clips of a figure | Limbs that stay stiff, a hitch in every round, feet that slide, a figure that runs away from its shadow | joint names against the figure they shall move; names and seconds of the clips; time of the first key; first against last pose of a loop; whether the clip carries the figure along (root motion); at most four weights for a vertex | every joint is found, a loop closes, it begins at 0, and the game knows which of the two moves the body |
 | Sound level | A new sound that buries the mix or vanishes in it, or a hit that sounds late | the sound played against an existing one of the same family, at the same output volume | it sits with its family without the master volume being touched, and it starts at the start of the file |
 
 Notes on single checks:
@@ -68,6 +69,10 @@ Notes on single checks:
   propose one rule. People agree on fit only in clear cases, so a doubtful one is shown to the user.
 - **Cost.** Similar models drawn many times are a case for instancing. Any frame budget quoted in
   the source notes is an example, not a target.
+- **Clips.** Seconds that differ from what the maker states mean a wrong number of frames a second: a well-known library was
+  once shipped at 24 instead of 30. If the character-motion plugin is installed, `character-motion:figure-motion` reads all of
+  this from a `.glb` file, with the speed at which the feet hold the ground; if it is not, name it to the user as a
+  suggestion and read what the engine's importer shows.
 - **Sound.** Keep the output levels of the two sounds close while comparing. Silence before the
   first transient makes an impact sound late on contact. Do not carry the loudness of a source
   recording or a reference video into the game: the recording may hold narration and music as well.
@@ -86,7 +91,7 @@ installed, name it to the user as a suggestion and continue with the check as wr
   it under `game-records/frames/` with the name `studio-core:one-variable-iteration` gives; files there
   are records and need no ledger entry.
 - The import log shows no error or warning for the file.
-- Each of the nine checks has a result, or is marked "not checked" with the reason.
+- Each of the ten checks has a result, or is marked "not checked" with the reason.
 - The ledger entry's `notes` hold the findings, and
   `node "${CLAUDE_PLUGIN_ROOT}/scripts/asset-ledger.mjs" check` exits 0.
 

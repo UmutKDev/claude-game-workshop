@@ -50,7 +50,7 @@ the hero, build camera and choice of target in steps 1 and 2 and not at the end,
 | --- | --- | --- |
 | Pause between two attacks on the hero | 2 to 3 s on average, for the whole group; about 1.5 s in a crowd of 15 to 18, or three never strike at once | nine games compared by a combat designer, among them God of War 3, Bayonetta and Batman: Arkham City; the crowd: worked out from the settings of a trial game of 2026-12-31 |
 | Enemies striking at once | 2 with up to eight alive, 1 for fights as in a film; 3 from nine on; 3 or 4 in a crowd of 15 to 18, or most of them only stand about. From nine on sometimes let two begin 0.25 s apart, because single blows are too short to overlap | from nine on: trial games of 2026-12-31; below: a tutorial with source code; players count at most 2 in Sifu; a summary of a talk on God of War (2018) says 2 |
-| Warning before a blow | 0.4 to 0.7 s | own judgement; no measured value was found |
+| Warning before a blow | 0.4 to 0.7 s | own judgement. Beside it: 0.29 and 0.46 s in the code of Doom, 0.5 and 0.67 s counted in Hollow Knight |
 | Stagger after a blow; freeze | enemy 36 steps, hero 26; freeze 6 steps, the same for one or several enemies hit | Final Fight |
 | Chain | 3 blows for the heavy hero, 4 middle, 5 fast; the last knocks down; the chain begins again after 45 steps without a blow, or after a miss | Final Fight |
 | Damage | 10, 10, 10, 16; the hero has 144 life; a throw takes half of what the enemy has left, at least 10 and at most 40. As a set that fits together: chain 10, 10, 20, hero 100 life; normal enemy 40 life and 11 damage, giant 170 and 22 | Final Fight, middle hero, weakest enemy defence; the set: a trial game of 2026-12-31 |

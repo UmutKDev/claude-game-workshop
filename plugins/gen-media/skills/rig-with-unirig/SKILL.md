@@ -27,8 +27,9 @@ Source notes: none; added at the owner's request. Upstream facts: read on 2026-1
 - **The successor.** Upstream's README points to SkinTokens: MIT, one command, an NVIDIA GPU with at least 14 GB. Only
   its README was read for this skill. Let the user choose.
 - **A plain humanoid that shall reuse existing clips.** UniRig gives no standard skeleton and no humanoid mapping.
-  Renaming the bones is not enough, because the merge sets every bone roll to 0 and users report twisted joints. Offer a
-  humanoid auto-rigger or a Blender rig as the comparison.
+  Renaming the bones is not enough, because the merge sets every bone roll to 0 and users report twisted joints. Offer
+  Mesh2Motion, which runs in the browser and on a Mac, has skeletons for people and several animals with over 170 clips (CC0)
+  and writes GLB and FBX, or a Blender rig as the comparison.
 - **Licence.** Code and weights are MIT, with one part under GPL-3.0-or-later: the shape encoder in
   `src/model/michelangelo`, which both steps load. That matters when the tool itself is passed on. Nothing is said about
   the output.
@@ -40,7 +41,7 @@ Source notes: none; added at the owner's request. Upstream facts: read on 2026-1
 
 1. Ask what is rigged, which clips it must play, in which engine, and how many bones and weights per vertex the target
    allows. Read the engine from the project (`studio-core:engine-version-check`).
-2. Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/gpu-preflight.mjs"` and compare. On a Mac, stop.
+2. Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/gpu-preflight.mjs"` and compare. On a Mac, stop and name Mesh2Motion (above).
 3. The user installs it with Git LFS and keeps `transformers` at the 4.51.3 of `requirements.txt`: a report says that
    4.52.3 scrambles the skeleton.
 4. Prepare a copy of the mesh: transforms applied, no Empty objects as parents (they can turn the skeleton in the merge),

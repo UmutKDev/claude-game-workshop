@@ -421,7 +421,7 @@ Also installs: `studio-core@claude-game-workshop`
 | --- | --- | --- |
 | `engine-godot:godot-frame-capture` | Knowledge | Captures frame times and draw calls in Godot 4 with a GDScript probe that skips a warm-up and writes one millisecond value per line. |
 | `engine-godot:godot-hit-signals` | Knowledge | Applies the hit contract in Godot: a hitbox that monitors only during active frames, a per-swing set of targets, one signal carrying the hit data. |
-| `engine-godot:godot-layer-switches` | Knowledge | Lists where the on and off switch of each visual layer lives in Godot 4: Environment properties, shadow flags, material maps, MultiMesh and particles. |
+| `engine-godot:godot-layer-switches` | Knowledge | Says where the switch of each visual layer lives in Godot 4 and how some 75 graphics techniques are built there, from fur to fog. |
 | `engine-godot:godot-mcp-setup` | Action (the user starts it) | Explains why godot-mcp is built from source instead of run from npm, lists the build steps for the user to run and shows where the resulting path is saved. |
 | `engine-godot:godot-run-fix-loop` | Knowledge | Runs a Godot project through the godot-mcp tools, reads the debug output, makes one fix and runs the same scene again. |
 
@@ -447,7 +447,7 @@ Also installs: `studio-core@claude-game-workshop`
 | `engine-unity:unity-editor-loop` | Knowledge | Drives the Unity editor through MCP for Unity one change at a time: confirm the connection and editor state, read the console, change one thing, run tests or play mode, read the result. |
 | `engine-unity:unity-frame-capture` | Knowledge | Captures frame times, draw calls and triangles in a Unity player build with a probe component that skips a warm-up and writes one frame time per line. |
 | `engine-unity:unity-hit-triggers` | Knowledge | Applies the hit contract in Unity: a trigger hitbox enabled only during active frames, a per-swing set of targets, one event carrying the hit data. |
-| `engine-unity:unity-layer-switches` | Knowledge | Lists where each visual layer's on and off switch lives in Unity: Light and Mesh Renderer settings, the Lighting window, the material, and Volume overrides in URP and HDRP. |
+| `engine-unity:unity-layer-switches` | Knowledge | Says where each visual layer's switch lives in Unity, for URP and HDRP, and how some 75 graphics techniques are built there, from fur to fog. |
 | `engine-unity:unity-local-dialogue` | Knowledge | Adds a character that answers free text in Unity with LLMUnity, a language model inside the game: model licence, limits, fallback lines and a rule that text never changes game state. |
 | `engine-unity:unity-mcp-setup` | Action (the user starts it) | States what MCP for Unity needs, sends and can do, lists the install and server-start steps for the user to perform, and checks the connection. |
 | `engine-unity:unity-multiplayer-mirror` | Knowledge | Builds multiplayer in Unity with Mirror in small steps: who owns each piece of state, requests instead of results, latency on from the start, a dedicated server test. |
@@ -473,7 +473,7 @@ Also installs: `studio-core@claude-game-workshop`
 | `engine-unreal:unreal-editor-loop` | Knowledge | Drives the Unreal Editor over MCP one change at a time, through Epic's own server (5.8 and later) or UnrealClaude (5.7), with a capture before and after and a read of the log. |
 | `engine-unreal:unreal-frame-capture` | Knowledge | Captures frame times and draw calls in Unreal Engine 5 with console commands only: stat unit, stat scenerendering and the CSV profiler. |
 | `engine-unreal:unreal-hit-overlaps` | Knowledge | Applies the hit contract in Unreal: begin-overlap with a per-swing set of hit actors, one delegate, effects spawned at the hit point along the hit normal. |
-| `engine-unreal:unreal-layer-switches` | Knowledge | Lists where the on and off switch of each visual layer lives in Unreal Engine 5: Post Process Volume settings, shadow flags, fog and cloud actors, and Niagara. |
+| `engine-unreal:unreal-layer-switches` | Knowledge | Says where the switch of each visual layer lives in Unreal Engine 5 and how some 75 graphics techniques are built there, from fur to fog. |
 | `engine-unreal:unreal-physics` | Knowledge | Makes Unreal physics act alike at every frame rate and lets a script try it without a window: substepping, fast balls, triggers, pushing crates, restart, dead settings. |
 | `engine-unreal:unrealclaude-setup` | Action (the user starts it) | For Unreal 5.7: states the security and licence facts of UnrealClaude and lists the build and install steps for the user to run. |
 
@@ -502,7 +502,7 @@ Also installs: `studio-core@claude-game-workshop`
 | `engine-web:web-frame-capture` | Knowledge | Captures frame times, draw calls and triangles in a three.js or other browser game with a dependency-free probe that the dev build loads. |
 | `engine-web:web-hit-events` | Knowledge | Applies the hit contract in three.js and plain JavaScript: a per-frame box overlap test feeds a per-swing ledger, so one swing gives one hit event that damage, sound and sparks all read. |
 | `engine-web:web-interface-check` | Knowledge | Checks the menus, settings and in-play display of a browser game with one script: real keys, seven window sizes, letter height, contrast over the scene, settings after a new start, the pause. |
-| `engine-web:web-layer-switches` | Knowledge | Lists where each visual layer's on and off switch lives in three.js: renderer, light, material and scene properties and each composer pass, with the passes r188 removed marked. |
+| `engine-web:web-layer-switches` | Knowledge | Says where each visual layer is switched off in three.js, which passes r188 removed and how some 75 graphics techniques are built, with working files for fur, a mirror floor and light shafts. |
 | `engine-web:web-physics` | Knowledge | Gives a browser game physics that holds: an engine or a few own lines, the traps of the project's Rapier version, a walking figure for stairs and lifts, and a check that plays the game without a picture. |
 | `engine-web:web-real-input-playtest` | Knowledge | Playtests a web build with real key or touch input: start, fail on purpose, restart, then check score, control state and the console. |
 | `engine-web:web-version-facts` | Knowledge | Reads the three.js revision a project really has, from the lockfile or the import map, keeps it, and checks APIs from guidance for another revision. |
@@ -698,3 +698,37 @@ None of these sources is a marketplace entry. Their pinned commit ids and known 
 | [troika-three-text](https://github.com/protectwise/troika) | not in the source document | guide only | `engine-web` | MIT |
 | [Kitten TTS 2 Mini](https://huggingface.co/KittenML/kitten-tts-2-mini) | not in the source document | guide only | `asset-pipeline` | Apache-2.0 |
 | [Antalia-2 Mini](https://huggingface.co/cloud0day3/antalia-mini) | not in the source document | guide only | `asset-pipeline` | Apache-2.0, with a dictionary package marked GPL-3.0-or-later among its Python dependencies |
+| [n8ao](https://github.com/N8python/n8ao) | not in the source document | guide only | `engine-web` | CC0-1.0 |
+| [three-good-godrays](https://github.com/Ameobea/three-good-godrays) | not in the source document | guide only | `engine-web` | zlib wording in the LICENSE file; GitHub and npm name no standard licence |
+| [postprocessing](https://github.com/pmndrs/postprocessing) | not in the source document | guide only | `engine-web` | Zlib |
+| [@takram/three-clouds](https://github.com/takram-design-engineering/three-geospatial) | not in the source document | guide only | `engine-web` | MIT |
+| [three.js Procedural Animals](https://github.com/majidmanzarpour/threejs-procedural-animals) | not in the source document | guide only | `engine-web` | MIT |
+| [WeedsJS](https://github.com/maxliebscher/WeedsJS) | not in the source document | guide only | `engine-web` | MIT; its NOTICE file adds a second MIT notice for the beech code |
+| [webgl-noise](https://github.com/stegu/webgl-noise) | not in the source document | guide only | `engine-web` | MIT |
+| [THREE-CustomShaderMaterial](https://github.com/FarazzShaikh/THREE-CustomShaderMaterial) | not in the source document | guide only | `engine-web` | MIT |
+| [three-gpu-pathtracer](https://github.com/gkjohnson/three-gpu-pathtracer) | not in the source document | guide only | `engine-web` | MIT |
+| [three-subdivide](https://github.com/stevinz/three-subdivide) | not in the source document | guide only | `engine-web` | MIT |
+| [octahedral-impostor for three.js](https://github.com/agargaro/octahedral-impostor) | not in the source document | guide only | `engine-web` | MIT |
+| [GodotGrass](https://github.com/2Retr0/GodotGrass) | not in the source document | guide only | `engine-godot` | MIT |
+| [SimpleGrassTextured](https://github.com/IcterusGames/SimpleGrassTextured) | not in the source document | guide only | `engine-godot` | MIT |
+| [TressFX for Godot](https://github.com/ismailivanov/TressFX-Godot) | not in the source document | guide only | `engine-godot` | MIT |
+| [GodotHair](https://github.com/2Retr0/GodotHair) | not in the source document | guide only | `engine-godot` | MIT for the code; the hair meshes are CC BY-NC 4.0 |
+| [shell-texturing for Godot](https://github.com/Neokoldstudio/shell-texturing) | not in the source document | guide only | `engine-godot` | MIT |
+| [SunshineClouds2](https://github.com/Bonkahe/SunshineClouds2) | not in the source document | guide only | `engine-godot` | MIT |
+| [Volumetric Clouds for Godot, version 2](https://github.com/clayjohn/godot-volumetric-cloud-demo-v2) | not in the source document | guide only | `engine-godot` | MIT wording, once for each of two copyright holders |
+| [Godot Motion Blur Addon](https://github.com/sphynx-owner/Godot-Motion-Blur-Addon) | not in the source document | guide only | `engine-godot` | MIT |
+| [Godot 4 Complete Cel Shader](https://github.com/eldskald/godot4-cel-shader) | not in the source document | guide only | `engine-godot` | MIT |
+| [Mirror3D](https://github.com/Joy-less/Mirror3D) | not in the source document | guide only | `engine-godot` | MIT |
+| [Smart Planar Reflector](https://github.com/KipJM/smart_planar_reflector) | not in the source document | guide only | `engine-godot` | MIT |
+| [Godot C++ Planar Reflection System](https://github.com/DanTrz/Godot-PlanarReflector-CPP) | not in the source document | guide only | `engine-godot` | MIT |
+| [Octahedral Impostor LOD for Godot](https://github.com/hdrsniped/octahedral-impostor-lod-godot) | not in the source document | guide only | `engine-godot` | No licence at this commit. The tags 0.1, v1.0.0 and v2.1.0 carry own terms: free, also for sale, with visible credit to "hdrsniped" |
+| [FurRendering](https://github.com/jose-villegas/FurRendering) | not in the source document | guide only | `engine-unity` | MIT |
+| [FURFLUX](https://github.com/AyberkA0/furflux) | not in the source document | guide only | `engine-unity` | Own terms: free, also in products that are sold if the author is credited; no passing on of FURFLUX itself, changed or not |
+| [UnityFurURP](https://github.com/hecomi/UnityFurURP) | not in the source document | guide only | `engine-unity` | MIT, stated in the readme; there is no licence file |
+| [Shell Texturing by Acerola](https://github.com/GarrettGunnell/Shell-Texturing) | not in the source document | guide only | `engine-unity` | MIT |
+| [com.unity.demoteam.hair](https://github.com/Unity-Technologies/com.unity.demoteam.hair) | not in the source document | guide only | `engine-unity` | Unity Companion License, for projects that depend on Unity |
+| [Unity Toon Shader](https://github.com/Unity-Technologies/com.unity.toonshader) | not in the source document | guide only | `engine-unity` | Unity Companion License, for projects that depend on Unity; the Unity-chan assets have a licence of their own |
+| [Boat Attack](https://github.com/Unity-Technologies/BoatAttack) | not in the source document | guide only | `engine-unity` | Unity Companion License, for projects that depend on Unity |
+| [Sliced Impostors for Unity](https://github.com/GerrardShin/unity-sliced-impostors) | not in the source document | guide only | `engine-unity` | MIT |
+| [gFur Pro](https://github.com/GiM-GamesInMotion/gFurPro) | not in the source document | guide only | `engine-unreal` | Own terms: free in any commercial project as a plugin for Unreal; no reuse of its code in other plugins and no passing on |
+| [OpenImpostor](https://github.com/OpenLevelKit/OpenImpostor) | not in the source document | guide only | `engine-unreal` | MIT |

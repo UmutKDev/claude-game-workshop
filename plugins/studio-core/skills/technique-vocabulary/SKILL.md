@@ -50,9 +50,10 @@ user who names areas and no technique. It comes here for the terms of one of the
    | Hits, reactions, impact sound, freeze, shake, finishers | `references/glossary-hit-character-audio.md` |
    | File formats, tools, agents, MCP, licences | `references/glossary-files-agents-licences.md` |
 
+   How something one sees is built, from fur to tone mapping, stands with the engine, if its plugin is installed: `engine-web:web-layer-switches`,
+   `engine-godot:godot-layer-switches`, `engine-unity:unity-layer-switches`, `engine-unreal:unreal-layer-switches`. The glossaries hold what the source posts showed.
 4. Choose two or three rows that serve the goal. Three is the ceiling for one area in one round, not for
-   a message that names six areas. Leave out any
-   technique that does not change what the player notices in the stated problem.
+   a message that names six areas or a pasted list of twelve terms: say of each what becomes of it, now, later, already there or left out and why.
 5. Write three lines for each chosen technique, and cite the post and timecode from
    `references/source-index.md`:
 

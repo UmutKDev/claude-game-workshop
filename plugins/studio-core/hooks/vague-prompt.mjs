@@ -49,7 +49,7 @@ const SETTLED = [
   /daha\s+\p{L}+\s+(ol(du|mus)|gorunuyor|gorundu|gozukuyor|duruyor|calisiyor)|(simdi|artik)\s+(\p{L}+\s+){0,2}daha\s+\p{L}+\s*(,|$)|daha\s+\p{L}+(y?di)(?!\p{L})/iu,
   /\b(is|are|looks?|feels?)\s+(much |way |a lot |so much )?(better|nicer|smarter|prettier|good|great)\s*(now|already|thanks|,|$)/i,
 ]
-const TECHNIQUE = /(pbr|level of detail|culling|normal map|displacement|shadow map|ambient occlusion|bloom|color grading|screen[- ]space|\bssr\b|god rays|volumetric|instancing|particle|hit[- ]?stop|knockback|hit reaction|weapon trail|camera shake|radial blur|slow motion|fracture|atmospheric scattering|aerial perspective|spline|skeletal|blockout|hdri|roughness|metalness|emissive|blend tree|state machine|behavior tree|navmesh|inverse kinematics|root motion|coyote time)/gi
+const TECHNIQUE = /(pbr|high[- ]poly|procedural texture|global illumination|soft shadows?|environment map|planar reflection|fur shells?|tone[- ]?mapping|subsurface|anti-aliasing|depth of field|motion blur|level of detail|culling|normal map|displacement|shadow map|ambient occlusion|bloom|color grading|screen[- ]space|\bssr\b|god rays|volumetric|instancing|particle|hit[- ]?stop|knockback|hit reaction|weapon trail|camera shake|radial blur|slow motion|fracture|atmospheric scattering|aerial perspective|spline|skeletal|blockout|hdri|roughness|metalness|emissive|blend tree|state machine|behavior tree|navmesh|inverse kinematics|root motion|coyote time)/gi
 
 const first = (list, text) => list.map((re) => text.match(re)).find(Boolean)
 function wishIn(prompt) {

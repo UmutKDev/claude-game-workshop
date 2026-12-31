@@ -60,6 +60,7 @@ something to reflect: set the environment light in `light-and-grounding` before 
 3. Shape first. Change geometry or displacement, then look at the outline. If the slope or rut
    affects driving, change the collision surface in the same step and drive over it.
 4. Fine relief second. Use a normal map for thin marks such as asphalt grain or a tread pattern.
+   Bricks or planks that stand out by centimetres are better built as geometry: clean edges at windows.
    For a thin asphalt mark a normal map can be enough.
 5. Material last. Decide metalness from what the thing is. Then set roughness from how wide its
    reflection should be. Test wetness by changing roughness only.
@@ -69,6 +70,8 @@ something to reflect: set the environment light in `light-and-grounding` before 
    installed, load `engine-godot:godot-layer-switches`, `engine-unity:unity-layer-switches`,
    `engine-unreal:unreal-layer-switches` or `engine-web:web-layer-switches`. If it is not, name
    it as a suggestion and find the switch in the project's own code.
+   Formulas for wetness, snow, slope masks, waves and fur, and two Blender scripts for bevel and
+   baking, are in `${CLAUDE_SKILL_DIR}/references/formulas.md`.
    For deeper API detail: if the threejs-skills plugin is installed, load
    `threejs-skills:threejs-materials` and `threejs-skills:threejs-textures`; if the gamedev plugin
    is installed, load `gamedev:threejs-materials-lighting` or `gamedev:godot-3d-essentials` for

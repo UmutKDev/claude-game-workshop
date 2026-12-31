@@ -1,10 +1,10 @@
 ---
 name: unity-layer-switches
 description: >-
-  Lists where each visual layer's on and off switch lives in Unity: Light and Mesh Renderer
-  settings, the Lighting window, the material, and Volume overrides in URP and HDRP. Use when a
-  layer must be toggled for a before and after frame in Unity, or its switch cannot be found. Not
-  for choosing or ordering layers (render-pipeline:staged-scene-build).
+  Says where each visual layer's switch lives in Unity, for URP and HDRP, and how some 75 graphics
+  techniques are built there, from fur to fog. Use when a layer needs an off and on capture, or
+  one visible thing needs the exact component, override or setting. Not for choosing or ordering
+  layers (render-pipeline:staged-scene-build).
 ---
 
 # Unity layer switches
@@ -58,6 +58,19 @@ project's editor version or its render pipeline.
    as a suggestion and continue.
 6. For API detail: if the gamedev plugin is installed, load `gamedev:game-visuals` and
    `gamedev:shader-programming`. If it is not installed, name them as suggestions and continue.
+
+## How a technique is built
+
+A switch turns a layer off; these pages say how it is made in Unity, with exact names, starting values, the usual fault and what must differ in the frame. Read the one
+page you need, in `${CLAUDE_SKILL_DIR}/references/`:
+
+| Page | Techniques |
+| --- | --- |
+| `techniques-shape.md` | high poly mesh, bevel, baking, level of detail, impostors, normal map, detail map, displacement, parallax, decals, trim sheet, triplanar mapping |
+| `techniques-material.md` | textures made by code, masks by height and slope, PBR channels, clearcoat, sheen, transmission, subsurface scattering, wetness, snow, toon shading, outline, rim light |
+| `techniques-fur-and-grass.md` | fur, hair, feathers, moss, grass, wind |
+| `techniques-reflection-and-water.md` | environment map, reflection probe, planar and screen-space reflection, glass, wet street, waves, water depth, caustics |
+| `techniques-light-and-picture.md` | global illumination, soft and contact shadows, ambient occlusion, light shafts, fog, clouds, bloom, tone mapping, grading, depth of field, anti-aliasing |
 
 ## Verify
 

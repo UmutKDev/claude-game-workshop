@@ -28,7 +28,7 @@ iteration entries and the frame captures) are defined in `studio-core:one-variab
 | Skill | Kind | What it does |
 | --- | --- | --- |
 | `staged-scene-build` | knowledge | The six stages from blockout to finishing, what the player notices at each, and the check that closes each stage. |
-| `surface-detail` | knowledge | Displacement, normal map or collision change: which one delivers an outline, fine relief, or something the vehicle feels. Metalness and roughness; wet is low roughness, not metal. |
+| `surface-detail` | knowledge | Displacement, normal map or collision change: which one delivers an outline, fine relief, or something the vehicle feels. Metalness and roughness; wet is low roughness, not metal. A page holds the formulas for fur, waves, wetness and snow and two Blender scripts. |
 | `light-and-grounding` | knowledge | The floating-object fix in order: wheel contact, directional shadow, contact darkening. Environment light from an HDRI. What to look for in night scenes and caves when the camera turns, and how to find why a shadow flickers. Scale and texture first for a model that does not match its surroundings. |
 | `atmosphere-depth` | knowledge | Scattering, aerial perspective, fog, volumetric clouds and god rays, each with a readability test for driving and flight. |
 | `procedural-worlds` | knowledge | Noise as a placement mask, ridged terrain, foliage rules, a rule-built city, and a fixed seed so a run can be repeated. Instancing only after a recorded "before" run. |

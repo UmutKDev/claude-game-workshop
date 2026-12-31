@@ -1,10 +1,10 @@
 ---
 name: godot-layer-switches
 description: >-
-  Lists where the on and off switch of each visual layer lives in Godot 4: Environment properties,
-  shadow flags, material maps, MultiMesh and particles. Use when a Godot layer needs an off and on
-  capture of the same frame, or a toggle test has nothing to flip. Not for choosing or ordering
-  layers (render-pipeline:staged-scene-build, if installed).
+  Says where the switch of each visual layer lives in Godot 4 and how some 75 graphics techniques
+  are built there, from fur to fog. Use when a layer needs an off and on capture, or one visible
+  thing needs the exact node, property or shader function. Not for choosing or ordering layers
+  (render-pipeline:staged-scene-build, if installed).
 ---
 
 # Godot layer switches
@@ -80,6 +80,19 @@ Four switches change more than their layer in 4.8:
    reverted: if the render-pipeline plugin is installed, load `render-pipeline:staged-scene-build`.
    If it is not, name it to the user as a suggestion and record the change in the format
    `studio-core:one-variable-iteration` gives.
+
+## How a technique is built
+
+A switch turns a layer off; these pages say how it is made in Godot, with exact names, starting values, the usual fault and what must differ in the frame. Read the one
+page you need, in `${CLAUDE_SKILL_DIR}/references/`:
+
+| Page | Techniques |
+| --- | --- |
+| `techniques-shape.md` | high poly mesh, bevel, baking, level of detail, impostors, normal map, detail map, displacement, parallax, decals, trim sheet, triplanar mapping |
+| `techniques-material.md` | textures made by code, masks by height and slope, PBR channels, clearcoat, sheen, transmission, subsurface scattering, wetness, snow, toon shading, outline, rim light |
+| `techniques-fur-and-grass.md` | fur, hair, feathers, moss, grass, wind |
+| `techniques-reflection-and-water.md` | environment map, reflection probe, planar and screen-space reflection, glass, wet street, waves, water depth, caustics |
+| `techniques-light-and-picture.md` | global illumination, soft and contact shadows, ambient occlusion, light shafts, fog, clouds, bloom, tone mapping, grading, depth of field, anti-aliasing |
 
 ## Verify
 

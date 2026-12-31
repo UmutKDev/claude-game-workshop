@@ -28,8 +28,12 @@ Claude loads these on its own when the situation fits.
 | `web-physics` | Physics for a browser game: an engine or own lines, which Rapier version has which fault, a walking figure for stairs, lifts and crates, and two scripts, one that tries the project's own Rapier file and one that plays the game without a picture. |
 | `web-hit-events` | The web side of the hit contract: a per-frame box overlap test feeds a per-swing ledger, so one swing gives one hit event. The ledger kit itself is in the `hit-feel` plugin. |
 | `web-frame-capture` | The web side of a benchmark run: a probe the dev build loads, which times animation frames and adds up three.js draw calls and triangles over every render pass of a frame. A second file counts draws on the WebGL2 context when the renderer is not reachable. |
-| `web-layer-switches` | Where each visual layer's on and off switch lives in three.js, with the composer passes that r188 removed marked, and what a switch must put back. |
+| `web-layer-switches` | Where each visual layer's on and off switch lives in three.js, with the composer passes that r188 removed marked, and what a switch must put back. Its pages say how about 75 graphics techniques are built; nearly all of their code was run in a browser. `kit/` holds working files for fur, a mirror floor, light shafts, dust, and stone and marble made by code, and a room with twelve switches. |
 | `web-audio` | Sound with the Web Audio API: the context starts in the first key or pointer press, sounds sit on the audio clock, a restart stops every voice, and one sound can be rendered to a WAV file that `game-audio` measures. Its `references/devices-and-files.md` covers phones, file formats, loops, fades and levels. |
+
+![The same room with twelve techniques off and on, and one pair for each of them](../../docs/media/techniques/twelve-switches.jpg)
+
+The test room of `web-layer-switches`: twelve techniques, each off on the left and on on the right.
 
 The last four are the web side of `hit-feel`, `perf-budget`, `render-pipeline` and `game-audio`, and the cutscene page that of
 `cutscenes`, which hold the engine-neutral method. Each works without that plugin and names it as a suggestion when it is

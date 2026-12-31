@@ -73,7 +73,7 @@ Installing this plugin installs `studio-core` too. Every skill here starts from
 | `godot-run-fix-loop` | Claude or you | Runs the project, reads the debug output, makes one fix, runs the same scene again, stops the project. Its `references/language-server.md` says how to add a language server for GDScript errors after an edit. |
 | `godot-hit-signals` | Claude or you | The Godot form of the hit contract, with the hitbox script: a hitbox that monitors only during active frames, a per-swing set of hit targets, one signal with the hit data. |
 | `godot-frame-capture` | Claude or you | Captures frame times and draw calls with a GDScript probe that skips a warm-up and writes one millisecond value per line. |
-| `godot-layer-switches` | Claude or you | Where the on and off switch of each visual layer lives in Godot 4, for the off and on capture of the same frame. |
+| `godot-layer-switches` | Claude or you | Where the on and off switch of each visual layer lives in Godot 4, for the off and on capture of the same frame. Its pages say how about 75 graphics techniques are built in Godot 4, read in documentation and source and not run. |
 
 The three discipline skills were written against Godot 4 and were not run in an editor; each tells
 the reader to confirm its names against the installed version. They point to

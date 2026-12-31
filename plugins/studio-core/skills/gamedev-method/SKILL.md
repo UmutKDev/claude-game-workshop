@@ -55,6 +55,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 | May this file be used in the game, what is its licence | `asset-pipeline:license-ledger` | |
 | Choose the look or the art style, write or repair the art bible | `studio-team:design-documents` | its `references/look-options.md` and `references/style-families.md`; the page itself: the `studio-team:art-director` agent |
 | The look of a whole scene | `render-pipeline:staged-scene-build` | the skill its table names for the stage |
+| One visible thing, in everyday words or by a term: fur, a mirror floor, light shafts, glass | the engine plugin's skill on layer switches, such as `engine-web:web-layer-switches` | `render-pipeline:surface-detail` |
 | One layer of the look | dark or floating: `render-pipeline:light-and-grounding`; distance and fog: `render-pipeline:atmosphere-depth`; water, smoke, sparks: `render-pipeline:particles-and-water`; flat surfaces: `render-pipeline:surface-detail`; where rocks and trees stand: `render-pipeline:procedural-worlds`; a pixel-art object that turns: `render-pipeline:sprite-stacking` | `studio-core:one-variable-iteration` |
 | Menus, settings, a pause, a title screen: new or to be changed | `game-interface:screens-and-settings` | its look: `game-interface:menu-of-this-game`; proof: `game-interface:interface-check` |
 | What stands on the screen during play: health, hints, notices, warnings, a shop | `game-interface:play-display` | the engine's interface page, which it names |

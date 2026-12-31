@@ -94,7 +94,7 @@ appear; with the editor closed the bridge lists `unreal_status` only.
 | `unreal-editor-loop` | Claude or you | Takes the editor's own server or UnrealClaude, then makes one editor change at a time with a viewport capture before and after and a read of the output log. Its `references/language-server.md` says how to add a language server for C++ errors after an edit, `references/epic-mcp.md` describes the editor's own server, and `references/cutscene.md` how a cutscene is built, left and tried. |
 | `unreal-hit-overlaps` | Claude or you | The Unreal form of the hit contract, with the weapon component: begin-overlap with a per-swing set of hit actors, one delegate, effects spawned at the hit point along the hit normal. |
 | `unreal-frame-capture` | Claude or you | Captures frame times and draw calls with console commands only: `stat unit`, `stat scenerendering` and the CSV profiler. |
-| `unreal-layer-switches` | Claude or you | Where the on and off switch of each visual layer lives in Unreal Engine 5, for the off and on capture of the same frame. |
+| `unreal-layer-switches` | Claude or you | Where the on and off switch of each visual layer lives in Unreal Engine 5, for the off and on capture of the same frame. Its pages say how about 75 graphics techniques are built in Unreal Engine 5, read in documentation and source and not run. |
 
 The three discipline skills were written against Unreal Engine 5 and were not compiled or run; each tells the reader to
 confirm its names against the engine version. They point to `hit-feel:hit-event-contract`, `perf-budget:benchmark-route` and

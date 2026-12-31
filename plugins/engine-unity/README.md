@@ -59,7 +59,7 @@ Installing this plugin installs `studio-core` too. Every skill here starts from
 | `unity-frame-capture` | Claude or you | The Unity side of a benchmark run: a `FrameProbe` component that skips a warm-up, samples frame time, draw calls and triangles, and writes one frame time per line. |
 | `unity-local-dialogue` | Claude or you | A character that answers free text with LLMUnity, a language model inside the game: the model's licence, the limits that are open by default, fallback lines, and the rule that text never changes game state. |
 | `unity-multiplayer-mirror` | Claude or you | Multiplayer with Mirror in small steps: who owns each piece of state, requests instead of results, latency from the start, a dedicated server test. |
-| `unity-layer-switches` | Claude or you | Where each visual layer's on and off switch lives in Unity, per render pipeline, so a layer can be toggled for a before and after frame. |
+| `unity-layer-switches` | Claude or you | Where each visual layer's on and off switch lives in Unity, per render pipeline, so a layer can be toggled for a before and after frame. Its pages say how about 75 graphics techniques are built in Unity, read in documentation and source and not run. |
 
 `unity-hit-triggers`, `unity-frame-capture` and `unity-layer-switches` are the Unity side of `hit-feel`,
 `perf-budget` and `render-pipeline`, which hold the engine-neutral method. Each works without that plugin: it names it, and the linked `gamedev`

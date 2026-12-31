@@ -52,7 +52,7 @@ nothing on the screen: go by rows 1 and 2 and the quality settings of that metho
 and there rows 3 and 5 count again.
 
 Goes on in `render-pipeline:surface-detail` for row 1, `render-pipeline:light-and-grounding` for row 2 and `render-pipeline:particles-and-water` for water.
-No skill here covers probes and mirrors: use the pages below and the documentation of the installed version. Sources: [Unreal on reflections](https://dev.epicgames.com/documentation/en-us/unreal-engine/reflections-environment-in-unreal-engine),
+Probes, mirrors, glass and wet ground: the page on reflection and water in the engine plugin's skill on layer switches. Sources: [Unreal on reflections](https://dev.epicgames.com/documentation/en-us/unreal-engine/reflections-environment-in-unreal-engine),
 [Godot on probes](https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/reflection_probes.html).
 
 ## Textures

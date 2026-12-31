@@ -1667,6 +1667,638 @@
         "Not named in the source document. It was added with research on characters; the card was read on 2026-12-31, nothing was installed or run and nobody has listened to it.",
         "Turkish only, one synthetic man's voice. The scores on its card are the makers' own."
       ]
+    },
+    {
+      "id": "n8ao",
+      "name": "n8ao",
+      "url": "https://github.com/N8python/n8ao",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "15fd53815c1655b004606e0ef96ba9f2681472c5",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-17T22:01:12Z",
+      "license": "CC0-1.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "For WebGL 2 only; its readme says WebGPU does not work yet. Version 2.1.2 of 2026-12-17 also asks for the package postprocessing."
+      ]
+    },
+    {
+      "id": "three-good-godrays",
+      "name": "three-good-godrays",
+      "url": "https://github.com/Ameobea/three-good-godrays",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "2d15ba9239a94be0f21bffbebd2fbd1588214405",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-11-05T22:56:49Z",
+      "license": "zlib wording in the LICENSE file; GitHub and npm name no standard licence",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Version 0.12.2 of 2026-11-05 allows three.js from 0.125 to below 0.188, so npm reports a conflict with r188. It needs the package postprocessing."
+      ]
+    },
+    {
+      "id": "postprocessing",
+      "name": "postprocessing",
+      "url": "https://github.com/pmndrs/postprocessing",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "e51bb4eb878c6122a42011309c5c5d7dd1fd7ee0",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-31T15:31:35Z",
+      "license": "Zlib",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Version 6.39.7 of 2026-12-31 allows three.js from 0.168 to below 0.189. Its EffectComposer does not mix with the one of three.js."
+      ]
+    },
+    {
+      "id": "takram-three-clouds",
+      "name": "@takram/three-clouds",
+      "url": "https://github.com/takram-design-engineering/three-geospatial",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "b012ad06d858fc035d88aacfd73f092f93c994e4",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-05-27T06:39:59Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "The package lies in packages/clouds and is called beta. Version 0.7.6 is for WebGL with the package postprocessing; the WebGPU version is not finished."
+      ]
+    },
+    {
+      "id": "threejs-procedural-animals",
+      "name": "three.js Procedural Animals",
+      "url": "https://github.com/majidmanzarpour/threejs-procedural-animals",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "c95ae49346aa8e140a924376cec6cf0073d99512",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-10-02T01:20:22Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Needs three.js 0.187 or older: its coat shader calls a function that r188 removed. It is not on npm and is installed from GitHub."
+      ]
+    },
+    {
+      "id": "weedsjs",
+      "name": "WeedsJS",
+      "url": "https://github.com/maxliebscher/WeedsJS",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "ffd691e7a6c3a971dd07d5c565cfee4055730a9a",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-31T10:05:50Z",
+      "license": "MIT; its NOTICE file adds a second MIT notice for the beech code",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Its readme names three.js r185 to r188 and installs it with r187. It is not on npm and is installed from the main branch, which changes daily, so pin a commit."
+      ]
+    },
+    {
+      "id": "webgl-noise",
+      "name": "webgl-noise",
+      "url": "https://github.com/stegu/webgl-noise",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "22434e04d7753f7e949e8d724ab3da2864c17a0f",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2025-04-27T07:51:16Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "GLSL noise that needs no textures. The copyright notice must stay in the shader. This is the copy of one of its authors; the company behind the original no longer exists."
+      ]
+    },
+    {
+      "id": "three-custom-shader-material",
+      "name": "THREE-CustomShaderMaterial",
+      "url": "https://github.com/FarazzShaikh/THREE-CustomShaderMaterial",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "cf86e956715bd6cd97e7ae61ffdf459e4a4c822e",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2025-10-12T08:25:19Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Version 6.4.0 of 2025-10-12 is older than three.js r188, and nobody here tried the two together."
+      ]
+    },
+    {
+      "id": "three-gpu-pathtracer",
+      "name": "three-gpu-pathtracer",
+      "url": "https://github.com/gkjohnson/three-gpu-pathtracer",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "f94c27e530928c3842a6157ac195ef1349213d09",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-29T04:00:14Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Needs WebGPU, and at this commit three.js 0.188 or later. For stills, not for a running game; its readme calls the WebGPU path tracer not yet stable."
+      ]
+    },
+    {
+      "id": "three-subdivide",
+      "name": "three-subdivide",
+      "url": "https://github.com/stevinz/three-subdivide",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "c9aea3441f498f195eea853d1c23cc37ea74ea6e",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2023-08-03T22:40:19Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Unchanged since version 1.1.5 of 2023-08-03. The three.js example for subdivision uses it."
+      ]
+    },
+    {
+      "id": "octahedral-impostor-three",
+      "name": "octahedral-impostor for three.js",
+      "url": "https://github.com/agargaro/octahedral-impostor",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "ca0046a49fef8f8c75745a6e49e52752ef3cf8e3",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2025-11-03T20:58:32Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Its author marks it as work in progress. It has no instructions, is not on npm and is unchanged since 2025-11-03."
+      ]
+    },
+    {
+      "id": "godot-grass",
+      "name": "GodotGrass",
+      "url": "https://github.com/2Retr0/GodotGrass",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "3785bec8e2567f57faf3b9a6c0e617af710d090a",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2024-08-16T00:44:36Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "An experiment made with Godot 4.3 and Forward+, unchanged since 2024-08-16. The figure in its demo is CC BY 4.0 and needs credit."
+      ]
+    },
+    {
+      "id": "simple-grass-textured",
+      "name": "SimpleGrassTextured",
+      "url": "https://github.com/IcterusGames/SimpleGrassTextured",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "7669ca19bdf59164c2fbf019ad946691912506de",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-14T20:58:57Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "An editor plugin for Godot 4 that paints grass. Its readme does not say which renderers it fits. The newest release is v2.1.2 of 2026-12-14."
+      ]
+    },
+    {
+      "id": "tressfx-godot",
+      "name": "TressFX for Godot",
+      "url": "https://github.com/ismailivanov/TressFX-Godot",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "a5cc2b133370154723ce97f6dbfd3b4b9815a3fd",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-10-13T10:01:49Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Needs Godot 4.7 and Forward+; Mobile is untested, and the web and iOS are not supported. The head in its Blender demo is CC BY 3.0 and needs credit."
+      ]
+    },
+    {
+      "id": "godot-hair",
+      "name": "GodotHair",
+      "url": "https://github.com/2Retr0/GodotHair",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "763bb304503b5f76774d9dd175217b97c6f9bca5",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-06-05T20:49:08Z",
+      "license": "MIT for the code; the hair meshes are CC BY-NC 4.0",
+      "license_parts": [
+        {
+          "scope": "code",
+          "terms": "MIT"
+        },
+        {
+          "scope": "hair card meshes (assets/hair/models)",
+          "terms": "CC BY-NC 4.0"
+        }
+      ],
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "The meshes must not go into a game that is sold. Made with Godot 4.7 and Forward+; its author calls the default lighting too expensive for a real game."
+      ]
+    },
+    {
+      "id": "shell-texturing-godot",
+      "name": "shell-texturing for Godot",
+      "url": "https://github.com/Neokoldstudio/shell-texturing",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "36c3237ed0ea077a3acb790ac9597c80575cd696",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2024-06-11T17:21:32Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "One shader and one script for fur or grass. The project was made with Godot 4.2 and Forward+ and is unchanged since 2024-06-11."
+      ]
+    },
+    {
+      "id": "sunshine-clouds-2",
+      "name": "SunshineClouds2",
+      "url": "https://github.com/Bonkahe/SunshineClouds2",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "a73a80b08fb37b255f8f10d49debd71e5541bd70",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-09-06T02:50:48Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Its project is set to Godot 4.6 and Forward+; whether it works on 4.8 was not checked."
+      ]
+    },
+    {
+      "id": "godot-volumetric-cloud-demo-v2",
+      "name": "Volumetric Clouds for Godot, version 2",
+      "url": "https://github.com/clayjohn/godot-volumetric-cloud-demo-v2",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "0fc333e1dcf57c0b02397f070c93a58c17e4d193",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-11-20T03:28:59Z",
+      "license": "MIT wording, once for each of two copyright holders",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Keep both notices. Needs Godot 4.2 or later with Forward+ or Mobile, so it does not run on the web."
+      ]
+    },
+    {
+      "id": "godot-motion-blur-addon",
+      "name": "Godot Motion Blur Addon",
+      "url": "https://github.com/sphynx-owner/Godot-Motion-Blur-Addon",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "a3348252f51745d793b1d3c272a984535d5555b8",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-09T19:49:39Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Version 1.1.2 of 2026-12-09. It works only with the Easy Compositor Addon by the same author, which has an entry of its own."
+      ]
+    },
+    {
+      "id": "godot4-cel-shader",
+      "name": "Godot 4 Complete Cel Shader",
+      "url": "https://github.com/eldskald/godot4-cel-shader",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "8129cec497e008ded7af44b323860163e6aa50db",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2025-11-04T05:12:21Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "It needs five entries in the Shader Globals of the project. Unchanged since 2025-11-04, and not checked on Godot 4.8 or with the Compatibility renderer."
+      ]
+    },
+    {
+      "id": "mirror3d",
+      "name": "Mirror3D",
+      "url": "https://github.com/Joy-less/Mirror3D",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "ba836a0e44987e1151ebf645f1f1399fcd378b43",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-18T22:33:42Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "For Godot 4; its project is set to 4.8 and Forward+. Version 6.0 of 2026-12-18 holds a change that its author marks as breaking."
+      ]
+    },
+    {
+      "id": "smart-planar-reflector",
+      "name": "Smart Planar Reflector",
+      "url": "https://github.com/KipJM/smart_planar_reflector",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "38df2bbf84c9ad1982dc7758e66f9809467ed973",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-01-15T17:15:35Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Its project is set to Godot 4.4 and Forward+; 4.8 is not confirmed. Its readme says it works only in certain set-ups. Unchanged since 2026-01-15."
+      ]
+    },
+    {
+      "id": "godot-planar-reflector-cpp",
+      "name": "Godot C++ Planar Reflection System",
+      "url": "https://github.com/DanTrz/Godot-PlanarReflector-CPP",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "df7f602faeaa72326029698054fc844432f66daa",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-07-13T01:06:07Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "For Godot 4.4 and later, with compiled files for macOS, Windows and Linux; a web build is not mentioned."
+      ]
+    },
+    {
+      "id": "octahedral-impostor-lod-godot",
+      "name": "Octahedral Impostor LOD for Godot",
+      "url": "https://github.com/hdrsniped/octahedral-impostor-lod-godot",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "e3513a4c1879f1ef9cdc289c7b20b90f3ca4ef7f",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-10-19T13:13:32Z",
+      "license": "No licence at this commit. The tags 0.1, v1.0.0 and v2.1.0 carry own terms: free, also for sale, with visible credit to \"hdrsniped\"",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "For Godot 4.7 and later. The licence file was removed from the main branch on 2026-10-19, so ask the author before using anything newer than the tags."
+      ]
+    },
+    {
+      "id": "fur-rendering",
+      "name": "FurRendering",
+      "url": "https://github.com/jose-villegas/FurRendering",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unity",
+      "pin": "cd8e8574610439c185b4acc314dca30e0d0b86c2",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-11-18T08:11:29Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "For URP; the project was made with Unity 6000.3 and 6.7 is not stated. The fox of its demo is partly CC BY 4.0 and needs credit."
+      ]
+    },
+    {
+      "id": "furflux",
+      "name": "FURFLUX",
+      "url": "https://github.com/AyberkA0/furflux",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unity",
+      "pin": "0f58cef9797faf66599b5fef8232694c8f44f655",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-10-22T21:37:24Z",
+      "license": "Own terms: free, also in products that are sold if the author is credited; no passing on of FURFLUX itself, changed or not",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "The credit must be visible, for example \"Fur rendering powered by FURFLUX\". Needs Unity 6000.3.21f1 or newer with URP 17; no OpenGL ES and no WebGL."
+      ]
+    },
+    {
+      "id": "unity-fur-urp",
+      "name": "UnityFurURP",
+      "url": "https://github.com/hecomi/UnityFurURP",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unity",
+      "pin": "19e4261f198f7e910e1645b8a0c0e138a6165870",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2022-06-04T07:05:22Z",
+      "license": "MIT, stated in the readme; there is no licence file",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "It uses geometry shaders, which neither Metal nor the web has. The project was made with Unity 2020.3 and is unchanged since 2022-06-04."
+      ]
+    },
+    {
+      "id": "shell-texturing-acerola",
+      "name": "Shell Texturing by Acerola",
+      "url": "https://github.com/GarrettGunnell/Shell-Texturing",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unity",
+      "pin": "e60583627f00f0267439ee77b2c2bcee0a034a0b",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2023-10-31T01:39:36Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "A shader with many comments, to learn from. It is for the Built-in pipeline of Unity 2021.3 and is unchanged since 2023-10-31."
+      ]
+    },
+    {
+      "id": "unity-demoteam-hair",
+      "name": "com.unity.demoteam.hair",
+      "url": "https://github.com/Unity-Technologies/com.unity.demoteam.hair",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unity",
+      "pin": "75a7f446209896bc1bce0da2682cfdbdf30ce447",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2025-02-11T11:02:09Z",
+      "license": "Unity Companion License, for projects that depend on Unity",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Version 0.19.0-preview.1, unchanged since 2025-02-11. It is for all three pipelines and needs compute shaders; support for Unity 6.7 is not stated."
+      ]
+    },
+    {
+      "id": "unity-toon-shader",
+      "name": "Unity Toon Shader",
+      "url": "https://github.com/Unity-Technologies/com.unity.toonshader",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unity",
+      "pin": "5c39e457710e9932117bd43d610d78e139363169",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-25T11:27:31Z",
+      "license": "Unity Companion License, for projects that depend on Unity; the Unity-chan assets have a licence of their own",
+      "license_parts": [
+        {
+          "scope": "source code",
+          "terms": "Unity Companion License"
+        },
+        {
+          "scope": "Unity-chan assets",
+          "terms": "Unity-Chan License"
+        }
+      ],
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "Version 0.16.1-preview for Unity 6000.0 and later, with the Built-in pipeline, URP and HDRP."
+      ]
+    },
+    {
+      "id": "boat-attack",
+      "name": "Boat Attack",
+      "url": "https://github.com/Unity-Technologies/BoatAttack",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unity",
+      "pin": "6acf5f773a440030489cb5e2b3c009fb5fe1e8ce",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2025-10-23T19:53:04Z",
+      "license": "Unity Companion License, for projects that depend on Unity",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "A sample project for URP; the default branch was made with Unity 2020.3, so its code for mirrors uses older calls. It needs Git LFS."
+      ]
+    },
+    {
+      "id": "unity-sliced-impostors",
+      "name": "Sliced Impostors for Unity",
+      "url": "https://github.com/GerrardShin/unity-sliced-impostors",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unity",
+      "pin": "8cbfccbdfbb28881878a1376e968617eed8473d7",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-05T17:29:38Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "For Unity 6000.3 with URP on Windows and Direct3D; Vulkan, Metal and phones are untested. Tried by its author on three sample trees only; its menus are in Korean."
+      ]
+    },
+    {
+      "id": "gfur-pro",
+      "name": "gFur Pro",
+      "url": "https://github.com/GiM-GamesInMotion/gFurPro",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unreal",
+      "pin": "b71d60d4a62db190d9e7c2c223ad05d078045479",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2025-01-09T11:44:10Z",
+      "license": "Own terms: free in any commercial project as a plugin for Unreal; no reuse of its code in other plugins and no passing on",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "For Windows and Unreal 5.5. No support is given, and it is unchanged since 2025-01-09."
+      ]
+    },
+    {
+      "id": "openimpostor",
+      "name": "OpenImpostor",
+      "url": "https://github.com/OpenLevelKit/OpenImpostor",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unreal",
+      "pin": "a22b784e3c9ea42aa1e3d1b27ce76d9c8eda6b0d",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-16T19:44:33Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
+        "For Unreal 5.9 and called experimental; both releases are marked as previews. It chooses and blends the views, while the baking is left to Unreal's own Impostor Baker."
+      ]
     }
   ],
   "cited_only": [

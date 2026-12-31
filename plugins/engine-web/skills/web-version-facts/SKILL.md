@@ -49,7 +49,7 @@ is one tool, not two.
    - a core class: search `node_modules/three/build/` for its export;
    - an addon: check that the file exists under `node_modules/three/examples/jsm/`;
    - no local package (CDN only): the names cannot be confirmed from the project's files. Say
-     which ones, and ask before you fetch the three.js migration guide or the library file from the
+     which ones, and ask before you fetch the three.js migration guide or, unless the page itself loads it from there, the library file from the
      network. Without a yes, report them as unconfirmed.
 5. Load addons from the same version as the core. When an addon is used, the import map needs a
    `three/addons/` entry next to `three`, and both must point at one version.

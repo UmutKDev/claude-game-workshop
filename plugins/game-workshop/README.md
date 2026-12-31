@@ -1,7 +1,7 @@
 # game-workshop
 
 A bundle. It installs the engine-neutral core of the claude-game-workshop marketplace in one step:
-the two base plugins and the six disciplines. It has no skills, agents, hooks or scripts of its
+the two base plugins and the seven disciplines. It has no skills, agents, hooks or scripts of its
 own.
 
 | Installed by this bundle | Layer | What it adds |
@@ -14,6 +14,7 @@ own.
 | `asset-pipeline` | Discipline | the licence ledger and its commit gate |
 | `perf-budget` | Discipline | frame-time records and like-for-like comparison |
 | `cutscenes` | Discipline | the cutscene contract, one plan file per scene and its check |
+| `game-genres` | Discipline | what 22 genres need first, and voxel games |
 
 Install:
 

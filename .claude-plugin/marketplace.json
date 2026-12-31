@@ -112,6 +112,16 @@
       ]
     },
     {
+      "name": "game-genres",
+      "source": "./plugins/game-genres",
+      "description": "Genre pages for racing, fighting, horror, stealth, strategy, city, factory, farming, rhythm and more: the first playable version, order of building, numbers, faults, tests. And voxel games: chunks, light, breaking, .vox models.",
+      "category": "game-dev",
+      "tags": [
+        "genres",
+        "voxel"
+      ]
+    },
+    {
       "name": "engine-godot",
       "source": "./plugins/engine-godot",
       "description": "Everything about Godot in one plugin: editor control through godot-mcp, wired to a server you build from the patched source, a run-and-fix loop, and the Godot side of hit events, frame capture, visual layers and cutscenes.",
@@ -181,7 +191,7 @@
     {
       "name": "game-workshop",
       "source": "./plugins/game-workshop",
-      "description": "Bundle: the engine-neutral core of this marketplace, two base plugins and six disciplines (studio-core, studio-team, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget, cutscenes). It installs no engine plugin.",
+      "description": "Bundle: the engine-neutral core of this marketplace, two base plugins and seven disciplines (studio-core, studio-team, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget, cutscenes, game-genres). It installs no engine plugin.",
       "category": "game-dev",
       "tags": [
         "bundle"

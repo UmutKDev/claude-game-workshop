@@ -44,6 +44,7 @@ Symptoms the document has no row for, and the skill that owns each:
 | A model lies on its side or has the wrong size | downloaded: `asset-pipeline:import-checklist`; from your own Blender file: `blender-bridge:blender-export-check` |
 | A press is lost or counts twice around a hit | `hit-feel:input-through-freeze` |
 | The game hangs, or the controls or the camera stay away, after a cutscene was watched or skipped | `cutscenes:cutscene-contract` |
+| A world of cubes is slow, has holes or cracks at chunk borders, stops at every dig, or lets the player fall through | `game-genres:voxel-game` |
 | Time is wrong after pause and resume | `hit-feel:hitstop-and-time` |
 | An arrow or another fast body passes through a wall | upstream `gamedev:physics-tuning` |
 | A target takes damage after it died, or from an attacker that died | `hit-feel:hit-event-contract` |

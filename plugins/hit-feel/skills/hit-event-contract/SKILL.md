@@ -81,6 +81,8 @@ not a result.
 
 - Deduplicating by time ("ignore hits for 200 ms") instead of by attack. A fast second swing is then
   swallowed, and a slow one still double-hits.
+  A weapon that stays, such as a ring of blades or burning ground, may hit again: each time its wait is over it
+  makes a new attack with an id of its own, and that attack still hits each target once.
 - Clearing the hit set every frame, which removes the protection entirely.
 - Playing the contact sound from the animation timeline. It then plays on a miss.
 - Fixing damage but leaving sparks on a separate overlap callback, so effects still double up.

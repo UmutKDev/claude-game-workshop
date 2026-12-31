@@ -19,6 +19,7 @@ the rest over (`studio-core:where-work-runs`).
 **Which way in.** Unreal 5.8 and later carry an MCP server of their own that reaches further: read
 `${CLAUDE_SKILL_DIR}/references/epic-mcp.md` and run this loop with its tools. The tool table and the steps that name
 `unreal_` tools below are for 5.7 with UnrealClaude. A cutscene: `${CLAUDE_SKILL_DIR}/references/cutscene.md`.
+Voxels: `${CLAUDE_SKILL_DIR}/references/voxels.md`.
 
 Source notes: post 16 (00:16.8), post 02 (00:10), and the tools-table row for UnrealClaude.
 

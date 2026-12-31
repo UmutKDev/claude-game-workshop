@@ -138,6 +138,8 @@ sound is good is a person's judgement. Report which checks were run and which we
 
 - Creating the context at load and never resuming it, then looking for the fault in the sound code.
 - Waking the sound only from the start key. A run that starts another way stays silent.
+- Starting one sound for each of five enemies hit by one blow. Equal sounds in the same instant add up, and
+  above full scale they clip: in one game the sum was 3.1 dB above it. Play one, or a few that differ.
 - Timing layers with `setTimeout` or by frames. They drift apart when a frame is slow.
 - Replacing the state on restart and leaving the voices: they belong to the context, not to the state.
 - Taking the level from a recording of the speakers when the sound can be rendered alone.

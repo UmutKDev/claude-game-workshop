@@ -29,6 +29,7 @@ Source notes: none; added at the owner's request. The sources behind each order 
    figure, or the frame rate. Take the likeliest and say so.
 3. Open one page for each area and note which of its steps are missing in this game. Read the line on causes that lie elsewhere before
    you believe the wish. For the answer these pages are enough: other skills are loaded when their round begins.
+   In a game of cubes, or one that does not feel like its genre, read the matching page of `game-genres` too, if that plugin is installed.
 
    | The user speaks of | Page in `${CLAUDE_SKILL_DIR}/references/` |
    | --- | --- |

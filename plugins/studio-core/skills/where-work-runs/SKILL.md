@@ -50,7 +50,8 @@ A frame time measured in the cloud is never set beside one from the computer: th
 
    It names the place, the programs in the usual folders, the branch, and what is not committed or not
    pushed. Then read the engine and version from the project (`studio-core:engine-version-check`).
-2. Split the task along the table. Finish the part that belongs here, with its checks.
+2. Split the task along the table. Finish the part that belongs here, with its checks. On the user's computer a run they cannot see is a run they must not hear: start an invisible browser with
+   `--mute-audio`, Unreal with `-NoSound`, Godot with `--headless` or `--audio-driver Dummy`, and tell a subagent that starts one the same.
 3. If a part needs the other place, do not imitate it. Do not write a scene file by hand that the
    editor should save, call a bridge that has no editor behind it, or describe a picture you have not
    seen. Hand it over.

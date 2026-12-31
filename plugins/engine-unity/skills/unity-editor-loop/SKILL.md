@@ -18,6 +18,7 @@ The Unity editor has to be open on the same machine, so this runs on the user's 
 thread of a Claude Code project it is not there: do the part that needs none of it and hand the rest
 over (`studio-core:where-work-runs`). For Unity 6 there is a second way in, Unity's own command line:
 `${CLAUDE_SKILL_DIR}/references/unity-cli.md`. A cutscene: `${CLAUDE_SKILL_DIR}/references/cutscene.md`.
+Voxels: `${CLAUDE_SKILL_DIR}/references/voxels.md`.
 
 Source notes: post 02 (00:10) for one thing per step, and the "Watch for version mismatch"
 paragraph for keeping the installed version. MCP for Unity is not in the source notes; this plugin

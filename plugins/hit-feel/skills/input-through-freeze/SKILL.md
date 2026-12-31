@@ -43,7 +43,8 @@ Source notes: post 14 (00:19 to 00:30.9), post 15 (00:21.9), the symptom row on 
 
    Pass `true` as `frozen` to `consume` also while the character cannot act, for example during an
    attack in progress. Otherwise `consume` hands the press out in a step that cannot use it, and it
-   is gone.
+   is gone. If attack and dodge are allowed at different moments, give each its own buffer: out of a
+   shared one, `consume` hands over the attack in a step that allows only the dodge, and the attack is gone.
 
    In a JavaScript game import the class. In another engine, port the idea.
 5. Capture presses where they cannot be missed. Fixed-step and physics callbacks may not run at all
@@ -89,7 +90,7 @@ Further checks:
 
 | Check | Expected |
 | --- | --- |
-| Two different presses during one freeze | `latest`: the second only. `all`: both, in order. `drop`: none |
+| Two different presses in one buffer during one freeze | `latest`: the second only. `all`: both, in order. `drop`: none |
 | A press older than the window | Not replayed |
 | Any single press | Never handled twice |
 | Restart while a press is buffered | The press does not fire in the new run |

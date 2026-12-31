@@ -36,7 +36,9 @@ step; post 03's prompt, which checks a screenshot at every step.
 
 | Situation | Start with | Then |
 | --- | --- | --- |
-| New prototype from an idea | `studio-core:playable-slice` | for a three.js build in the browser the user can run `/engine-web:new-slice` |
+| A game of a genre: racing, fighting, horror, stealth, strategy, city, factory, farming, sports, rhythm, horde, online with friends; or one that exists and does not feel like its genre ("my horror game is not scary") | `game-genres:genre-playbook` | new: `studio-core:playable-slice` with the first version of its page; existing: the first missing step of its page |
+| A game made of cubes: blocks to dig and build, walls that break into cubes, `.vox` models | `game-genres:voxel-game` | the voxel page of the engine plugin, which it names |
+| New prototype from an idea that is no known genre | `studio-core:playable-slice` | for a three.js build in the browser the user can run `/engine-web:new-slice` |
 | Better graphics, animations, reflections, NPCs, AI, menus, sound: one area or six, in everyday words; "it feels cheap", "it feels unfinished", a general "better" | `studio-core:make-it-better` | the skill the page of the area names |
 | One quality of one thing: a more epic blow, a more realistic car | `studio-core:technique-vocabulary` | a look: `render-pipeline:staged-scene-build`; a hit: `hit-feel:impact-layers`; the final blow: `hit-feel:finisher-conditions` |
 | One named effect on a hit | a freeze: `hit-feel:hitstop-and-time`; a trail, a flash, sparks, shake: `hit-feel:impact-layers`; its sound: `game-audio:impact-sound-layers` | `hit-feel:hit-event-contract`, if one swing does not give one hit yet |
@@ -52,7 +54,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 | Choose the look or the art style, write or repair the art bible | `studio-team:design-documents` | its `references/look-options.md` and `references/style-families.md`; the page itself: the `studio-team:art-director` agent |
 | The look of a whole scene | `render-pipeline:staged-scene-build` | the skill its table names for the stage |
 | One layer of the look | dark or floating: `render-pipeline:light-and-grounding`; distance and fog: `render-pipeline:atmosphere-depth`; water, smoke, sparks: `render-pipeline:particles-and-water`; flat surfaces: `render-pipeline:surface-detail`; where rocks and trees stand: `render-pipeline:procedural-worlds`; a pixel-art object that turns: `render-pipeline:sprite-stacking` | `studio-core:one-variable-iteration` |
-| A second player online, in Unity | `engine-unity:unity-multiplayer-mirror` | for Godot and Roblox the `gamedev` catalog has the skill |
+| Playing online with others | `game-genres:genre-playbook`, its page `online-with-others.md` | the engine's form: Unity `engine-unity:unity-multiplayer-mirror`; for Godot and Roblox the `gamedev` catalog has the skill |
 | A character that answers what the player types, in Unity | `engine-unity:unity-local-dialogue` | written dialogue: `gamedev:dialogue-systems` |
 | An intro, an ending, a story scene, a camera flight that takes the controls | `cutscenes:cutscene-contract` | it asks first whether a cheaper form tells it; talk with choices: `gamedev:dialogue-systems` |
 | A trailer or a store video | `gen-media:trailer-with-hyperframes` | |

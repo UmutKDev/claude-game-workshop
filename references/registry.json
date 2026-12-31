@@ -897,6 +897,207 @@
         "Its optional feedback files public issues on GitHub. Class and actor names stay in them.",
         "Its security page calls it a side project of one person."
       ]
+    },
+    {
+      "id": "godot-voxel",
+      "name": "Voxel Tools for Godot",
+      "url": "https://github.com/Zylann/godot_voxel",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "6e520932e288a6e255eca977fb2a580351f0acf3",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-28T16:49:46Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
+        "Version 1.7 of 2026-08-20. The extension is for Godot 4.5 and later and is called little tested by its author; the module is an editor of its own, built on 4.7.2.",
+        "The extension has no web build."
+      ]
+    },
+    {
+      "id": "realtime-mesh-component",
+      "name": "Realtime Mesh Component",
+      "url": "https://github.com/TriAxis-Games/RealtimeMeshComponent",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unreal",
+      "pin": "0ff4ff18f66a0b6258c1bd1f93be8999c7e07cff",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-12T21:14:54Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
+        "The free Core is for Unreal 5.5 to 5.9. A paid Pro edition is sold on Fab: 49 US dollars once, 249.99 for companies above 100,000 US dollars a year.",
+        "An open issue reports that nothing is drawn with the static draw type on 5.8 with one AMD card."
+      ]
+    },
+    {
+      "id": "voxel-plugin",
+      "name": "Voxel Plugin 2",
+      "url": "https://docs.voxelplugin.com/",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unreal",
+      "license": "Commercial: 349 US dollars, perpetual; a contract of its own above a budget of 100,000 US dollars",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
+        "2.0p8 is marked beta and is for Unreal 5.6 and 5.7.",
+        "Edits while playing are called experimental, are not sent to other players, and nothing falls when it is cut free."
+      ]
+    },
+    {
+      "id": "vox4u",
+      "name": "VOX4U, fork by Muppetsg2",
+      "url": "https://github.com/Muppetsg2/VOX4U",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unreal",
+      "pin": "f31813c1c742edfd301696fa6e9ef943bd2edcf1",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-11-17T13:49:30Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
+        "Imports .vox files into Unreal 5 by its own word. Five stars, one maintainer. The original by mik14a stopped in 2023."
+      ]
+    },
+    {
+      "id": "rapier",
+      "name": "Rapier",
+      "url": "https://github.com/dimforge/rapier",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-10-10T12:08:56Z",
+      "license": "Apache-2.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
+        "The JavaScript packages moved into this repository; dimforge/rapier.js is archived.",
+        "npm @dimforge/rapier3d-compat 0.21.0 of 2026-09-25 was the newest."
+      ]
+    },
+    {
+      "id": "vengi",
+      "name": "vengi (voxconvert)",
+      "url": "https://github.com/vengi-voxel/vengi",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "game-genres",
+      "pin": "7afa94e153af86ac55596c12a3f61144063a1298",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-30T22:38:48Z",
+      "license": "MIT for the code; GitHub finds more than one licence in the repository",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
+        "Version 0.7.1 of 2026-11-29 converts more than 40 voxel formats on the command line.",
+        "Its editor has an MCP server that works over a network port with a password."
+      ]
+    },
+    {
+      "id": "magicavoxel",
+      "name": "MagicaVoxel",
+      "url": "https://github.com/ephtracy/ephtracy.github.io",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "game-genres",
+      "pin": "2b3bf43a307eec7e9f0ea98405993c0bf806eb1f",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-08-16T01:17:40Z",
+      "license": "Own terms: free for any project, no selling or passing on of the program",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
+        "The program is a download without source code. The newest build, 0.99.7.2, is for Windows; the last one for the Mac is 0.99.6.2 of 2020."
+      ]
+    },
+    {
+      "id": "goxel",
+      "name": "Goxel",
+      "url": "https://github.com/guillaumechereau/goxel",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "game-genres",
+      "pin": "33be5c8ed826105ab35746f893065e9ef00d3134",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-07-26T03:18:33Z",
+      "license": "GPL-3.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
+        "An editor for cubes on Windows, macOS, Linux and phones. The licence is that of the program and not of the models."
+      ]
+    },
+    {
+      "id": "blockbench",
+      "name": "Blockbench",
+      "url": "https://github.com/JannisX11/blockbench",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "game-genres",
+      "pin": "a9603c8f144de07ef2fad03102fe0ef648ff014e",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-11-30T11:54:51Z",
+      "license": "GPL-3.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
+        "An editor for box figures with textures and bones. The licence is that of the program and not of the models."
+      ]
+    },
+    {
+      "id": "stack-worlds",
+      "name": "Stack Worlds",
+      "url": "https://github.com/playdrop-ai/stack-worlds",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "game-genres",
+      "pin": "4b8b4d1b85654f7b2d83db51aced24e10fec6a31",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-18T14:08:47Z",
+      "license": "CC BY 4.0 for the art, MIT for the tools",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
+        "11,314 pieces with .vox and animated .glb. The quality of the models was not looked at.",
+        "Copies from its shop page may carry other terms."
+      ]
+    },
+    {
+      "id": "mini-mikes-metro-minis",
+      "name": "Mini Mike's Metro Minis",
+      "url": "https://github.com/mikelovesrobots/mmmm",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "game-genres",
+      "pin": "149a03053a1992cdfbd1a1cc041598f4aea53e75",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2018-02-02T20:26:01Z",
+      "license": "CC BY 4.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
+        "Over 400 city models in .vox. The figures have no bones. Unchanged since 2018."
+      ]
     }
   ],
   "cited_only": [

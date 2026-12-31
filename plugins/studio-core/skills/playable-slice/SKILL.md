@@ -30,7 +30,9 @@ screenshot at every step.
 1. Read the engine and version from the project (`studio-core:engine-version-check`). In an existing
    project keep its engine, version and controls. With no project yet, the engine is the user's
    choice: ask that one question. Do not take it from an example.
-2. Write the four parts in four lines. If the idea needs two actions, keep the one the game cannot
+2. If the idea has a genre and the `game-genres` plugin is installed, read its page through `game-genres:genre-playbook` first: it holds what belongs into the first
+   version, what to leave out and the starting numbers. If the page says that nothing is lost in this genre (a farm, a calm job, a story walk), the fail part is "none", and
+   failing falls away in the steps and checks below. Write the four parts in four lines. If the idea needs two actions, keep the one the game cannot
    exist without and park the other. For a new three.js build in the browser, with the engine-web
    plugin installed, the user can run `/engine-web:new-slice`, which starts from the same four parts.
 3. Controls first. Driving: accelerate, brake, steer, reset. Flight: direction, altitude, camera,

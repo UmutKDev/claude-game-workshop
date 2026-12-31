@@ -11,7 +11,7 @@ description: >-
 
 Produces evidence that a web build can be started, failed and started again with the inputs a player
 has. Every check in the report is labelled with its kind of evidence, and nothing in the game is
-changed. Answer in the user's language. A cloud thread needs a browser tool or a browser automation library for it, and cannot judge the feel (`studio-core:where-work-runs`). A cutscene is built and tried by `${CLAUDE_SKILL_DIR}/references/cutscene.md`.
+changed. Answer in the user's language. A cloud thread needs a browser tool or a browser automation library for it, and cannot judge the feel (`studio-core:where-work-runs`). A cutscene is built and tried by `${CLAUDE_SKILL_DIR}/references/cutscene.md`, a voxel game by `${CLAUDE_SKILL_DIR}/references/voxels.md`.
 
 Source notes: post 03, the task table row for post 03 (restart in the web version), and the usage rule to report tests really run and checks not yet tried separately.
 
@@ -47,7 +47,7 @@ exactly the capture size. A screenshot of the window has the window's size inste
 ## Do this
 
 1. Read the engine and version from the project (`studio-core:engine-version-check`) and keep the
-   existing controls. A playtest edits no game file. If a check fails, report it. Fix only when the
+   existing controls. A browser that the user does not see is started muted (`--mute-audio` in Chromium). On a Mac add `--use-angle=metal` to a headless Chromium, or it may draw on the processor, and its frame times then say nothing about the graphics card. A playtest edits no game file. If a check fails, report it. Fix only when the
    user asks, one change at a time, and rerun the same sequence on the same seed.
 2. Find the build. Use the URL the user gave, or a dev server the user names. If nothing is being
    served, say which command you would run and ask before running it (for example

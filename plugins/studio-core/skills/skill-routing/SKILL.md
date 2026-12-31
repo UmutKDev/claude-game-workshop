@@ -29,7 +29,7 @@ Source notes: the "Choosing a task with Awesome GameDev Agent Skills" section: i
 
    | Scope | Start with | What it means |
    | --- | --- | --- |
-   | From an idea to a playable game | `gamedev:game-loop` | Build a first playable version, play it, fix the most important problem, try again. On an existing game keep its engine and version. Method here: `studio-core:playable-slice`. |
+   | From an idea to a playable game | `gamedev:game-loop` | Build a first playable version, play it, fix the most important problem, try again. On an existing game keep its engine and version. Method here: `studio-core:playable-slice`. A known genre starts with `game-genres:genre-playbook`, things made of cubes with `game-genres:voxel-game`, if that plugin is installed. |
    | Testing one idea | `gamedev:prototype-fast` | A small trial that answers one question. Example: two camera distances on the same turn. Does the player notice the turn earlier? Method here: `studio-core:one-variable-iteration`. |
    | Fixing an existing bug | The first skill in the matching row below | Reproduce the fault, start with that one skill, and retest under the same conditions. Move to a second skill only when a separate need appears. Method here: `studio-core:symptom-triage`. |
 

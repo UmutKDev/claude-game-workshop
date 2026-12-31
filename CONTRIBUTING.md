@@ -54,7 +54,7 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Layer | Plugins | Holds |
 | --- | --- | --- |
 | Base | `studio-core`, `studio-team`, `studio-coordinator` | The method, the hooks, the studio roster and its design documents, and the coordinator of a Claude Code project |
-| Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes`, `game-genres`, `character-motion`, `level-building` | Engine-neutral rules, tools and tests |
+| Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes`, `game-genres`, `character-motion`, `level-building`, `game-interface` | Engine-neutral rules, tools and tests |
 | Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` | The editor bridge (MCP), the editor loop, and the engine-specific side of each discipline |
 | Tools | `blender-bridge`, `gen-media` | Tools outside a game engine |
 | Bundles | `game-workshop`, `game-workshop-full`, `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web` | One-step installs, no content |

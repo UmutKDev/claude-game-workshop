@@ -60,9 +60,9 @@ recording.
 | 1 to 8 | switch the stages on as 1 to n while the game runs |
 
 In a menu the up and down arrows move, Enter chooses, the left and right arrows change a setting and
-Escape goes back. The mouse does the same. Settings hold the levels of music and effects, camera shake,
-less motion and picture quality, and stay in the browser between visits. The game pauses when its tab
-is hidden. Keys are matched by their position on the keyboard. A touch screen has buttons for steering
+Escape goes back. The mouse does the same. Settings hold the sound switch, the levels of music and
+effects, camera shake, less motion and picture quality, and stay in the browser between visits. The game
+pauses when its tab is hidden or its window is no longer the one in use. Keys are matched by their position on the keyboard. A touch screen has buttons for steering
 and for the swing.
 
 | Enemy | What it does |

@@ -14,8 +14,7 @@
       ?shadows=0                 turns shadow mapping off. It is on by default, so a frame taken
                                  without this parameter already contains the shadow layer.
       ?capture=<width>x<height>  for before and after frames. Fixes the canvas to that size at pixel
-                                 ratio 1 and hides the message, the debug panel and the touch buttons,
-                                 so the frame does not depend on the window. Record the size as
+                                 ratio 1 and hides everything but the scene, so the frame does not depend on the window. Record the size as
                                  "resolution" in game-records/baseline.json and use it for every frame.
                                  Leave ?selftest=1 out: its report is drawn over the canvas.
     Example: ?seed=1&shadows=0&capture=1280x720
@@ -37,24 +36,55 @@
     [hidden] { display: none !important; } /* #touch sets display, which would otherwise win over the hidden attribute */
     canvas { display: block; touch-action: none; }
     #message, #debug, #selftest, #touch { position: fixed; font: 14px/1.4 ui-monospace, Menlo, Consolas, monospace; }
-    #message { top: 30%; left: 0; right: 0; text-align: center; font-size: 22px; color: #fff; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    #message { top: 30%; left: 0; right: 0; text-align: center; font-size: calc(clamp(22px, 1.6vw, 34px) * var(--size, 1)); color: #fff; text-shadow: 0 1px 4px #000; pointer-events: none; }
     #debug, #selftest { margin: 0; padding: 6px 8px; color: #e8e8e8; background: rgba(0, 0, 0, 0.6); }
     #debug { top: 8px; left: 8px; pointer-events: none; }
     #selftest { top: 8px; right: 8px; max-width: 46vw; max-height: 60vh; overflow: auto; white-space: pre-wrap; font-size: 12px; }
     #touch { left: 0; right: 0; bottom: 12px; display: flex; justify-content: space-between; padding: 0 12px; pointer-events: none; }
     #touch button {
       width: 56px; height: 56px; margin: 0 3px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 8px;
-      font: inherit; font-size: 18px; color: #fff; background: rgba(0, 0, 0, 0.45);
+      font: inherit; font-size: 22px; color: #fff; background: rgba(0, 0, 0, 0.6);
       pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none;
     }
-    #touch button.wide { width: auto; padding: 0 12px; font-size: 14px; }
+    #touch span:not(:nth-child(2)) { white-space: nowrap; } /* on a phone left stays beside right */
+    #touch button.wide { width: auto; padding: 0 12px; font-size: 20px; }
+    /* Plain on purpose, like the boxes of the game. Its look comes later, from the world of the game. What
+       stays: words large enough at every size, one clear mark on the chosen entry, a page that scrolls. */
+    #pause, #menu { position: fixed; font: calc(clamp(18px, 1.4vw, 30px) * var(--size, 1))/1.4 system-ui, sans-serif; color: #fff; }
+    #pause { top: 8px; right: 8px; padding: 6px 14px; border: 1px solid #fff; border-radius: 8px; background: rgba(0, 0, 0, 0.75); }
+    #menu { inset: 0; overflow: auto; background: rgba(16, 20, 26, 0.88); }
+    #menu:not([hidden]) ~ :is(#message, #debug, #touch, #pause) { visibility: hidden; }
+    #menu section { box-sizing: border-box; min-height: 100%; max-width: 34em; margin: auto; padding: 1em; display: flex; flex-direction: column; justify-content: center; gap: 0.3em; }
+    #menu h2 { margin: 0 0 0.4em; font-size: 1.5em; }
+    #menu button { font: inherit; color: inherit; text-align: left; min-height: 44px; padding: 0.2em 0.8em; border: 0; border-left: 0.3em solid transparent; background: none; cursor: pointer; }
+    #menu button:focus, #menu label:focus-within { outline: none; border-left-color: #f2b705; background: rgba(242, 183, 5, 0.18); }
+    #menu label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.8em; min-height: 44px; padding: 0.2em 0.8em; border-left: 0.3em solid transparent; }
+    #menu input { flex: 1; min-width: 6em; margin: 0; outline: none; accent-color: #f2b705; }
   </style>
 </head>
 <body>
   <canvas id="game"></canvas>
+  <!-- Every menu is a screen. src/menu.js shows the one on top, moves the choice with arrows, W and S or a
+       controller, and Escape leaves it. A new option also gets a line in src/settings.js. -->
+  <div id="menu" hidden>
+    <section data-screen="pause">
+      <h2>Menu</h2>
+      <button type="button" data-do="resume">Go on</button>
+      <button type="button" data-open="settings">Settings</button>
+      <button type="button" data-do="restart">Start again</button>
+    </section>
+    <section data-screen="settings">
+      <h2>Settings</h2>
+      <label><span id="set-size">Size of the words</span><input type="range" min="100" max="200" step="25" data-setting="size" aria-labelledby="set-size"><output></output></label>
+      <button type="button" role="switch" data-setting="shadows" aria-label="Shadows">Shadows: <b></b></button>
+      <button type="button" data-do="reset">Back to the first values</button>
+      <button type="button" data-do="back">Back</button>
+    </section>
+  </div>
   <div id="message" role="status"></div>
   <pre id="debug"></pre>
   <pre id="selftest" hidden></pre>
+  <button type="button" id="pause" tabindex="-1">Menu</button>
   <!-- Each button holds the input channel named in data-input while it is pressed. -->
   <div id="touch">
     <span>

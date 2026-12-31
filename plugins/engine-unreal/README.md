@@ -38,6 +38,7 @@ Either way `studio-core` comes with it: every skill here starts from `studio-cor
 | Unreal side of `perf-budget` | `unreal-frame-capture` |
 | Unreal side of `render-pipeline` | `unreal-layer-switches`; `references/camera.md` of `unreal-editor-loop` for cameras. What ran is marked |
 | Unreal side of `cutscenes` | `references/cutscene.md` of `unreal-editor-loop`, with three scripts that ran in 5.9.0 |
+| Unreal side of `game-interface` | `references/interface.md` of `unreal-editor-loop`: UMG and Common UI, widgets built by Claude, selection, pause, settings in 5.9; ten of its statements were tried in the engine, the page says which |
 | Unreal side of `game-genres` | `references/voxels.md` of `unreal-editor-loop`: games made of cubes, with a fault of 5.9.0 that lets players fall through drawn ground, and its cure. What ran is marked |
 | Unreal side of `character-motion` | `references/animation.md` of `unreal-editor-loop`: figures that move, read in the source of 5.9.0 and not run |
 

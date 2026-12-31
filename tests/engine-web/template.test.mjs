@@ -25,24 +25,40 @@ if (canBoot) {
 const needsHooks = canBoot ? {} : { skip: 'needs module.registerHooks (Node 22.15 or later)' }
 
 let boots = 0
-async function boot(search = '') {
+async function boot(search = '', kept = null) { // kept: what the storage holds from an earlier visit
   const listeners = {}
-  const element = (dataset = {}) => ({
-    textContent: '', hidden: false, dataset, listeners: {},
+  const element = (dataset = {}, inside = []) => ({
+    textContent: '', hidden: false, dataset, listeners: {}, attributes: {}, type: '', style: { setProperty(name, value) { this[name] = value } },
+    setAttribute(name, value) { this.attributes[name] = String(value) },
+    querySelector() { return (this.word ??= element()) },
+    querySelectorAll: (selector) => inside.filter((one) => (selector === '[data-screen]' ? one.dataset.screen : selector === '[data-setting]' ? one.dataset.setting : !one.dataset.screen)),
+    focus() { document.activeElement = this }, blur() { document.activeElement = null },
     addEventListener(type, fn) { (this.listeners[type] ??= []).push(fn) },
     fire(type) { for (const fn of this.listeners[type] ?? []) fn({ preventDefault() {} }) },
   })
   // Only ids and buttons that exist in index.html exist here, so a typo in main.js fails the boot.
   const byId = Object.fromEntries([...html.matchAll(/\sid="([\w-]+)"/g)].map((m) => [m[1], element()]))
   byId.selftest.hidden = /<pre id="selftest" hidden>/.test(html)
+  // The menus: each screen with its entries, and the root that finds both.
+  const inMenu = [...html.matchAll(/<section data-screen="(\w+)">([\s\S]*?)<\/section>/g)].flatMap(([, name, body]) => {
+    const entries = [...body.matchAll(/<(button|input)([^>]*)>/g)].map(([, tag, attributes]) => {
+      const one = element(Object.fromEntries([...attributes.matchAll(/data-(\w+)="(\w+)"/g)].map((m) => [m[1], m[2]])))
+      return Object.assign(one, tag === 'input' && { type: 'range', nextElementSibling: element(), ...Object.fromEntries([...attributes.matchAll(/\b(min|max|step)="(\d+)"/g)].map((m) => [m[1], m[2]])) })
+    })
+    return [element({ screen: name }, entries), ...entries]
+  })
+  byId.menu = element({}, inMenu)
+  byId.menu.hidden = /<div id="menu" hidden>/.test(html)
+  const stored = {}
   const buttons = Object.fromEntries([...html.matchAll(/data-input="(\w+)"/g)].map((m) => [m[1], element({ input: m[1] })]))
   let clock = 1000
   Object.assign(globalThis, {
     window: {
       location: { search }, innerWidth: 800, innerHeight: 600, devicePixelRatio: 2,
       addEventListener(type, fn) { (listeners[type] ??= []).push(fn) },
+      localStorage: { getItem: (key) => stored[key] ?? kept, setItem: (key, value) => { stored[key] = value } },
     },
-    document: { getElementById: (id) => byId[id] ?? null, querySelectorAll: () => Object.values(buttons) },
+    document: { getElementById: (id) => byId[id] ?? null, querySelectorAll: () => Object.values(buttons), addEventListener(type, fn) { (listeners[type] ??= []).push(fn) }, documentElement: element(), hidden: false },
   })
   Object.defineProperty(globalThis, 'performance', { value: { now: () => clock }, configurable: true, writable: true })
 
@@ -50,7 +66,9 @@ async function boot(search = '') {
   const { WebGLRenderer } = await import('./three-stub.mjs')
   const renderer = WebGLRenderer.last
   const page = {
-    window: globalThis.window, byId, buttons, renderer,
+    window: globalThis.window, byId, buttons, renderer, stored,
+    get chosen() { return document.activeElement?.dataset },
+    get screen() { return byId.menu.hidden ? null : inMenu.find((one) => one.dataset.screen && !one.hidden)?.dataset.screen },
     get game() { return globalThis.window.__game },
     frames(count = 1, ms = FRAME) { for (let i = 0; i < count; i++) { clock += ms; renderer.loop() } return page },
     // Returns true when the page called preventDefault on the event.
@@ -139,12 +157,17 @@ test('keys: a tap shorter than one step starts the run, and arrows and WASD shar
   assert.ok(position.z > -page.game.player.z && position.y > 0 && lookedAt.z < -page.game.player.z)
 })
 
-test('blur drops held keys, and a browser shortcut is left alone', needsHooks, async () => {
+test('a window that is left pauses the run and drops held keys, and a browser shortcut is left alone', needsHooks, async () => {
   const page = await boot()
+  page.blur()
+  assert.equal(page.frames(2).screen, null, 'before the start there is nothing to pause')
   page.tap('Space').frames(2)
   page.key('keydown', 'ArrowUp')
   assert.equal(page.frames(5).game.held, 'up')
   page.blur()
+  const left = page.game.time
+  assert.deepEqual([page.frames(20).screen, page.game.time, page.game.paused], ['pause', left, true])
+  page.tap('Escape')
   assert.equal(page.frames(2).game.held, '')
   page.key('keydown', 'ArrowUp', { repeat: true })
   assert.equal(page.frames(2).game.held, '', 'auto-repeat does not bring the key back')
@@ -177,6 +200,87 @@ test('restart through the key listeners: fresh state, no slide, and a key still 
   page.key('keyup', 'ArrowUp')
   page.key('keydown', 'ArrowUp')
   assert.ok(page.frames(10).game.player.z > 2)
+})
+
+test('the pause: time stands, the game hears no key, and the key that closes the menu does nothing in it', needsHooks, async () => {
+  const page = await boot()
+  page.tap('Enter').frames(10)
+  page.key('keydown', 'ArrowUp')
+  page.frames(5)
+  const before = page.game
+  assert.equal(page.tap('Escape').frames(60, 100).screen, 'pause')
+  assert.deepEqual({ ...page.game, held: '', paused: false }, { ...before, held: '' }, 'six seconds later nothing has moved')
+  assert.equal(page.chosen.do, 'resume', 'the harmless entry is chosen')
+  page.key('keydown', 'Enter')
+  assert.equal(page.frames(10).screen, null)
+  assert.equal(page.game.held, '', 'neither Enter nor the arrow that is still down reaches the game')
+  page.key('keyup', 'Enter')
+  assert.ok(page.game.time > before.time)
+  page.tap('KeyP')
+  page.tap('ArrowUp').tap('Enter')
+  assert.deepEqual([page.frames(3).screen, page.game.phase, page.game.time], [null, 'ready', 0], 'up from the first entry is the last: start again')
+})
+
+test('settings: changed by keys, applied at once, kept, and shown where they stand; Back leads to the entry it came from', needsHooks, async () => {
+  const page = await boot()
+  page.tap('Escape').tap('ArrowDown').tap('Enter')
+  assert.deepEqual([page.screen, page.chosen.setting], ['settings', 'size'], 'the menu opens before a run as well')
+  page.tap('ArrowRight')
+  page.tap('ArrowDown').tap('Enter')
+  assert.deepEqual(page.game.settings, { size: 125, shadows: false })
+  assert.equal(document.documentElement.style['--size'], 1.25)
+  assert.equal(document.activeElement.attributes['aria-checked'], 'false')
+  const [kept] = Object.values(page.stored)
+  page.tap('Escape')
+  assert.deepEqual([page.screen, page.chosen.open], ['pause', 'settings'])
+  page.tap('Escape')
+  assert.equal(page.screen, null)
+  assert.deepEqual((await boot('', kept)).game.settings, { size: 125, shadows: false }, 'the next visit finds them')
+  assert.deepEqual((await boot('?shadows=0')).game.settings, { size: 100, shadows: false }, 'the address wins')
+  assert.deepEqual((await boot('', '{"size":125,"sha')).game.settings, { size: 100, shadows: true }, 'a damaged entry costs the settings, not the start')
+})
+
+test('a controller moves the box, pauses, walks the menu and repeats a held direction there', needsHooks, async () => {
+  const pad = { mapping: 'standard', axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false })) }
+  const old = navigator.getGamepads
+  navigator.getGamepads = () => [null, pad]
+  try {
+    const page = await boot()
+    const push = (i) => { pad.buttons[i].pressed = true; page.frames(2); pad.buttons[i].pressed = false; page.frames(2) }
+    push(0)
+    assert.equal(page.game.phase, 'playing')
+    pad.axes[1] = -0.3
+    assert.equal(page.frames(3).game.held, '', 'a stick that does not rest in the middle moves nothing')
+    pad.axes[1] = -1
+    assert.equal(page.frames(3).game.held, 'up')
+    pad.axes[1] = 0
+    push(9)
+    assert.equal(page.screen, 'pause')
+    push(13)
+    push(0)
+    assert.equal(page.screen, 'settings')
+    push(1)
+    assert.deepEqual([page.screen, page.chosen.open], ['pause', 'settings'])
+    push(0)
+    pad.buttons[15].pressed = true
+    page.frames(3)
+    assert.equal(page.game.settings.size, 125)
+    page.frames(34) // 0.57 s: past the first wait
+    assert.ok(page.game.settings.size >= 150, 'a held direction goes on')
+    pad.buttons[15].pressed = false
+    push(1)
+    push(9)
+    assert.deepEqual([page.screen, page.game.held], [null, ''])
+    pad.axes[1] = 1 // held while the menu opens: it must not run through the entries
+    page.frames(3)
+    push(9)
+    const { chosen } = page
+    page.frames(90)
+    assert.deepEqual([page.screen, page.chosen], ['pause', chosen], 'a direction held since the game counts again only after a new push')
+    navigator.getGamepads = () => { throw new DOMException('forbidden by the frame', 'SecurityError') }
+    page.tap('Escape')
+    assert.equal(page.frames(3).screen, null, 'a frame that forbids controllers does not stop the game')
+  } finally { navigator.getGamepads = old }
 })
 
 test('touch buttons write the same channels as keys', needsHooks, async () => {
@@ -212,15 +316,16 @@ test('?shadows=0 and ?capture: no shadow pass, a canvas of the asked size at pix
   assert.equal(page.renderer.shadowMap.enabled, false)
   assert.equal(page.renderer.pixelRatio, 1)
   assert.equal(page.renderer.options.preserveDrawingBuffer, true, 'a saved canvas must hold the frame')
-  for (const id of ['message', 'debug', 'touch']) assert.equal(page.byId[id].hidden, true, id)
+  for (const id of ['message', 'debug', 'touch', 'pause']) assert.equal(page.byId[id].hidden, true, id)
   assert.equal(page.byId.selftest.hidden, true)
   page.resize(1024, 500).frames(2)
   assert.deepEqual(page.renderer.size, { width: 640, height: 360 }, 'the window does not change the frame')
   assert.equal(page.renderer.camera.aspect, 640 / 360)
-  assert.deepEqual(page.game, (await boot('?seed=5')).game, 'neither parameter touches the game state')
+  assert.deepEqual({ ...page.game, settings: null }, { ...(await boot('?seed=5')).game, settings: null }, 'neither parameter touches the game state')
   const keys = await boot('?capture=640x360')
   assert.equal(keys.renderer.shadowMap.enabled, true, 'capture alone leaves shadows on')
   assert.equal(keys.tap('Enter').frames(2).game.phase, 'playing', 'keys still work in capture mode')
+  assert.equal(keys.tap('Escape').frames(2).screen, null, 'and no menu can cover the frame')
   assert.equal((await boot('?capture=640')).byId.debug.hidden, false, 'a malformed size is ignored and the overlays stay')
 })
 

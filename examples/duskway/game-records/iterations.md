@@ -1204,3 +1204,14 @@ hold the same moment, step 1269, before and after. "Looked at" means captured fr
   frames of the run and 470 of the opening. At 960x540 it never showed. With edge smoothing the colour ran out of its
   range on a triangle seen edge-on, and the bloom spread that one pixel.
 - Decision: keep
+
+## 68 · 2026-12-31 · the sound switch is kept, the pause sees a lost window, larger words
+- Change: The sound switch is a setting like the others (src/settings.js), so it is stored. The run also pauses when its
+  window is no longer the one in use. Words in menus and on the pause button grow with a wide window (index.html). A page
+  longer than the window follows the arrow keys (src/menu.js).
+- Player should notice: Sound switched off stays off at the next visit. Nobody loses a heart to a window beside the game.
+- Check: engine-web:web-interface-check at seven window sizes with real key presses, before and after; node tests.
+- Result: Before: the sound was on again after a reload; "Back" on the page of keys was chosen and out of sight in a low
+  window; key names were 12 px on a 1080p screen. After: no fault. Not run: a controller, which the game does not read, a
+  phone in the hand, and whether effects and music really change with their sliders.
+- Decision: keep

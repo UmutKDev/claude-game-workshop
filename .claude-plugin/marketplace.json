@@ -142,6 +142,17 @@
       ]
     },
     {
+      "name": "game-interface",
+      "source": "./plugins/game-interface",
+      "description": "Menus, settings and the display in play: which screens and options a small game needs, a pause that stops everything, hints that do not cover the action, a look that belongs to the game, and checks that find interface faults without a person.",
+      "category": "game-dev",
+      "tags": [
+        "ui",
+        "settings",
+        "accessibility"
+      ]
+    },
+    {
       "name": "engine-godot",
       "source": "./plugins/engine-godot",
       "description": "Everything about Godot in one plugin: editor control through godot-mcp, wired to a server you build from the patched source, a run-and-fix loop, and the Godot side of hit events, frame capture, visual layers and cutscenes.",
@@ -211,7 +222,7 @@
     {
       "name": "game-workshop",
       "source": "./plugins/game-workshop",
-      "description": "Bundle: the engine-neutral core of this marketplace, two base plugins and nine disciplines (studio-core, studio-team, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget, cutscenes, game-genres, character-motion, level-building). It installs no engine plugin.",
+      "description": "Bundle: the engine-neutral core of this marketplace, two base plugins and ten disciplines (studio-core, studio-team, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget, cutscenes, game-genres, character-motion, level-building, game-interface). It installs no engine plugin.",
       "category": "game-dev",
       "tags": [
         "bundle"

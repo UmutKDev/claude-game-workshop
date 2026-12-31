@@ -45,7 +45,7 @@ A plugin belongs to exactly one layer. The table of what goes where is in `CONTR
 | Layer | Plugins |
 | --- | --- |
 | Base | `studio-core`, `studio-team`, `studio-coordinator` |
-| Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes`, `game-genres`, `character-motion`, `level-building` |
+| Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes`, `game-genres`, `character-motion`, `level-building`, `game-interface` |
 | Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` |
 | Tools | `blender-bridge`, `gen-media` |
 | Bundles | `game-workshop`, `game-workshop-full`, `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web` |

@@ -31,7 +31,8 @@ or sound missing" (13 and 16).
 5. Fix the acceptable licences before searching (second table).
 6. Pick the source that serves that type (third table). The facts behind that table, each with its
    check date and whether it was verified, are in `references/source-terms.md`;
-   for a motion clip or a voice in `references/motion-and-voice-terms.md`.
+   for a motion clip or a voice in `references/motion-and-voice-terms.md`; for key pictures, icons, frames,
+   typefaces and interface sounds in `references/interface-assets.md`.
 7. Ask before anything leaves the machine. Tell the user which site or API would be searched and
    with which words, and wait for a yes to that search. A page the user named can be read without
    asking. With no yes, return the search the user can run themselves and what to look for on the
@@ -66,7 +67,7 @@ delegating message which online lookups the user agreed to; without that it work
 | Music | music track | length, and whether it loops. A separate need from sound effects |
 | A figure that moves | animation clip | the skeleton it has to fit, root motion or not, loop or once |
 | Somebody who speaks | voice line | the language, who may use the voice for what, one file for each line |
-| Menus and HUD | UI pack | the pack's own terms |
+| Menus and HUD | key pictures, signs, frames, a typeface | the look (`references/interface-assets.md`), then the pack's own terms |
 
 ### Licence
 

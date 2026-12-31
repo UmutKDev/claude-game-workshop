@@ -56,6 +56,7 @@ The steps of the loop, each with its toolset:
 | The log | `Engine.LogSubsystem` `GetLogEntries` (listed, not run) |
 | A key press in play | `InputToolset.InputToolset` `ApplyInput`; its arguments stand in `cutscene.md` |
 | Play and stop | `EditorToolset.EditorAppToolset` `StartPIE`, `StopPIE` |
+| A menu or HUD widget | `UMGEditor.WidgetBlueprintEditorSubsystem` (read, not run); steps and traps in `interface.md` |
 | Save | `EditorToolset.AssetToolset` `SaveAsset`, `EditorToolset.LevelToolset` `SaveCurrentLevel`. Nothing is saved by itself |
 | Python | `editor_toolset.toolsets.python_scripting.PythonScriptingTools` `execute_python` with `{"script": {"content": "...", "language": "Python"}}`. Call `read_me` of the same toolset once before: it explains `await call_tool(...)` inside a script; `search_symbols` looks up the API |
 

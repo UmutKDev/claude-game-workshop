@@ -2,7 +2,7 @@
 // what the player has chosen is kept: the rest follows the defaults and the system.
 // `apply` is called with every value once at the start and again after each change.
 const KEY = 'duskway-settings'
-export const DEFAULTS = Object.freeze({ music: 1, effects: 1, shake: true, calm: false, quality: 'high' })
+export const DEFAULTS = Object.freeze({ sound: true, music: 1, effects: 1, shake: true, calm: false, quality: 'high' })
 
 const valid = (name, value) => (typeof DEFAULTS[name] === 'number' ? typeof value === 'number' && value >= 0 && value <= 1 : name === 'quality' ? ['high', 'low'].includes(value) : typeof value === 'boolean')
 

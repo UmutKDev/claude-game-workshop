@@ -4,8 +4,8 @@ Starts a browser game the way the source notes describe: one action, one goal, o
 a fast retry, built from primitives, with controls and camera working before anything visual. The
 plugin ships a three.js slice with no build step whose rules are pure state that node can test, a
 playtest procedure that keeps real input, synthetic checks and unrun checks apart, physics that a
-script can check, and the web side of five disciplines: hit events, frame capture, layer switches,
-sound and cutscenes.
+script can check, and the web side of six disciplines: hit events, frame capture, layer switches,
+sound, cutscenes and the interface.
 
 Install:
 
@@ -23,6 +23,7 @@ Claude loads these on its own when the situation fits.
 | Skill | What it does |
 | --- | --- |
 | `web-real-input-playtest` | The playtest method: start, fail on purpose and restart with real key or touch input, then score, control state and console errors. Keeps real input, synthetic checks and unrun checks apart, lists the template's URL parameters, and says where a web build leaks state across a restart. With no browser tool its `kit/browser.mjs` plays the build in an installed Chromium. Its `references/cutscene.md`, with `kit/scene.js`, says how a cutscene is played, left and reviewed in three.js, `references/voxels.md` how a voxel game is built and tried, `references/animation.md` how figures move, with code that ran, and `references/camera.md` a camera behind the hero that ran at four frame rates. |
+| `web-interface-check` | Menus, settings and the display in play: `kit/interface-check.mjs` walks every screen with real keys at seven window sizes, measures letters and contrast, reads the settings again after a new start and tries the pause, a controller and the messages. `references/interface.md` says what browsers do with Escape, the mouse, fullscreen, storage and controllers. |
 | `web-version-facts` | Reads the installed three.js revision from the lockfile or the import map, keeps it, and checks every API taken from guidance for another revision before it is used. Its `references/language-server.md` says how to add a language server for TypeScript and JavaScript errors after an edit. |
 | `web-physics` | Physics for a browser game: an engine or own lines, which Rapier version has which fault, a walking figure for stairs, lifts and crates, and two scripts, one that tries the project's own Rapier file and one that plays the game without a picture. |
 | `web-hit-events` | The web side of the hit contract: a per-frame box overlap test feeds a per-swing ledger, so one swing gives one hit event. The ledger kit itself is in the `hit-feel` plugin. |
@@ -52,20 +53,21 @@ obstacles to avoid, a timer.
 
 | File | Role |
 | --- | --- |
-| `index.html` | Page, touch buttons, and an import map that pins `three@0.188.0` and its addons (`three/addons/`) from cdn.jsdelivr.net |
+| `index.html` | Page, touch buttons, the screens of the menu, and an import map that pins `three@0.188.0` and its addons (`three/addons/`) from cdn.jsdelivr.net |
 | `src/game.js` | Rules as pure state with no three.js import: seeded generator, fixed-step `update(state, input, dt)`, `reset(seed)`, `snapshot(state)` |
-| `src/input.js` | Arrows and WASD, Enter or Space to start, R to restart, touch buttons. Held keys are dropped on restart and on window blur |
+| `src/input.js` | Arrows and WASD, Enter or Space to start, R to restart, touch buttons, a controller. Held keys are dropped on restart, on window blur and when the menu opens |
+| `src/menu.js`, `src/settings.js` | The menu behind Escape, P or Start, which also opens when the window is left: go on, settings, start again. Two settings that do something, size of the words and shadows, kept between visits |
 | `src/params.js` | The URL parameters, parsed by one pure function |
 | `src/main.js` | Scene from primitives, follow camera with named constants, one directional light with a shadow, debug overlay, `window.__game` |
 | `src/selftest.js` | `?selftest=1`: start, fail, restart, win with scripted input; result in `window.__selftest` and `<pre id="selftest">` |
-| `tests/` | The rules and the URL parameters tested in node: `node --test`, 16 tests |
+| `tests/` | The rules, the URL parameters and the settings tested in node: `node --test`, 20 tests. `interface-plan.json` is for the interface check |
 
 | URL parameter | Effect |
 | --- | --- |
 | `?seed=<n>` | Picks the level. The same seed gives the same level on every load. |
 | `?selftest=1` | Runs the scripted check. A fast regression check with synthetic input, not a playtest. |
 | `?shadows=0` | Turns shadow mapping off. It is on by default, so a frame without this parameter already contains a visual layer. |
-| `?capture=<width>x<height>` | For before and after frames: fixes the canvas to that size at pixel ratio 1 and hides the message, the debug panel and the touch buttons. Record the size as `resolution` in `game-records/baseline.json`. |
+| `?capture=<width>x<height>` | For before and after frames: fixes the canvas to that size at pixel ratio 1 and hides the message, the debug panel, the menu and the touch buttons. Record the size as `resolution` in `game-records/baseline.json`. |
 
 - The overlay shows frame time, draw calls, seed, state, score and time. The frame figure is wrong
   while the tab is hidden or in the background, because the browser slows animation frames there.
@@ -96,6 +98,14 @@ Three files in `skills/web-physics/kit/`, without dependencies. `rapier-card.mjs
 says which known faults that version has. `play-check.mjs` plays a game's rules through a small adapter and looks for a game that differs by frame
 rate, a restart that forgets something, and ways out of the level. `walker.mjs` is a figure on foot. They were run in Node 24 with Rapier 0.19.3,
 0.20.0 and 0.21.0. The tests of the last two against the real engine run only when `RAPIER_FILE` names its module file; no test downloads it.
+
+## The interface check
+
+`skills/web-interface-check/kit/interface-check.mjs` stands on the playtest driver. A plan of a few lines tells it how the game starts and where its clock is; everything it could not look at is
+listed. On 2026-12-31 it was tried on one Mac on `examples/duskway/`, on the slice and on a small page made for its tests. In Duskway it found that the sound switch was forgotten and that an entry was out of
+sight in a low window; both are mended. Of 14 faults planted one at a time in copies of Duskway it found all, one of them only after a correction.
+Then another agent wrote 31 small pages against it, most of them sound but unusual: the first version walked past faded and shrunken letters and past everything behind a title that changes after the first
+run, and raised false alarms on dialogs, tabs and grids. The version here is the one mended after that. It does not see what is drawn in the canvas.
 
 ## What was checked in a real browser
 

@@ -1,0 +1,13 @@
+{
+  "ready": "window.__game?.phase === 'ready'",
+  "menu": ["Escape"],
+  "ignore": "#touch, #pause",
+  "tools": "#debug",
+  "settings": "Settings",
+  "effects": { "Size of the words": "window.__game.settings.size", "Shadows": "window.__game.settings.shadows" },
+  "start": ["Enter"],
+  "playing": "window.__game.phase === 'playing' && !window.__game.paused",
+  "clock": "window.__game.time",
+  "actions": "Number(window.__game.held !== '')",
+  "messages": "#message:not(:empty)"
+}

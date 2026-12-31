@@ -22,6 +22,7 @@ const CASES = [
   ['plugins/render-pipeline/scripts/camera-log.mjs', [], 2],
   ['plugins/character-motion/scripts/motion-check.mjs', [], 2],
   ['plugins/level-building/scripts/level-check.mjs', [], 2],
+  ['plugins/engine-web/skills/web-interface-check/kit/interface-check.mjs', [], 2],
   // What these three exit with depends on the state of the repo, so the linked start is compared with a direct one.
   ['scripts/validate.mjs', []],
   ['scripts/sync-shared.mjs', ['--check']],

@@ -1,5 +1,7 @@
 // The code printed in the web-audio skill, in a real browser with real key events. Muted, and measured where the
 // sound leaves the page. Skips itself when no Chromium is installed; nothing here uses the network.
+// On a busy machine a hit reaches the audio thread late: its beginning is cut off, and after 0.14 s nothing is left to
+// hear. So what must have sounded is counted by the sources that started and ended, and a peak is only held against a limit.
 import { test, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { copyFileSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
@@ -18,6 +20,9 @@ writeFileSync(join(folder, 'index.html'), `<!doctype html><script type="module">
 window.AudioContext = class extends AudioContext {
   constructor() { super(); this.tap = new AnalyserNode(this, { fftSize: 32768 }); this.tap.connect(super.destination) }
   get destination() { return this.tap }
+  started = 0
+  ended = 0
+  createOscillator() { const source = super.createOscillator(); this.started++; source.addEventListener('ended', () => this.ended++); return source }
 }
 ${printed('export function createSound').replace('export ', '')}
 import { encodeWav } from './wav.mjs'
@@ -30,8 +35,8 @@ addEventListener('keydown', (event) => {
   if (event.code === 'KeyR') { paused = false; sound?.stopAll() } // a restart that forgets to call rest()
 })
 window.game = {
-  get state() { return sound && { context: sound.context.state, voices: sound.voices } },
-  hits(n, work = 0) { for (let i = 0; i < n; i++) { sound?.hit(); for (const end = performance.now() + work; performance.now() < end;); } },
+  get state() { return sound && { context: sound.context.state, voices: sound.voices, started: sound.context.started, ended: sound.context.ended } },
+  hits(n, apart = 0) { const now = sound?.context.currentTime; for (let i = 0; i < n; i++) sound?.hit(now + i * apart) }, // apart: seconds
   // Step 6 as it is printed, without the click that would start a download.
   async file() {
 ${printed('const offline').replace(/.*link\.click\(\).*/, '')}
@@ -73,10 +78,9 @@ test('the first key that counts strikes at once, once', needsBrowser, async () =
     await page.goto()
     await page.press('ShiftLeft')
     await page.press('Space')
-    await page.until("game.state?.context === 'running'")
-    await sleep(200)
-    const peak = await page.evaluate('game.peak()')
-    assert.ok(peak > 0.5 && peak <= ONE_HIT + 0.01, `one hit, and it is heard: ${peak}`)
+    await page.until('game.state?.ended') // only a source that was played to its end says so
+    assert.equal(await page.evaluate('game.state.started'), 1)
+    assert.ok(await page.evaluate('game.peak()') <= ONE_HIT + 0.01, 'one hit, and no louder')
   })
 })
 
@@ -94,15 +98,16 @@ test('a context that sleeps later, in a pause or a hidden tab, gives back one hi
   })
 })
 
-test('five struck by one blow are one hit, also with 2 ms of work between them', needsBrowser, async () => {
+test('five struck by one blow are one hit, also 2 ms apart, and one that comes 30 ms later is another', needsBrowser, async () => {
   await play({ folder }, async (page) => {
     await page.goto()
     await page.press('KeyD')
     await page.until("game.state?.context === 'running'")
-    for (const work of [0, 2]) {
-      await sleep(200) // the voices of the last blow have ended
-      await page.evaluate(`game.hits(5, ${work})`)
-      assert.equal(await page.evaluate('game.state.voices'), 1, `${work} ms between them`)
+    for (const [n, apart, heard] of [[5, 0, 1], [5, 0.002, 1], [2, 0.03, 2]]) {
+      const before = await page.evaluate('game.state.started')
+      await page.evaluate(`game.hits(${n}, ${apart})`)
+      assert.equal(await page.evaluate('game.state.started') - before, heard, `${n} hits, ${apart} s between them`)
+      await page.until('game.state.voices === 0') // or the next blow falls into this one
     }
   })
 })

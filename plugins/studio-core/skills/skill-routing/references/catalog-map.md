@@ -157,7 +157,7 @@ All eighteen state that they target three.js r188. They are a separate plugin fr
 | `threejs-lighting` | Light types, shadow maps, HDR environment lighting, shadow acne. After `render-pipeline:light-and-grounding`. |
 | `threejs-postprocessing` | Bloom, depth of field, ambient occlusion, colour grading, custom screen effects. After `render-pipeline:finishing-pass`. |
 | `threejs-performance` | Render statistics, draw calls, level of detail, memory. After a run measured with `perf-budget:benchmark-route` shows a miss. |
-| `threejs-physics` | Rapier bodies, colliders, fixed-step loop, collision events. After `hit-feel:hit-event-contract` and `engine-web:web-hit-events`. |
+| `threejs-physics` | Rapier bodies, colliders, fixed-step loop, collision events. Here first: `engine-web:web-physics`, which also lists the faults of its walking figure. For hits after `hit-feel:hit-event-contract` and `engine-web:web-hit-events`. |
 | `threejs-interaction` | Raycast picking, camera controls, mouse, touch and keyboard input. |
 | `threejs-animation` | Keyframe, skeletal and morph-target animation, clip blending. |
 | `threejs-audio` | Music, positional audio, the browser autoplay rule, overlapping effects. After `game-audio:impact-sound-layers`. |

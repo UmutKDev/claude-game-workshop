@@ -696,3 +696,5 @@ None of these sources is a marketplace entry. Their pinned commit ids and known 
 | [Gua](https://github.com/gua-project/gua) | not in the source document | guide only | `engine-godot`, `engine-unity` | MIT |
 | [LRUD Spatial](https://github.com/bbc/lrud-spatial) | not in the source document | guide only | `engine-web` | Apache-2.0 |
 | [troika-three-text](https://github.com/protectwise/troika) | not in the source document | guide only | `engine-web` | MIT |
+| [Kitten TTS 2 Mini](https://huggingface.co/KittenML/kitten-tts-2-mini) | not in the source document | guide only | `asset-pipeline` | Apache-2.0 |
+| [Antalia-2 Mini](https://huggingface.co/cloud0day3/antalia-mini) | not in the source document | guide only | `asset-pipeline` | Apache-2.0, with a dictionary package marked GPL-3.0-or-later among its Python dependencies |

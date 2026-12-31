@@ -32,7 +32,7 @@ what matters: how many enemies can be passed without a touch, how long a careles
 | 2 | It says what it will do (telegraph, barks) | "it saw me", "it is about to jump" | rows of the table above are empty | a wind-up, a turn of the head, a sound, two words. Make it plainer than seems needed: small signs are not seen |
 | 3 | It answers what the player does (reactions) | a flinch, a surprise, a search | a hit, a noise or a sudden meeting changes nothing | the big actions of the player first; a strong event gets a strong answer |
 | 4 | Nothing looks broken | no walls stared at | it runs against things, sees through walls, flips between two states, or all do the same in the same frame | the fault first, then different start times for each |
-| 5 | A place that lets it be clever | it comes round the side | the fight happens in a corridor or from very far | two ways in, cover, a distance that suits it: `world-and-unfinished.md` |
+| 5 | A place that lets it be clever | it comes round the side, and was seen going there: one who turns up behind them unseen looks as if the game had put them there | the fight happens in a corridor or from very far | two ways in, cover, a distance that suits it: `world-and-unfinished.md` |
 | 6 | They act together (roles) | one holds, one goes round | several attack at once and rows 1 to 5 are there | one small object that hands out roles and turns |
 | 7 | Deeper decisions (behaviour tree, planner) | rarely anything new | a state machine has become unreadable, for you and not for the player | last, and for the code's sake |
 
@@ -50,7 +50,7 @@ Settle first which kind is meant: somebody who comes along, somebody who lives i
 | 1 | It is not in the way and moves sensibly | a person, not an obstacle | it blocks doors, pushes, runs across the player, faces a wall, teleports in view |
 | 2 | It notices the player | a look, a turn of the head, one greeting | walking up to it changes nothing |
 | 3 | It has something to do | a smith at the anvil, somebody who sits down | it stands on one spot in one pose. Two or three places with an activity each are enough |
-| 4 | It speaks of what happened | "you are hurt", "the gate is open" | it says the same line every time. A wrong line costs more than none: give each a condition and a long pause |
+| 4 | It speaks of what happened | "you are hurt", "the gate is open" | it says the same line every time. A wrong line costs more than none: give each a condition and a memory, so that nothing heard lately comes back before the rest was said |
 | 5 | It is of use, now and then | a find, a warning, a helping hand | a companion never matters. Rare help is noticed, constant help is not |
 | 6 | It remembers | yesterday's deed in today's words | rows 1 to 4 are there |
 | 7 | It answers freely (language model) | any question gets an answer | only as the user's own wish: it needs a model on the player's machine, or a paid service and a connection; and it can say wrong things |

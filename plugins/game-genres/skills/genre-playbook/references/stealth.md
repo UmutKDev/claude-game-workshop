@@ -62,7 +62,7 @@ numbers below are not for E.
 
 ## What players take for granted
 
-- Crouching, and more than one way through each room.
+- Crouching, and more than one way through each room. Going round a corner hides the player only if the lead is more than twice the width of the corridor (calculated, both in the middle of it).
 - Being seen is not the end at once: there is a way to run and hide again (from step 7 on).
 - A guard can be taken out quietly from behind.
 - Guards notice bodies, open doors and missing friends.

@@ -45,7 +45,7 @@ instead, and the pass names below do not apply to it.
    | Normal map | `normalMap` and `normalScale` on `MeshStandardMaterial` |
    | Metalness and roughness | `metalness` and `roughness` on `MeshStandardMaterial` |
    | Displacement | `displacementMap` and `displacementScale` on the material. It moves vertices of the drawn mesh only; collision is a separate object. |
-   | Instancing | `THREE.InstancedMesh(geometry, material, count)`. Draw calls for the last frame: `renderer.info.render.calls` |
+   | Instancing | `THREE.InstancedMesh(geometry, material, count)`. Draw calls for the last frame: `renderer.info.render.calls`; with `WebGPURenderer` `renderer.info.render.drawCalls`. After moving or adding copies call `computeBoundingSphere()` on the `InstancedMesh` or `BatchedMesh`, or it is culled by its old place (read in r186 to r188). A copy with a negative scale is drawn inside out: export a mirrored model |
    | Screen-space reflections | Up to r187 only: `SSRPass` in the composer. r188 removed it. On r188 or later take the current way from the installed revision and the upstream skill; do not propose a replacement from memory. |
    | Composer chain | `EffectComposer`, `RenderPass`, `UnrealBloomPass`, `ShaderPass` and `OutputPass`, each from `three/addons/postprocessing/<name>.js`. All five are present at 0.188.0. Without the chain, `renderer.render(scene, camera)` draws the frame. |
    | Bloom | `UnrealBloomPass` in the composer (0.188.0) |

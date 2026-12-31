@@ -34,7 +34,7 @@ test('registry: every entry states kind, link, licence, source and at least one 
 
 test('registry: repositories carry a full commit id, sites carry none', () => {
   for (const e of registry.entries) {
-    if (!/^https:\/\/(github\.com|projects\.blender\.org)\//.test(e.url)) { assert.equal(e.pin, undefined, `${e.id}: a site has no pin`); continue }
+    if (!/^https:\/\/(github\.com|gitlab\.com|codeberg\.org|bitbucket\.org|huggingface\.co|projects\.blender\.org)\//.test(e.url)) { assert.equal(e.pin, undefined, `${e.id}: a site has no pin`); continue }
     assert.match(e.pin, /^[0-9a-f]{40}$/, `${e.id}: pin is a full lowercase SHA`)
     if (e.commit_date !== undefined) assert.match(e.commit_date, /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}Z)?$/, `${e.id}: commit date`)
   }

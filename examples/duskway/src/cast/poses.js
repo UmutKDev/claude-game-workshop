@@ -2,7 +2,11 @@
 // run. Nothing here is remembered between ticks: a pose comes from step counts, so it stands still in
 // a hit stop, slows with the slow motion, is the same in every recording and is right at once when
 // the stage is switched on in the middle of a run. No three.js: src/stages/4-characters.js hands the
-// result to the animation mixers.
+// result to the animation mixers, and fades from the pose on the screen whenever `move` changes.
+//
+// move: a name for what the figure is doing. over: the seconds it takes to come over into it. Always
+// shorter than the movement it leads into: a wind-up is 3 steps long. legs: a name for what the legs do,
+// if they go on through a change of move.
 //
 // A play is { clip, time, loop, weight }: time in seconds of the clip, not wrapped. The weights of
 // one list add up to 1, but for a list called `arms`: there the rest goes to the whole-body list.
@@ -32,9 +36,27 @@ export function through(points, x) {
   return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0)
 }
 
+// The clips draw a leg out to its full length for a few frames and fold it in the next one, by up to 60 degrees: the knee
+// snaps. So the last part of the reach is taken ever more slowly and never to the end, as shares of the whole leg.
+const REACH = { soft: 0.92, most: 0.985 }
+// bend: radians the knee is bent. thigh and shin: their lengths. Returns the bend to show, and what to turn thigh and foot by
+// about the same axis, so that the foot stays on its way from the hip and the sole keeps its angle to the road.
+export function softKnee(bend, [thigh, shin]) {
+  const way = (knee) => [thigh + shin * Math.cos(knee), shin * Math.sin(knee)] // from the hip to the ankle, along the thigh and off it
+  const [soft, room] = [REACH.soft * (thigh + shin), (REACH.most - REACH.soft) * (thigh + shin)]
+  const over = Math.hypot(...way(bend)) - soft
+  if (over <= 0) return { thigh: 0, knee: bend, foot: 0 }
+  const reach = soft + room * (1 - Math.exp(-over / room))
+  const knee = Math.acos((reach * reach - thigh * thigh - shin * shin) / (2 * thigh * shin))
+  const angle = (k) => { const [along, off] = way(k); return Math.atan2(off, along) }
+  const turned = angle(bend) - angle(knee)
+  return { thigh: turned, knee, foot: bend - knee - turned }
+}
+
 // Metres the warden covers in one cycle of the run clip, and seconds of that clip. The feet follow
-// the road, not a clock: a stopped runner has stopped feet.
-export const STRIDE = 4.2
+// the road, not a clock: a stopped runner has stopped feet. 3.4 is what the clip itself covers at the
+// warden's size (4.25 m/s under its soles): with any other value the feet slide.
+export const STRIDE = 3.4
 const RUN_SECONDS = 0.8
 // Where in one cycle of the run clip the left foot comes down, read off the height of the foot bones
 // in Running_A; the right one comes down half a cycle later. The steps are heard and seen by it.
@@ -51,6 +73,10 @@ export const STRIKES = Object.freeze([
 export const FINISH = Object.freeze({ clip: '2H_Melee_Attack_Spin', back: 0.5, front: 0.7, through: 1.0, leave: 2.1 })
 const FADE_OUT = 9 // steps in which the arms go back to the run at the end of a swing
 const FLINCH = 0.45 // seconds the arms are thrown up after a blow
+// How much of the sideways run is mixed in at a full steer. With the turn of the body (TURN.yaw of
+// 4-characters.js) the feet then push the way the runner goes, 31 degrees off the road.
+const SIDEWAYS = 0.17
+const inSteps = (n) => n / STEPS_PER_SECOND
 
 // Is the swing in progress the one for the last hit point? Only one that began after the hit before it.
 export function finishing(state, tuning) {
@@ -61,36 +87,36 @@ export function finishing(state, tuning) {
 }
 export const strikeOf = (state, tuning) => (finishing(state, tuning) ? FINISH : STRIKES[(state.swing.id - 1) % STRIKES.length])
 
-// The warden: { all, arms, lean, hurt }. all: a list for the whole body. arms: while a swing or a
+// The warden: { all, arms, lean, hurt, move, over, legs }. all: a list for the whole body. arms: while a swing or a
 // flinch is on, a list that takes over the upper body alone, so the legs keep running. lean: -1 to
 // 1, how far the body leans into its turn. hurt: 0 to 1, how brightly the last blow still shows.
 // moment: { phase, seconds, scene } of main.js. state: ctx.view.
 export function wardenPose({ phase, seconds, scene }, state, tuning) {
   if (phase === 'scene') {
     const { clip, time } = scene.warden(seconds)
-    return { all: [play(clip, time, { loop: true })], lean: 0, hurt: 0 }
+    return { all: [play(clip, time, { loop: true })], lean: 0, hurt: 0, move: clip, over: 0 } // a change of clip lies on a cut
   }
-  if (phase === 'title') return { all: [play('2H_Melee_Idle', seconds, { loop: true })], lean: 0, hurt: 0 }
+  if (phase === 'title') return { all: [play('2H_Melee_Idle', seconds, { loop: true })], lean: 0, hurt: 0, move: phase, over: 0 }
   const { swing, runner } = state
   const at = (runner.distance / STRIDE) * RUN_SECONDS
   const { lean } = runner
-  const run = cross([play('Running_A', at, { loop: true })], [play(lean > 0 ? 'Running_Strafe_Right' : 'Running_Strafe_Left', at, { loop: true })], Math.abs(lean) * 0.6)
-  if (phase === 'failed') return { all: cross(run, [play('Death_A', seconds)], seconds / 0.08), lean: lean * Math.max(0, 1 - seconds / 0.3), hurt: Math.max(0, 1 - seconds / 0.5) }
-  if (phase === 'won') return { all: cross(run, [play('Cheer', seconds - 0.25, { loop: true })], (seconds - 0.05) / 0.25), lean: 0, hurt: 0 }
+  const run = cross([play('Running_A', at, { loop: true })], [play(lean > 0 ? 'Running_Strafe_Right' : 'Running_Strafe_Left', at, { loop: true })], Math.abs(lean) * SIDEWAYS)
+  if (phase === 'failed') return { move: phase, over: 0.08, all: [play('Death_A', seconds)], lean: lean * Math.max(0, 1 - seconds / 0.3), hurt: Math.max(0, 1 - seconds / 0.5) }
+  if (phase === 'won') return { move: phase, over: 0.15, all: cross(run, [play('Cheer', seconds - 0.25, { loop: true })], (seconds - 0.05) / 0.25), lean: 0, hurt: 0 }
   const all = state.from === 0 ? cross([play('2H_Melee_Idle', 0)], run, state.step / 12) : run // out of the stance of the title
   const struck = runner.safeUntil ? state.step - (runner.safeUntil - tuning.mercy) : Infinity // steps since the last blow
   const hurt = struck < tuning.mercy ? 0.5 * (1 - struck / tuning.mercy) * (1 + Math.cos(struck * 0.35)) : 0
-  const pose = { all, lean, hurt }
+  const pose = { all, lean, hurt, move: 'run', over: 0.15, legs: 'run' }
   if (swing && swing.age < struck) {
     const { swingWindup: windup, swingActive: active, swingRecovery: recovery } = tuning
     const strike = strikeOf(state, tuning)
     const end = windup + active + recovery
     const drawn = strike.back + Math.sign(strike.front - strike.back) * 0.06
     const time = through([[0, strike.back], [windup - 1, drawn], [windup, strike.front], [windup + active, strike.through], [end, strike.leave]], swing.age)
-    return { ...pose, arms: [play(strike.clip, time, { weight: Math.min(ease((swing.age + 1) / 2), ease((end - swing.age) / FADE_OUT)) })] }
+    return { ...pose, move: `swing ${swing.id}`, over: inSteps(2), arms: [play(strike.clip, time, { weight: ease((end - swing.age) / FADE_OUT) })] }
   }
   const t = struck / STEPS_PER_SECOND
-  return t < FLINCH ? { ...pose, arms: [play('Hit_A', t * 1.2, { weight: Math.min(ease((struck + 1) / 3), ease((FLINCH - t) / 0.15)) })] } : pose
+  return t < FLINCH ? { ...pose, move: `hurt ${runner.safeUntil}`, over: inSteps(3), arms: [play('Hit_A', t * 1.2, { weight: ease((FLINCH - t) / 0.15) })] } : pose
 }
 
 // Two of every kind of dead: one lies on the road and gathers itself up, the other is under it and
@@ -98,13 +124,22 @@ export function wardenPose({ phase, seconds, scene }, state, tuning) {
 const RISES = [['Skeletons_Awaken_Floor', 0, 2.3], ['Spawn_Ground_Skeletons', 0.1, 3.5]]
 const numberOf = (enemy) => Number(enemy.id.split('-')[1] ?? 0)
 export const buried = (enemy) => enemy.kind === 'husk' && numberOf(enemy) % 2 === 0
+// How each comes on: the clip, its seconds, and the metres its feet cover in one round of it at the size
+// of that enemy (SCALE of 4-characters.js). Like the warden's, the feet follow the road and not a clock.
+// The shamble covers 0.69 m: at that it took 4 steps a second, so it slides a little instead.
 const WALK = {
-  husk: [{ clip: 'Walking_D_Skeletons', rate: 1.5 }, { clip: 'Walking_A', rate: 1.05 }],
-  stalker: [{ clip: 'Running_C', rate: 1.25 }],
-  archer: [{ clip: 'Idle_Combat', rate: 1 }],
-  keeper: [{ clip: 'Walking_D_Skeletons', rate: 1.6 }],
+  husk: [{ clip: 'Walking_D_Skeletons', cycle: 1.6, stride: 0.8 }, { clip: 'Walking_A', cycle: 3.2 / 3, stride: 0.81 }],
+  stalker: [{ clip: 'Running_C', cycle: 0.8, stride: 3.2 }],
+  keeper: [{ clip: 'Walking_A', cycle: 3.2 / 3, stride: 1.32 }],
 }
-const walkOf = (enemy) => WALK[enemy.kind][numberOf(enemy) % WALK[enemy.kind].length]
+const FAR = 1000 // metres: beyond every road, so that the way an enemy has come is never below 0
+// Two of a kind never walk in step: each number begins at another part of the round. thrown: metres it has come that its
+// feet did not make, in the first steps of a leap: at that speed they would only whirl.
+function walking(enemy, thrown = 0) {
+  const list = WALK[enemy.kind]
+  const { clip, cycle, stride } = list[numberOf(enemy) % list.length]
+  return [play(clip, ((FAR - enemy.distance - thrown) / stride + numberOf(enemy) * 0.38) * cycle, { loop: true })]
+}
 const GUARD = (seconds) => [play('Idle_Combat', seconds, { loop: true })]
 // The blows: a clip, the second it lands in and the second it is over. Each is timed to land at the
 // touch, so a hit reads as being faster and a loss as being struck.
@@ -113,12 +148,17 @@ export const BLOWS = Object.freeze({
   slash: { clip: '1H_Melee_Attack_Slice_Diagonal', lands: 0.43, ends: 0.9 },
   leap: { clip: '1H_Melee_Attack_Jump_Chop', lands: 0.76, ends: 1.25 },
 })
+export const LIFT = 0.25 // the second of the leap in which its feet leave the ground, read off their height: until then they walk on
 const blowOf = (enemy) => (enemy.kind === 'husk' ? BLOWS.leap : enemy.kind === 'stalker' ? BLOWS.slash : enemy.kind === 'keeper' ? [BLOWS.chop, BLOWS.chop, BLOWS.chop, BLOWS.slash, BLOWS.leap][enemy.hp] : BLOWS.chop)
 // How fast an enemy comes on, in metres a second, by what it is doing.
 const speedOf = ({ mode }, t) => ({ walk: t.huskSpeed, lunge: t.huskLungeSpeed, run: t.stalkerSpeed, dodge: t.stalkerSpeed * 0.4, guard: t.keeperSpeed, open: t.keeperSpeed })[mode] ?? 0
 const FALL_RATE = 1.5 // the bones come apart a little faster than the clip was drawn
+// Seconds to come over into each thing an enemy does, and into and out of a blow.
+const OVER = { sleep: 0, rise: 0, walk: 0.2, run: 0.15, dodge: 0.07, lunge: 0.1, aim: 0.2, reload: 0.05, wait: 0.3, hold: 0.2, thrown: 0.05, guard: 0.2, open: 0.1, felled: 0.07 }
+const INTO_BLOW = 0.14
 
-// One enemy: { plays, arms, eyes, back, aside, hop, turn }. arms: a list for the upper body alone.
+// One enemy: { plays, arms, stride, eyes, back, aside, hop, turn, move, over, legs }. arms: a list for the upper body alone.
+// stride: a list for the legs alone, for one that strikes while it comes on.
 // eyes: do they glow. back, aside and hop: metres the body stands or is thrown away from the runner,
 // to the right and up. turn: radians it looks to the right of the runner's way. That is for the eye
 // alone: the rules left it where it was struck. A felled body goes towards its own side of the road,
@@ -128,15 +168,13 @@ export function foePose(enemy, state, tuning, { clock, ended = null }) {
   const since = (step) => (state.step - step) / STEPS_PER_SECOND
   const { kind, mode } = enemy
   const big = kind === 'keeper'
-  const still = { eyes: true, back: 0, aside: 0, hop: 0, turn: 0 }
-  const walk = walkOf(enemy)
-  const walking = (t) => [play(walk.clip, t * walk.rate, { loop: true })]
+  const still = { eyes: true, back: 0, aside: 0, hop: 0, turn: 0, move: `${mode} ${enemy.since}`, over: OVER[mode] }
   if (enemy.felledAt) {
     const t = since(enemy.felledAt)
     const gone = 1 - Math.exp(-7 * t)
     const side = enemy.offset < -0.5 ? -1 : 1
     return {
-      ...still, plays: cross([play(blowOf(enemy).clip, blowOf(enemy).lands - 0.17)], [play('Death_C_Skeletons', t * FALL_RATE)], t / 0.05), // the hit stop holds it in the middle of its blow
+      ...still, plays: [play('Death_C_Skeletons', t * FALL_RATE)], // the hit stop holds it in what it was doing: the fade out of that has only begun
       eyes: t < 0.12, back: (big ? 0.8 : 1.8) * gone, aside: side * (big ? 2.3 : 1.5) * gone,
       hop: Math.max(0, Math.sin(Math.min(1, t / 0.35) * Math.PI)) * (big ? 0.1 : 0.35),
       turn: side * (0.3 + (numberOf(enemy) % 3) * 0.25) * gone,
@@ -162,29 +200,27 @@ export function foePose(enemy, state, tuning, { clock, ended = null }) {
       const blow = blowOf(enemy)
       pose.plays = own ? [play(blow.clip, blow.lands + t)] : [play('Hit_B', 0.06 + t * 1.3)]
     } else {
-      pose.plays = cross([play('Hit_B', 0.45)], walking(t), t / 0.2)
+      Object.assign(pose, { plays: walking(enemy), legs: 'walk' })
       if (mode === 'guard') {
         const jarred = enemy.blockedAt ? since(enemy.blockedAt) : 1
         pose.arms = [jarred < 0.4 ? play('Block_Hit', jarred * 1.5) : play('Blocking', t, { loop: true, weight: ease(t / 0.15) })]
+        if (jarred < 0.4) Object.assign(pose, { move: `jarred ${enemy.blockedAt}`, over: 0.05 })
       }
     }
   } else if (mode === 'dodge') {
     const part = Math.min(1, (state.step - enemy.since) / tuning.dodgeSteps)
-    pose.plays = cross(walking(since(enemy.wokeAt)), [play(enemy.dodged > 0 ? 'Dodge_Left' : 'Dodge_Right', part * 0.4)], part * 5) // its own left is the runner's right
+    pose.plays = [play(enemy.dodged > 0 ? 'Dodge_Left' : 'Dodge_Right', part * 0.4)] // its own left is the runner's right
     pose.hop = Math.sin(part * Math.PI) * 0.55
     pose.turn = enemy.dodged * 0.5 * Math.sin(part * Math.PI)
   } else if (kind === 'archer') {
-    const aiming = [play('2H_Ranged_Aiming', mode === 'aim' ? 0.05 + t : 1.2)]
-    if (mode === 'aim') pose.plays = cross(GUARD(clock), aiming, (t + 0.05) / 0.2)
+    if (mode === 'aim') pose.plays = [play('2H_Ranged_Aiming', 0.05 + t)]
     else if (mode === 'reload') {
       const whole = tuning.archerReload / STEPS_PER_SECOND
       pose.plays = cross([play('2H_Ranged_Shoot', 0.23 + t)], [play('2H_Ranged_Reload', ((t - 0.35) / (whole - 0.35)) * 1.55)], (t - 0.3) / 0.15)
-    } else pose.plays = cross(aiming, GUARD(clock), t / 0.3)
+    } else pose.plays = GUARD(clock)
     if (mode !== 'wait') pose.turn = Math.atan2(enemy.line - enemy.offset, Math.max(4, gap))
   } else {
-    const up = enemy.since - enemy.wokeAt <= tuning[`${kind}Rise`] // the first thing it does since it got up
-    const landed = [play(enemy.dodged > 0 ? 'Dodge_Left' : 'Dodge_Right', 0.4)]
-    pose.plays = up ? cross([play(clip, last)], walking(t), t / 0.13) : enemy.dodged ? cross(landed, walking(since(enemy.wokeAt)), t / 0.12) : walking(since(enemy.wokeAt))
+    Object.assign(pose, { plays: walking(enemy), legs: 'walk' })
     pose.turn = Math.max(-0.5, Math.min(0.5, (state.runner.offset - enemy.offset) * 0.25)) // it looks where it is going
   }
 
@@ -196,11 +232,15 @@ export function foePose(enemy, state, tuning, { clock, ended = null }) {
     const untilTouch = (gap - tuning.touchDistance) / (tuning.runSpeed + speedOf(enemy, tuning))
     const at = blow.lands + (struck ? ended.seconds : -untilTouch)
     if (struck || (gap > (enemy.spent || mode === 'lunge' ? -8 : 0) && reaches && at > 0)) {
-      const begun = mode === 'lunge' || mode === 'open' ? Math.min(at / 0.14, t / 0.1) : at / 0.14 // a leap, or a shield that has just come down, starts in the middle of the clip
-      pose.plays = cross(pose.plays, [play(blow.clip, at)], begun)
+      pose.plays = [play(blow.clip, at)] // a leap, or a shield that has just come down, starts in the middle of the clip
+      const leaping = blow === BLOWS.leap && at >= LIFT
+      if (pose.legs && !ended && !leaping) pose.stride = walking(enemy, mode === 'lunge' ? (t + inSteps(1)) * (tuning.huskLungeSpeed - tuning.huskSpeed) : 0)
+      else pose.legs = undefined
+      pose.move += leaping ? ' leap' : ' blow'
+      pose.over = Math.min(pose.over || INTO_BLOW, INTO_BLOW)
     }
     // A lost run: the one that struck finishes its blow, the others stop and stand guard.
-    if (ended) { pose.arms = undefined; pose.plays = cross(pose.plays, GUARD(clock), struck ? (at - blow.ends) / 0.25 : ended.seconds / 0.3) }
+    if (ended) { Object.assign(pose, { move: 'ended', over: 0.2, legs: undefined, arms: undefined }); pose.plays = cross(pose.plays, GUARD(clock), struck ? (at - blow.ends) / 0.25 : ended.seconds / 0.3) }
   }
   if (big) pose.back = Math.max(0, 1.6 - gap) // the keeper's helmet stays out of the warden's hat
   return pose

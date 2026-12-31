@@ -8,7 +8,7 @@ import { STEP, STEPS_PER_SECOND, HIT_POINTS, tuning, createState, guarded } from
 import { createRoute } from '../src/route.js'
 import { createRun } from '../src/run.js'
 import { demoPresses, playList } from '../src/demo.js'
-import { BLOWS, FINISH, FOOT_DOWN, STRIDE, STRIKES, buried, finishing, foePose, strikeOf, through, wardenPose } from '../src/cast/poses.js'
+import { BLOWS, FINISH, FOOT_DOWN, LIFT, STRIDE, STRIKES, buried, finishing, foePose, softKnee, strikeOf, through, wardenPose } from '../src/cast/poses.js'
 import { CLIPS, readAccessor, readModel } from '../tools/pack-assets.mjs'
 
 const route = createRoute()
@@ -200,6 +200,94 @@ test('the feet follow the road: one cycle of the run clip every STRIDE metres, w
   const at = (distance, seconds) => { state.runner.distance = distance; const { all: [run] } = wardenPose({ phase: 'running', seconds }, state, tuning); assert.equal(run.clip, 'Running_A'); return run.time }
   assert.equal(at(50, 1), at(50, 9), 'a runner in a hit stop has still feet')
   assert.ok(Math.abs(at(50 + STRIDE, 1) - at(50, 1) - cycle) < 0.02, `one stride is ${at(50 + STRIDE, 1) - at(50, 1)} s of a clip of ${cycle} s`)
+})
+
+// The clip of an enemy that is only coming on, and how far through its round it is.
+const walkAt = (enemy, state) => { const { plays: [{ clip, time }] } = foePose(enemy, state, tuning, { clock: 0 }); return { clip, part: time / secondsOf.get(clip) } }
+
+test('the feet of an enemy follow the road too: as far as it comes, so far its clip goes on, and two of a kind are not in step', () => {
+  for (const [id, mode, most] of [['husk-1', 'walk', 0.95], ['husk-2', 'walk', 0.95], ['stalker-1', 'run', 3.8], ['keeper', 'open', 1.7]]) {
+    const [enemy, state] = enemyAt(id, 300, { mode, wokeAt: 1, since: 200 })
+    const before = walkAt(enemy, state)
+    state.step += 60
+    assert.deepEqual(walkAt(enemy, state), before, `${id}: one that is held up has still feet`)
+    enemy.distance -= 1
+    const metres = 1 / (walkAt(enemy, state).part - before.part)
+    assert.ok(metres > 0.6 && metres <= most, `${id}: ${metres.toFixed(2)} m a round`)
+  }
+  const [one, three] = ['husk-1', 'husk-3'].map((id) => walkAt(...enemyAt(id, 300, { mode: 'walk', wokeAt: 1, since: 200 })))
+  assert.equal(one.clip, three.clip)
+  assert.ok(Math.abs(((three.part - one.part) % 1) - 0.5) < 0.4, 'at least a tenth of a round apart')
+})
+
+test('a pose never changes at once under one name: what the actor cannot fade has to be given another `move`', () => {
+  const sudden = []
+  for (const list of [demo, clumsy]) {
+    const last = new Map()
+    follow(list, (state, clock) => {
+      const poses = [['warden', wardenPose({ phase: 'running', seconds: clock }, state, tuning)], ...state.enemies.map((e) => [e.id, foePose(e, state, tuning, { clock })])]
+      for (const [id, { all, plays = all, arms = [], move, over }] of poses) {
+        assert.ok(typeof move === 'string' && Number.isFinite(over) && over >= 0 && over <= 0.3, `${id} at step ${state.step}`)
+        const weights = new Map([...plays, ...arms].map((p) => [p.clip, p.weight]))
+        const before = last.get(id)
+        if (before?.move === move) for (const clip of new Set([...weights.keys(), ...before.weights.keys()])) if (Math.abs((weights.get(clip) ?? 0) - (before.weights.get(clip) ?? 0)) > 0.25) sudden.push(`${id}, ${clip} at step ${state.step} in "${move}"`)
+        last.set(id, { move, weights })
+      }
+    })
+  }
+  assert.deepEqual(sudden.slice(0, 3), [])
+})
+
+test('the staff is wholly drawn back before it can strike: the way into a swing is shorter than its wind-up', () => {
+  const { over, legs } = wardenPose({ phase: 'running', seconds: 1 }, swingAt(1, 0), tuning)
+  assert.ok(over > 0 && over * STEPS_PER_SECOND < windup)
+  assert.equal(legs, wardenPose({ phase: 'running', seconds: 1 }, createState(route), tuning).legs, 'and the legs run on through it')
+})
+
+// How far a knee is bent in a clip, in radians, at each of its frames: it turns about one axis in all of them.
+const kneeOf = (name, side) => {
+  const clip = clips.json.animations.find((a) => a.name === name)
+  const { sampler } = clip.channels.find(({ target }) => clips.json.nodes[target.node].name === `lowerleg.${side}` && target.path === 'rotation')
+  const q = readAccessor(clips, clip.samplers[sampler].output)
+  return Array.from({ length: q.length / 4 }, (_, i) => 2 * Math.atan2(q[i * 4], q[i * 4 + 3]))
+}
+const degrees = (radians) => (radians * 180) / Math.PI
+const LEG = [0.2271, 0.1494] // thigh and shin of the rig, in its own units
+
+test('no knee snaps: the clips fold a stretched leg by up to 60 degrees in one frame, and a figure does not', () => {
+  const fastest = (bends) => Math.max(...bends.slice(1).map((b, i) => Math.abs(degrees(b - bends[i]))))
+  for (const side of ['l', 'r']) {
+    const walk = kneeOf('Walking_A', side)
+    assert.ok(fastest(walk) > 40, `the clip itself: ${fastest(walk).toFixed(0)}`)
+    assert.ok(fastest(walk.map((b) => softKnee(b, LEG).knee)) < 35, `softened: ${fastest(walk.map((b) => softKnee(b, LEG).knee)).toFixed(0)}`)
+  }
+})
+
+test('a soft knee leaves the foot where it was, but for a hand\'s breadth: same way from the hip, same angle of the sole, and a bent leg is not touched', () => {
+  const ankle = (thigh, knee) => [LEG[0] * Math.cos(thigh) + LEG[1] * Math.cos(thigh + knee), LEG[0] * Math.sin(thigh) + LEG[1] * Math.sin(thigh + knee)]
+  let last = -1
+  for (let bend = 0; bend < 2.6; bend += 0.02) {
+    const { thigh, knee, foot } = softKnee(bend, LEG), [a, b] = [ankle(0, bend), ankle(thigh, knee)]
+    assert.ok(Math.abs(Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0])) < 1e-9, 'the way from the hip')
+    assert.ok(Math.abs(thigh + knee + foot - bend) < 1e-9, 'the sole')
+    const shorter = 1 - Math.hypot(...b) / Math.hypot(...a)
+    assert.ok(shorter > -1e-9 && shorter < 0.04, `${(shorter * 100).toFixed(1)}% shorter at ${degrees(bend).toFixed(0)} degrees`)
+    if (degrees(bend) > 50) assert.ok(Math.abs(knee - bend) < 1e-9, 'a bent leg')
+    assert.ok(knee > last, 'more bend stays more bend'); last = knee
+  }
+})
+
+test('a leaping enemy walks on until its feet leave the ground: no gliding in a crouch', () => {
+  let [on, off] = [0, 0]
+  follow(demo, (state, clock) => {
+    for (const enemy of state.enemies) {
+      if (enemy.kind !== 'husk' || enemy.felledAt) continue
+      const { plays: [{ clip, time }], stride, legs } = foePose(enemy, state, tuning, { clock })
+      if (clip !== BLOWS.leap.clip) continue
+      if (time < LIFT) { on++; assert.ok(stride?.length && legs === 'walk', `${enemy.id} at ${time.toFixed(2)} s of its leap`) } else { off++; assert.equal(stride, undefined) }
+    }
+  })
+  assert.ok(on > 50 && off > 50, `${on} steps on the ground, ${off} in the air`)
 })
 
 test('through: a line through points, held at both ends', () => {

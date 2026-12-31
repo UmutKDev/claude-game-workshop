@@ -17,7 +17,7 @@
   ],
   "cues": [
     { "id": "gate-is-shut", "start": 0, "sound": "gate" },
-    { "id": "warden-walks", "start": 0, "seconds": 2, "who": "warden", "clip": "Walking_A", "from": -32, "to": -30.75 },
+    { "id": "warden-walks", "start": 0, "seconds": 2, "who": "warden", "clip": "Walking_A", "from": -32.2, "to": -30.6 },
     { "id": "step-1", "start": 0.12, "sound": "step" },
     { "id": "step-2", "start": 0.65, "sound": "step" },
     { "id": "step-3", "start": 1.19, "sound": "step" },

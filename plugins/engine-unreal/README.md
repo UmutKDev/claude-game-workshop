@@ -35,7 +35,7 @@ Either way `studio-core` comes with it: every skill here starts from `studio-cor
 | Editor loop | `unreal-editor-loop` |
 | Unreal side of `hit-feel` | `unreal-hit-overlaps`, with the weapon component and the hit point and normal |
 | Unreal side of `perf-budget` | `unreal-frame-capture` |
-| Unreal side of `render-pipeline` | `unreal-layer-switches` |
+| Unreal side of `render-pipeline` | `unreal-layer-switches`; `references/camera.md` of `unreal-editor-loop` for cameras. What ran is marked |
 | Unreal side of `cutscenes` | `references/cutscene.md` of `unreal-editor-loop`, with three scripts that ran in 5.9.0 |
 | Unreal side of `game-genres` | `references/voxels.md` of `unreal-editor-loop`: games made of cubes, with a fault of 5.9.0 that lets players fall through drawn ground, and its cure. What ran is marked |
 
@@ -136,6 +136,6 @@ Of UnrealClaude; those of the editor's own server stand in `epic-mcp.md`.
 ## What was run, and what was not
 
 On 2026-12-31 the editor of Unreal 5.9.0 was driven through its own server on one Mac, without a window: the facts in `epic-mcp.md` and
-`cutscene.md` come from that unless they say "read", and the three scripts ran there. UnrealClaude was not built or started. The C++ in `unreal-hit-overlaps` was not compiled, and the
+`cutscene.md` come from that unless they say "read", and the three scripts ran there. For `camera.md` the stock spring arm was run at a wall and at three frame rates, and its C++ was compiled and run at the same wall. UnrealClaude was not built or started. The C++ in `unreal-hit-overlaps` was not compiled, and the
 console commands and column names in `unreal-frame-capture` were not run in an editor. Source
 document basis: post 16 (00:16.8) and the version-mismatch paragraph.

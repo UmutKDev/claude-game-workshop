@@ -51,10 +51,11 @@ Symptoms the document has no row for, and the skill that owns each:
 | The phone gets hot or the battery drains | `perf-budget:frame-budget` |
 | Shadows flicker | `render-pipeline:light-and-grounding` |
 | A repeated sound, such as footsteps, is monotonous | upstream `gamedev:audio-design` |
-| The camera goes into a wall | upstream `gamedev:camera-systems` |
+| The camera goes into a wall, jumps or turns by itself; the hero trembles or is hidden | `render-pipeline:camera-faults` |
+| The controls flip when the picture changes | `render-pipeline:camera-faults` |
 | A jump hangs in the air or falls too fast | upstream `gamedev:platformer` |
 | A menu does not answer to a controller | upstream `gamedev:game-ui-ux` |
-| Camera shake is too strong or makes the player sick | lower it first, then give the player a setting that turns it off; upstream `gamedev:game-feel` |
+| Camera shake is too strong or makes the player sick | lower it first, then give the player a setting that turns it off; `render-pipeline:camera-faults` |
 | The game hitches now and then | `perf-budget:benchmark-route` |
 
 ## Checks from the task table

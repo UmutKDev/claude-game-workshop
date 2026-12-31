@@ -35,7 +35,8 @@ iteration entries and the frame captures) are defined in `studio-core:one-variab
 | `particles-and-water` | knowledge | Particle direction and lifetime, screen-space reflections, wave spectrum and ray-marched vapour, with the limit of each. |
 | `finishing-pass` | knowledge | Bloom, colour grading, anamorphic streaks and radial blur, applied last and kept only if the road edge and the target stay visible. |
 | `sprite-stacking` | knowledge | A rotating pixel object built from stacked slices, tuned from four directions. |
-| `follow-camera-readability` | knowledge | Follow distance, height, look-ahead and field of view tuned on plain volumes before any effect, in any engine. Judged by two camera settings on the same turn at the same speed. |
+| `follow-camera-readability` | knowledge | Follow distance, height, look-ahead and field of view tuned on plain volumes before any effect, in any engine. Judged by two camera settings on the same turn at the same speed. Holds numbers to begin with for hero size, horizon, look-ahead and upright phones. |
+| `camera-faults` | knowledge | From what the player says about the view to its cause and one cure: hidden or trembling hero, camera in a wall, jumps, turning by itself, cuts, lock-on, bosses, vehicles, sickness. |
 | `/render-pipeline:add-layer [layer]` | action, user-triggered | Adds exactly one layer against `game-records/baseline.json`, saves `NN-<change>-before.png` and `NN-<change>-after.png` under `game-records/frames/`, keeps or reverts, and appends the entry to `game-records/iterations.md`. |
 | `/render-pipeline:grounding-check [object]` | action, user-triggered | Runs the three-step floating-object diagnosis on one object and reports the first step that failed. Changes nothing in the game; saves the capture of the failing step to `game-records/frames/` as `NN-<change>-before.png`, the "before" frame of the fix it proposes. |
 
@@ -63,7 +64,7 @@ suggestion and find the switch in the project's own code.
 | `technical-artist` | Read, Grep, Glob, Edit, Write, Bash | Implementing one layer behind a switch in its own context. It stops for the frame check and does not decide whether the layer is kept. |
 | `frame-reviewer` | Read, Grep, Glob, Bash (read-only) | Judging a before and after pair for readability: the readability rules of `design/art-bible.md`, or road edge, target silhouette, grounding and depth cue. Or holding the stills of a cutscene against its plan file: right shot, subject, pose, text, nothing of play left. It never rates prettiness, and it says which frame it could not see. |
 
-## Script
+## Scripts
 
 `scripts/frame-values.mjs` measures light and dark in screenshots: how far the outline of a figure steps away from the ground
 beside it, and how much that ground varies by itself. It needs Node 18 and a mask of the figures, or a rough box.
@@ -74,6 +75,19 @@ node scripts/frame-values.mjs shot.png
 
 It says where to look and writes a grey copy on request. It never says that a figure cannot be seen, and it sees no motion.
 How to capture a mask is in `skills/staged-scene-build/references/frame-values.md`.
+
+`scripts/camera-log.mjs` reads a log of what the camera did in each drawn frame and names what a player would stumble over: a hero out of sight or trembling, a jump, a camera inside a
+thing, an obstacle seen too late, a path that depends on the frame rate.
+
+```
+node scripts/camera-log.mjs run-60.jsonl run-75.jsonl run-144.jsonl
+```
+
+It opens no picture and decides nothing. Its limits are own judgement; the format is in `skills/follow-camera-readability/references/camera-log.md`.
+
+The camera texts were tried once on 2026-12-31: two agents built the same small three.js adventure game from the same sentence, one with these texts and one with those before them. Two judges, also models, saw stills and code
+and did not know which was which. Both took the one with these texts, slightly: the way is clearer and nothing overrules the mouse. Its path was the same to 1 mm at 60 and at 144 frames a second, the other's differed by 3 m.
+They liked the other's walls as well or better. One pair proves little, and no person's judgement of either camera is recorded.
 
 ## Hook
 
@@ -136,5 +150,5 @@ the game. It ignores documents (`.md`,
 node --test tests/render-pipeline/*.test.mjs
 ```
 
-The tests cover the hook and the script. The Canvas 2D sketch in `sprite-stacking` was written from general
+The tests cover the hook and the scripts. The Canvas 2D sketch in `sprite-stacking` was written from general
 knowledge and was not run; the skill says what to confirm against the installed version.

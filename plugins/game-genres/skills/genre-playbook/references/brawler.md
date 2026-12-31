@@ -93,7 +93,8 @@ the hero, build camera and choice of target in steps 1 and 2 and not at the end,
 ## Goes on in
 
 If the plugin is installed, load it; if it is not, name it as a suggestion: `hit-feel:hit-event-contract` so that a swing counts once for each enemy,
-`hit-feel:impact-layers` for the weight of a blow, `gamedev:game-ai` for how enemies walk, `gamedev:camera-systems` for a camera behind the hero.
+`hit-feel:impact-layers` for the weight of a blow, `gamedev:game-ai` for how enemies walk, `gamedev:camera-systems` for a camera behind the hero,
+`render-pipeline:camera-faults` when a crowd or a wall hides him.
 
 ## Sources
 

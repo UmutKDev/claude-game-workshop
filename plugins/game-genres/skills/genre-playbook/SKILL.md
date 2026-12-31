@@ -50,6 +50,8 @@ Nine genres have a skill in the linked catalog and therefore no page here: `game
 `gamedev:fps-shooter`, `gamedev:tower-defense`, `gamedev:card-game`, `gamedev:visual-novel`, `gamedev:survival-crafting`, `gamedev:puzzle`. If the
 `gamedev` plugin is installed, load it; if it is not, name it to the user as a suggestion and go on as without a page.
 
+**The view is open** (from behind, from above, through the eyes, from the side): `choose-the-view.md` in the same folder. It is no genre and is read beside the page.
+
 **No page fits** (chess, a quiz, fishing, flying): say so in one sentence. If a page has the same repeated action, read that one and say which. Otherwise go by your own knowledge, said as
 such: name the one action, ask the one question whose answer changes the game, build the first version with `studio-core:playable-slice`, and keep the starting numbers in one place.
 

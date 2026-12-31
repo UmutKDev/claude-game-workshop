@@ -1,6 +1,6 @@
 {
   "name": "render-pipeline",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Builds a game's look one visual layer at a time, from blockout to finishing, and checks each layer against the same fixed frame before the next is added. Covers surface detail, light and grounding, atmosphere, procedural worlds, particles and water, finishing effects and sprite stacking.",
   "author": {
     "name": "Umut Kızıloğlu"

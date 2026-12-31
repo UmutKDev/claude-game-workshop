@@ -1,6 +1,6 @@
 {
   "name": "cutscenes",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Cutscenes that hold as software: one plan file per scene, a script that finds gaps, overlaps, unknown names and changes a skip would lose, and one finish step for watching, skipping and loading. First asks whether a cheaper form tells the same.",
   "author": {
     "name": "Umut Kızıloğlu"

@@ -13,7 +13,7 @@ contract, frame capture, the switches of the visual layers and cutscenes. It shi
 | Editor loop | `godot-run-fix-loop` |
 | Godot side of `hit-feel` | `godot-hit-signals`, with the hitbox script |
 | Godot side of `perf-budget` | `godot-frame-capture`, with the frame probe script |
-| Godot side of `render-pipeline` | `godot-layer-switches` |
+| Godot side of `render-pipeline` | `godot-layer-switches`; `references/camera.md` of `godot-run-fix-loop` for cameras, read and not run |
 | Godot side of `cutscenes` | `references/cutscene.md` of `godot-run-fix-loop`, with a scene player and a skip test in GDScript |
 | Godot side of `game-genres` | `references/voxels.md` of `godot-run-fix-loop`: games made of cubes, read in the documentation and not run |
 | Godot side of `character-motion` | `references/animation.md` of `godot-run-fix-loop`: figures that move, read in the source of 4.8 and not run |

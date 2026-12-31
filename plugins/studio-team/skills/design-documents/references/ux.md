@@ -51,7 +51,11 @@ One row per event of the GDD.
 ## Accessibility options
 | Option | Default | What it changes | Mark |
 | --- | --- | --- | --- |
-| Camera shake | on | off removes the shake; the event still reads | [assumed] |
+| Camera shake | on | 0 to 100 percent, 0 removes it; the event still reads | [assumed] |
+| Camera bob, motion blur, widening with speed | off, off, small | each goes to zero | [assumed] |
+| Camera speed, sideways and up; inverting, each axis | <value>; off | at least half to one and a half times | [assumed] |
+| The camera turning by itself | <on for a stick, off for a mouse> | on and off, wait, speed | [assumed] |
+| Less movement | the system's wish | sets shake, bob, blur and widening to zero | [assumed] |
 | Volume per bus | <...> | <effects and music apart> | [assumed] |
 | Colour is not the only cue | always | <shape or motion as the second cue> | [assumed] |
 | Text size | <...> | <...> | [assumed] |

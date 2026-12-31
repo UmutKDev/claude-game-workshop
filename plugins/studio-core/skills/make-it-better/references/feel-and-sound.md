@@ -60,7 +60,7 @@ stronger.
 | --- | --- |
 | a hit: first one blow, one damage | `hit-feel:hit-event-contract`, then `hit-feel:impact-layers`, `hit-feel:hitstop-and-time` |
 | running and jumping | `gamedev:platformer`, `gamedev:game-feel`, `gamedev:input-systems` |
-| the camera | `render-pipeline:follow-camera-readability` |
+| the camera | too close, too far, seen too late: `render-pipeline:follow-camera-readability`; everything else: `render-pipeline:camera-faults` |
 | finding and placing sounds, music | `game-audio:sfx-ambience-music`, `gen-media:music-with-ace-step` |
 | the sound of an impact, levels | `game-audio:impact-sound-layers`, `game-audio:loudness-measurement` |
 

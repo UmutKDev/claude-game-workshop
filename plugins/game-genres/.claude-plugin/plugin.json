@@ -1,6 +1,6 @@
 {
   "name": "game-genres",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "What a game of a certain genre needs: 22 genres with their first playable version, order of building, starting numbers, faults and tests, and voxel games from the array of cubes to the breaking wall. With a script that reads .vox models and writes them for any engine.",
   "author": {
     "name": "Umut Kızıloğlu"

@@ -59,7 +59,9 @@ Source notes: post 14 (00:19, 00:26.8), post 15 (00:21.9), the melee hit test ta
    | Web | The game's own factor multiplied into the frame delta | `performance.now()` |
 
    Unreal clamps global time dilation to a minimum set in World Settings, so read back the value
-   that was applied instead of assuming 0.
+   that was applied instead of assuming 0. In Godot write 0.01 to 0.05 where this page says 0, also in
+   Verify: its class reference advises to stay above 0, and in its source physics divides by the step
+   (read in 4.8, not run).
 
    A game that must repeat frame by frame (a fixed-tick record mode, a replay) reads no wall clock.
    It passes its own count of main-loop ticks, which goes on during a freeze while the simulation

@@ -68,6 +68,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 | A promise made by a tool, repository or video | `studio-core:claim-check` | |
 | Threads of a Claude Code project, a cloud session, or an editor, a GPU or a listener that is missing here | `studio-core:where-work-runs` | the user can run `/studio-core:project-setup` once per repository |
 | Work inside an editor | `engine-godot:godot-run-fix-loop`, `engine-unity:unity-editor-loop`, `engine-unreal:unreal-editor-loop` or `blender-bridge:blender-export-check` | a scene built in Blender: `blender-bridge:blockout-to-model` |
+| Things that fall, roll, stack or are pushed | in the browser `engine-web:web-physics`, which also holds a figure on foot; in Unreal `engine-unreal:unreal-physics` | upstream `gamedev:godot-physics`, `gamedev:unity-physics`, `gamedev:physics-tuning` |
 | The same frame with a layer off and on | `engine-godot:godot-layer-switches`, `engine-unity:unity-layer-switches`, `engine-unreal:unreal-layer-switches` or `engine-web:web-layer-switches` | `studio-core:one-variable-iteration` |
 | The engine's own form of a hit or of a frame-time measurement | the discipline skill: `hit-feel:hit-event-contract` or `perf-budget:benchmark-route` | the skill it names in the engine plugin for the project's engine (`engine-godot`, `engine-unity`, `engine-unreal`, `engine-web`) |
 | Write or review a design document (vision, GDD, TDD) | `studio-team:design-documents` | |

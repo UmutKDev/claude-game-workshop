@@ -3,8 +3,9 @@
 Starts a browser game the way the source notes describe: one action, one goal, one fail condition and
 a fast retry, built from primitives, with controls and camera working before anything visual. The
 plugin ships a three.js slice with no build step whose rules are pure state that node can test, a
-playtest procedure that keeps real input, synthetic checks and unrun checks apart, and the web side
-of five disciplines: hit events, frame capture, layer switches, sound and cutscenes.
+playtest procedure that keeps real input, synthetic checks and unrun checks apart, physics that a
+script can check, and the web side of five disciplines: hit events, frame capture, layer switches,
+sound and cutscenes.
 
 Install:
 
@@ -23,6 +24,7 @@ Claude loads these on its own when the situation fits.
 | --- | --- |
 | `web-real-input-playtest` | The playtest method: start, fail on purpose and restart with real key or touch input, then score, control state and console errors. Keeps real input, synthetic checks and unrun checks apart, lists the template's URL parameters, and says where a web build leaks state across a restart. With no browser tool its `kit/browser.mjs` plays the build in an installed Chromium. Its `references/cutscene.md`, with `kit/scene.js`, says how a cutscene is played, left and reviewed in three.js, `references/voxels.md` how a voxel game is built and tried, `references/animation.md` how figures move, with code that ran, and `references/camera.md` a camera behind the hero that ran at four frame rates. |
 | `web-version-facts` | Reads the installed three.js revision from the lockfile or the import map, keeps it, and checks every API taken from guidance for another revision before it is used. Its `references/language-server.md` says how to add a language server for TypeScript and JavaScript errors after an edit. |
+| `web-physics` | Physics for a browser game: an engine or own lines, which Rapier version has which fault, a walking figure for stairs, lifts and crates, and two scripts, one that tries the project's own Rapier file and one that plays the game without a picture. |
 | `web-hit-events` | The web side of the hit contract: a per-frame box overlap test feeds a per-swing ledger, so one swing gives one hit event. The ledger kit itself is in the `hit-feel` plugin. |
 | `web-frame-capture` | The web side of a benchmark run: a probe the dev build loads, which times animation frames and adds up three.js draw calls and triangles over every render pass of a frame. A second file counts draws on the WebGL2 context when the renderer is not reachable. |
 | `web-layer-switches` | Where each visual layer's on and off switch lives in three.js, with the composer passes that r188 removed marked, and what a switch must put back. |
@@ -87,6 +89,13 @@ project no automation library. It finds a Chromium or Chrome in Playwright's cac
 it downloads nothing. The browser runs without a window, muted and with a profile of its own, and both are gone afterwards, also after an error. It
 holds keys, clicks, reads the page, takes pictures, sets the window size, times frames and collects console messages and page errors. On request it
 serves a folder on 127.0.0.1 while the script runs. A held key sends no repeats, and it emulates no touch.
+
+## The physics kit
+
+Three files in `skills/web-physics/kit/`, without dependencies. `rapier-card.mjs` runs 16 small trials against the Rapier file a project loads and
+says which known faults that version has. `play-check.mjs` plays a game's rules through a small adapter and looks for a game that differs by frame
+rate, a restart that forgets something, and ways out of the level. `walker.mjs` is a figure on foot. They were run in Node 24 with Rapier 0.19.3,
+0.20.0 and 0.21.0. The tests of the last two against the real engine run only when `RAPIER_FILE` names its module file; no test downloads it.
 
 ## What was checked in a real browser
 

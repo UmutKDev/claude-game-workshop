@@ -50,7 +50,7 @@ test('audio-measure.mjs reads the files and finds the known tone', { skip: !hasF
     for (const [name, options] of [['float.wav', {}], ['pcm.wav', { float: false }]]) {
       const file = write(name, audioBuffer(48000, tone(0.5)), options)
       const samples = decode(file)
-      near(samples.length / SAMPLE_RATE, 2, 0.01, `${name} duration`)
+      near(samples[0].length / SAMPLE_RATE, 2, 0.01, `${name} duration`)
       near(rmsDb(samples), -9.03, 0.05, `${name} RMS`)
       near(loudness(file).truePeakDb, -6.02, 0.1, `${name} true peak`)
     }
@@ -81,8 +81,10 @@ test('the createSound code printed in the skill: a hit starts one voice, and sto
   }
   const sound = createSound(context)
   sound.hit()
-  assert.equal(sound.voices, 1)
+  sound.hit()
+  assert.equal(sound.voices, 1, 'one sound for one instant')
   assert.equal(sources[0].startedAt, 3, 'at the context clock when no time is given')
+  assert.equal(sources[0].to.gain.value, 0, 'the envelope is closed before the start time too')
   near(sources[0].stopsAt, 3.14, 1e-9, 'its own end')
   const oldBus = sources[0].to.to
   assert.equal(oldBus.to, context.destination)
@@ -90,8 +92,9 @@ test('the createSound code printed in the skill: a hit starts one voice, and sto
   context.currentTime = 3.05
   sound.stopAll()
   assert.equal(sound.voices, 0)
-  near(sources[0].stopsAt, 3.07, 1e-9, 'stopped after the fade')
-  assert.deepEqual(oldBus.gain.calls, [['setTargetAtTime', 0, 3.05, 0.005]])
+  near(sources[0].stopsAt, 3.075, 1e-9, 'stopped after the fade')
+  assert.deepEqual(oldBus.gain.calls, [['setValueAtTime', 1, 3.05], ['linearRampToValueAtTime', 0, 3.05 + 0.02]])
+  sound.hit()
   sound.hit()
   assert.equal(sound.voices, 1)
   assert.notEqual(sources[1].to.to, oldBus, 'the new run does not play into the faded bus')

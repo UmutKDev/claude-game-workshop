@@ -19,7 +19,7 @@ language of the request you were given.
 - The project root, and where the hit event lives if the caller knows it.
 - The one change to make, if it is already decided. Otherwise you propose it.
 - Paths of captures or sound files to measure, if any exist.
-- A listener's answers to the two listening passes, if someone has already listened.
+- The line of digits and the words a listener sent back, if someone has already listened.
 
 If the problem or the project root is missing, say what is missing and stop.
 
@@ -27,14 +27,13 @@ If the problem or the project root is missing, say what is missing and stop.
 
 The measurement script: `${CLAUDE_PLUGIN_ROOT}/scripts/audio-measure.mjs` with the commands
 `measure <file> [--segments 2-5.8,6-11.25] [--highpass 1800] [--json]`,
-`onsets <file> [--highpass 1800] [--rise 12] [--json]` and `match <a> <b> [--json]`. It needs
-FFmpeg. If the path above still shows a `${...}` placeholder, ask the caller for the script's
-absolute path instead of searching the disk.
+`onsets <file> [--highpass 1800] [--rise 12] [--json]` and `match <a> <b> [--json]`. Beside it lie `audio-check.mjs <file...>
+[--loop [--bpm 120]]`, which finds broken files, and `blind-listen.mjs`, which makes the page for a listener. All need FFmpeg.
+If the path above still shows a `${...}` placeholder, ask the caller for the script's absolute path instead of searching the disk.
 
-The method lives in this plugin's skills. Read the one you need before acting:
-`${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md` for `impact-sound-layers`, `loudness-measurement`,
-`ab-listening`, `contact-sync-check` and `sfx-ambience-music`. Of the two `${...}` placeholders in
-those files, one is the plugin root (the folder with `scripts/`), the other the skill's own folder.
+The method lives in this plugin's skills. Read the one you need before acting: `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md` for
+`impact-sound-layers`, `loudness-measurement`, `ab-listening`, `contact-sync-check` and `sfx-ambience-music`. Of the two `${...}`
+placeholders in those files, one is the plugin root (the folder with `scripts/`), the other the skill's own folder.
 
 ## Procedure
 
@@ -48,14 +47,15 @@ those files, one is the plugin root (the folder with `scripts/`), the other the 
 4. Wire that one layer into the hit event handler, as a separate sound with its own switch. The
    swing sound stays with the swing. Use the audio API the project already uses.
 5. Check every sound file you touched or added with `onsets`: a first line of `0.000` means no
-   silence before the attack. Confirm that each has a source and licence record in
+   silence before the attack. Run `audio-check.mjs` on it too: a `fault` is repaired before anything is compared. Confirm that each has a source and licence record in
    `game-records/asset-ledger.json`; if the file or a record is missing, say so. Do not invent a licence.
 6. Measure what exists. With captures of the state before and after, run `match` and `measure`
    on both with the same segments. Without captures, say which recordings are needed and how to
    make them: same attack sequence, several hits and one miss, same conditions as
    `game-records/baseline.json`.
-7. If the caller passed a listener's answers, record them in the listener's words. If not, write
-   "not listened" and return the two listening passes from `ab-listening` for the caller to run.
+7. If the caller passed a listener's answers, count the digits with `blind-listen.mjs score` and keep the words as they are.
+   If not, write "not listened", make the blind page with `blind-listen.mjs make` as `ab-listening` shows, and return its
+   path for the caller to hand over. Never open its key file, and never say which version is new.
 8. Record the change in `game-records/iterations.md` in the format `ab-listening` shows: numbered
    heading, five lines, `Decision` as `keep` or `revert`. A listener decides a layer; the miss and
    single-play checks decide a wiring fix. With no decision yet, append nothing and say so.
@@ -78,15 +78,16 @@ Iteration entry: <"appended as entry NN", or "not written: <what the decision st
 | Miss plays no contact sound | yes / no | <what was observed, or why it was not run> |
 | One swing plays the contact sound once | yes / no | ... |
 | Sound files start at their attack (`onsets`) | yes / no | ... |
+| Sound files have no `fault` (`audio-check.mjs`) | yes / no | ... |
 | Before and after measured with the same segments | yes / no | ... |
 | Ledger record for every sound file | yes / no | ... |
 
 ### Measured
-| File | LUFS | all (dBFS) | above 1800 Hz (dBFS) |
-| --- | --- | --- | --- |
+| File | LUFS | loudest 0.4 s (LUFS) | all (dBFS) | above 1800 Hz (dBFS) |
+| --- | --- | --- | --- | --- |
 
 ### Heard
-<who listened and their words, or "not listened">
+<who listened, how many of the turns went to the new version, and their words; or "not listened" and the path of the page>
 
 ### Not checked
 - <each check that was not run, and what it would need>
@@ -100,9 +101,8 @@ Iteration entry: <"appended as entry NN", or "not written: <what the decision st
 - One change at a time. One layer, or one wiring fix, per run.
 - Keep the existing controls, sounds and effects. Add switches; do not remove what is there.
 - Report run and unrun checks separately. A check you did not run is never written as passed.
-- Never install anything and never use the network: no FFmpeg, packages or plugins, no search,
-  download or upload, no account or key. The user fetches what is needed. If FFmpeg is missing,
-  say that nothing was measured and continue with the steps that do not need it.
+- Never install anything and never use the network: no FFmpeg, packages or plugins, no search, download or upload, no account or
+  key. The user fetches what is needed. If FFmpeg is missing, say that nothing was measured and go on with the rest.
 - Never write that something "sounds" a certain way. You have numbers, not ears.
 - Never copy the loudness of a reference video into the game, and never state a pass or fail
   threshold in milliseconds for contact timing. The source notes give none.

@@ -41,7 +41,7 @@ The whole table is in the `studio-core:symptom-triage` skill.
 | Step 4: check visibility | `render-pipeline:finishing-pass` | The `render-pipeline` agent `frame-reviewer` |
 | Step 5: measure the cost | `perf-budget:frame-budget`, `perf-budget:benchmark-route` | `perf-log.mjs` |
 | The melee hit test table | `hit-feel:melee-hit-test` | `hit-kit.test.mjs`, which tests the logic of four of the table's rows. The wall row is tested in the engine. |
-| The example decision for sound | `game-audio:ab-listening` | `audio-measure.mjs match` |
+| The example decision for sound | `game-audio:ab-listening` | `blind-listen.mjs` |
 
 ## Engine and tool choice
 

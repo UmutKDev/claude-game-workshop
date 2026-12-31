@@ -26,7 +26,7 @@ Claude loads these on its own when the situation fits.
 | `web-hit-events` | The web side of the hit contract: a per-frame box overlap test feeds a per-swing ledger, so one swing gives one hit event. The ledger kit itself is in the `hit-feel` plugin. |
 | `web-frame-capture` | The web side of a benchmark run: a probe the dev build loads, which times animation frames and adds up three.js draw calls and triangles over every render pass of a frame. A second file counts draws on the WebGL2 context when the renderer is not reachable. |
 | `web-layer-switches` | Where each visual layer's on and off switch lives in three.js, with the composer passes that r188 removed marked, and what a switch must put back. |
-| `web-audio` | Sound with the Web Audio API: the context starts in the first key or pointer press, sounds sit on the audio clock, a restart stops every voice, and one sound can be rendered to a WAV file that `game-audio` measures. |
+| `web-audio` | Sound with the Web Audio API: the context starts in the first key or pointer press, sounds sit on the audio clock, a restart stops every voice, and one sound can be rendered to a WAV file that `game-audio` measures. Its `references/devices-and-files.md` covers phones, file formats, loops, fades and levels. |
 
 The last four are the web side of `hit-feel`, `perf-budget`, `render-pipeline` and `game-audio`, and the cutscene page that of
 `cutscenes`, which hold the engine-neutral method. Each works without that plugin and names it as a suggestion when it is
@@ -99,7 +99,8 @@ with a stand-in for three.js, on GitHub's Linux machines (Node 18, 20 and 22, th
 | Loading, with real input | three.js 0.188.0 loads from the CDN, the scene renders, the console has no errors, a real Enter starts the run, real arrow keys move the box, a real R restarts to a fresh state |
 | The driver, with real key and mouse events | rows 1 to 9 of the playtest at seed 1: start, a held key, a fail on an obstacle, a restart equal to the first state field by field with a key still held, the on-screen buttons under a mouse, no console message. `examples/duskway/` was started, lost and restarted the same way |
 | Only through the self-test (synthetic input) | all 8 steps pass, which is the only browser evidence for the win path |
-| Not checked in a browser | the on-screen buttons under a finger, the driver on Windows, `?shadows=0` and `?capture=` (tested in node against a stand-in for three.js), saving a captured frame, any second browser or a phone, the frame probe, and the code in `web-hit-events`, `web-layer-switches` and `web-audio` |
+| Not checked in a browser | the on-screen buttons under a finger, the driver on Windows, `?shadows=0` and `?capture=` (tested in node against a stand-in for three.js), saving a captured frame, any second browser or a phone, the frame probe, and the code in `web-hit-events` and `web-layer-switches` |
+| The code of `web-audio`, muted, with real key events | keys that are no gesture make no context, the first key that counts plays one hit, a sleeping context gives back one hit and not five, a restart is silent 30 ms later, no key wakes the sound in a pause (`tests/engine-web/web-audio-browser.test.mjs`) |
 
 ## Agent
 

@@ -17,9 +17,9 @@ audio-measure.mjs match   <a> <b> [--json]
 
 | Command | Input | What it prints |
 | --- | --- | --- |
-| `measure` | One audio file, or a video with an audio stream. | Loudness, the loudest 100 ms window, then one row for the whole file and one per segment. |
+| `measure` | One audio file, or a video with an audio stream. | Loudness, the loudest 0.4 s, the loudest 100 ms window, then one row for the whole file and one per segment. |
 | `onsets` | The same kind of file. | Times, in seconds with three decimals, where the level jumps. `no onsets found` when there are none. |
-| `match` | Two files, A then B. | Both loudness values and the gain to apply to B so that it matches A. |
+| `match` | Two files, A then B. | Both loudness values and the gain to apply to B so that it matches A. With less than 3 s of sound in one of them it compares the loudest 0.4 s of each, and says so. |
 
 Options:
 
@@ -39,7 +39,7 @@ one, is refused before the file is opened: `onsets <file> --rize 3` prints
 `unknown option --rize for onsets` and exits with 2. It is not run with the default rise.
 
 Exit codes: 0 on success, 1 when the measurement failed (FFmpeg missing, unreadable file, no audio
-stream, bad segment or option value, `match` on a file with no loudness figure), 2 for wrong usage
+stream, bad segment or option value, `match` on a silent file), 2 for wrong usage
 (an unknown command or option, or the wrong number of files).
 
 Times are on the recording's clock. When a video's audio stream starts later than its video, the
@@ -59,32 +59,34 @@ Output for a synthetic three-second test capture with two hits that carry a brig
 numbers come from a test file. They are not targets.
 
 ```text
-capture.wav  (3.00 s, measured at 24000 Hz mono)
-  loudness -15.45 LUFS   range 1.5 LU   true peak -1.27 dBTP
-  loudest 100 ms window starts at 1.00 s (-8.9 dBFS RMS)
-  0.00-3.00 s   all -19.6 dBFS   above 1800 Hz -29.0 dBFS   high-band peak (50 ms) at 1.00 s
-  0.90-1.40 s   all -14.8 dBFS   above 1800 Hz -24.3 dBFS   high-band peak (50 ms) at 1.00 s
+capture.wav  (3.00 s, measured at 24000 Hz)
+  loudness -19.73 LUFS   range 1.2 LU (rough: under a minute)   true peak -1.65 dBTP
+  loudest 0.4 s -15.2 LUFS (maximum momentary)
+  loudest 100 ms window starts at 1.00 s (-11.9 dBFS RMS)
+  0.00-3.00 s   all -22.0 dBFS   above 1800 Hz -34.3 dBFS   high-band peak (50 ms) at 1.00 s
+  0.90-1.40 s   all -18.1 dBFS   above 1800 Hz -29.5 dBFS   high-band peak (50 ms) at 1.00 s
 ```
 
 | Line | Meaning |
 | --- | --- |
 | Header | File, duration, and the rate the RMS figures were computed at. |
 | `loudness`, `range`, `true peak` | LUFS, LRA in LU and dBTP for the whole file, from FFmpeg `loudnorm`. |
+| `loudest 0.4 s` | The highest momentary loudness, in LUFS. A second of silence is added behind the file for it, so a click has one too. |
 | `loudest 100 ms window` | Start and RMS level of the densest tenth of a second in the file. A file shorter than 100 ms is measured whole. |
 | First row | The whole file: RMS of everything, RMS above the cutoff, start of the loudest 50 ms of the high band. |
 | Further rows | The same three figures for each segment asked for. |
 
 Silence prints as `-inf`, and so does a segment that lies outside the file. A file too short or too
-quiet for integrated loudness has no `loudness` line; the output ends with
-`no loudness figure: <reason>`, and `match` exits with code 1. The script never prints `NaN`.
+quiet for integrated loudness prints `no loudness figure` in that place, with its true peak beside it. A silent file
+prints `silent`, and `match` exits with code 1 for it. The script never prints `NaN`.
 
 ## JSON fields
 
-`measure --json`: `file`, `loudness` (`lufs`, `lraLu`, `truePeakDb`), `durationSec`, `highpassHz`,
+`measure --json`: `file`, `loudness` (`lufs`, `lraLu`, `truePeakDb`, `momentaryLufs`), `durationSec`, `highpassHz`,
 `whole`, `loudest100ms` (`startSec`, `db`) and `segments`. `whole` and each entry of `segments`
 hold `fromSec`, `toSec`, `allDb`, `highDb` and `highPeak50ms` (`startSec`, `db`).
-`onsets --json`: an array of seconds. `match --json`: `a`, `b` and `gainDbForB`.
-`loudness` is `null` when the file has no loudness figure. A level of silence is written as `null`.
+`onsets --json`: an array of seconds. `match --json`: `by` (`lufs` or `momentaryLufs`, the figure that was compared), `a`, `b`
+and `gainDbForB`. `lufs` is `null` when the file has no loudness figure. A level of silence is written as `null`.
 
 ## Worked example 1: the post 14 segment table
 
@@ -164,5 +166,7 @@ How to read it:
 
 The recordings hold H.264 video and two-channel AAC audio. Stream facts came from FFprobe and
 loudness from FFmpeg `loudnorm`. For RMS the audio was converted to 24 kHz mono. The high band was
-separated with a third-order Butterworth filter above 1.8 kHz. The script follows the same steps.
+separated with a third-order Butterworth filter above 1.8 kHz. The script follows the same steps with one difference: it
+averages the power of the channels, where the notes mixed them to one first. The rows of a recording whose two channels are
+alike read up to 3 dB lower here than in the tables above. The differences between two rows stay.
 Speech alignment in the notes used Whisper, which this plugin does not use.

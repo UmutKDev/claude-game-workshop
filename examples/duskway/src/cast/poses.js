@@ -126,9 +126,10 @@ const numberOf = (enemy) => Number(enemy.id.split('-')[1] ?? 0)
 export const buried = (enemy) => enemy.kind === 'husk' && numberOf(enemy) % 2 === 0
 // How each comes on: the clip, its seconds, and the metres its feet cover in one round of it at the size
 // of that enemy (SCALE of 4-characters.js). Like the warden's, the feet follow the road and not a clock.
-// The shamble covers 0.69 m: at that it took 4 steps a second, so it slides a little instead.
+// The feet of the two husk clips go back unevenly. At these strides a sole that lies flat ends its footfall about 2 cm from
+// where it began, or nearer.
 const WALK = {
-  husk: [{ clip: 'Walking_D_Skeletons', cycle: 1.6, stride: 0.8 }, { clip: 'Walking_A', cycle: 3.2 / 3, stride: 0.81 }],
+  husk: [{ clip: 'Walking_D_Skeletons', cycle: 1.6, stride: 0.99 }, { clip: 'Walking_A', cycle: 3.2 / 3, stride: 0.81 }],
   stalker: [{ clip: 'Running_C', cycle: 0.8, stride: 3.2 }],
   keeper: [{ clip: 'Walking_A', cycle: 3.2 / 3, stride: 1.32 }],
 }

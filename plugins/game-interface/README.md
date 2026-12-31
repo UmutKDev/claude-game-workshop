@@ -61,9 +61,12 @@ What it says about Godot and Unity was read and not run. Ten statements about Un
 
 ## What a trial showed
 
-Two wishes were built once with the plugins as they were before and once with this one, and two agents who were not told which was which played both. For a small game about a lighthouse they preferred
-the interface made with it, for a menu added to a finished little game the one made without it: better settings and pause here, a look of its own there. The skill on the look was corrected after that and has not been
-tried since. No person has played any of them.
+First trial: two wishes, each built once with the plugins as they were before and once with this one, played by two agents who were not told which was which. For a small game about a lighthouse they preferred the
+interface made with it, for a menu added to a finished little game the one made without it, because of its look. The skill on the look was corrected.
+
+Second trial, with the corrected text and another game: four menus for the same finished game, two with this plugin and two without. Three agents ranked them, again without being told. For the look as for the
+interface as a whole the two with the plugin took ranks that add up to 11, the two without 19, where 15 is chance. One of the two was first in five of six rankings, the other between first and third. The faults they
+named most often in the two were worked into the texts, which nobody has tried since. No person has played any of these games.
 
 ## What it does not do
 

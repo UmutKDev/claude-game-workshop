@@ -25,6 +25,7 @@ Not counted there, and met in this plugin's own trials or described by the engin
 | Words lost over a bright place | no ground behind them | contrast at the worst place |
 | A hint over the fight | one fixed place and time for every hint | rectangles against the middle of the picture |
 | Messages over each other | every system writes for itself | the same, message against message |
+| The result is gone before it was read | the key of the action, still hammered, chooses "Again" | five quick presses of that key at the moment of the loss |
 | The first press after the pause strikes | the key that closed the menu is still down | actions counted after resuming with the attack key |
 
 ## Where the numbers come from

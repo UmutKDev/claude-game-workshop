@@ -28,7 +28,8 @@ Source notes: none; added at the owner's request. The studies are linked at the 
 | Where to go | the way itself: light, a line on the ground, a small map in a maze | an arrow where walls stand between |
 | Where the blow came from | a mark near the middle, on the side it came from, for a second or two | |
 | The goal | one line when it changes, and on the pause screen | a permanent text |
-| What is full, unchanged or not in use | nothing, until it changes | |
+| What ends the run when it is used up: lives, time, the things to hand out | from the first second, small and countable | hiding it until the first loss: then nobody knew that it could run out |
+| What else is full, unchanged or not in use | nothing, until it changes | |
 | A danger that lasts | a sign that stays as long as the danger | a sign that fades while the wound is still open |
 
 A strategy or management game may keep a rich panel: its players look at it often. For an action game look at the middle of the
@@ -44,7 +45,7 @@ picture, where the eye is, and ask of each sign what decision it changes.
    two or three of the first or a handful of the second. Somebody who does it already never sees it.
 4. **Time by the number of words.** For a first try about 2 seconds and 0.375 seconds for each word: five seconds for eight words. This is a
    starting value and not a measured limit. A talk or a page of rules waits for a press.
-5. **Never over the middle.** Near the action and off the centre; the edge only for what may be missed. Solid enough to be read, small, and not half transparent to be modest.
+5. **Never over the middle, never over the figure.** Near the action and off the centre; a sign at a fixed place is tried with the figure at every edge it can reach; the edge only for what may be missed. Solid enough to be read, small, and not half transparent to be modest.
 6. **Findable later.** What a hint said stands under "How to play" as well.
 
 A simple game may need no teaching at all: with more than 45,000 players in three free games, hints at the right moment changed nothing
@@ -83,6 +84,7 @@ What is bought shows its effect before the purchase, beside what the player has 
 | Sound off, one run; then a grey picture, one run | every danger and every state is still told |
 | A new player for the first minute, without a word from you | does the one action, knows the goal. Without a person: not checked |
 | Do what a hint asks two or three times before it comes | it does not come, also after a new start |
+| Lose once and ask what each danger costs | the game said so before, or at the first hit |
 | Each entry removed in turn | something is missed, or it stays out |
 
 Report what was measured, what was seen in stills and what nobody has judged.

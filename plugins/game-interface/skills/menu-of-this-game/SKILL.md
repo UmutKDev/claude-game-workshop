@@ -53,9 +53,9 @@ dashboard. The others come from lists for web pages, among them the one in Anthr
    the same five faces for every game. One face with character for titles, one quiet one for everything that is read. Check it with
    `${CLAUDE_SKILL_DIR}/references/type-and-colour.md`: letters of every planned language, digits of equal width, licence.
 4. Ask next where the words stand. First try them **in the world**: on the road, the wall, the sail, with a thing or the figure of the player as the mark and the volume counted in what the game counts.
-   Only then a plate at the side. In a trial two versions of a menu were made for the same small game. Two agents who played both, not told which was which, preferred the one whose words lay on the road with the
-   player's cube beside them. The other, made with an earlier form of this skill, had the better settings and a fine title in the scene, but a side panel with a highlighted bar, "closer to a template". In a
-   second game a plain list at the side was enough, because the lamp of the lighthouse threw its beam on the chosen entry. In a browser such words stay HTML, turned with `transform`, so that keys, screen readers and the check still find them.
+   Only then a plate at the side. In two trials menus were added to a finished small game, and five agents played them without being told which was which. First place for the look went every time
+   to one that stands in the world: words on the road with the player's cube beside them, a post office in the street whose windows light up, a sign on a roof over opening shutters. Cards laid over the scene stayed behind
+   that one also when they were drawn as envelopes, and a house wall that was only a dark plate with a list was called a panel. In a browser such words stay HTML, turned with `transform`, so that keys, screen readers and the check still find them.
 5. Build one screen in two versions that really differ, not in two shades, inside the running game. Show both; the user picks. Only then
    carry it to the others.
 6. Make the chosen entry unmistakable: mark, colour and place change together. It has to be found in a grey, blurred copy.

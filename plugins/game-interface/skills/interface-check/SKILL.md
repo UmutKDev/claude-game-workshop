@@ -39,7 +39,7 @@ Show the approved picture of the same screen beside it when there is one.
    back. Write the graph. Faults: nothing selected, an entry no key reaches, an entry that does nothing, a screen Back does not leave, a
    selection that returns to the wrong place or stands out of sight.
 4. **Sizes.** Each screen at 1920x1080, 1280x720, 1280x800, 2560x1080, 800x450 for a portal, and a phone both ways if it runs on one. From the rectangles of the texts: outside the
-   window, cut by their frame, over one another. Once more with the text at its largest. What overlaps at [some sizes only](https://eprints.whiterose.ac.uk/id/eprint/116989/10/c50-3.pdf) is a fault; what overlaps at all of them is probably meant.
+   window, cut by their frame, over one another. Once more with the text at its largest. Look at the picture of each page in the smallest frame: a page that is too high pushes the scene away, and no rectangle of a text shows it. What overlaps at [some sizes only](https://eprints.whiterose.ac.uk/id/eprint/116989/10/c50-3.pdf) is a fault; what overlaps at all of them is probably meant.
 5. **Letters.** Height from the top of an h to the bottom of a p, in the picture. The floors stand in `game-interface:menu-of-this-game` (`references/type-and-colour.md`).
 6. **Contrast.** Hide the words, take three pictures, compare the colour of the words with the worst twentieth of the pixels that lay behind them.
 7. **Settings.** Change each by keys, leave the game, start it, read the value and what it does. Two different answers are two different faults.

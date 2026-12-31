@@ -21,11 +21,12 @@ Source notes: none; added at the owner's request. The research of 2026-12-31 is 
 | --- | --- | --- |
 | First start ever | lead into play with one press. The first level explains the game | the full menu, a choice of level, a list of keys, a settings page |
 | Later starts | offer Continue first and selected, then New game, Settings, Quit where a game can quit | a screen that says "press any key" before it. In a browser the first press is needed for sound; let it be the Play button |
-| Pause | open in every state, also in a cutscene, a talk and a tutorial; offer Resume, Settings, Leave | anything of the game that goes on behind it |
+| Pause | open in every state, also in a cutscene, a talk and a tutorial; offer Resume, Settings, Leave; keep the place where the player stopped in sight and say in words what is left: time, goal, stock | anything of the game that goes on behind it; a sheet over the player's figure or the clock, after which one goes on blind |
 | Settings | be the same screen from title and pause, and show what holds now | a second copy with its own values |
-| Loss | say why, offer one press to try again, wait as long as the player likes | a countdown, a tip nobody has time to read |
+| Loss | say why, offer one press to try again, wait as long as the player likes; take that press only half a second after the screen stands (a starting value), because the key of the action is still being hammered | a countdown, a tip nobody has time to read |
 | Win, results | let one press skip the show, lead on | |
 | Loading | under 1 second show nothing; from 2 seconds something that moves; from 10 seconds how far it is | a still picture with the word Loading: it looks like a crash |
+| How to play | name every danger, what it costs and how many of them end the run; list only keys that work where the page was opened from | a rule the player learns only from the card that says why he lost |
 | Credits | be reachable from title or settings without finishing the game | |
 
 For a new player, portals of browser games ask for a short way into play ([CrazyGames](https://docs.crazygames.com/requirements/gameplay/)

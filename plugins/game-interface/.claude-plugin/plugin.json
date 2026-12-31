@@ -1,6 +1,6 @@
 {
   "name": "game-interface",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Menus, settings and the display in play: which screens and options a small game needs, what they start with and how a pause stops everything, hints that do not cover the action, a look that belongs to this one game, and checks that find interface faults without a person.",
   "author": {
     "name": "Umut Kızıloğlu"

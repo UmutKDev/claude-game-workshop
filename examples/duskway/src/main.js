@@ -77,18 +77,18 @@ const ctx = {
   cameraOffset: view.cameraOffset,
 }
 
-// ?sound=0 is the layer "sound" switched off from the start; M switches the same layer.
 const lastStage = assets ? STAGES : 3
-const stages = createStages(ctx, { stage: Math.min(options.stage, lastStage), off: [...options.off, ...(options.sound ? [] : ['sound'])] })
+const stages = createStages(ctx, { stage: Math.min(options.stage, lastStage), off: options.off })
 if (stages.unknown.length) console.warn(`?off= names no layer with a switch: ${stages.unknown.join(', ')}`)
 
-// What a player sets in the menu. ?shake= and ?shadows=0 in the address win over it, for this visit.
+// What a player sets in the menu. ?shake=, ?sound=0 and ?shadows=0 in the address win over it, for this visit.
 const shadowsAllowed = options.shadows
 const settings = createSettings({
   start: { shake: options.shake, calm: options.calm },
-  fixed: options.shakeAsked ? { shake: options.shake } : {},
+  fixed: { ...(options.shakeAsked && { shake: options.shake }), ...((!options.sound || options.off.includes('sound')) && { sound: false }) },
   storage: () => (options.capture ? null : window.localStorage), // a recording has a capture size too
-  apply({ music, effects, shake, calm, quality }) {
+  apply({ sound, music, effects, shake, calm, quality }) {
+    if (sound !== stages.isOn('sound')) stages.setLayer('sound', sound)
     setLevels({ music, effects })
     options.shake = shake && !calm
     options.calm = calm
@@ -121,7 +121,6 @@ const game = {
   quit: () => { run.leave(); opening?.stop(); idle = 0; fromTitle = endedAt = null; setPaused(false); stages.restart(); menu.phase('title') },
   get paused() { return paused },
   settings,
-  sound: { get on() { return stages.isOn('sound') }, set: (on) => setLayer('sound', on) },
   stages: { names: STAGE_LIST.map((stage) => stage.name), get now() { return stages.stage }, last: lastStage, set: (n) => setStage(n) },
 }
 function setPaused(on) {
@@ -165,7 +164,7 @@ createInput({
   run, demo,
   buttons: document.querySelectorAll('[data-input]'),
   onStage: (n) => { if (setStage(n)) hud.say(`Stage ${stages.label}`) },
-  onSound: () => { setLayer('sound', !stages.isOn('sound')); hud.say(stages.isOn('sound') ? 'Sound on' : 'Sound off') },
+  onSound: () => { settings.set('sound', !settings.get('sound')); menu.sync(); hud.say(settings.get('sound') ? 'Sound on' : 'Sound off') },
   onPause: () => (paused ? game.resume() : game.pause()), // under ?capture= no screen is there to go on from
   menu: options.capture ? null : menu, // a screen with a choice takes the keys first
   onGesture: () => stages.gesture(),
@@ -185,8 +184,10 @@ const advance = (seconds) => {
 const draw = () => view.draw(moment(), () => stages.render())
 
 window.addEventListener('resize', () => { view.resize(); stages.resize() })
-// A player who looks away does not lose a heart for it.
-document.addEventListener('visibilitychange', () => { if (document.hidden && !options.demo && !options.capture) game.pause() })
+// A player who looks away does not lose a heart for it. A window beside the one in use is not hidden, so the lost focus counts too.
+const lookedAway = () => { if (!options.demo && !options.capture) game.pause() }
+document.addEventListener('visibilitychange', () => { if (document.hidden) lookedAway() })
+window.addEventListener('blur', lookedAway)
 // Nothing but the scene belongs in a captured frame. Keys still work.
 if (options.capture) for (const id of ['hud', 'touch']) byId(id).hidden = true
 

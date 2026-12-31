@@ -1,10 +1,10 @@
 ---
 name: restart-and-state-reset
 description: >-
-  Makes a restart return a game to its initial state and proves it by comparing snapshots. Use when
-  score, timer or speed carries over, the player moves without input after a retry, a sound doubles,
-  or the game runs faster after every restart. Not for driving a browser build with real input
-  (engine-web:web-real-input-playtest).
+  Makes a restart return a game to its initial state and a pause stop all of it, and proves both by
+  comparing snapshots. Use when score, timer or speed carries over, a sound doubles, the game runs
+  faster after every restart, or something goes on behind the pause. Not for driving a browser build
+  with real input (engine-web:web-real-input-playtest).
 ---
 
 # Restart and state reset
@@ -75,6 +75,25 @@ Source notes: post 03 (the task table row for restart in the web version), the m
   time advances one second per real second. This catches added listeners and extra loops.
 - **Restart during an effect.** If the game has slow motion or a freeze, restart while it is active
   and read the time scale afterwards.
+
+## The pause
+
+A pause is the same promise for a moment: what was, is, when the player comes back. Many games break it. In the patch notes of 40 smaller games on Steam 9 repaired a sound, a cooldown or a shot that went on.
+
+| Must stand still | How it gets away |
+| --- | --- |
+| Movement, rules, spawning | the loop asks for the pause in some places only |
+| Timers and delayed calls | they run on the clock of the engine or the browser, not on the game's |
+| Sounds and music of the game | in Unity and the browser sound needs a pause of its own; in Godot and Unreal the pause reaches it, but some sounds are exempt |
+| Vibration, and moving shaders | nobody tells them |
+| Input of the game | the press that closes the menu, or a key still held, acts in the first moment after it |
+
+The menu, its sounds and its short movements go on. The pause opens in every state, by itself too when the window loses the focus or the controller is gone.
+
+Test: read the state, pause, wait ten seconds with the attack key pressed twice, read again. Equal, field by field, and silent. Then resume with that key held: nothing strikes until it is
+pressed anew. Do it in play, in the middle of an attack, in a cutscene and in a talk. What each engine leaves running stands on its page `references/interface.md`, if its plugin is installed:
+`engine-godot:godot-run-fix-loop`, `engine-unity:unity-editor-loop`, `engine-unreal:unreal-editor-loop`, `engine-web:web-interface-check`; if it is not, name it as a suggestion.
+The scale of time belongs to one owner: `hit-feel:hitstop-and-time`, if installed.
 
 ## Why a fresh launch is not a restart test
 

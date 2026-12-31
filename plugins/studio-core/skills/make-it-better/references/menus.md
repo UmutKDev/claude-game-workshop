@@ -16,10 +16,12 @@ too if it runs on one, and use the menu once with each input the game takes: mou
 | 1 | Every state has its screen | how to start, stop and try again | the graph has a dead end: no pause, no retry, no way out of the settings | the missing screen, plain |
 | 2 | Only what is needed here | three things instead of twelve | keys for the developer, all controls at once, buttons for another device | move the rest behind one entry, or out |
 | 3 | One thing first (visual hierarchy) | the eye goes to "Play" | in a blurred grey copy the main button cannot be told from the others | size, place and contrast, before any colour |
-| 4 | Every input works (focus, navigation) | keys and controller move a clear mark, Back goes back | an input reaches nothing; after opening a screen nothing is selected; the mark jumps against what is seen | a first selection for each screen, neighbours in the order of the picture, the same place for the same thing |
-| 5 | Text that can be read | words from the sofa | smaller than about 26 pixels high at 1080p on a television, 18 on a monitor; text on a moving picture without a calm ground | size, a dark plate, shorter words |
+| 4 | Every input works (focus, navigation) | keys and controller move a clear mark, choose, and Back goes back | an input reaches nothing, or moves the mark and cannot press; after opening a screen nothing is selected; the mark jumps against what is seen or leaves the window | a first selection for each screen, neighbours in the order of the picture, the same place for the same thing, a list that scrolls with the mark |
+| 5 | Text that can be read | words from the sofa | letters smaller than 26 pixels at 1080p on a television, 18 on a monitor, measured in the picture from the top of an h to the bottom of a p (the font size is about a tenth larger); text on a moving picture without a calm ground | size, a dark plate, shorter words |
 | 6 | An answer to each press | the button gives way, a small sound | a press changes nothing for more than a moment | a state for pressed and one short sound |
 | 7 | One style, and movement | it belongs to this game | system fonts, browser or engine default buttons, bare words such as "On" and "Off", a title that could stand over any game | a title and a font that fit the world, buttons and switches drawn in its shapes and colours, a picture or the scene itself behind, short transitions |
+
+A setting that is forgotten, or that shows "Off" and goes on, comes before all seven: nobody trusts a menu that does not keep its word.
 
 ## In play
 
@@ -37,10 +39,11 @@ too if it runs on one, and use the menu once with each input the game takes: mou
 
 ## Goes on in
 
-If the plugin is installed, load it, else name it as a suggestion: `gamedev:game-ui-ux` for layout, sizes and focus;
+If the plugin is installed, load it, else name it as a suggestion: `game-interface:screens-and-settings` for rows 1, 2 and the settings, `game-interface:menu-of-this-game` for rows 3, 5 and 7,
+`game-interface:play-display` for the display in play, `game-interface:interface-check` to prove the result; `gamedev:game-ui-ux` for layout, scaling and focus;
 `gamedev:godot-ui-control` in Godot. For a document that settles controls, screens and feedback: the `studio-team:ux-designer`
-agent. Sounds: `game-audio:sfx-ambience-music`. Pausing that stops too much or too little:
-`hit-feel:hitstop-and-time`. In a browser, real presses: `engine-web:web-real-input-playtest`.
+agent. Sounds: `game-audio:sfx-ambience-music`. Something goes on behind the pause:
+`studio-core:restart-and-state-reset`. A slow motion that stays or jumps after it: `hit-feel:hitstop-and-time`. In a browser, real presses: `engine-web:web-real-input-playtest`.
 
 ## How to check a row
 
@@ -51,10 +54,11 @@ agent. Sounds: `game-audio:sfx-ambience-music`. Pausing that stops too much or t
 | 4 | the same walk without a mouse; the mark is never lost |
 | 5 | the smallest screen and the longest language |
 | 6 | press quickly several times: one action for each press |
+| settings | change each, leave the game, start it: the value and what it does are both kept |
 
 ## Sources
 
 [A ten-minute test with a blurred and a grey copy](https://gamedeveloper.com/design/a-simple-10-minute-ui-litmus-test) by Theresa Chien;
-Xbox accessibility guidelines on [navigation](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112) and on
+Xbox accessibility guidelines on [navigation](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-112-ui-navigation) and on
 [text size](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-101-text-display). Nobody was found who ranks all
 seven rows; the order is this plugin's.

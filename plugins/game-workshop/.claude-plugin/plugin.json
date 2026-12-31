@@ -1,7 +1,7 @@
 {
   "name": "game-workshop",
-  "version": "0.6.0",
-  "description": "Installs the engine-neutral core of the claude-game-workshop marketplace in one step: the two base plugins and the nine disciplines. It has no content of its own and installs no engine plugin.",
+  "version": "0.7.0",
+  "description": "Installs the engine-neutral core of the claude-game-workshop marketplace in one step: the two base plugins and the ten disciplines. It has no content of its own and installs no engine plugin.",
   "author": {
     "name": "Umut Kızıloğlu"
   },
@@ -24,6 +24,7 @@
     "cutscenes@claude-game-workshop",
     "game-genres@claude-game-workshop",
     "character-motion@claude-game-workshop",
-    "level-building@claude-game-workshop"
+    "level-building@claude-game-workshop",
+    "game-interface@claude-game-workshop"
   ]
 }

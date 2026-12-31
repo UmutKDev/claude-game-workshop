@@ -45,7 +45,7 @@ name (`godot:`, `disciplines:`, `workflows:` and so on) when a smaller upstream 
 | `input-systems` | Named actions, deadzones, buffered presses or rebinding. First skill of the "command is lost" row. |
 | `physics-tuning` | Bodies jitter or tunnel: fixed timestep, continuous collision, damping, layer matrices, engine-neutral. |
 | `shader-programming` | A shader has to be written. Other skills send shader math and custom shaders here. |
-| `game-ui-ux` | HUD and menu layout, and moving through menus with a controller. Other skills send layout questions here. |
+| `game-ui-ux` | HUD and menu layout, and moving through menus with a controller. Other skills send layout questions here. Here first: `game-interface:screens-and-settings` for what screens and settings there are, `game-interface:play-display` for the HUD. |
 | `game-ai` | Game AI in general. **(name)** |
 | `ai-behavior-trees-utility-ai` | Behaviour trees or utility AI. **(name)** |
 | `dialogue-systems` | Dialogue. **(name)** |

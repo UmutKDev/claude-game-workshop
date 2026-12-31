@@ -1,7 +1,7 @@
 # game-workshop
 
 A bundle. It installs the engine-neutral core of the claude-game-workshop marketplace in one step:
-the two base plugins and the nine disciplines. It has no skills, agents, hooks or scripts of its
+the two base plugins and the ten disciplines. It has no skills, agents, hooks or scripts of its
 own.
 
 | Installed by this bundle | Layer | What it adds |
@@ -17,6 +17,7 @@ own.
 | `game-genres` | Discipline | what 22 genres need first, and voxel games |
 | `character-motion` | Discipline | figures that move without sliding or jumping, and the script that checks it |
 | `level-building` | Discipline | levels and places, and a script that walks them |
+| `game-interface` | Discipline | screens and settings, the display in play, a menu that belongs to the game, and checks for all three |
 
 Install:
 

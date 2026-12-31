@@ -6,6 +6,8 @@
 import * as THREE from 'three'
 import { STEP, HALF_WIDTH, LENGTH, PLAYER_HALF, OBSTACLE_HALF, MARKER_RADIUS, reset, update, snapshot } from './game.js'
 import { createInput } from './input.js'
+import { createMenu } from './menu.js'
+import { createSettings } from './settings.js'
 import { readParams } from './params.js'
 import { runSelftest } from './selftest.js'
 
@@ -24,38 +26,6 @@ const MESSAGES = {
 const { seed, selftest, shadows, capture } = readParams(window.location.search)
 
 let state = reset(seed)
-const { input, afterTick } = createInput()
-
-// Where the box was one step ago, so drawing can blend between steps on any display rate.
-let previousX = state.player.x
-let previousZ = state.player.z
-
-// One fixed step. The frame loop and the self-test both go through here.
-function step() {
-  previousX = state.player.x
-  previousZ = state.player.z
-  const next = update(state, input, STEP)
-  if (next !== state) {
-    // Restart handed back a new state. Without this the box would be drawn sliding from where the last run ended.
-    previousX = next.player.x
-    previousZ = next.player.z
-  }
-  state = next
-  afterTick()
-}
-
-// Read-only view for automated checks: every read is a new detached copy.
-Object.defineProperty(window, '__game', { get: () => snapshot(state), configurable: true })
-// Same data under the hook name the gamedev plugin's web-game-playtest runner reads for expectState.
-window.render_game_to_text = () => JSON.stringify(snapshot(state))
-
-if (selftest) {
-  // Synthetic input only. Runs before the first frame and leaves a fresh game behind.
-  window.__selftest = runSelftest({ input, tick: step, read: () => snapshot(state) })
-  const report = document.getElementById('selftest')
-  report.textContent = JSON.stringify(window.__selftest, null, 2)
-  report.hidden = false
-}
 
 // Capture mode (?capture=<width>x<height>) is for before and after frames. The canvas keeps the drawn
 // frame, so saving it gives the picture and not a blank, and one canvas pixel is one image pixel on
@@ -63,7 +33,6 @@ if (selftest) {
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('game'), antialias: true, preserveDrawingBuffer: Boolean(capture) })
 renderer.setPixelRatio(capture ? 1 : Math.min(window.devicePixelRatio, 2))
 // ?shadows=0 switches the whole shadow layer off, so the same frame can be compared without it and with it.
-renderer.shadowMap.enabled = shadows
 
 const scene = new THREE.Scene()
 scene.background = new THREE.Color(0x8fa3b5)
@@ -117,6 +86,64 @@ const markers = state.markers.map((m) => {
   return mesh
 })
 
+// ---- What the player can set, the menus and the input
+
+const settings = createSettings({
+  fixed: shadows ? {} : { shadows: false },
+  storage: () => (capture ? null : window.localStorage), // a captured frame is the same for every player
+  apply({ size, shadows: on }) {
+    // ?shadows=0 switches the whole shadow layer off, so the same frame can be compared without it and with it.
+    renderer.shadowMap.enabled = on
+    sun.castShadow = on
+    document.documentElement.style.setProperty('--size', size / 100)
+  },
+})
+const menu = createMenu({
+  root: document.getElementById('menu'), settings,
+  actions: { resume: () => menu.close(), restart: () => { menu.close(); tap('restart') }, reset: () => settings.reset() },
+})
+const pause = () => { if (!menu.isOpen && !capture) { menu.open('pause'); drop() } }
+const { input, afterTick, poll, drop, tap } = createInput({ menu, onPause: pause })
+// A player who looks away loses nothing. A window beside the one in use is not hidden, so both count.
+const lookedAway = () => { if (state.phase === 'playing') pause() }
+window.addEventListener('blur', lookedAway)
+document.addEventListener('visibilitychange', () => { if (document.hidden) lookedAway() })
+document.getElementById('pause').addEventListener('click', pause)
+
+// ---- Steps and frames
+
+// Where the box was one step ago, so drawing can blend between steps on any display rate.
+let previousX = state.player.x
+let previousZ = state.player.z
+
+// One fixed step. The frame loop and the self-test both go through here.
+function step() {
+  previousX = state.player.x
+  previousZ = state.player.z
+  const next = update(state, input, STEP)
+  if (next !== state) {
+    // Restart handed back a new state. Without this the box would be drawn sliding from where the last run ended.
+    previousX = next.player.x
+    previousZ = next.player.z
+  }
+  state = next
+  afterTick()
+}
+
+// Read-only view for automated checks: every read is a new detached copy.
+const view = () => ({ ...snapshot(state), paused: menu.isOpen, settings: { size: settings.get('size'), shadows: renderer.shadowMap.enabled } })
+Object.defineProperty(window, '__game', { get: view, configurable: true })
+// Same data under the hook name the gamedev plugin's web-game-playtest runner reads for expectState.
+window.render_game_to_text = () => JSON.stringify(view())
+
+if (selftest) {
+  // Synthetic input only. Runs before the first frame and leaves a fresh game behind.
+  window.__selftest = runSelftest({ input, tick: step, read: () => snapshot(state) })
+  const report = document.getElementById('selftest')
+  report.textContent = JSON.stringify(window.__selftest, null, 2)
+  report.hidden = false
+}
+
 // In capture mode the size comes from the URL, so the frame is the same in a window of any size.
 function resize() {
   const { width, height } = capture ?? { width: window.innerWidth, height: window.innerHeight }
@@ -127,7 +154,7 @@ function resize() {
 window.addEventListener('resize', resize)
 resize()
 // Nothing but the scene belongs in a captured frame. Keys still work.
-if (capture) for (const id of ['message', 'debug', 'touch']) document.getElementById(id).hidden = true
+if (capture) for (const id of ['message', 'debug', 'touch', 'pause']) document.getElementById(id).hidden = true
 
 const message = document.getElementById('message')
 let shownPhase
@@ -179,8 +206,10 @@ renderer.setAnimationLoop(() => {
   const now = performance.now()
   const frameMs = now - last
   last = now
+  poll(now)
+  if (menu.isOpen) pending = 0 // the picture stays, the rules wait
   // A hidden tab or a long hitch must not turn into a burst of catch-up steps.
-  pending += Math.min(frameMs, 100) / 1000
+  else pending += Math.min(frameMs, 100) / 1000
   while (pending >= STEP) {
     step()
     pending -= STEP

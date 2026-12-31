@@ -25,7 +25,7 @@ export function createMenu({ root, game }) {
   function sync() {
     for (const one of root.querySelectorAll('[data-setting]')) {
       const { setting: name } = one.dataset
-      const value = name === 'sound' ? game.sound.on : game.settings.get(name)
+      const value = game.settings.get(name)
       if (one.type === 'range') {
         one.value = String(Math.round(value * 100))
         one.setAttribute('aria-valuetext', `${one.value} %`)
@@ -54,10 +54,15 @@ export function createMenu({ root, game }) {
   function change(one, by) { // by: -1 or 1 for a slider; a switch goes over either way
     const { setting: name } = one.dataset
     if (one.type === 'range') game.settings.set(name, Math.round(Math.min(1, Math.max(0, Number(one.value) / 100 + by * STEP)) * 100) / 100)
-    else if (name === 'sound') game.sound.set(!game.sound.on)
     else if (name === 'quality') game.settings.set(name, game.settings.get(name) === 'high' ? 'low' : 'high')
     else game.settings.set(name, !game.settings.get(name))
     sync()
+  }
+  // A page longer than the window follows the keys: down to the choice, and up to its first line.
+  function move(to, first) {
+    to?.focus()
+    if (to === first) screens.get(top()).scrollTop = 0
+    else to?.scrollIntoView?.({ block: 'nearest' })
   }
   const back = () => {
     if (over.length) { over.pop(); show(cameFrom.pop()) }
@@ -119,8 +124,8 @@ export function createMenu({ root, game }) {
         else if (!repeat && (/^(Escape|KeyP)$/.test(code) || (code === 'Space' && one?.dataset.do === 'pause'))) game.pause()
         return true
       }
-      if (code === 'ArrowUp' || code === 'KeyW') list[(at <= 0 ? list.length : at) - 1]?.focus()
-      else if (code === 'ArrowDown' || code === 'KeyS') list[(at + 1) % list.length]?.focus()
+      if (code === 'ArrowUp' || code === 'KeyW') move(list[(at <= 0 ? list.length : at) - 1], list[0])
+      else if (code === 'ArrowDown' || code === 'KeyS') move(list[(at + 1) % list.length])
       else if (/^(Arrow(Left|Right)|KeyA|KeyD)$/.test(code)) { if (one?.dataset.setting) change(one, code === 'ArrowRight' || code === 'KeyD' ? 1 : -1) }
       else if (repeat) return true
       else if (code === 'Escape' || code === 'KeyP' || code === 'Backspace') back()

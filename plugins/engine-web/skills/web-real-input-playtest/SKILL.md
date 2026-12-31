@@ -11,7 +11,7 @@ description: >-
 
 Produces evidence that a web build can be started, failed and started again with the inputs a player
 has. Every check in the report is labelled with its kind of evidence, and nothing in the game is
-changed. Answer in the user's language. A cloud thread needs a browser tool, a browser automation library or an installed Chromium for it, and cannot judge the feel (`studio-core:where-work-runs`). A cutscene is built and tried by `${CLAUDE_SKILL_DIR}/references/cutscene.md`, a voxel game by `${CLAUDE_SKILL_DIR}/references/voxels.md`, figures that move by `${CLAUDE_SKILL_DIR}/references/animation.md`, a camera by `${CLAUDE_SKILL_DIR}/references/camera.md`.
+changed. Answer in the user's language. A cloud thread needs a browser tool, a browser automation library or an installed Chromium for it, and cannot judge the feel (`studio-core:where-work-runs`). A cutscene is built and tried by `${CLAUDE_SKILL_DIR}/references/cutscene.md`, a voxel game by `${CLAUDE_SKILL_DIR}/references/voxels.md`, figures that move by `${CLAUDE_SKILL_DIR}/references/animation.md`, a camera by `${CLAUDE_SKILL_DIR}/references/camera.md`. Menus, settings and the pause have a check of their own: `engine-web:web-interface-check`.
 
 Source notes: post 03, the task table row for post 03 (restart in the web version), and the usage rule to report tests really run and checks not yet tried separately.
 
@@ -34,7 +34,7 @@ reach a phase is not: reach `failed` by playing into it. Step 5 names the one ex
 | `?seed=<n>` | picks the level; without it the seed is 1 | fix one seed for the whole sequence and name it in the report |
 | `?selftest=1` | runs the scripted check before the first frame; result in `window.__selftest` | synthetic evidence only |
 | `?shadows=0` | turns shadow mapping off; rules and input are untouched | allowed; name it in the report |
-| `?capture=<width>x<height>` | fixes the canvas to that size at pixel ratio 1 and hides the message, the debug panel and the touch buttons | never: row 8 needs the buttons |
+| `?capture=<width>x<height>` | fixes the canvas to that size at pixel ratio 1 and hides the message, the debug panel, the menu and the touch buttons | never: row 8 needs the buttons |
 
 `?capture=` is for before and after frames. Load `?seed=<n>&capture=<width>x<height>` for both, and
 add `shadows=0` to the "before" when shadows are the layer being judged. Save the canvas element
@@ -57,7 +57,7 @@ exactly the capture size. A screenshot of the window has the window's size inste
 3. Write down four facts before touching the page: how to start, how to fail on purpose, how to
    restart, and where score and state can be read. For a slice made from this plugin's template:
    Enter or Space, touch an obstacle, R, and `window.__game` (`phase`, `score`, `total`, `time`,
-   `held`, `speed`, `player`, `obstacles`, `markers`). For another game read the bindings from its
+   `held`, `speed`, `player`, `obstacles`, `markers`, `paused`, `settings`). For another game read the bindings from its
    input code. If it has no state hook, read the on-screen HUD and say that state was read from the
    screen.
 4. Pick the input tool that this session has: a browser pane, Playwright tools or Chrome DevTools
@@ -152,8 +152,8 @@ Result:            restart verified with real input | synthetic only | not verif
   listeners, the audio graph and the loop from nothing, so it hides every restart leak.
 - Setting `phase` or the score from the console, or reporting a self-test pass as a playtest.
 - Sending a movement key as an instant press. Hold it for a measured time: key down, wait, key up.
-- Concluding that input is broken before the page has focus. Click the page once, and report that
-  it was needed.
+- Taking the pause of the slice for a hang: it opens when the window loses the focus. Escape goes on.
+- Concluding that input is broken before the page has focus. Click the page once, and report that it was needed.
 - Reading the console only at load, so an error thrown on restart is missed.
 - Playtesting a `?capture=` URL, or driving a tab that is not visible and blaming the game for the
   slow clock.

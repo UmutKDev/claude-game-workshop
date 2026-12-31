@@ -58,7 +58,13 @@ Symptoms the document has no row for, and the skill that owns each:
 | The camera goes into a wall, jumps or turns by itself; the hero trembles or is hidden | `render-pipeline:camera-faults` |
 | The controls flip when the picture changes | `render-pipeline:camera-faults` |
 | A jump hangs in the air or falls too fast | upstream `gamedev:platformer` |
-| A menu does not answer to a controller | upstream `gamedev:game-ui-ux` |
+| A menu does not answer to a controller, or somebody gets stuck in a menu, shop or dialog | `game-interface:interface-check` to find where; the engine's interface page, which it names, for the cause |
+| A setting is forgotten, or says "Off" and nothing changes | `game-interface:screens-and-settings` |
+| Something goes on behind the pause: a sound, a timer, a shot | `studio-core:restart-and-state-reset`, "The pause" |
+| A press in the menu also strikes in the game | `studio-core:restart-and-state-reset`, "The pause", and the engine's interface page it names |
+| Hints cover the action, messages lie over each other, nobody notices the warning | `game-interface:play-display` |
+| Words are cut off, too small, or lost over a bright place | `game-interface:interface-check` |
+| The menu looks cheap or like any other | `game-interface:menu-of-this-game` |
 | Camera shake is too strong or makes the player sick | lower it first, then give the player a setting that turns it off; `render-pipeline:camera-faults` |
 | The game hitches now and then | `perf-budget:benchmark-route` |
 

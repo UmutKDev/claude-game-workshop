@@ -1,6 +1,6 @@
 {
   "name": "engine-unity",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Connects Claude Code to the Unity editor through the local HTTP server of MCP for Unity (CoplayDev/unity-mcp) that you start from its Unity window, and adds a one-change editor loop and the Unity side of the hit contract, frame capture, layer switches and cutscenes. It installs and starts nothing, and it is an addition made at the owner's request: MCP for Unity is not in the source notes this marketplace was distilled from.",
   "author": {
     "name": "Umut Kızıloğlu"

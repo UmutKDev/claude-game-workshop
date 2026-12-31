@@ -92,7 +92,6 @@ function page({ phase = 'title', settings = createSettings({ storage: null }) } 
     quit: () => { calls.push('quit'); setPaused(false); menu.phase('title') },
     get paused() { return paused },
     settings,
-    sound: { on: true, set(on) { this.on = on } },
     stages: { names: STAGES.map((stage) => stage.name), now: STAGES.length, last: STAGES.length, set(n) { this.now = n } },
   }
   const menu = createMenu({ root, game })
@@ -122,7 +121,7 @@ test('every screen, choice and setting of index.html is known to menu.js, and th
   const opened = inHtml('open')
   assert.deepEqual(inHtml('screen'), [...Object.keys(FOOT), 'scene', ...opened].sort(), 'a screen is the foot of the stack or some choice opens it')
   for (const foot of Object.keys(FOOT)) assert.equal(pageAt(foot).menu.top, foot)
-  assert.deepEqual(inHtml('setting'), [...Object.keys(DEFAULTS), 'sound'].sort())
+  assert.deepEqual(inHtml('setting'), Object.keys(DEFAULTS).sort())
   const known = /const DO = \{([\s\S]*?)\n {2}\}/.exec(read('src/menu.js'))[1].split(',').map((part) => /^\s*(\w+)/.exec(part)?.[1]).filter(Boolean)
   assert.deepEqual(inHtml('do'), known.sort())
   for (const name of inHtml('screen')) assert.ok(html.includes(`#hud[data-top="${name}"] [data-screen="${name}"]`), `the style sheet shows ${name} when it is on top`)
@@ -272,7 +271,7 @@ test('a slider moves by a tenth between its ends, and says what it stands at', (
 test('a switch goes over with Enter, Space, a click and either arrow, and shows where it stands', () => {
   const p = pageAt('pause')
   p.find('[data-open="settings"]').fire('click')
-  const value = { sound: () => p.game.sound.on, shake: () => p.game.settings.get('shake'), calm: () => p.game.settings.get('calm') }
+  const value = { sound: () => p.game.settings.get('sound'), shake: () => p.game.settings.get('shake'), calm: () => p.game.settings.get('calm') }
   for (const [name, now] of Object.entries(value)) {
     const one = p.find(`[data-setting="${name}"]`)
     assert.equal(one.attributes.role, 'switch')
@@ -294,7 +293,7 @@ test('a switch goes over with Enter, Space, a click and either arrow, and shows 
   assert.deepEqual([p.game.settings.get('quality'), picture.textContent], ['low', 'Low'])
   p.key('ArrowRight')
   assert.deepEqual([p.game.settings.get('quality'), picture.textContent], ['high', 'High'])
-  p.game.sound.on = false // by M, which is the game's own
+  p.game.settings.set('sound', false) // by M, which is the game's own
   p.menu.sync()
   assert.equal(p.find('[data-setting="sound"]').textContent, 'Off')
 })

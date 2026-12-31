@@ -67,12 +67,13 @@
     [hidden] { display: none !important; } /* many of these set display, which would otherwise win over the hidden attribute */
     canvas { display: block; touch-action: none; }
     #loading, #hud, #selftest, #touch { position: fixed; font: 1rem/1.45 system-ui, sans-serif; color: var(--text); }
+    #hud { font-size: clamp(1rem, 1.15vw, 1.45rem); }
     #loading { inset: 0; display: grid; place-items: center; font: italic 1.25rem/1.4 var(--serif); }
     #hud { inset: 0; pointer-events: none; overflow: hidden; }
     #hud p, #hud dl, #hud h1, #hud h2, #hud dd { margin: 0; }
     #selftest { top: 0.5rem; right: 0.5rem; margin: 0; padding: 0.4rem 0.6rem; max-width: 46vw; max-height: 80vh; overflow: auto; white-space: pre-wrap; font: 0.75rem/1.4 ui-monospace, Menlo, Consolas, monospace; background: rgba(var(--dark), 0.75); }
 
-    kbd { display: inline-block; box-sizing: border-box; min-width: 1.9em; padding: 0.1em 0.5em; border: 1px solid rgba(244, 239, 230, 0.55); border-bottom-width: 3px; border-radius: 0.35em; font: 600 0.85em/1.5 system-ui, sans-serif; text-align: center; background: rgba(var(--dark), 0.75); }
+    kbd { display: inline-block; box-sizing: border-box; min-width: 1.9em; padding: 0.1em 0.5em; border: 1px solid rgba(244, 239, 230, 0.55); border-bottom-width: 3px; border-radius: 0.35em; font: 600 0.92em/1.5 system-ui, sans-serif; text-align: center; background: rgba(var(--dark), 0.75); }
     /* What a key does is written for a hand on keys or for a thumb on the screen. */
     .if-touch { display: none; }
     @media (hover: none) { .if-keys { display: none !important; } .if-touch { display: revert; } }
@@ -106,20 +107,20 @@
     .menu button:focus, .menu button:hover { color: var(--amber); outline: none; background: linear-gradient(to right, rgba(240, 165, 92, 0.16), rgba(240, 165, 92, 0)); }
     .menu button:focus::before { transform: translateY(-50%) rotate(45deg) scale(1); }
     .menu button:disabled { color: rgba(207, 198, 189, 0.6); cursor: default; }
-    .menu .keys { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.9rem; color: var(--soft); }
+    .menu .keys { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: clamp(0.95rem, 1.2vw, 1.5rem); color: var(--soft); }
     .menu .keys span { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
 
     /* Settings: a name, then its slider or its switch. */
     .settings { display: grid; grid-template-columns: minmax(8rem, max-content) minmax(0, 13rem); gap: 0.25rem 1.4rem; align-items: center; }
-    .settings dt { font-size: 1.05rem; }
+    .settings dt, .settings output { font-size: clamp(1.05rem, 1.15vw, 1.4rem); }
     .settings dd { display: flex; align-items: center; gap: 0.8rem; min-height: 2.75rem; }
     .settings input { flex: 1; min-width: 0; height: 1.6rem; margin: 0; accent-color: var(--amber); cursor: pointer; }
     .settings input:focus { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 0.4rem; }
     .settings output { min-width: 3.2rem; text-align: right; font-variant-numeric: tabular-nums; }
-    .settings button { margin-left: -1.7rem; font: 600 1.05rem/1.3 system-ui, sans-serif; }
+    .settings button { margin-left: -1.7rem; font: 600 clamp(1.05rem, 1.15vw, 1.4rem)/1.3 system-ui, sans-serif; }
 
     .rules { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.55rem 1.1rem; align-items: baseline; }
-    .rules dt { display: flex; gap: 0.3rem; font: 400 1.15rem/1.4 var(--serif); color: var(--amber); }
+    .rules dt { display: flex; gap: 0.3rem; font: 400 1.15em/1.4 var(--serif); color: var(--amber); }
     .rules dt kbd { color: var(--text); }
 
     .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 0.1rem 0.6rem; }
@@ -152,9 +153,8 @@
     #hearts[data-left="2"] svg:nth-of-type(n + 3), #hearts[data-left="1"] svg:nth-of-type(n + 2), #hearts[data-left="0"] svg { fill: rgba(var(--dark), 0.7); stroke: var(--soft); transform: scale(0.82); }
 
     #pause { position: absolute; top: 0.4rem; right: max(0.6rem, env(safe-area-inset-right)); }
-    .corner { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.8rem; border: 0; border-radius: 0.5rem; font: 0.9rem/1 system-ui, sans-serif; color: var(--text); background: rgba(var(--dark), 0.55); cursor: pointer; pointer-events: auto; }
+    .corner { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.8rem; border: 0; border-radius: 0.5rem; font: clamp(0.95rem, 1.15vw, 1.4rem)/1 system-ui, sans-serif; color: var(--text); background: rgba(var(--dark), 0.55); cursor: pointer; pointer-events: auto; }
     .corner:hover { background: rgba(70, 44, 40, 0.92); }
-    .corner kbd { font-size: 0.75rem; }
     #hud:not([data-top="run"]) #pause { visibility: hidden; }
 
     #boss { position: absolute; top: 2.3rem; left: 50%; width: min(26rem, 78vw); transform: translateX(-50%); padding: 0.35rem 0.9rem 0.6rem; box-sizing: border-box; text-align: center; background: radial-gradient(closest-side, rgba(var(--dark), 0.85) 40%, rgba(var(--dark), 0)); opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s; }

@@ -6,7 +6,7 @@ own.
 
 | Installed by this bundle | What it adds |
 | --- | --- |
-| `game-workshop` | the engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes`, `game-genres`, `character-motion`, `level-building` |
+| `game-workshop` | the engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes`, `game-genres`, `character-motion`, `level-building`, `game-interface` |
 | `engine-unreal` | everything about Unreal: the editor loop, through the editor's own server or UnrealClaude, and the Unreal side of hit events, frame capture, visual layers and cutscenes |
 | `clangd-lsp` | C++ errors after an edit and go to definition, from Anthropic's official marketplace |
 

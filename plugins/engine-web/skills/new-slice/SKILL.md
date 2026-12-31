@@ -43,13 +43,15 @@ The idea: $ARGUMENTS
 
    | File | Role |
    | --- | --- |
-   | `index.html` | page, import map with the three.js pin, on-screen touch buttons |
+   | `index.html` | page, import map with the three.js pin, on-screen touch buttons, the screens of the menu |
    | `src/game.js` | all rules as pure state: `reset(seed)`, `update(state, input, dt)`, `snapshot(state)` |
-   | `src/input.js` | keyboard and touch into one plain input object |
+   | `src/input.js` | keyboard, controller and touch into one plain input object |
+   | `src/menu.js`, `src/settings.js` | the menu (Escape, P or Start): go on, settings, start again; the one list of settings, kept between visits |
    | `src/params.js` | the URL parameters, parsed by one pure function |
    | `src/main.js` | three.js view, follow camera, fixed-step loop, debug overlay, `window.__game` |
    | `src/selftest.js` | scripted regression check behind `?selftest=1` |
-   | `tests/game.test.js`, `tests/params.test.js` | the rules and the URL parameters tested in node |
+   | `tests/game.test.js`, `tests/params.test.js`, `tests/settings.test.js` | the rules, the URL parameters and the settings tested in node |
+   | `tests/interface-plan.json` | what `engine-web:web-interface-check` has to know about this game |
    | `package.json` | only marks `src/*.js` as ES modules for node; the browser ignores it |
 
    If the project has its own `package.json`, keep it; ours is then not copied. If theirs lacks
@@ -71,8 +73,10 @@ The idea: $ARGUMENTS
    only place a run's state is created. Change the tests in `tests/game.test.js` for the new goal and
    fail condition first, then run `node --test` in the slice folder.
 6. Get the controls right. Keys are in `src/input.js`: arrows and WASD move, Enter or Space starts, R
-   restarts, and the touch buttons write the same channels. Add keys for a new action; do not remap
-   keys the project already uses.
+   restarts, Escape or P opens the menu; touch buttons and a controller write the same channels. Add keys for a new action, and its button in `PAD`; do not remap
+   keys the project already uses. The game begins without a menu on purpose: the first press starts it. Give `KEY` in `src/settings.js` the game's own name. A new option is one
+   line there, one entry in `index.html` and one line in `apply` of `src/main.js`; one that does nothing yet is not listed. The menu is plain, as the boxes are: its look comes
+   with the look of the game (`game-interface:menu-of-this-game`, if that plugin is installed).
 7. Get the camera right. `FOLLOW_DISTANCE`, `FOLLOW_HEIGHT` and `LOOK_AHEAD` are named constants at
    the top of `src/main.js` (9, 5 and 6 as shipped). Change one at a time against the same
    `?seed=<n>`. If `render-pipeline` is installed, load `render-pipeline:follow-camera-readability`
@@ -103,7 +107,7 @@ The same list is in the comment at the top of `index.html`; `src/params.js` pars
 | `?seed=<n>` | picks the level; the same seed gives the same level on every load. Default 1 |
 | `?selftest=1` | runs the scripted check with synthetic input before the first frame |
 | `?shadows=0` | turns shadow mapping off. The slice ships with one shadow-casting light, so a frame taken without this parameter already contains a visual layer |
-| `?capture=<width>x<height>` | fixes the canvas to that size at pixel ratio 1 and hides the message, the debug panel and the touch buttons, so a frame does not depend on the window |
+| `?capture=<width>x<height>` | fixes the canvas to that size at pixel ratio 1 and hides the message, the debug panel, the menu and the touch buttons, so a frame does not depend on the window |
 
 For before and after frames use `?seed=<n>&capture=<width>x<height>` for both, with `shadows=0` on
 the "before" when shadows are the layer being judged. Have the capture size recorded as
@@ -118,11 +122,12 @@ the "before" when shadows are the layer being judged. Have the capture size reco
 | Loop from primitives | the game can be started, lost, won and retried in seconds | `node --test`, then the user runs `/engine-web:playtest` |
 | Controls | the box answers at once and stops when the key is released | hold, release and re-press each key; hold one across a restart |
 | Follow camera | the next obstacle is in view before a decision is needed | two settings on the same seed, one constant apart (step 7) |
+| Menu | the run stands still behind it, also when the window is left; the settings are there at the next visit | `engine-web:web-interface-check` with `tests/interface-plan.json` |
 | Fixed seed | every retry is the same level, so skill is what changes | load the same `?seed=` twice and compare the layout |
 
 ## Verify
 
-- `node --test` in the slice folder passes (16 tests as shipped).
+- `node --test` in the slice folder passes (20 tests as shipped).
 - The page loads with no console errors and the overlay shows frame ms, draw calls, seed, state,
   score and time. Read the frame figure only while the tab is visible and in front: a browser slows
   or stops animation frames in a hidden or background tab, and the figure is wrong there. It is a
@@ -135,6 +140,8 @@ the "before" when shadows are the layer being judged. Have the capture size reco
 - With real keys: Enter starts, the box moves, touching an obstacle fails, R returns to `ready` with
   score 0 and time 0.00. The full sequence is `engine-web:web-real-input-playtest`; the user can run
   it with `/engine-web:playtest`.
+
+- `engine-web:web-interface-check` with the plan in `tests/` reports no fault. When goal, keys or phases change, the plan changes with them.
 
 Report which of these you ran and which you could not. Without a browser tool, or without the
 user's yes to the CDN download, you have not seen the page: say so, and report only the node
@@ -149,6 +156,5 @@ results as run.
 - Calling `Math.random()` or reading the clock inside `game.js`. The seed then stops repeating the run.
 - Treating a page reload as the retry.
 - Reporting the self-test as a playtest.
-- Taking the "before" frame with shadows on and then counting shadows as an added layer, or taking
-  the two frames in windows of different size instead of with `?capture=`.
+- Taking the "before" frame with shadows on and then counting shadows as an added layer, or taking the two frames in windows of different size instead of with `?capture=`.
 - Keeping two actions or two goals "because the idea needs both". Build one, list the other as later.

@@ -798,7 +798,10 @@
       "url": "https://github.com/electronicarts/IRIS",
       "kind": "extra-not-in-source-document",
       "link": "guide-only",
-      "used_by": "cutscenes",
+      "used_by": [
+        "cutscenes",
+        "game-interface"
+      ],
       "pin": "6b901dee2a3c9f1f22f2ac3848154e9dc8853f48",
       "pinned_ref": "HEAD of the default branch on 2026-12-31",
       "commit_date": "2026-12-02T23:40:08Z",
@@ -1481,6 +1484,141 @@
       "caveats": [
         "Not named in the source document. It was added with the work on levels; its terms were read on 2026-12-31, nothing was downloaded.",
         "Only as part of a work with substantial content of one's own. The terms forbid assets as input for AI programs without consent; whether that covers an agent that reads the file is unclear."
+      ]
+    },
+    {
+      "id": "game-icons",
+      "name": "Game-icons.net",
+      "url": "https://github.com/game-icons/icons",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "asset-pipeline",
+      "pin": "82d948812bfe3f269ef8f731dcdb07b08160edc4",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-04-23T19:08:19Z",
+      "license": "CC-BY-3.0, for a few authors CC0-1.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the interface work; it was read on 2026-12-31, nothing was installed or run.",
+        "Every author used has to be credited. The site's own FAQ says that in a game a page reached from a menu is enough.",
+        "The repository keeps one folder for each author, so the list of credits can be read from the paths."
+      ]
+    },
+    {
+      "id": "google-fonts",
+      "name": "Google Fonts",
+      "url": "https://github.com/google/fonts",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "game-interface",
+      "pin": "d50d12f162efc7bde4ce60f64b03949c56c9f317",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-26T03:01:53Z",
+      "license": "Per family, mostly OFL-1.1, some Apache-2.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the interface work; it was read on 2026-12-31, nothing was installed or run.",
+        "The entry latin-ext in a family's METADATA.pb does not prove that it has the letters of a language: of 69 families that list it, 17 lack Turkish ones.",
+        "Some families draw the small i without its dot unless the text is tagged as Turkish, among them Cinzel and Bangers."
+      ]
+    },
+    {
+      "id": "godot-menus-template",
+      "name": "Maaack's Menus Template",
+      "url": "https://github.com/Maaack/Godot-Menus-Template",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "102f37cbb572b8679d65181d0e86ef6067ac685d",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-10T01:21:54Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the interface work; it was read on 2026-12-31, nothing was installed or run.",
+        "Version 1.8.1 of 2026-12-10 is made for Godot 4.8 and stated to work from 4.4: main menu, options with key binding, pause, credits, saved settings.",
+        "It takes no contributions written with AI, so no generated pull request goes there."
+      ]
+    },
+    {
+      "id": "controller-icons",
+      "name": "Controller Icons",
+      "url": "https://github.com/rsubtil/controller_icons",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "a7425d6ff823d9be6ecf1c5c50f8d42f7b7de3ec",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-11-17T21:27:40Z",
+      "license": "MIT, the pictures CC0-1.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the interface work; it was read on 2026-12-31, nothing was installed or run.",
+        "Changes the button pictures with the device in use. Needs Godot 4.1.2 or later; 4.8 is not named.",
+        "Pictures for Switch 2 and the Steam Controller of 2026 are not in its list."
+      ]
+    },
+    {
+      "id": "gua",
+      "name": "Gua",
+      "url": "https://github.com/gua-project/gua",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": [
+        "engine-godot",
+        "engine-unity"
+      ],
+      "pin": "fac197e64d47282fd8798537186c56b99642d4a4",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-30T02:18:35Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the interface work; it was read on 2026-12-31, nothing was installed or run.",
+        "Tests menus of a running game by role, text and state, for Godot 4.7 and for Unity 6000.5 or later with Mono. Godot 4.8 is not named, IL2CPP is not supported.",
+        "A young project. Its remote control does not belong into a release build."
+      ]
+    },
+    {
+      "id": "lrud-spatial",
+      "name": "LRUD Spatial",
+      "url": "https://github.com/bbc/lrud-spatial",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "67cb138647a355ecdfa3c92bb5bef1f540c62f9b",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-07-09T13:42:34Z",
+      "license": "Apache-2.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the interface work; it was read on 2026-12-31, nothing was installed or run.",
+        "Answers which HTML element comes next in a direction. It reads no controller and ignores the stacking order: hand in the open dialog as the scope."
+      ]
+    },
+    {
+      "id": "troika-three-text",
+      "name": "troika-three-text",
+      "url": "https://github.com/protectwise/troika",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "cf8cdf3ae39aa99019c946785b29e240b5d2ed47",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-11-28T16:30:51Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the interface work; it was read on 2026-12-31, nothing was installed or run.",
+        "Sharp words inside a three.js scene from TTF, OTF or WOFF files; WOFF2 is not read.",
+        "It takes its first and its spare faces from public servers: set a font file of the game on every text, or a portal that blocks other servers shows none."
       ]
     }
   ],

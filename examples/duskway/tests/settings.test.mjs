@@ -27,7 +27,7 @@ test('a first visit has the defaults, with what the page starts with on top, and
 
 test('each change is applied and kept, and the next visit finds it', () => {
   const now = visit()
-  const wanted = { music: 0.3, effects: 0, shake: false, calm: true, quality: 'low' }
+  const wanted = { sound: false, music: 0.3, effects: 0, shake: false, calm: true, quality: 'low' }
   const soFar = { ...DEFAULTS }
   for (const [name, value] of Object.entries(wanted)) {
     assert.equal(now.settings.set(name, value), true, name)

@@ -67,6 +67,8 @@ None of these was run. The user installs what they choose and enters their own a
 | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | yes, by its licence | Apache-2.0. Ten languages, German among them, Turkish not. One model makes a voice from a description; the base models copy a voice from a few seconds of sound, and the consent for that is the user's to get | verified for the licence; nothing was read on the sound itself |
 | [VoxCPM2](https://github.com/OpenBMB/VoxCPM) | yes, by its licence | Apache-2.0 for code and weights. 30 languages, Turkish and German among them. Makes a voice from a description. Its card forbids impersonation, asks that the sound be labelled as generated, and does not name the licences of its training speech | verified |
 | [Chatterbox Multilingual](https://github.com/resemble-ai/chatterbox) | yes, by its licence | MIT. 23 languages, Turkish and German among them. Its makers call it retired since August 2026. Every file carries an inaudible watermark. The built-in voice belongs to nobody named: give it a recording of a person who agreed | verified |
+| [Kitten TTS 2 Mini](https://huggingface.co/KittenML/kitten-tts-2-mini) | yes, by its licence | Apache-2.0. 16 languages, two Turkish voices, both of women. 48 or 83 MB. Its card says that it runs on the processor | verified on 2026-12-31 |
+| [Antalia-2 Mini](https://huggingface.co/cloud0day3/antalia-mini) | yes, by its licence | Apache-2.0 for code and weights. Turkish only, one man's voice that belongs to no real person, about 31 MB. Its Python package brings a dictionary package marked GPL-3.0-or-later: ship the sound files and not the program | verified on 2026-12-31 |
 | [Piper](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md) | voice by voice | The engine is GPL-3.0. Its list of voices cleared for commercial use has German ones and no Turkish one: [the only Turkish voice](https://huggingface.co/rhasspy/piper-voices/blob/main/tr/tr_TR/dfki/medium/MODEL_CARD) rests on CC BY-NC-SA recordings | verified |
 | [XTTS-v2](https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt), [MMS-TTS](https://huggingface.co/facebook/mms-tts-tur) | no | Non-commercial; for XTTS-v2 the text names the generated sound as well | verified |
 
@@ -92,5 +94,5 @@ Every `generated` entry of the ledger that reaches a player, the store page or a
 | KayKit, Mesh2Motion | `CC0-1.0` | pack or clip, version or day |
 | 100STYLE | `CC-BY-4.0` | manner and take, where it was cut, the credit line |
 | BONES-SEED | `custom` | day of access, revenue on that day, names of the clips, the credit line, the written answer about baked clips |
-| Kimodo, Qwen3-TTS, VoxCPM2, Chatterbox, Kokoro | `generated` | exact model and version, prompt or text, the licence of the model with its date; for a copied voice, who agreed to it and where that is written |
+| Kimodo, Qwen3-TTS, VoxCPM2, Chatterbox, Kokoro, Kitten TTS, Antalia | `generated` | exact model and version, prompt or text, the licence of the model with its date; for a copied voice, who agreed to it and where that is written |
 | An actor | `custom` | what the contract allows and where it lies, not its text |

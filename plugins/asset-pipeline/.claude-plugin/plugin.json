@@ -1,6 +1,6 @@
 {
   "name": "asset-pipeline",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Source and licence for every model, texture, sound and font in a game project: a licence ledger with a checker, a credits generator and an import checklist for the first sample. Asks before a commit adds asset files that have no record.",
   "author": {
     "name": "Umut Kızıloğlu"

@@ -674,7 +674,8 @@
         "Not named in the source document. It was added at the owner's request from a list of fourteen repositories in a post on X. The repository was read, nothing was installed or run.",
         "Unity downloads a 1.8 GB library as soon as it loads the package, without asking. Upstream's Third Party Notices.md lists what has to be named in a shipped game's credits.",
         "It runs on Windows, macOS and Linux and on phones with small models, and not in a browser build.",
-        "No minimum memory and no speed are documented."
+        "No minimum memory and no speed are documented.",
+        "On 2026-12-31 the newest release was still 3.0.3 and the last commit still of 2026-04-29. It does not load Gemma 4 (issue 402, open), whose licence is Apache-2.0."
       ]
     },
     {
@@ -1619,6 +1620,52 @@
         "Not named in the source document. It was added with the interface work; it was read on 2026-12-31, nothing was installed or run.",
         "Sharp words inside a three.js scene from TTF, OTF or WOFF files; WOFF2 is not read.",
         "It takes its first and its spare faces from public servers: set a font file of the game on every text, or a portal that blocks other servers shows none."
+      ]
+    },
+    {
+      "id": "kitten-tts-2-mini",
+      "name": "Kitten TTS 2 Mini",
+      "url": "https://huggingface.co/KittenML/kitten-tts-2-mini",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "asset-pipeline",
+      "pin": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-11-18T20:12:00Z",
+      "license": "Apache-2.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with research on characters; the card was read on 2026-12-31, nothing was installed or run and nobody has listened to it.",
+        "Two Turkish voices, both of women."
+      ]
+    },
+    {
+      "id": "antalia-2-mini",
+      "name": "Antalia-2 Mini",
+      "url": "https://huggingface.co/cloud0day3/antalia-mini",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "asset-pipeline",
+      "pin": "83e793c5d487c9f3e9ffc911786090acb536ec9a",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-13T20:17:26Z",
+      "license": "Apache-2.0, with a dictionary package marked GPL-3.0-or-later among its Python dependencies",
+      "license_parts": [
+        {
+          "scope": "code and weights",
+          "terms": "Apache-2.0"
+        },
+        {
+          "scope": "the dictionary package its Python package installs",
+          "terms": "GPL-3.0-or-later by its label; the makers call the word data in it BSD-style"
+        }
+      ],
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with research on characters; the card was read on 2026-12-31, nothing was installed or run and nobody has listened to it.",
+        "Turkish only, one synthetic man's voice. The scores on its card are the makers' own."
       ]
     }
   ],

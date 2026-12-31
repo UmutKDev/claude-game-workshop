@@ -31,7 +31,7 @@ the audio itself are not spelled out upstream.
 
 1. Ask in which language and what the voice is for: placeholder, narrator, machine, short barks, or a main character.
    A language that is not in the list above, Turkish or German for example, ends the skill here: say so, and offer another
-   model that lists it (`asset-pipeline:asset-sourcing`, if installed, holds the terms of some), an actor or the user's own recording; step 10 takes its lengths just the same. Say too that a main part in a sold game usually
+   model that lists it (`asset-pipeline:asset-sourcing`, if installed, holds the terms of some; for Turkish there are small ones since autumn 2026), an actor or the user's own recording; step 10 takes its lengths just the same. Say too that a main part in a sold game usually
    still needs an actor.
 2. Write the line table: id, character, text, voice, speed, file name. For a cutscene it is there already: the `lines` of
    `cutscenes/<id>.json` hold id, speaker, text and, in `audio`, the path the file has to get. Use the same ids. Read the engine from the project for the audio

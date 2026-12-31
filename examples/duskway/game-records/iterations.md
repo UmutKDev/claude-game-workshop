@@ -1215,3 +1215,39 @@ hold the same moment, step 1269, before and after. "Looked at" means captured fr
   window; key names were 12 px on a 1080p screen. After: no fault. Not run: a controller, which the game does not read, a
   phone in the hand, and whether effects and music really change with their sliders.
 - Decision: keep
+
+## 69 · 2026-12-31 · feet that hold the road
+- Change: The run covers 3.4 m a round, as its clip does, and not 4.2. Every enemy walks by the metres it has come and
+  not by a clock. The legs keep the run through a swing, and walk on under a chop or a slash. The sideways run counts 17%
+  and not 60% (src/cast/poses.js, src/stages/4-characters.js). The first walk of the opening covers 1.6 m, not 1.25.
+- Player should notice: Nobody skates, and a stalker does not glide while it slashes.
+- Check: a log of every joint in every step of three runs played with key events (the demo run, one with every mistake once,
+  one that hammers the keys), read by motion-check of the character-motion plugin, before and after.
+- Result: A foot slides 1.6 cm in the runner's run and not 3.8, 4.2 in the strike and not 19.0, 2.2 under a husk and not 9.2.
+  10 cm are 8 pixels across under the runner at 1280x720, and 4 under a husk at 6 to 12 m, so what is left is not seen and no foot is locked. The runner takes
+  4.4 steps a second and not 3.6, a husk about 3.5: footsteps and dust come that much more often. Not run: listening.
+- Decision: keep. The owner watched the old and the new run side by side, without sound, and asked for the pull request
+
+## 70 · 2026-12-31 · one way for every change of movement
+- Change: Each pose has a name for what the figure is doing. When it changes, the actor fades from the pose on the screen,
+  counted in steps, over 0.03 to 0.3 s. Most fades made by hand are gone. A new run and an enemy out of sight are a cut.
+- Player should notice: The archer no longer falls forward for a moment after it has reloaded; the husk no longer nods
+  before it leaps.
+- Check: the same three logs; a swing broken off by a blow at each of its 33 steps; a second of freeze.
+- Result: Jumps at a change of movement: 107 in the three runs, the largest 126 degrees; after, 5, the largest 26. The strike itself is left out: it
+  is 85 degrees in one step on purpose. Broken off, the largest step is 49 degrees and not 110. In a freeze nothing moves
+  but the idle of the keeper and the archers, as before. One step without drawing takes 0.2 ms and not 0.1.
+- Decision: keep. The owner watched the old and the new run side by side, without sound, and asked for the pull request
+
+## 71 · 2026-12-31 · knees that do not snap, and a leap that pushes off
+- Change: The clips stretch a leg fully and fold it by up to 60 degrees in the next frame. The last part of the reach is
+  now taken smoothly and never to the end (softKnee). A husk walks on until its feet leave the ground, and not
+  into a crouch that glides.
+- Player should notice: Calmer legs under everybody, and a leap that begins with a push.
+- Check: the three logs, tests/cast.test.mjs, and strips of six moments from the side, old and new, judged by an agent that
+  did not know which was which.
+- Result: With the quicker steps of entry 69 the knees of the husks jumped 55 times in the demo run; after, once. The agent took the new one five times out of six and saw no difference in the
+  run. It called the walk of a husk somewhat busy. The events of the three runs are the same as before
+  (1986168a, 132855b8, 0b25e4c5), the first at all eight stages. Left as they are: archers and stalkers rise from their bones with jumps of up to
+  140 degrees, more than 40 m away; with the steer keys hammered the feet lag behind for some steps.
+- Decision: keep. The owner watched the old and the new run side by side, without sound, and asked for the pull request

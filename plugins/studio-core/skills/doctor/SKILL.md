@@ -73,7 +73,7 @@ not a reason to stop.
    asset is committed: check with `asset-pipeline:license-ledger` yourself.
 8. Editor tools: look at your tool names for MCP tools (`mcp__...`) whose name contains `godot`,
    `unity`, `unreal` or `blender`. Report which are present. Do not call them: a call can open an editor or
-   change a scene.
+   change a scene. Unity 6 can also be driven without them, by Unity's own command line: report `unity --version`, or "not on PATH".
 9. Optional tools: `ffmpeg -version` and `git --version`. Report the first line of each, or "not on
    PATH". ffmpeg is needed for the sound measurements of `game-audio`. git is used for the commit id
    in frame-time records and for checking staged assets.

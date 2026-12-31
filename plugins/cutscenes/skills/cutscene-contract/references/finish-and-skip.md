@@ -44,26 +44,28 @@ What `enter()` takes and `finish()` gives back: input, camera and its smoothing,
 levels, enemies and physics that were held, collision that was switched off, and the place and pose of everyone in `cast`
 whom `finish` does not place. Where a figure stands somewhere else afterwards, that place belongs into `finish`.
 
-## Why a jump to the end is not enough
+## What an engine's own calls do
 
-An engine's own jump does different things to the events it passes, so nothing the game needs may hang on one. A game that
-plays its scenes with a clock of its own can pass over this table.
+None of them is a skip by itself. Each leaves something half done, and each something else.
 
-| | Events between here and the end | The end itself |
+| | Ends a scene cleanly | Do not trust |
 | --- | --- | --- |
-| [Godot 4.8](https://docs.godotengine.org/en/4.8/classes/class_animationplayer.html), `AnimationPlayer.seek()` | passed over; without `update_only` the nearest method key before the target still runs | no `animation_finished` |
-| Godot 4.8, `AnimationPlayer.advance()` | all run | `animation_finished` comes |
-| [Unity Timeline 1.8](https://raw.githubusercontent.com/needle-mirror/com.unity.timeline/master/Runtime/Playables/TimeNotificationBehaviour.cs), time set while playing | signals in between fire | as played |
-| Unity Timeline 1.8, `Evaluate()` | none in that call; some can still fire on the next played frame | with the wrap mode Hold the director [does not stop](https://discussions.unity.com/t/simple-suggestion-to-prevent-performance-issues-caused-by-timeline-playabledirector/1569312), so nothing may wait for its `stopped` event |
-| [Unreal 5](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/MovieScene/EUpdatePositionMethod), position set with `Play` or `Jump` | `Play` runs them, `Jump` does not | each track's own [Keep State or Restore State](https://dev.epicgames.com/documentation/en-us/unreal-engine/what-happens-when-my-cinematic-ends-in-unreal-engine); Restore State on the Level Sequence actor overrides every track |
-| [three.js r188](https://github.com/mrdoob/three.js/blob/r188/src/animation/AnimationMixer.js), `AnimationMixer.setTime()` | your own code decides | a finished one-shot action stays switched off when time goes back; reset it |
+| [Godot 4.8](https://docs.godotengine.org/en/4.8/classes/class_animationplayer.html) (read) | `AnimationPlayer.stop(true)`, called by `finish()` | `seek` to the end stops the player without any signal. `advance` runs every method key on the way. Plain `stop()` puts the first frame back |
+| [Unity Timeline 1.8](https://raw.githubusercontent.com/needle-mirror/com.unity.timeline/master/Runtime/Playables/TimeNotificationBehaviour.cs) (read) | `director.Stop()`, called by `finish()` before it sets anything. `finish()` runs from the game's own code, never inside the `stopped` event | A jump to the end with `Evaluate()` can fire every signal that is left. The `stopped` event comes before the tracks have written their last state |
+| [Unreal 5.9](https://dev.epicgames.com/documentation/en-us/unreal-engine/what-happens-when-my-cinematic-ends-in-unreal-engine) (run) | the player's `Stop()`, with `finish()` on `On Stop` | `Go To End And Stop()` loses every section that ended before the last frame, and every event: a door stood at 125 in place of 350 |
+| [three.js r188](https://github.com/mrdoob/three.js/blob/r188/src/animation/AnimationMixer.js) (run) | a `finish()` of your own, and poses worked out from the time | After a clip that plays once has ended, `AnimationMixer.setTime()` shows its first frame or the rest pose |
 
-Read from documentation and source on 2026-12-31, not run. Confirm against the installed version.
+The order of calls, what happens to input, HUD and pause, a script or two and the skip as a test stand on one page for each
+engine: `references/cutscene.md` in `engine-godot:godot-run-fix-loop`, `engine-unity:unity-editor-loop`,
+`engine-unreal:unreal-editor-loop` and `engine-web:web-real-input-playtest`. If the engine's plugin is installed, load that skill and read
+the page; if it is not, name it to the user as a suggestion and go by this one.
+
+Read or run on 2026-12-31. Confirm against the installed version.
 
 ## The trials
 
 Start the scene, leave it as the row says, dump the state at the first moment the player has control, and compare it with
-the dump of a scene watched to the end (`scene-check.mjs compare`).
+the dump of a scene watched to the end (`scene-check.mjs compare`, with `--plan` for the scene file).
 
 | Leave it | What it catches |
 | --- | --- |

@@ -1,6 +1,6 @@
 {
   "description": "Every repository and site the source document names, plus the extras found while checking them. Facts were read from primary sources on the checked date. Nothing listed here was run, except the TypeScript server that typescript-lsp starts. The marketplace entries and the plugins the bundles name as dependencies were installed into isolated configurations to confirm that they resolve (see their caveats). Nothing else was installed.",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "source_document": "docs/source/source-notes.md",
   "entries": [
     {
@@ -343,14 +343,34 @@
       "url": "https://github.com/Unity-Technologies/unity-agent-plugin",
       "kind": "extra-not-in-source-document",
       "link": "guide-only",
-      "pin": "81b6079e465246dbca42987469e80b71c2cca9d2",
-      "pinned_ref": "commit listed by Anthropic's official plugin marketplace",
-      "license": "Not read",
+      "pin": "c2eab5cfcc8a55234e43e3d7935742c1e4032710",
+      "pinned_ref": "0.1.12-beta, main on 2026-12-31",
+      "license": "Unity Companion License",
       "in_source_document": false,
       "posts": [],
       "caveats": [
-        "Not named in the source document. Anthropic's official plugin marketplace lists it as \"unity\", and no plugin in this marketplace uses it.",
-        "The pin is the commit that marketplace listed on the checked date. The repository itself was not read, so its licence, commit date and current HEAD are unknown."
+        "Not named in the source document. The README, the manifests, the hook, the index skill and the pipeline skill were read at this commit on 2026-12-31, not all 38 skills. It was not installed.",
+        "It has no MCP server and no tools. Its skills use Unity's command line, which the user installs. Unity 6 or later.",
+        "Its hook adds one sentence to every session, also outside Unity projects."
+      ],
+      "used_by": "engine-unity",
+      "commit_date": "2026-12-18"
+    },
+    {
+      "id": "unity-cli",
+      "name": "Unity CLI with the Pipeline package",
+      "url": "https://docs.unity.com/en-us/unity-cli/use-unity-cli.md",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unity",
+      "license": "Free of charge; the package com.unity.pipeline is under the Unity Terms of Service",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. CLI 1.4.0 and package 1.2.0, both of December 2026, were read in Unity's documentation on 2026-12-31. Nothing was installed or run.",
+        "It needs Unity 6.0 or later and an open editor. Signing in goes through a browser.",
+        "Its installer writes Unity's skills into every agent client it finds unless UNITY_CLI_SKIP_SETUP=1 is set, and usage data is sent until the user opts out.",
+        "It can create a Timeline with tracks and clips, but no bindings, signals or Cinemachine shots."
       ]
     },
     {
@@ -360,14 +380,18 @@
       "kind": "extra-not-in-source-document",
       "link": "guide-only",
       "pin": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b",
-      "pinned_ref": "commit listed by Anthropic's official plugin marketplace",
-      "license": "Not read",
+      "pinned_ref": "v3.1.2, the commit listed by Anthropic's official plugin marketplace",
+      "license": "MIT",
       "in_source_document": false,
       "posts": [],
       "caveats": [
-        "Not named in the source document. Anthropic's official plugin marketplace lists it as \"unreal-engine-skills-for-claude-code\", and no plugin in this marketplace uses it.",
-        "The pin is the commit that marketplace listed on the checked date. The repository itself was not read, so its licence, commit date and current HEAD are unknown."
-      ]
+        "Not named in the source document. Read at this commit on 2026-12-31. It was not installed.",
+        "It adds three skills and one note at session start, no server entry and nothing about Sequencer. The MCP server is part of Unreal Engine 5.8 and later and works without it.",
+        "Its text describes 5.8. In 5.9.0 the server runs by default and several tools it names have other names; engine-unreal states the names that were run.",
+        "Open issues on the read date: the note can hang for up to 5 seconds on Windows outside an Unreal project (issue 12)."
+      ],
+      "used_by": "engine-unreal",
+      "commit_date": "2026-10-23"
     },
     {
       "id": "gdscript-lsp",

@@ -16,7 +16,8 @@ terminal instead.
 
 Godot and its bridge are on the user's computer, so this runs there. A cloud thread of a Claude Code
 project can run Godot from a terminal with `--headless` when its environment installed the project's
-version; what has to be seen is handed over (`studio-core:where-work-runs`).
+version; what has to be seen is handed over (`studio-core:where-work-runs`). A cutscene is built and tried by
+`${CLAUDE_SKILL_DIR}/references/cutscene.md`.
 
 Source notes: post 16 (00:08.6), post 02 (00:10), and the tools-table row for Godot MCP.
 

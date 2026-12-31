@@ -6,7 +6,7 @@ marketplace and the Godot plugin in one step. It has no skills, agents, hooks or
 | Installed by this bundle | What it adds |
 | --- | --- |
 | `game-workshop` | the engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes` |
-| `engine-godot` | everything about Godot: the editor bridge through godot-mcp, the run-and-fix loop, and the Godot side of hit events, frame capture and visual layers |
+| `engine-godot` | everything about Godot: the editor bridge through godot-mcp, the run-and-fix loop, and the Godot side of hit events, frame capture, visual layers and cutscenes |
 | `gdscript-lsp` | the GDScript language server of the open Godot editor, linked from CDickensonGMaker/gdscript-lsp (MIT) |
 
 ## Before you install

@@ -63,7 +63,8 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/scene-check.mjs" cutscenes/drawbridge.json -
 
 `names.json` is a plain list of the names the project really has: characters, objects, animation clips, sounds. Write
 it out of the project, never by hand: an invented clip name is a mistake agents make, and by hand it would be invented twice.
-Clip names stand in a `.glb` file under `animations[].name` of its JSON part, in Godot in `get_animation_list()`. The list is
+Clip names stand in a `.glb` file under `animations[].name` of its JSON part, in Godot in `get_animation_list()`. Add the characters
+and sounds that only the code names, or a correct plan is refused. The list is
 a throw-away file; what stays is a test in the project that holds the scene's names against its models and sounds.
 
 | Errors, exit code 1 | Notes |
@@ -88,13 +89,18 @@ uncompressed WAV files only; for another format it notes that the length was not
 ## The comparison
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/scripts/scene-check.mjs" compare watched.json left-first.json left-middle.json left-last.json --ignore clock
+node "${CLAUDE_PLUGIN_ROOT}/scripts/scene-check.mjs" compare watched.json left-first.json left-middle.json left-last.json --plan cutscenes/drawbridge.json --ignore clock
 ```
 
 Each file is one dump of the game's state as JSON, taken at the same moment: the first step of play, when the player has
 control again. The end of the scene is not that moment: after a skip, play can begin a frame later. The first file comes from a scene watched to the end. `--ignore` names paths that may differ, such as a running
 clock; each needs a reason in the report. Exit code 1 means that a player who leaves the scene gets another game, or that
 a dump is no JSON or holds no state; a file that is not there is exit code 2.
+
+`--plan` holds the first dump against `finish` as well. Without it a `finish()` that sets the wrong thing in every run passes, for
+all the states are equally wrong. Name the values in the dump as the plan does; they may stand deeper in it: `bridge.down` is found
+as `rules.bridge.down`. A name the dump does not have is reported, since nothing shows then that it was set. Numbers may differ by the
+rounding of an engine that keeps 32 bits.
 
 What the dump has to hold, or the comparison proves nothing: the rules' state, who may give input, the time scale, the
 active camera, what the scene spawned or hid, sounds that still play, and what a save would write.

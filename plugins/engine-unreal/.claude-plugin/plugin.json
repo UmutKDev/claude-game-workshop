@@ -1,7 +1,7 @@
 {
   "name": "engine-unreal",
-  "version": "0.3.2",
-  "description": "Everything about Unreal Engine in this marketplace: editor control through the UnrealClaude MCP bridge that you built and installed in your own project, a one-change editor loop, and the Unreal side of hit events, frame capture and visual layers. It ships none of UnrealClaude and states its engine version, security and attribution facts.",
+  "version": "0.4.0",
+  "description": "Everything about Unreal Engine in this marketplace: a one-change editor loop through the editor's own MCP server (5.8 and later) or through the UnrealClaude bridge that you built (5.7), and the Unreal side of hit events, frame capture, visual layers and cutscenes. It ships none of UnrealClaude and states its engine version, security and attribution facts.",
   "author": {
     "name": "Umut Kızıloğlu"
   },
@@ -17,7 +17,7 @@
     "unrealclaude_dir": {
       "type": "directory",
       "title": "UnrealClaude plugin folder",
-      "description": "Absolute path to <Project>/Plugins/UnrealClaude in your Unreal project. Build and install UnrealClaude yourself before installing this plugin: clone Natfii/UnrealClaude with its submodule, build it with RunUAT BuildPlugin for your platform on Unreal Engine 5.7, copy the output to <Project>/Plugins/UnrealClaude, and run npm install in its Resources/mcp-bridge folder. The commands are in this plugin's README under Setup (plugins/engine-unreal/README.md in the marketplace repository). After install, /engine-unreal:unrealclaude-setup repeats them with checks.",
+      "description": "Only for Unreal 5.7. With another version there is no folder to give: close this dialog and install what you chose from a terminal, claude plugin install engine-unreal@claude-game-workshop or claude plugin install workshop-unreal@claude-game-workshop. A note about a missing option is expected. Unreal 5.8 and later carry their own MCP server. For 5.7: absolute path to <Project>/Plugins/UnrealClaude in your Unreal project. Build and install UnrealClaude yourself first: clone Natfii/UnrealClaude with its submodule, build it with RunUAT BuildPlugin for your platform on Unreal Engine 5.7, copy the output to <Project>/Plugins/UnrealClaude, and run npm install in its Resources/mcp-bridge folder. The commands are in this plugin's README under Setup (plugins/engine-unreal/README.md in the marketplace repository). After install, /engine-unreal:unrealclaude-setup repeats them with checks.",
       "required": true
     },
     "unreal_mcp_url": {

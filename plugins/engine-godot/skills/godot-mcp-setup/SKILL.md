@@ -61,7 +61,7 @@ global class list, loaded and instantiated, so that script's `_init()` still run
    download code and from where, and run only the ones they name.
 5. Ask for the absolute path of `build/index.js` in the clone. That path is the value of
    `godot_mcp_entry`. Show the three ways to save it:
-   - In a terminal: `claude plugin configure engine-godot` shows the options and which are unset.
+   - In a terminal: `claude plugin configure engine-godot@claude-game-workshop` shows the options and which are unset.
      With `--values-stdin` it saves a JSON object read from stdin, for example
      `{"godot_mcp_entry": "/abs/path/godot-mcp/build/index.js"}`.
    - In a session: open `/plugin`, choose engine-godot, and use its configure step.

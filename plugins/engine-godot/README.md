@@ -3,7 +3,7 @@
 The home of everything about Godot in this marketplace. It connects Claude Code to the Godot editor
 through [godot-mcp](https://github.com/Coding-Solo/godot-mcp), started from a copy that you build
 from source, and adds a run-and-fix loop. It also holds the Godot side of each discipline: the hit
-contract, frame capture and the switches of the visual layers. It ships no server code.
+contract, frame capture, the switches of the visual layers and cutscenes. It ships no server code.
 
 ## What it holds
 
@@ -14,6 +14,7 @@ contract, frame capture and the switches of the visual layers. It ships no serve
 | Godot side of `hit-feel` | `godot-hit-signals`, with the hitbox script |
 | Godot side of `perf-budget` | `godot-frame-capture`, with the frame probe script |
 | Godot side of `render-pipeline` | `godot-layer-switches` |
+| Godot side of `cutscenes` | `references/cutscene.md` of `godot-run-fix-loop`, with a scene player and a skip test in GDScript |
 
 None of the discipline plugins is needed for these skills. When one is installed, the skill loads
 its engine-neutral method; when it is not, the skill names it as a suggestion and continues.
@@ -47,7 +48,7 @@ Then install the plugin and give the absolute path of `build/index.js` when aske
 
 From a terminal: `claude plugin marketplace add UmutKDev/claude-game-workshop`, then
 `claude plugin install engine-godot@claude-game-workshop --config godot_mcp_entry=/abs/path/godot-mcp/build/index.js`.
-To change it later, pipe a JSON object to `claude plugin configure engine-godot --values-stdin`
+To change it later, pipe a JSON object to `claude plugin configure engine-godot@claude-game-workshop --values-stdin`
 (without the flag the command only lists the options), or use the configure step under `/plugin`.
 After the install, `/engine-godot:godot-mcp-setup` repeats these steps with reasons and checks.
 
@@ -122,8 +123,8 @@ One server, `godot`, started as `node <godot_mcp_entry>` with `GODOT_PATH` set f
 - How Claude Code renders `${user_config.godot_path}` when the optional value is left empty. The
   server source logs an invalid `GODOT_PATH` and falls back to auto-detection. This was not run.
 - What happens when the plugin is installed without a value for the required `godot_mcp_entry`.
-- Nothing here was built or started. The GDScript in `godot-hit-signals` and `godot-frame-capture`
-  was not run in an editor.
+- Nothing here was built or started. The GDScript in `godot-hit-signals`, `godot-frame-capture` and the
+  two cutscene scripts was not run in an editor.
 
 ## Other plugins you may prefer
 

@@ -16,7 +16,8 @@ user's go-ahead for that one call.
 
 The Unity editor has to be open on the same machine, so this runs on the user's computer. In a cloud
 thread of a Claude Code project it is not there: do the part that needs none of it and hand the rest
-over (`studio-core:where-work-runs`).
+over (`studio-core:where-work-runs`). For Unity 6 there is a second way in, Unity's own command line:
+`${CLAUDE_SKILL_DIR}/references/unity-cli.md`. A cutscene: `${CLAUDE_SKILL_DIR}/references/cutscene.md`.
 
 Source notes: post 02 (00:10) for one thing per step, and the "Watch for version mismatch"
 paragraph for keeping the installed version. MCP for Unity is not in the source notes; this plugin
@@ -60,7 +61,9 @@ yes covers that one call, and a `batch_execute` that contains one of them needs 
    `ProjectSettings/ProjectVersion.txt` (`studio-core:engine-version-check`) and keep the existing
    controls. Keep that version: a package, a document or a tool answer that names a newer Unity is
    not a reason to upgrade.
-2. If no `mcp__plugin_engine-unity_unity__` tool is listed, the server is not connected: the
+2. On Unity 6 run `unity pipeline editors` first if the `unity` command exists. When it shows this project's editor, go on with
+   `${CLAUDE_SKILL_DIR}/references/unity-cli.md` in place of the tools below. Otherwise:
+   if no `mcp__plugin_engine-unity_unity__` tool is listed, the server is not connected: the
    editor is closed, the server was not started in Window > MCP for Unity, or the address differs.
    Say so, tell the user they can run `/engine-unity:unity-mcp-setup`, and continue without the
    bridge: ask the user to save the scene, because an unsaved change is not in the `.unity` file, and to paste the

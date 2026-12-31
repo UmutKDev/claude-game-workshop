@@ -29,7 +29,7 @@ hit test table, and the engine-choice paragraph (Unreal, `unreal-niagara`).
    - Damage is right, sparks are misplaced or misdirected: part 3 only. Do not touch the damage path.
 4. Reproduce and count before changing anything. Add a temporary log line where damage is applied.
    Ask the user to press Play and hold the weapon inside the target for several frames. With the
-   bridge connected, read the lines back with `unreal_get_output_log`.
+   editor connected, read the lines back with the log tool that `unreal-editor-loop` names for this engine version.
 5. Search the project for every place that applies damage or spawns impact feedback
    (`OnComponentBeginOverlap`, `ApplyDamage`, the spawn calls, anim notifies). More than one trigger
    is the bug.
@@ -69,8 +69,8 @@ hit test table, and the engine-choice paragraph (Unreal, `unreal-niagara`).
 | Hit on the target's left side, then on its right side | sparks start at each contact and leave the surface both times |
 | Hit while the target stands away from the world origin | sparks at the target, not at the origin |
 
-Count broadcasts with `unreal_get_output_log` when the bridge is connected. For spark position, use
-`unreal_capture_viewport` if it shows the play view in this setup; otherwise ask the user to look.
+Count broadcasts in the log when the editor is connected. For spark position, use the capture tool that
+`unreal-editor-loop` names for this engine version if it shows the play view; otherwise ask the user to look.
 Remove the temporary log line afterwards. Report which rows were run, by whom, and which were not.
 
 ## Common mistakes

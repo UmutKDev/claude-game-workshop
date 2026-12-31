@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // Reads a cutscene's scene file and reports what breaks a scene as software: time without a camera,
 // shots that overlap, names nobody declared, a voice longer than its line, and a lasting change that
-// a skip would lose. `compare` holds the game's state after a skip against the state after watching.
+// a skip would lose. `compare` holds the game's state after a skip against the state after watching, and with
+// --plan also against what the plan's "finish" promises.
 // The format is described in skills/cutscene-contract/references/scene-file.md.
 import { readFileSync, realpathSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const USAGE = `usage: node scene-check.mjs <scene.json>... [--names <names.json>]
-       node scene-check.mjs compare <watched.json> <left early.json>... [--ignore <path,path>]
+       node scene-check.mjs compare <watched.json> <left early.json>... [--plan <scene.json>] [--ignore <path,path>]
 Run it from the project folder: sound files are looked up from there.`
 const SLACK = 0.002 // seconds: a start and a length rounded to milliseconds are no gap, and a frame at 240 a second is longer
 const ROW = 40 // characters of a subtitle row, and
@@ -205,6 +206,25 @@ export function checkScene(scene, { names = null, sounds = {} } = {}) {
 // watched, left: two dumps of the game's state. ignore: paths that may differ, each with all below it.
 const ignored = (path, ignore) => ignore.some((one) => path === one || path.startsWith(`${one}.`))
 export const compareStates = (watched, left, ignore = []) => differences(watched, left).filter(([path]) => !ignored(path, ignore))
+// Engines keep 32-bit numbers: 1.6 comes back as 1.600000023841858, and that is no fault of finish().
+const near = (a, b) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) <= Math.max(1e-4, Math.abs(a) * 1e-6)
+  : Array.isArray(a) && Array.isArray(b) ? a.length === b.length && a.every((v, i) => near(v, b[i])) : same(a, b))
+// Holds a dump against the plan's "finish". A dump may hold a name deeper: "bridge.down" is also found as
+// "rules.bridge.down"; where it stands under exactly this name, only that place counts. Without this a finish() that is
+// wrong every time counts as the same. checked: how many names were held against it. broken: [name, promised, found].
+export function againstPlan(finish, state, ignore = []) {
+  const held = flat(state)
+  const result = { checked: 0, broken: [] }
+  for (const [key, want] of flat(finish)) {
+    const exact = held.filter(([path]) => path === key)
+    const all = exact.length ? exact : held.filter(([path]) => path.endsWith(`.${key}`))
+    const found = all.filter(([path]) => !ignored(path, ignore))
+    if (ignored(key, ignore) || (all.length && !found.length)) continue
+    result.checked++
+    result.broken.push(...(found.length ? found.filter(([, value]) => !near(want, value)).map(([path, value]) => [path, want, value]) : [[key, want, undefined]]))
+  }
+  return result
+}
 // How many values of a state the comparison looks at.
 const looked = (value, ignore, path = '') => (ignored(path, ignore) ? 0 : value !== null && typeof value === 'object' ? Object.entries(value).reduce((sum, [key, v]) => sum + looked(v, ignore, path ? `${path}.${key}` : key), 0) : 1)
 
@@ -221,11 +241,11 @@ const read = (path) => {
 
 function main(argv) {
   const comparing = argv[0] === 'compare'
-  const option = comparing ? '--ignore' : '--names'
+  const options = comparing ? ['--ignore', '--plan'] : ['--names']
   const files = []
-  let value = null
+  const given = {}
   for (let i = comparing ? 1 : 0; i < argv.length; i++) {
-    if (argv[i] === option) { value = argv[++i]; if (!value) throw usage(`${option} needs a value`) }
+    if (options.includes(argv[i])) { const option = argv[i]; given[option] = argv[++i]; if (!given[option]) throw usage(`${option} needs a value`) }
     else if (argv[i].startsWith('--')) throw usage(`unknown option ${argv[i]}`)
     else files.push(argv[i])
   }
@@ -234,9 +254,21 @@ function main(argv) {
 
   if (comparing) {
     const watched = read(files[0])
-    const ignore = value?.split(',').map((path) => path.trim()).filter(Boolean) ?? []
+    const ignore = given['--ignore']?.split(',').map((path) => path.trim()).filter(Boolean) ?? []
     const size = looked(watched, ignore)
     if (watched === null || typeof watched !== 'object' || !size) throw Object.assign(new Error(`${files[0]} holds no state${ignore.length ? ' beside what is ignored' : ''}, so nothing can be compared`), { exitCode: 1 })
+    if (given['--plan']) {
+      const finish = read(given['--plan'])?.finish
+      if (!isObject(finish) || !Object.keys(finish).length) throw Object.assign(new Error(`${given['--plan']} has no "finish", so no state can be held against it`), { exitCode: 1 })
+      const { checked, broken } = againstPlan(finish, watched, ignore)
+      if (!checked) throw Object.assign(new Error(`every name of "finish" in ${given['--plan']} is ignored, so no state can be held against it`), { exitCode: 1 })
+      console.log(broken.length ? `${files[0]}: not what "finish" in ${given['--plan']} says, differences: ${broken.length}` : `${files[0]}: holds what "finish" in ${given['--plan']} says, names: ${checked} of ${flat(finish).length}`)
+      for (const [path, want, value] of broken) {
+        const [planned, found] = sideBySide(want, value)
+        console.log(value === undefined ? `  ${path}: the plan says ${planned}, and the dump holds no such name, so nothing shows that finish() sets it` : `  ${path}: the plan says ${planned}, the dump ${found}`)
+      }
+      failed ||= broken.length > 0
+    }
     for (const file of files.slice(1)) {
       const found = compareStates(watched, read(file), ignore)
       console.log(found.length ? `${file}: not the same as ${files[0]}, differences: ${found.length}` : `${file}: the same as ${files[0]}, ${size} values${ignore.length ? `, not looking at ${ignore.join(', ')}` : ''}`)
@@ -244,8 +276,8 @@ function main(argv) {
       failed ||= found.length > 0
     }
   } else {
-    const names = value && read(value)
-    if (value && !Array.isArray(names)) throw Object.assign(new Error(`${value} has to be a list of names`), { exitCode: 1 })
+    const names = given['--names'] ? read(given['--names']) : null
+    if (given['--names'] && !Array.isArray(names)) throw Object.assign(new Error(`${given['--names']} has to be a list of names`), { exitCode: 1 })
     for (const file of files) {
       const scene = read(file)
       const sounds = Object.fromEntries((Array.isArray(scene?.lines) ? scene.lines : []).filter((line) => isText(line?.audio)).map((line) => [line.audio, soundSeconds(line.audio)]))

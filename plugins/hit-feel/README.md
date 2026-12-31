@@ -100,7 +100,7 @@ game, time, clock, world, app, engine, timing or debug (`this.time.timeScale`). 
 ## Settings
 
 Set it when installing with `--config key=value`. Later, pipe a JSON object to
-`claude plugin configure hit-feel --values-stdin`; without the flag the command only lists the options.
+`claude plugin configure hit-feel@claude-game-workshop --values-stdin`; without the flag the command only lists the options.
 
 | Setting | Values | Default | Effect |
 | --- | --- | --- | --- |

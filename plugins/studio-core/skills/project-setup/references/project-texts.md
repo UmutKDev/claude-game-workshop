@@ -138,6 +138,7 @@ In the Claude desktop app, with Claude Code 2.1.302 or newer:
 5. Install there once, after /plugin marketplace add UmutKDev/claude-game-workshop: /plugin install <workshop-godot | workshop-unity | workshop-unreal |
    workshop-web>@claude-game-workshop, and the catalogs that the script gives the threads: gamedev, and
    threejs-skills for three.js. Not studio-coordinator: a signed-in computer gets it from your account.
+   Unreal other than 5.7: in a terminal instead, claude plugin install workshop-unreal@claude-game-workshop.
 6. Keep the app and <the editor> open while a thread works here. It runs commands and edits files in that folder
    without asking each time (auto mode).
 7. If a thread seems stuck, open it: a question about a licence, a version or a permission waits inside the

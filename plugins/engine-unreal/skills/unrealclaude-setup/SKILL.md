@@ -1,8 +1,8 @@
 ---
 name: unrealclaude-setup
 description: >-
-  Compares the project's engine version with the one UnrealClaude declares, states the security and
-  licence facts, and lists the build and install steps for the user to run. Writes no file.
+  For Unreal 5.7: states the security and licence facts of UnrealClaude and lists the build and install
+  steps for the user to run. For 5.8 and later it points to the editor's own server. Writes no file.
 disable-model-invocation: true
 ---
 
@@ -47,9 +47,11 @@ for them.
    (`studio-core:engine-version-check`). UnrealClaude's `.uplugin` declares `"EngineVersion": "5.7.0"`
    and its README says to be on Unreal Engine 5.7. Upstream claims no other version.
    - 5.7: continue.
-   - Any other version: stop and say so. Do not propose changing the project's engine. A version
-     difference is not a reason to upgrade. The user can skip this bridge, try the build against
-     their version knowing nobody claims it works, or look at Epic's own plugin (see the README).
+   - 5.8 or later: stop. The editor carries an MCP server of its own, and nothing has to be built. Show the
+     user the steps in `${CLAUDE_PLUGIN_ROOT}/skills/unreal-editor-loop/references/epic-mcp.md`. `unrealclaude_dir` stays empty.
+   - Older than 5.7: stop and say so. Do not propose changing the project's engine. A version
+     difference is not a reason to upgrade. The user can skip the bridge, or try the build against
+     their version knowing nobody claims it works.
    - Not a version number (a source-built engine uses an identifier): ask which version it is.
 2. State the requirements: Unreal Engine with its `RunUAT` script and whatever that platform needs
    to compile C++, Node.js 18 or later with npm, git. Platforms upstream lists: Win64, Linux, Mac
@@ -85,7 +87,7 @@ for them.
 7. The user opens the project in the editor. The panel is under Tools, "Claude Assistant". With the
    editor open, `curl http://localhost:3000/mcp/status` is upstream's health check.
 8. The value of `unrealclaude_dir` is the absolute path of `<Project>/Plugins/UnrealClaude`. Save it
-   in a terminal with `claude plugin configure engine-unreal --values-stdin` and a JSON object on
+   in a terminal with `claude plugin configure engine-unreal@claude-game-workshop --values-stdin` and a JSON object on
    stdin (without the flag the command only lists the options), or in a session through `/plugin`
    (choose engine-unreal, then its configure step). Leave `unreal_mcp_url` at its default unless
    the editor listens somewhere other than port 3000.

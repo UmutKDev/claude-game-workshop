@@ -114,7 +114,7 @@
     {
       "name": "engine-godot",
       "source": "./plugins/engine-godot",
-      "description": "Everything about Godot in one plugin: editor control through godot-mcp, wired to a server you build from the patched source, a run-and-fix loop, and the Godot side of hit events, frame capture and visual layers.",
+      "description": "Everything about Godot in one plugin: editor control through godot-mcp, wired to a server you build from the patched source, a run-and-fix loop, and the Godot side of hit events, frame capture, visual layers and cutscenes.",
       "category": "game-dev",
       "tags": [
         "godot",
@@ -125,7 +125,7 @@
     {
       "name": "engine-unity",
       "source": "./plugins/engine-unity",
-      "description": "Everything about Unity in one plugin: editor control through MCP for Unity, an existing third-party server you start from the Unity window (the plugin installs nothing), a one-change editor loop, and the Unity side of hit events, frame capture and visual layers. MCP for Unity is not in the source notes; the bridge was added at the owner's request.",
+      "description": "Everything about Unity in one plugin: editor control through MCP for Unity, an existing third-party server you start from the Unity window (the plugin installs nothing), a one-change editor loop, and the Unity side of hit events, frame capture, visual layers and cutscenes. MCP for Unity is not in the source notes; the bridge was added at the owner's request.",
       "category": "game-dev",
       "tags": [
         "unity",
@@ -136,7 +136,7 @@
     {
       "name": "engine-unreal",
       "source": "./plugins/engine-unreal",
-      "description": "Everything about Unreal Engine in one plugin: editor control through your installed UnrealClaude bridge, with its version, security and attribution facts stated, a one-change editor loop, and the Unreal side of hit events, frame capture and visual layers.",
+      "description": "Everything about Unreal Engine in one plugin: a one-change editor loop through the editor's own MCP server (5.8 and later) or your installed UnrealClaude bridge (5.7), with their security facts stated, and the Unreal side of hit events, frame capture, visual layers and cutscenes.",
       "category": "game-dev",
       "tags": [
         "unreal",
@@ -147,7 +147,7 @@
     {
       "name": "engine-web",
       "source": "./plugins/engine-web",
-      "description": "Everything about three.js games in the browser in one plugin: a playable slice with seeded runs and a self-test, playtesting with real input, and the web side of hit events, frame capture, visual layers and sound, with a frame-time probe. It has no editor bridge.",
+      "description": "Everything about three.js games in the browser in one plugin: a playable slice with seeded runs and a self-test, playtesting with real input, and the web side of hit events, frame capture, visual layers, sound and cutscenes, with a frame-time probe. It has no editor bridge.",
       "category": "game-dev",
       "tags": [
         "threejs",
@@ -219,7 +219,7 @@
     {
       "name": "workshop-unreal",
       "source": "./plugins/workshop-unreal",
-      "description": "Bundle for Unreal Engine: the engine-neutral core (game-workshop), engine-unreal and the C++ language server plugin of Anthropic's official marketplace (clangd-lsp). engine-unreal asks at install time for the folder of the UnrealClaude copy that you build and copy into your project first.",
+      "description": "Bundle for Unreal Engine: the engine-neutral core (game-workshop), engine-unreal and the C++ language server plugin of Anthropic's official marketplace (clangd-lsp). Unreal 5.8 and later carry their own MCP server; for 5.7 you build UnrealClaude first.",
       "category": "game-dev",
       "tags": [
         "bundle",

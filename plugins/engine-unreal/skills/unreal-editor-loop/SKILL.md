@@ -1,10 +1,10 @@
 ---
 name: unreal-editor-loop
 description: >-
-  Drives the Unreal Editor through the UnrealClaude tools one change at a time, with a viewport
-  capture before and after and a read of the output log. Use when placing or moving actors, opening
-  a level, capturing the viewport, or inspecting assets or a Blueprint from Claude Code. Not for
-  double damage or misplaced sparks (unreal-hit-overlaps).
+  Drives the Unreal Editor over MCP one change at a time, through Epic's own server (5.8 and later)
+  or UnrealClaude (5.7), with a capture before and after and a read of the log. Use when placing
+  actors, opening a level, building a sequence, or inspecting assets or a Blueprint. Not for double
+  damage or misplaced sparks (unreal-hit-overlaps).
 ---
 
 # Unreal editor loop
@@ -15,6 +15,10 @@ a look at the output log. The reply says which captures and log reads really hap
 The Unreal Editor has to be open on the same machine, so this runs on the user's computer. In a
 cloud thread of a Claude Code project it is not there: do the part that needs none of it and hand
 the rest over (`studio-core:where-work-runs`).
+
+**Which way in.** Unreal 5.8 and later carry an MCP server of their own that reaches further: read
+`${CLAUDE_SKILL_DIR}/references/epic-mcp.md` and run this loop with its tools. The tool table and the steps that name
+`unreal_` tools below are for 5.7 with UnrealClaude. A cutscene: `${CLAUDE_SKILL_DIR}/references/cutscene.md`.
 
 Source notes: post 16 (00:16.8), post 02 (00:10), and the tools-table row for UnrealClaude.
 
@@ -48,7 +52,7 @@ action in this conversation.
 
 1. Answer in the user's language. Read the engine version from the project's `.uproject`
    (`studio-core:engine-version-check`) and keep the existing controls. UnrealClaude declares
-   engine 5.7.0; if the project differs, say so before using any tool.
+   engine 5.7.0. For 5.8 and later take the editor's own server; for an older one say that nobody claims it works.
 2. Call `unreal_status`. If it is the only tool listed, or it reports no connection, the editor is
    not running or the bridge cannot reach it. Tell the user. When the tools are missing altogether,
    say they can run `/engine-unreal:unrealclaude-setup`. Stop editing, and do not start the editor

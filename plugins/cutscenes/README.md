@@ -30,7 +30,7 @@ Its reference files:
 | --- | --- |
 | `references/scene-forms.md` | Eight forms from play itself to video made beforehand, with games that chose them, and how to plan round faces and hands the game cannot animate |
 | `references/scene-file.md` | The format of the plan file, what the check calls an error and what a note, and how two states are compared |
-| `references/finish-and-skip.md` | The one way out, what a jump to the end does in Godot, Unity, Unreal and three.js, nine trials for leaving a scene, and what the player is owed |
+| `references/finish-and-skip.md` | The one way out, what the engines' own calls leave half done, nine trials for leaving a scene, and what the player is owed |
 
 ## Script
 
@@ -38,13 +38,14 @@ Its reference files:
 
 ```bash
 node scripts/scene-check.mjs cutscenes/opening.json --names cutscenes/names.json
-node scripts/scene-check.mjs compare watched.json left-first.json left-middle.json --ignore clock
+node scripts/scene-check.mjs compare watched.json left-first.json left-middle.json --plan cutscenes/opening.json --ignore clock
 ```
 
 The first form reads the plan file. Errors, with exit code 1, are what breaks: a moment without a camera,
 overlapping shots, a name the project does not have, a voice longer than its line, a lasting change that
 `finish` does not set. Subtitle length, reading speed and two nearly equal shots in a row are notes. The
-second form compares dumps of the game's state after watching and after leaving early.
+second form compares dumps of the game's state after watching and after leaving early, and with `--plan` holds the watched one
+against what `finish` promises.
 
 It gives no mark. A file without an error can still be a dull scene.
 
@@ -65,7 +66,7 @@ the engine, and judging it needs a person with sound on.
 | Plugin | What it adds, if installed |
 | --- | --- |
 | `studio-team` | the narrative page that lists which moments get a scene, and the `cutscene` flow of a work order |
-| `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` | the editor loop, or the browser playtest, for building and trying it |
+| `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` | one page each on building, leaving and trying a scene there, with scripts, and the editor loop or the browser playtest |
 | `game-audio`, `gen-media` | ambience and music, a spoken line, a missing motion |
 | `asset-pipeline` | the licence record of every file that is added |
 
@@ -100,8 +101,7 @@ finished in stills, and nobody has judged which one tells its moment best.
   AnimationPlayer, and a browser game plays a scene with a few lines of its own code.
 - It makes no video and no voice, and it does not lip-sync.
 - It does not check for flashing pictures. The limits are linked in `references/finish-and-skip.md`.
-- What it says about the engines was read from their documentation and source on 2026-12-31. It was not run
-  in Godot, Unity or Unreal.
+- What it says about Unreal 5.9 and three.js r188 was run on 2026-12-31. Godot and Unity were only read.
 
 ## Tests
 

@@ -85,9 +85,9 @@ message is in English.
 
 ## Settings
 
-Set them when installing with `--config key=value`. Later, `claude plugin configure studio-core` shows
+Set them when installing with `--config key=value`. Later, `claude plugin configure studio-core@claude-game-workshop` shows
 the options and which are unset. To change one, pipe a JSON object of values to
-`claude plugin configure studio-core --values-stdin`, or use the interactive `/plugin configure` flow.
+`claude plugin configure studio-core@claude-game-workshop --values-stdin`, or use the interactive `/plugin configure` flow.
 
 | Setting | Values | Default | Effect |
 | --- | --- | --- | --- |

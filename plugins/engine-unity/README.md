@@ -2,8 +2,8 @@
 
 Connects Claude Code to the Unity editor through [MCP for Unity](https://github.com/CoplayDev/unity-mcp)
 (CoplayDev/unity-mcp), over the local HTTP server that you start from its Unity window. On top of
-the connection it adds a one-change editor loop and the Unity side of three disciplines: the hit
-contract, frame capture and layer switches. It installs nothing and starts nothing.
+the connection it adds a one-change editor loop and the Unity side of four disciplines: the hit
+contract, frame capture, layer switches and cutscenes. It installs nothing and starts nothing.
 
 ## Where this plugin comes from
 
@@ -54,7 +54,7 @@ Installing this plugin installs `studio-core` too. Every skill here starts from
 | Skill | Triggered by | What it does |
 | --- | --- | --- |
 | `unity-mcp-setup` | you (`/engine-unity:unity-mcp-setup`) | States what MCP for Unity sends and can do, lists the steps for you to perform, checks the connection and the duplicate registration. |
-| `unity-editor-loop` | Claude or you | Confirms which editor answers and that it is idle, reads the console, makes one change, runs tests or play mode, reads the result and records it. Its `references/language-server.md` says how to add a language server for C# errors after an edit. |
+| `unity-editor-loop` | Claude or you | Confirms which editor answers and that it is idle, reads the console, makes one change, runs tests or play mode, reads the result and records it. Its `references/language-server.md` says how to add a language server for C# errors after an edit, `references/unity-cli.md` describes Unity's own command line, and `references/cutscene.md` how a cutscene is built, left and tried, with three scripts. |
 | `unity-hit-triggers` | Claude or you | The Unity side of the hit contract: a trigger hitbox enabled only during active frames, a per-swing set of targets, one event with the hit data. Holds the `WeaponHitbox` script. |
 | `unity-frame-capture` | Claude or you | The Unity side of a benchmark run: a `FrameProbe` component that skips a warm-up, samples frame time, draw calls and triangles, and writes one frame time per line. |
 | `unity-local-dialogue` | Claude or you | A character that answers free text with LLMUnity, a language model inside the game: the model's licence, the limits that are open by default, fallback lines, and the rule that text never changes game state. |
@@ -62,8 +62,7 @@ Installing this plugin installs `studio-core` too. Every skill here starts from
 | `unity-layer-switches` | Claude or you | Where each visual layer's on and off switch lives in Unity, per render pipeline, so a layer can be toggled for a before and after frame. |
 
 `unity-hit-triggers`, `unity-frame-capture` and `unity-layer-switches` are the Unity side of `hit-feel`,
-`perf-budget` and `render-pipeline`, which hold
-the engine-neutral method. Each works without that plugin: it names it, and the linked `gamedev`
+`perf-budget` and `render-pipeline`, which hold the engine-neutral method. Each works without that plugin: it names it, and the linked `gamedev`
 skills it points to, as a suggestion when missing. Agents: none. Hooks: none.
 
 ## Setting
@@ -72,8 +71,7 @@ skills it points to, as a suggestion when missing. Agents: none. Hooks: none.
 | --- | --- | --- | --- |
 | `unity_mcp_url` | string | no, default `http://127.0.0.1:8080/mcp` | Address of the MCP endpoint of the local server: the HTTP URL shown in the Unity window (`http://127.0.0.1:8080` by default in upstream's code) with `/mcp` appended. Change it only when you changed that URL, and keep the `/mcp` ending. |
 
-To change it, pipe a JSON object to `claude plugin configure engine-unity --values-stdin` (without
-the flag the command only lists the options), or use the configure step under `/plugin`.
+Change it with the configure step under `/plugin`, or pipe JSON to `claude plugin configure engine-unity@claude-game-workshop --values-stdin`.
 
 ## MCP server
 
@@ -123,8 +121,8 @@ folder, or switch this plugin's `unity` server off under `/mcp`.
 ## Not verified
 
 Nothing here was installed, started or run. Tool names, groups and behaviour come from upstream's
-text. The C# in `unity-hit-triggers` and `unity-frame-capture` was not compiled, and the editor
-labels in `unity-layer-switches` were not checked in an editor. Not checked: how Claude Code
+text. The C# in `unity-hit-triggers` and `unity-frame-capture` was not compiled, the three cutscene scripts only
+against stubs written by hand, and the editor labels in `unity-layer-switches` were not checked in an editor. Not checked: how Claude Code
 treats the `http` server while the Unity server is down, how it lists the tools when upstream's
 `UnityMCP` entry and this plugin are both active. The default address uses `127.0.0.1` because
 upstream's code binds the server to that address, IPv4 only; `localhost` can resolve to IPv6
@@ -132,9 +130,8 @@ first and then fail to connect.
 
 ## Another plugin you may prefer
 
-A fact from outside the source notes: the official marketplace `claude-plugins-official` lists a
-plugin by Unity Technologies, `unity`. You may prefer it to this community bridge. Its repository
-was not read here, so what it does, which Unity versions it supports and its licence are not stated.
+On Unity 6 Unity's own free command line can be the better way in, and Unity Technologies has a plugin of its own around it.
+[unity-cli.md](skills/unity-editor-loop/references/unity-cli.md) compares the ways, read on 2026-12-31 and not run.
 
 ## Upstream
 

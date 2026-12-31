@@ -51,8 +51,8 @@ the four above are the long-standing ones.
    the run (`--notes` in the perf-budget record command).
 5. Drive the route as the baseline describes it for the warm-up length.
 6. Open the console and enter `CsvProfile Start`. Drive the route for the capture length. Enter
-   `CsvProfile Stop`. The user types both commands. Do not call the bridge's hidden
-   `run_console_command` tool for them unless the user asks for that exact action
+   `CsvProfile Stop`. The user types both commands. Do not send console commands through
+   the bridge or the editor's own server for them unless the user asks for that exact action
    (`unreal-editor-loop`).
 7. Find the newest file under the project's `Saved/Profiling/CSV` folder.
 8. Read its header row. In the versions this was written against, the frame time column is named

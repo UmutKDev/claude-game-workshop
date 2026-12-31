@@ -13,7 +13,7 @@ This folder holds no file of another repository. The marketplace links; it does 
 | `link` | How the marketplace links the source |
 | `used_by` | The plugin of ours that uses the source, or a list of them. The field is absent when no plugin uses it. |
 | `marketplace_entry` | The name of the marketplace entry. Only marketplace entries have it. |
-| `pin` | The full 40-character id of the commit the entry is pinned to. In most entries it is the commit that was reviewed. In the `unity-agent-plugin` and `unreal-engine-skills-for-claude-code` entries the repository was not read. The id there is the commit that Anthropic's official marketplace listed. Sites do not have this field. |
+| `pin` | The full 40-character id of the commit the entry is pinned to. It is the commit that was reviewed. Sites, and a program that has documentation and no public repository, do not have this field. |
 | `pinned_ref`, `commit_date` | Where the commit was taken from, and its date |
 | `license`, `license_parts` | The licence, in the form the source writes it. When parts of a repository carry different terms, `license_parts` lists each part separately. |
 | `in_source_document`, `posts` | Whether the source document names the source and, if it does, in which post |
@@ -64,7 +64,7 @@ The script normally exits with code 0. With the `--strict` option it exits with 
 
 ## Updating a commit
 
-A pin means "we read this version". Two entries are outside this: the `unity-agent-plugin` and `unreal-engine-skills-for-claude-code` repositories were not read, and their ids are the commits the official marketplace listed. Do not change an id before you have read the new commit.
+A pin means "we read this version". Do not change an id before you have read the new commit.
 
 1. Read the difference between the old commit and the new one. Look at whether the licence, the installation steps and the skill names changed.
 2. In `registry.json`, update the `pin`, `commit_date` and `checked` fields. Write all 40 characters of the id. If the difference calls for it, correct the `license` and `caveats` fields too.

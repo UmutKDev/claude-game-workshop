@@ -6,12 +6,13 @@ marketplace and the Unity plugin in one step. It has no skills, agents, hooks or
 | Installed by this bundle | What it adds |
 | --- | --- |
 | `game-workshop` | the engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes` |
-| `engine-unity` | everything about Unity: the editor bridge through MCP for Unity, the editor loop, and the Unity side of hit events, frame capture and visual layers |
+| `engine-unity` | everything about Unity: the editor bridge through MCP for Unity, the editor loop, and the Unity side of hit events, frame capture, visual layers and cutscenes |
 | `csharp-lsp` | C# errors after an edit and go to definition, from Anthropic's official marketplace |
 
 ## Before you use it
 
-`engine-unity` asks for nothing at install time. It connects to the local HTTP server of
+`engine-unity` asks for nothing at install time. On Unity 6 there are two ways to the editor: Unity's own command line
+([unity-cli.md](../engine-unity/skills/unity-editor-loop/references/unity-cli.md)), or the server below. The plugin connects to the local HTTP server of
 [MCP for Unity](https://github.com/CoplayDev/unity-mcp), which you install and start yourself. Until
 that server runs, the editor tools are not listed. You do every step:
 

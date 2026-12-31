@@ -41,7 +41,8 @@ cloned, installed, built or run, so every statement below comes from the reposit
 1. Answer in the user's language. Read `m_EditorVersion` from `ProjectSettings/ProjectVersion.txt`
    (`studio-core:engine-version-check`). Upstream's README states "Unity 2021.3 LTS → 6.x", and
    the package manifest declares `"unity": "2021.3"`. If the project is older, stop and say so.
-   Do not propose a Unity upgrade so that the package fits.
+   Do not propose a Unity upgrade so that the package fits. On Unity 6 say that Unity's own command line is a second way, with
+   no separate server to start: `${CLAUDE_PLUGIN_ROOT}/skills/unity-editor-loop/references/unity-cli.md`. The user chooses.
 2. State the facts from the table above. Do not soften them and do not dramatise them. Ask whether
    to continue.
 3. State what the user needs installed: Python 3.10 or later with `uv`, and `git` on PATH because
@@ -71,7 +72,7 @@ cloned, installed, built or run, so every statement below comes from the reposit
    `127.0.0.1`. The MCP endpoint is that address plus `/mcp`. This plugin's option `unity_mcp_url`
    defaults to `http://127.0.0.1:8080/mcp`, which matches that default. If the user
    changed the address in the Unity window, they save the window's value with `/mcp` appended, for
-   example `http://127.0.0.1:8090/mcp`: in a terminal with `claude plugin configure engine-unity
+   example `http://127.0.0.1:8090/mcp`: in a terminal with `claude plugin configure engine-unity@claude-game-workshop
    --values-stdin` and a JSON object on stdin (without the flag the command only lists the
    options), or in a session through `/plugin` (choose engine-unity, then its configure step). If
    the default does not connect although the server runs, they set `http://127.0.0.1:8080/mcp`:

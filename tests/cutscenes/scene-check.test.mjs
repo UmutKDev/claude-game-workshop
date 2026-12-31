@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { checkScene, compareStates, wavSeconds } from '../../plugins/cutscenes/scripts/scene-check.mjs'
+import { againstPlan, checkScene, compareStates, wavSeconds } from '../../plugins/cutscenes/scripts/scene-check.mjs'
 
 const script = fileURLToPath(new URL('../../plugins/cutscenes/scripts/scene-check.mjs', import.meta.url))
 const formatPage = fileURLToPath(new URL('../../plugins/cutscenes/skills/cutscene-contract/references/scene-file.md', import.meta.url))
@@ -176,6 +176,21 @@ test('two states are the same, or the difference is named by its path', () => {
   assert.deepEqual(compareStates(watched, { ...watched, seen: [] }), [['seen.0', 'opening', undefined]])
 })
 
+test('a state is held against what the plan promises', () => {
+  const finish = { 'bridge.down': true, chain: { place: [600, 200, 250] } }
+  const state = { rules: { bridge: { down: true } }, actors: { chain: { place: [600, 200, 250] } } }
+  const broken = (dump, ignore) => againstPlan(finish, dump, ignore).broken
+  assert.deepEqual(againstPlan(finish, state), { checked: 2, broken: [] })
+  assert.deepEqual(broken({ ...state, rules: { bridge: { down: false } } }), [['rules.bridge.down', true, false]])
+  assert.deepEqual(broken({ rules: { drawbridge: { down: true } }, actors: state.actors }), [['bridge.down', true, undefined]], 'a name that only ends alike is another one')
+  assert.deepEqual(againstPlan(finish, { actors: state.actors }, ['bridge']), { checked: 1, broken: [] })
+  assert.deepEqual(againstPlan(finish, { ...state, rules: { bridge: { down: false } } }, ['rules.bridge.down']), { checked: 1, broken: [] }, 'the path that is printed can be ignored')
+  assert.deepEqual(broken({ ...state, bridge: { down: true }, rules: { bridge: { down: false } } }), [], 'the exact name counts, not a second place')
+  const single = againstPlan({ place: [1.6, 0, 2.4], height: 3.3 }, { place: [1.6, 0, 2.4].map(Math.fround), height: Math.fround(3.3) })
+  assert.deepEqual(single.broken, [], '32-bit numbers of an engine')
+  assert.equal(againstPlan({ height: 3.3 }, { height: 3.31 }).broken.length, 1)
+})
+
 test('the command line: exit codes, a linked folder, and no silent pass', () => {
   const dir = mkdtempSync(join(tmpdir(), 'scene-check-'))
   const file = (name, value) => { writeFileSync(join(dir, name), typeof value === 'string' ? value : JSON.stringify(value)); return name }
@@ -201,6 +216,15 @@ test('the command line: exit codes, a linked folder, and no silent pass', () => 
     assert.match(other.text, /other.json: not the same as watched.json, differences: 2/)
     assert.match(other.text, /door: watched true, left early false/)
     assert.equal(go('compare', 'watched.json', file('late.json', { door: true, clock: 1 }), '--ignore', 'clock').code, 0)
+    const plan = file('plan.json', { ...scene, finish: { door: true } })
+    assert.equal(go('compare', 'watched.json', 'same.json', '--plan', plan).code, 0)
+    const wrong = go('compare', file('shut.json', { door: false }), 'shut.json', '--plan', plan)
+    assert.equal(wrong.code, 1, 'a finish() that is wrong every time is not the same as a right one')
+    assert.match(wrong.text, /door: the plan says true, the dump false/)
+    assert.match(go('compare', file('other-name.json', { gate: true }), 'other-name.json', '--plan', plan).text, /holds no such name/)
+    assert.equal(go('compare', 'watched.json', 'same.json', '--plan', file('no-finish.json', {})).code, 1)
+    assert.equal(go('compare', 'watched.json', 'same.json', '--plan').code, 2)
+    assert.match(go('compare', 'watched.json', 'same.json', '--plan', plan, '--ignore', 'door').text, /every name of "finish"/)
     assert.equal(go('compare', file('empty.json', {}), 'empty.json').code, 1, 'two empty dumps prove nothing')
     assert.match(go('compare', 'watched.json', 'other.json', '--ignore', 'door,clock').text, /nothing can be compared/)
     assert.equal(go('compare', file('mark.json', `\uFEFF${JSON.stringify({ door: true, clock: 7 })}`), 'same.json').code, 0, 'a byte order mark is no fault')

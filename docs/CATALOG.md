@@ -343,7 +343,7 @@ The editor bridge (MCP), the editor loop and the engine-specific side of each di
 
 ### engine-godot
 
-Everything about Godot in this marketplace: editor control through a godot-mcp server that you build from the patched source, a run-and-fix loop, and the Godot side of hit events, frame capture and visual layers. It ships no server code and never launches the published npm package, which predates a security fix.
+Everything about Godot in this marketplace: editor control through a godot-mcp server that you build from the patched source, a run-and-fix loop, and the Godot side of hit events, frame capture, visual layers and cutscenes. It ships no server code and never launches the published npm package, which predates a security fix.
 
 Install: `/plugin install engine-godot --marketplace UmutKDev/claude-game-workshop`
 
@@ -368,7 +368,7 @@ Also installs: `studio-core@claude-game-workshop`
 
 ### engine-unity
 
-Connects Claude Code to the Unity editor through the local HTTP server of MCP for Unity (CoplayDev/unity-mcp) that you start from its Unity window, and adds a one-change editor loop and the Unity side of the hit contract, frame capture and layer switches. It installs and starts nothing, and it is an addition made at the owner's request: MCP for Unity is not in the source notes this marketplace was distilled from.
+Connects Claude Code to the Unity editor through the local HTTP server of MCP for Unity (CoplayDev/unity-mcp) that you start from its Unity window, and adds a one-change editor loop and the Unity side of the hit contract, frame capture, layer switches and cutscenes. It installs and starts nothing, and it is an addition made at the owner's request: MCP for Unity is not in the source notes this marketplace was distilled from.
 
 Install: `/plugin install engine-unity --marketplace UmutKDev/claude-game-workshop`
 
@@ -394,7 +394,7 @@ Also installs: `studio-core@claude-game-workshop`
 
 ### engine-unreal
 
-Everything about Unreal Engine in this marketplace: editor control through the UnrealClaude MCP bridge that you built and installed in your own project, a one-change editor loop, and the Unreal side of hit events, frame capture and visual layers. It ships none of UnrealClaude and states its engine version, security and attribution facts.
+Everything about Unreal Engine in this marketplace: a one-change editor loop through the editor's own MCP server (5.8 and later) or through the UnrealClaude bridge that you built (5.7), and the Unreal side of hit events, frame capture, visual layers and cutscenes. It ships none of UnrealClaude and states its engine version, security and attribution facts.
 
 Install: `/plugin install engine-unreal --marketplace UmutKDev/claude-game-workshop`
 
@@ -404,11 +404,11 @@ Also installs: `studio-core@claude-game-workshop`
 
 | Skill | Kind | What it does |
 | --- | --- | --- |
-| `engine-unreal:unreal-editor-loop` | Knowledge | Drives the Unreal Editor through the UnrealClaude tools one change at a time, with a viewport capture before and after and a read of the output log. |
+| `engine-unreal:unreal-editor-loop` | Knowledge | Drives the Unreal Editor over MCP one change at a time, through Epic's own server (5.8 and later) or UnrealClaude (5.7), with a capture before and after and a read of the log. |
 | `engine-unreal:unreal-frame-capture` | Knowledge | Captures frame times and draw calls in Unreal Engine 5 with console commands only: stat unit, stat scenerendering and the CSV profiler. |
 | `engine-unreal:unreal-hit-overlaps` | Knowledge | Applies the hit contract in Unreal: begin-overlap with a per-swing set of hit actors, one delegate, effects spawned at the hit point along the hit normal. |
 | `engine-unreal:unreal-layer-switches` | Knowledge | Lists where the on and off switch of each visual layer lives in Unreal Engine 5: Post Process Volume settings, shadow flags, fog and cloud actors, and Niagara. |
-| `engine-unreal:unrealclaude-setup` | Action (the user starts it) | Compares the project's engine version with the one UnrealClaude declares, states the security and licence facts, and lists the build and install steps for the user to run. |
+| `engine-unreal:unrealclaude-setup` | Action (the user starts it) | For Unreal 5.7: states the security and licence facts of UnrealClaude and lists the build and install steps for the user to run. |
 
 #### Settings
 
@@ -419,7 +419,7 @@ Also installs: `studio-core@claude-game-workshop`
 
 ### engine-web
 
-Starts a three.js playable slice with no build step, where game rules are pure state that node can test and a restart leaves nothing behind. Adds a playtest procedure that uses real key or touch input and reports run and unrun checks separately, and the web side of the hit contract, frame capture, layer switches and sound.
+Starts a three.js playable slice with no build step, where game rules are pure state that node can test and a restart leaves nothing behind. Adds a playtest procedure that uses real key or touch input and reports run and unrun checks separately, and the web side of the hit contract, frame capture, layer switches, sound and cutscenes.
 
 Install: `/plugin install engine-web --marketplace UmutKDev/claude-game-workshop`
 
@@ -567,8 +567,9 @@ None of these sources is a marketplace entry. Their pinned commit ids and known 
 | [MCP for Blender (community, formerly blender-mcp)](https://github.com/ahujasid/mcp-for-blender) | not in the source document | guide only | `blender-bridge` | GPL-3.0-or-later (MIT up to and including version 2.3.4) |
 | [Blender MCP (official, Blender Lab)](https://projects.blender.org/lab/blender_mcp) | not in the source document | guide only | `blender-bridge` | GPL-3.0-or-later |
 | [MCP for Unity](https://github.com/CoplayDev/unity-mcp) | not in the source document | bridge plugin | `engine-unity` | MIT |
-| [Unity (Unity's official Claude Code plugin)](https://github.com/Unity-Technologies/unity-agent-plugin) | not in the source document | guide only | none | Not read |
-| [Unreal Engine Skills for Claude Code (Epic Games)](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | not in the source document | guide only | none | Not read |
+| [Unity (Unity's official Claude Code plugin)](https://github.com/Unity-Technologies/unity-agent-plugin) | not in the source document | guide only | `engine-unity` | Unity Companion License |
+| [Unity CLI with the Pipeline package](https://docs.unity.com/en-us/unity-cli/use-unity-cli.md) | not in the source document | guide only | `engine-unity` | Free of charge; the package com.unity.pipeline is under the Unity Terms of Service |
+| [Unreal Engine Skills for Claude Code (Epic Games)](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | not in the source document | guide only | `engine-unreal` | MIT |
 | [Code intelligence plugins of Anthropic's official marketplace](https://github.com/anthropics/claude-plugins-official) | not in the source document | dependency of our bundles | `workshop-unity`, `workshop-unreal`, `workshop-web`, `game-workshop-full` | Apache-2.0 |
 | [TRELLIS.2 (NVIDIA)](https://github.com/microsoft/TRELLIS.2) | not in the source document | guide only | `gen-media` | MIT, with non-commercial parts in the documented export path |
 | [UniRig (NVIDIA)](https://github.com/VAST-AI-Research/UniRig) | not in the source document | guide only | `gen-media` | MIT, with a GPL-3.0-or-later part |

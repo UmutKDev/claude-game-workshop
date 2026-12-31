@@ -4,7 +4,7 @@ Starts a browser game the way the source notes describe: one action, one goal, o
 a fast retry, built from primitives, with controls and camera working before anything visual. The
 plugin ships a three.js slice with no build step whose rules are pure state that node can test, a
 playtest procedure that keeps real input, synthetic checks and unrun checks apart, and the web side
-of four disciplines: hit events, frame capture, layer switches and sound.
+of five disciplines: hit events, frame capture, layer switches, sound and cutscenes.
 
 Install:
 
@@ -21,15 +21,15 @@ Claude loads these on its own when the situation fits.
 
 | Skill | What it does |
 | --- | --- |
-| `web-real-input-playtest` | The playtest method: start, fail on purpose and restart with real key or touch input, then score, control state and console errors. Keeps real input, synthetic checks and unrun checks apart, lists the template's URL parameters, and says where a web build leaks state across a restart. |
+| `web-real-input-playtest` | The playtest method: start, fail on purpose and restart with real key or touch input, then score, control state and console errors. Keeps real input, synthetic checks and unrun checks apart, lists the template's URL parameters, and says where a web build leaks state across a restart. Its `references/cutscene.md`, with `kit/scene.js`, says how a cutscene is played, left and reviewed in three.js. |
 | `web-version-facts` | Reads the installed three.js revision from the lockfile or the import map, keeps it, and checks every API taken from guidance for another revision before it is used. Its `references/language-server.md` says how to add a language server for TypeScript and JavaScript errors after an edit. |
 | `web-hit-events` | The web side of the hit contract: a per-frame box overlap test feeds a per-swing ledger, so one swing gives one hit event. The ledger kit itself is in the `hit-feel` plugin. |
 | `web-frame-capture` | The web side of a benchmark run: a probe the dev build loads, which times animation frames and adds up three.js draw calls and triangles over every render pass of a frame. A second file counts draws on the WebGL2 context when the renderer is not reachable. |
 | `web-layer-switches` | Where each visual layer's on and off switch lives in three.js, with the composer passes that r188 removed marked, and what a switch must put back. |
 | `web-audio` | Sound with the Web Audio API: the context starts in the first key or pointer press, sounds sit on the audio clock, a restart stops every voice, and one sound can be rendered to a WAV file that `game-audio` measures. |
 
-The last four are the web side of `hit-feel`, `perf-budget`, `render-pipeline` and `game-audio`, which
-hold the engine-neutral method. Each works without that plugin and names it as a suggestion when it is
+The last four are the web side of `hit-feel`, `perf-budget`, `render-pipeline` and `game-audio`, and the cutscene page that of
+`cutscenes`, which hold the engine-neutral method. Each works without that plugin and names it as a suggestion when it is
 missing.
 
 Two related skills apply to every engine and live in other plugins: `restart-and-state-reset` in

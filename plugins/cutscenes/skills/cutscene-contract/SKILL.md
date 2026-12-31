@@ -17,7 +17,7 @@ The plan and the check run anywhere, also in a cloud thread; the state trials wh
 editor and judging rhythm, acting and sound need the program and a person: `studio-core:where-work-runs`.
 
 Source notes: none for this skill; it was added at the owner's request. The sources read on 2026-12-31 are linked in the
-reference files. No engine's behaviour was run.
+reference files. What was run, and what was only read, stands beside each engine.
 
 ## The rules
 
@@ -55,10 +55,10 @@ reference files. No engine's behaviour was run.
    stand before there is anything to see: begin step 6 with this one.
 6. Build `enter()`, the scene's own clock and `finish()` as `${CLAUDE_SKILL_DIR}/references/finish-and-skip.md` describes
    them. Let the code read the scene file when it can.
-7. Run the trials of that page and compare the states:
+7. Run the trials of that page. Compare the states with each other, and the watched one with the plan:
 
    ```bash
-   node "${CLAUDE_PLUGIN_ROOT}/scripts/scene-check.mjs" compare watched.json left-first.json left-middle.json left-last.json
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/scene-check.mjs" compare watched.json left-first.json left-middle.json left-last.json --plan cutscenes/<id>.json
    ```
 
    Keep the ones that need no engine as automated tests in the project's own runner.
@@ -71,22 +71,19 @@ reference files. No engine's behaviour was run.
    Check the file after each, and the stills of the shots it touched.
 10. Ask a person to watch it once, with sound, from the moment before it to the first seconds after it.
 
-For building it in an open editor, load the engine's loop when its plugin is installed: `engine-godot:godot-run-fix-loop`,
-`engine-unity:unity-editor-loop` or `engine-unreal:unreal-editor-loop`; for a browser game
-`engine-web:web-real-input-playtest`, and `engine-web:web-audio`, because a browser is silent until the first key press or
-click: an opening waits for one. If it is not installed, name it as a suggestion and follow the steps above. The Unity
-and Unreal bridges have no timeline tool: in Unity write an editor script that builds the timeline from the scene file, and
-ask before it is run; in Unreal the user sets the shots in Sequencer from the file, or allows a script by name. Other
-parts, each only if installed, else as a suggestion: ambience and music `game-audio:sfx-ambience-music`, a spoken line
-`gen-media:voice-with-kokoro`, a missing motion `gen-media:motion-with-motionbricks`, and `asset-pipeline:license-ledger`
-for every file that is added.
+How this is built, left and tried in the project's engine stands in `references/cutscene.md` of one skill of its plugin:
+`engine-godot:godot-run-fix-loop`, `engine-unity:unity-editor-loop`, `engine-unreal:unreal-editor-loop`, or for a browser game
+`engine-web:web-real-input-playtest`. If the plugin is installed, load the skill and read that page before step 4; if it is not, name
+it as a suggestion and follow the steps above. Other parts, each only if installed, else as a suggestion: ambience and music
+`game-audio:sfx-ambience-music`, a spoken line `gen-media:voice-with-kokoro`, a missing motion `gen-media:motion-with-motionbricks`, and
+`asset-pipeline:license-ledger` for every file that is added.
 
 ## Verify
 
 | Check | Expected |
 | --- | --- |
 | `scene-check.mjs` on every scene file | exit code 0, and each note is answered or accepted |
-| `compare` of the watched run with each early exit | the same state; every ignored path has a reason |
+| `compare` of the watched run with each early exit, with `--plan` | the same state, and the one `finish` promises: a `finish()` that is wrong every time also gives equal states. Every ignored path has a reason |
 | The skip input given five times in a row, and held past the end | at most one skip, and no command reaches the game |
 | Retry, load and a second visit | the scene plays or not, as `plays` says, and the state holds what `finish` sets |
 | Pause during a line | picture, voice and text stop and go on together |

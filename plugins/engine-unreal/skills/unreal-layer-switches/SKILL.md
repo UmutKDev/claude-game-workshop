@@ -46,9 +46,9 @@ Most full-screen layers are settings of a Post Process Volume.
    the installed copy of the engine for the name. If it is not there, do not guess a replacement:
    load the upstream skill named in step 5, or ask the user. Looking a name up online is the
    user's decision; ask before doing it.
-4. Take the two frames from the same view, switch off and switch on. With this plugin's bridge
-   connected and the editor running, its viewport capture tool `unreal_capture_viewport` can take
-   the two frames; `unreal-editor-loop` gives the order. Otherwise ask the user for them.
+4. Take the two frames from the same view, switch off and switch on. With the editor connected,
+   the capture tool that `unreal-editor-loop` names for this engine version can take the two frames;
+   that skill gives the order. Otherwise ask the user for them.
 5. For API detail: if the gamedev plugin is installed, load `gamedev:unreal-niagara` for particle
    effects and `gamedev:game-visuals` for lighting and atmosphere choices. If it is not installed,
    name them as suggestions and continue.

@@ -8,7 +8,7 @@ A Claude Code plugin marketplace for making games. It gives Claude the method to
 
 - **A working method.** Start from the player's problem. Pick two or three techniques by name. Change one thing at a time and compare the result in the same fixed frame. Report what you tested and what you could not test, separately.
 - **Hooks that enforce the method.** They read the engine and its version from the project files. They remind Claude to turn a general request such as "make it realistic" into named techniques. They ask you before a version upgrade and before a commit adds an asset that has no licence record. If game files changed and the reply mentions no check, they stop Claude once and ask for a report.
-- **One plugin per engine.** Everything about Godot, Unity, Unreal or three.js in the browser lives in that engine's plugin: the editor bridge and the editor loop where the engine has an editor, and the engine side of hit events, frame capture and visual layers. The method and the disciplines stay engine-neutral and work without an engine plugin.
+- **One plugin per engine.** Everything about Godot, Unity, Unreal or three.js in the browser lives in that engine's plugin: the editor bridge and the editor loop where the engine has an editor, and the engine side of hit events, frame capture, visual layers and cutscenes. The method and the disciplines stay engine-neutral and work without an engine plugin.
 - **A studio roster.** Ten roles in three tiers, each keeping one design document in the game project.
 - **A studio that runs in threads.** In a Claude Code project a coordinator splits your request into work orders, cloud threads build and check them, and your computer gets one list of what only it and you can do. See [Run a game as a studio](#run-a-game-as-a-studio-a-claude-code-project).
 - **Runnable tools.** Reference code that tests that one swing deals damage once, a frame-time log, audio measurement, a licence checker, and a three.js starter template that runs in the browser.
@@ -81,8 +81,8 @@ Each engine bundle installs `game-workshop`, the one plugin that holds everythin
 | Engine | Bundle | Installs | Prepare first |
 | --- | --- | --- | --- |
 | Godot | `workshop-godot` | `game-workshop`, `engine-godot`, `gdscript-lsp` | Build godot-mcp from source. `engine-godot` asks for the path of its `build/index.js` when it is installed. |
-| Unity | `workshop-unity` | `game-workshop`, `engine-unity`, `csharp-lsp` | Nothing at install time. Before use, add MCP for Unity to the Unity project and start its local server from the Unity window. |
-| Unreal Engine | `workshop-unreal` | `game-workshop`, `engine-unreal`, `clangd-lsp` | Build UnrealClaude and copy it into your Unreal project. `engine-unreal` asks for that folder when it is installed. |
+| Unity | `workshop-unity` | `game-workshop`, `engine-unity`, `csharp-lsp` | Nothing at install time. Before use, add MCP for Unity to the Unity project and start its local server from the Unity window. On Unity 6 Unity's own command line can take its place. |
+| Unreal Engine | `workshop-unreal` | `game-workshop`, `engine-unreal`, `clangd-lsp` | 5.7: build UnrealClaude, copy it into your Unreal project and give its folder when asked. Every other version: nothing to build. Install from a terminal with `claude plugin install workshop-unreal@claude-game-workshop`; a note about a missing option is expected. From 5.8 on the editor carries its own MCP server; up to 5.6 there is no way to the editor, and the skills work without it. |
 | three.js in the browser | `workshop-web` | `game-workshop`, `engine-web`, `typescript-lsp` | Nothing. |
 
 ```
@@ -106,10 +106,10 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Disciplines | `asset-pipeline` | Asset sources, the licence record, the import check | 2 | `asset-ledger` |
 | Disciplines | `perf-budget` | The frame budget, repeatable measurement, comparison under the same conditions | 1 | `perf-log` |
 | Disciplines | `cutscenes` | Whether a scene is needed and in which form, one plan file per scene, one finish step for watching, skipping and loading | none | `scene-check` |
-| Engines | `engine-godot` | Everything about Godot: the editor through godot-mcp, the run-and-fix loop, and the Godot side of hit events, frame capture and visual layers | none | none |
-| Engines | `engine-unity` | Everything about Unity: the editor through MCP for Unity, the editor loop, and the Unity side of hit events, frame capture and visual layers | none | none |
-| Engines | `engine-unreal` | Everything about Unreal: the editor through UnrealClaude, the editor loop, and the Unreal side of hit events, frame capture and visual layers | none | none |
-| Engines | `engine-web` | Everything about three.js in the browser: a starter template, playtesting with real input, and the web side of hit events, frame capture, visual layers and sound | none | the template and its self-test, `frame-probe`, `draw-count`, `wav` |
+| Engines | `engine-godot` | Everything about Godot: the editor through godot-mcp, the run-and-fix loop, and the Godot side of hit events, frame capture, visual layers and cutscenes | none | none |
+| Engines | `engine-unity` | Everything about Unity: the editor through MCP for Unity, the editor loop, and the Unity side of hit events, frame capture, visual layers and cutscenes | none | none |
+| Engines | `engine-unreal` | Everything about Unreal: the editor through its own MCP server or UnrealClaude, the editor loop, and the Unreal side of hit events, frame capture, visual layers and cutscenes | none | none |
+| Engines | `engine-web` | Everything about three.js in the browser: a starter template, playtesting with real input, and the web side of hit events, frame capture, visual layers, sound and cutscenes | none | the template and its self-test, `frame-probe`, `draw-count`, `wav`, `scene` |
 | Tools | `blender-bridge` | Export checks from Blender to a game engine, and props from rules with Infinigen | none | none |
 | Tools | `gen-media` | Music, motion, a model from a picture, a rig, voices and trailers with tools you install, and a hardware preflight | none | `gpu-preflight` |
 | Bundles | `game-workshop` | The engine-neutral core: the two base plugins and the six disciplines | none | none |
@@ -235,7 +235,7 @@ Two licences decide more than the hardware. The documented export of TRELLIS.2 u
 
 The pinned commit ids, the dates and each repository's known caveats are in [references/registry.json](references/registry.json). The reasons for the linking decisions are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-You need to know three things. `gamedev` adds 83 descriptions to the skill list of every session. The `claude plugin details gamedev` command estimates that load at about 8,200 tokens. The `@coding-solo/godot-mcp` 0.1.1 package on npm still carries a vulnerability that has been fixed in the repository. For that reason `engine-godot` asks for the path of the file built from source. `engine-godot` and `engine-unreal` ask for a required path when they are installed. First prepare the server with the steps in the plugin's README, then install.
+You need to know three things. `gamedev` adds 83 descriptions to the skill list of every session. The `claude plugin details gamedev` command estimates that load at about 8,200 tokens. The `@coding-solo/godot-mcp` 0.1.1 package on npm still carries a vulnerability that has been fixed in the repository. For that reason `engine-godot` asks for the path of the file built from source. `engine-godot`, and `engine-unreal` for Unreal 5.7, need a path when they are installed: first prepare the server with the steps in the plugin's README. For other versions of Unreal see the table above.
 
 With many plugins installed Claude Code shows only the names of most skills: descriptions share 1 percent of the context, and what does not fit is left out. The skills here can work by name. At session start Claude is told to load `studio-core:gamedev-method`, whose table names the skill for each situation, and work orders name theirs. To let more skills show their description, install only the plugins of your engine, or raise [`skillListingBudgetFraction`](https://code.claude.com/docs/en/skills) in your settings, for example to `0.03`. That uses more of every session's context.
 
@@ -264,7 +264,7 @@ Only you can start the commands in the table. You can also work without typing a
 - Claude Code 2.1.275 or later; 2.1.319 or later for an update to install a plugin that a bundle has added
 - Node 18 or later for the hooks and scripts. The scripts have no other dependency.
 - FFmpeg for audio measurement
-- For `engine-godot`, `engine-unity` and `engine-unreal`, the editor in question and the server the user installs
+- For `engine-godot`, `engine-unity` and `engine-unreal`, the editor in question and, where the table of the engines asks for one, the server the user installs
 
 ## Developing the repository
 

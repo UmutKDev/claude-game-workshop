@@ -91,14 +91,15 @@ serves a folder on 127.0.0.1 while the script runs. A held key sends no repeats,
 ## What was checked in a real browser
 
 The template was first loaded in a real browser after it was built and before `?shadows=0`, `?capture=` and the
-`three/addons/` entry of the import map were added. On 2026-12-31 the playtest driver played it on one Mac (Node 24, Chromium 156).
+`three/addons/` entry of the import map were added. On 2026-12-31 the playtest driver played it on one Mac (Node 24, Chromium 156) and,
+with a stand-in for three.js, on GitHub's Linux machines (Node 18, 20 and 22, the Chrome installed there).
 
 | Checked there | Result |
 | --- | --- |
 | Loading, with real input | three.js 0.188.0 loads from the CDN, the scene renders, the console has no errors, a real Enter starts the run, real arrow keys move the box, a real R restarts to a fresh state |
 | The driver, with real key and mouse events | rows 1 to 9 of the playtest at seed 1: start, a held key, a fail on an obstacle, a restart equal to the first state field by field with a key still held, the on-screen buttons under a mouse, no console message. `examples/duskway/` was started, lost and restarted the same way |
 | Only through the self-test (synthetic input) | all 8 steps pass, which is the only browser evidence for the win path |
-| Not checked in a browser | the on-screen buttons under a finger, the driver on Linux and Windows and with an installed Google Chrome, `?shadows=0` and `?capture=` (tested in node against a stand-in for three.js), saving a captured frame, any second browser or a phone, the frame probe, and the code in `web-hit-events`, `web-layer-switches` and `web-audio` |
+| Not checked in a browser | the on-screen buttons under a finger, the driver on Windows, `?shadows=0` and `?capture=` (tested in node against a stand-in for three.js), saving a captured frame, any second browser or a phone, the frame probe, and the code in `web-hit-events`, `web-layer-switches` and `web-audio` |
 
 ## Agent
 

@@ -1,6 +1,6 @@
 {
   "name": "engine-web",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Starts a three.js playable slice with no build step, where game rules are pure state that node can test and a restart leaves nothing behind. Adds a playtest procedure that uses real key or touch input and reports run and unrun checks separately, and the web side of the hit contract, frame capture, layer switches, sound and cutscenes.",
   "author": {
     "name": "Umut Kızıloğlu"

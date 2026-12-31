@@ -108,6 +108,7 @@ export async function serve(folder) {
 
 function start(path, args) {
   const profile = mkdtempSync(join(tmpdir(), 'playtest-profile-'))
+  const ownGroup = process.platform !== 'win32' // so that its helpers can be ended with it; on Windows this would open a console
   // Over a pipe Chromium needs no port and no WebSocket, and it ends by itself when this process is gone.
   const child = spawn(path, [
     '--headless', '--mute-audio', '--remote-debugging-pipe', `--user-data-dir=${profile}`,
@@ -117,7 +118,7 @@ function start(path, args) {
     ...(process.platform === 'darwin' ? ['--use-angle=metal'] : []),
     ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), // as root, in a container, Chromium does not start with it
     ...args, 'about:blank',
-  ], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] })
+  ], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'], detached: ownGroup })
 
   const waiting = new Map()
   let listener = () => {}
@@ -150,8 +151,17 @@ function start(path, args) {
     }
   })
 
-  const remove = () => rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
-  const atExit = () => { child.kill('SIGKILL'); remove() }
+  const kill = () => { try { if (ownGroup) process.kill(-child.pid, 'SIGKILL'); else child.kill('SIGKILL') } catch { /* it has already ended */ } }
+  // Chromium's crash handler has a group of its own and may still write while it ends, which brings
+  // the folder back. So the folder has to stay away. Nothing can be awaited while a process exits.
+  const remove = () => {
+    for (let away = 0, tries = 0; away < 2 && tries < 20; tries++) {
+      rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50)
+      away = existsSync(profile) ? 0 : away + 1
+    }
+  }
+  const atExit = () => { kill(); remove() }
   const atSignal = (signal) => process.exit(signal === 'SIGINT' ? 130 : 143) // runs atExit, which a signal alone would not
   const SIGNALS = ['SIGINT', 'SIGTERM', 'SIGHUP']
   process.on('exit', atExit)
@@ -168,7 +178,7 @@ function start(path, args) {
       toBrowser.write(`${JSON.stringify({ id: call, method, params, sessionId })}\0`)
     }),
     async close() {
-      child.kill('SIGKILL')
+      kill()
       await gone
       remove()
       process.off('exit', atExit)

@@ -6,6 +6,7 @@ import { spawn, spawnSync } from 'node:child_process'
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { browserPlaces, findBrowser, keyEvent, play, serve } from '../../plugins/engine-web/skills/web-real-input-playtest/kit/browser.mjs'
 
@@ -203,29 +204,56 @@ test('the slice template can be started, lost and restarted with real keys and b
   })
 })
 
+const kit = new URL('../../plugins/engine-web/skills/web-real-input-playtest/kit/browser.mjs', import.meta.url).href
 const processesOf = (dir) => spawnSync('ps', ['-axww', '-o', 'args'], { encoding: 'utf8' }).stdout.split('\n').filter((line) => line.includes(dir))
 
 test('browser and profile are gone after an error, a signal and a crash of the script', { ...needsBrowser, skip: needsBrowser.skip || (process.platform === 'win32' && 'reads the process list with ps') }, async () => {
-  const kit = new URL('../../plugins/engine-web/skills/web-real-input-playtest/kit/browser.mjs', import.meta.url).href
-  const run = async (name, body, onReady = () => {}) => {
+  const run = async (name, body) => {
     const dir = folder(`end-${name}`)
     const script = join(root, `${name}.mjs`)
-    writeFileSync(script, `import { play } from ${JSON.stringify(kit)}\nawait play({}, async (page) => { console.log('ready'); ${body} })\n`)
-    const child = spawn(process.execPath, [script], { env: { ...process.env, TMPDIR: dir }, stdio: ['ignore', 'pipe', 'pipe'] })
+    writeFileSync(script, `import { play } from ${JSON.stringify(kit)}\nawait play({}, async (page) => { console.log('ready'); await new Promise((go) => process.stdin.once('data', go)); ${body} })\n`)
+    const child = spawn(process.execPath, [script], { env: { ...process.env, TMPDIR: dir }, stdio: 'pipe' })
     let output = ''
+    let running = 0
     child.stderr.on('data', (text) => { output += text })
-    child.stdout.once('data', () => { assert.ok(processesOf(dir).length > 0, 'the browser runs'); onReady(child) })
+    child.stdout.once('data', () => { running = processesOf(dir).length; child.stdin.write('go') })
     const status = await new Promise((done) => child.once('close', done))
-    for (let i = 0; i < 50 && processesOf(dir).length; i++) await new Promise((done) => setTimeout(done, 100))
+    for (let i = 0; i < 50 && processesOf(dir).length; i++) await sleep(100)
+    assert.ok(running > 0, 'the browser ran')
     return { status, output, processes: processesOf(dir), profiles: profiles(dir) }
   }
   const [error, signal, crash] = await Promise.all([
-    run('error', "await page.frameTimes(60); throw new Error('the script failed')"),
-    run('signal', "await page.until('false', 60000)", (child) => child.kill('SIGTERM')),
-    run('crash', "await page.frameTimes(60); setTimeout(() => { throw new Error('outside of play') }); await page.until('false', 60000)"),
+    run('error', "throw new Error('the script failed')"),
+    run('signal', "process.kill(process.pid, 'SIGTERM'); await page.until('false', 60000)"),
+    run('crash', "setTimeout(() => { throw new Error('outside of play') }); await page.until('false', 60000)"),
   ])
   assert.match(error.output, /the script failed/)
   assert.match(crash.output, /outside of play/)
   assert.deepEqual([error.status, signal.status, crash.status], [1, 143, 1])
-  for (const one of [error, signal, crash]) assert.deepEqual([one.processes, one.profiles], [[], []])
+  for (const [name, one] of Object.entries({ error, signal, crash })) assert.deepEqual([one.processes, one.profiles], [[], []], name)
+})
+
+test('a helper that outlives the browser does not bring the profile back', { skip: process.platform === 'win32' && 'needs a script that can be started as a program', timeout: 60000 }, async () => {
+  const fake = join(root, 'fake-browser')
+  writeFileSync(fake, `#!/usr/bin/env node
+const { spawn } = require('node:child_process'), { mkdirSync, writeFileSync } = require('node:fs')
+if (process.env.HELPER) {
+  const dir = process.argv.find((one) => one.startsWith('--user-data-dir=')).slice(16) + '/Default'
+  setInterval(() => { mkdirSync(dir, { recursive: true }); writeFileSync(dir + '/late', '') }, 5)
+  setTimeout(() => process.exit(), 5000)
+} else {
+  spawn(process.execPath, [__filename, ...process.argv.slice(2)], { env: { ...process.env, HELPER: '1' }, stdio: 'ignore' })
+  setInterval(() => {}, 1000)
+}
+`, { mode: 0o755 })
+  const dir = folder('end-helper')
+  const script = join(root, 'helper.mjs')
+  writeFileSync(script, `import { play } from ${JSON.stringify(kit)}\nawait play({ browser: ${JSON.stringify(fake)} }, () => {})\n`)
+  const child = spawn(process.execPath, [script], { env: { ...process.env, TMPDIR: dir }, stdio: 'ignore' })
+  const ended = new Promise((done) => child.once('close', done))
+  while (!profiles(dir).some((name) => readdirSync(join(dir, name)).includes('Default'))) await sleep(20)
+  child.kill('SIGTERM')
+  assert.equal(await ended, 143)
+  await sleep(300)
+  assert.deepEqual([processesOf(dir), profiles(dir)], [[], []])
 })

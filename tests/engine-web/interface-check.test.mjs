@@ -151,7 +151,7 @@ const ODD = `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equ
 const plan = { effects: { Volume: 'game.volume', Shake: 'game.shake' }, start: ['Enter'], playing: "game.phase === 'play'", clock: 'game.time', actions: 'game.shots', messages: '#toasts p' }
 const quick = { folder: root, sizes: [[1280, 720], [800, 450]], seconds: 2.5 }
 
-describe('in a browser', { concurrency: true }, () => { // side by side, because most of the time is waiting
+describe('in a browser', { concurrency: 2 }, () => { // two at a time: each check starts three browsers, and a small machine answers none of twelve
   test('a game without faults passes, with every part looked at', needsBrowser, async () => {
     const report = await check({ ...quick, plan })
     assert.deepEqual([report.faults, report.notChecked], [[], []], asText(report))

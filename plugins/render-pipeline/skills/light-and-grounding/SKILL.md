@@ -1,9 +1,9 @@
 ---
 name: light-and-grounding
 description: >-
-  Fixes objects that seem to float, in a fixed order (contact, directional shadow, contact
-  darkening), and sets environment light. Use when a car or character hovers, a shadow is missing,
-  flickers or starts away from the object, the scene is dark or flat, or a model does not match its
+  Fixes objects that seem to float (contact, directional shadow, contact darkening) and lights places such
+  as night, a cave or a room. Use when a car or character hovers, a shadow is missing, flickers or starts
+  away from the object, a scene is dark, flat or washed out, or a model does not match its
   surroundings. Not for fog, haze and clouds (atmosphere-depth).
 ---
 
@@ -83,22 +83,28 @@ light is changed, and tries environment light as the lighting change after it.
    for the engine in use. If they are not installed, name them to the user as suggestions and
    continue.
 
+## Night, a cave and other dark places
+
+A blue moon or weak cool fill, one warm lamp and a bright way out carry most dark places. What is left over shows only when the
+camera turns. Take four stills around the player, a quarter turn apart, and look for these; players who were shown trial scenes
+stumbled over each of them:
+
+- **A figure loses its colour.** Where the lamp is behind the camera, warm light turns a cool figure grey, close to the ground it
+  stands on; a dark enemy becomes a black cut-out. Give each a weak light in its own hue that goes with it and not with the
+  starting place. Keep its shadow, or it floats.
+- **A shadow that is taken for somebody.** A low lamp throws the enemy large on the back wall, and long shadows lie across the way
+  like holes. Raise the lamp, or let it throw shadows for a few metres only.
+- **Nothing there when one turns away from the lamp.** Let weak light catch some landmarks: a wall edge, a rock, a tree. One or two
+  hues that belong to the place; purple and green without a visible source look like a nightclub.
+- **The way on in the colour of its surroundings.** It has to be the brightest thing in its view and differ in hue from the lamp.
+- **Too dull or too bright.** Night still has green trees and red roofs, and it has to work on a phone outside. But a sky as bright
+  as the ground is read as dusk.
+
 ## Shadows that flicker or crawl
 
-Stop the game's time, then let one thing move at a time and compare two frames of each. The first step in
-which the edge of a shadow jumps names the cause.
-
-| What moves | Usual cause | Cure |
-| --- | --- | --- |
-| Nothing | Noise of an effect that works over several frames, wind in a shader, a layer that is switched on and off | Stop that first, then look again |
-| Only the camera | The area the shadow map covers changes its size or moves by parts of a shadow pixel. In patches on the ground: a contact patch at the same height as the ground | Keep the area one size and [move it in whole shadow pixels](https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps); lift the patch a little |
-| Only the sun | The grid of shadow pixels turns with the light. Whole steps do not cure this one | A slower sun, a softer edge, the scene near the origin of the world. Rare steps instead of a steady turn are a trade: players see the jump |
-| Only the object | It is thinner than a shadow pixel. Or it leaves the covered area | For the first a smaller area. For the second a larger one, or one that goes with the player |
-
-A shadow pixel is as wide as the covered area divided by the size of the map: 84 m on a map of 2048 make 4.1 cm.
-Shrink the area before raising the map, but no further than the screen can show: shadow pixels much finer than the
-screen's shimmer too. A turning sun changes every lit surface a little, so look at the edges only.
-The rows come from engine documentation and source; the sequence as a whole has not been tried on a game.
+Stop the game's time and let one thing move at a time: nothing, only the camera, only the sun, only the object. The first step in
+which a shadow edge jumps names the cause. A shadow pixel is as wide as the covered area divided by the size of the map: 84 m on 2048
+make 4.1 cm. [Moving that area in whole shadow pixels](https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps) cures the camera's case and not the sun's.
 
 ## Verify
 

@@ -19,7 +19,7 @@ project: how many lights, which cast shadows, what is behind the scene, which ma
 | # | Step | The player sees | Missing when | Do | Goes on in |
 | --- | --- | --- | --- | --- | --- |
 | 1 | One idea of the look (art direction) | things that belong to one world | there are only plain shapes, or models from sources that do not match | name the place, three colours and one family of shapes; then change what breaks them | `studio-team:design-documents`, its page on choosing a look |
-| 2 | Figure and ground apart (silhouette, value contrast) | the hero, the threat and the goal at once | in the grey copy one of the three cannot be found within a second | make the ground behind it quieter or darker before the figure gets louder | `render-pipeline:light-and-grounding` |
+| 2 | Figure and ground apart (silhouette, value contrast) | the hero, the threat and the goal at once | in the grey copy one of the three cannot be found within a second | before the figure gets louder, make the ground behind it quieter, and darker behind a light figure or lighter behind a dark one | `render-pipeline:light-and-grounding` |
 | 3 | Bright and dark handled well (linear colour, tone mapping) | highlights that glow and do not burn out | bright places are flat white or turn an odd colour; no tone mapping is set. Do this before lights are tuned, it changes all of them | set linear colour in the project settings and one tone mapping for the whole picture | the documentation of the installed version; for the switch the engine plugin's skill on layer switches, where it has that row |
 | 4 | One main light with shadows (key light) | shape, depth, a time of day | everything is equally bright from all sides; things have no shadow and seem to float; many lights of the same strength. The cure for a flat scene is fewer lights | one strong light from the side that casts shadows, the others weak or off | `render-pipeline:light-and-grounding` |
 | 5 | Sky, bounced light, air (ambient light, fog) | distance and one mood | the background is one flat colour, shadow sides are black or evenly grey, far things are as crisp as near ones | a sky, weak light in its colour, haze in the colour of the horizon | `render-pipeline:atmosphere-depth` |
@@ -31,7 +31,7 @@ shows that it hides nothing.
 
 Sources: [Scott Warren](https://80.lv/articles/scott-warren-building-light-for-games/) and
 [eight developers on lighting](https://mcvuk.com/development-news/eight-expert-game-lighting-tips/) on light before models and on too many
-lights; [Valve](https://www.cs.princeton.edu/courses/archive/fall07/cos597B/papers/mitchell-team-fortress.pdf) on outlines;
+lights; [Valve](https://www.cs.princeton.edu/courses/archive/fall07/cos597B/papers/mitchell-team-fortress.pdf) on outlines and on [light fog behind dark enemies](https://www.l4d.com/blog/post.php?id=2129);
 [Unity](https://unity.com/blog/engine-platform/spotlight-team-best-practices-making-believable-visuals-in-unity) on colour first. They
 differ on when to light: in the grey rough version or after the models stand. Rough light early and the last light late serves both.
 
@@ -48,7 +48,8 @@ differ on when to light: in the grey rough version or after the models stand. Ro
 Say which of these the user will get when it is less than they will expect: "the floor shines, and you will not see yourself in it".
 
 Read first which method the engine uses. Where it already traces reflections, as Lumen does in new Unreal projects, rows 3 to 5 change
-nothing on the screen: go by rows 1 and 2 and the quality settings of that method.
+nothing on the screen: go by rows 1 and 2 and the quality settings of that method. Unreal's quality level Low switches Lumen off (5.9),
+and there rows 3 and 5 count again.
 
 Goes on in `render-pipeline:surface-detail` for row 1, `render-pipeline:light-and-grounding` for row 2 and `render-pipeline:particles-and-water` for water.
 No skill here covers probes and mirrors: use the pages below and the documentation of the installed version. Sources: [Unreal on reflections](https://dev.epicgames.com/documentation/en-us/unreal-engine/reflections-environment-in-unreal-engine),

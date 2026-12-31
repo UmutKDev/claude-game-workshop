@@ -1,6 +1,6 @@
 {
   "name": "engine-unreal",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Everything about Unreal Engine in this marketplace: a one-change editor loop through the editor's own MCP server (5.8 and later) or through the UnrealClaude bridge that you built (5.7), and the Unreal side of hit events, frame capture, visual layers and cutscenes. It ships none of UnrealClaude and states its engine version, security and attribution facts.",
   "author": {
     "name": "Umut Kızıloğlu"

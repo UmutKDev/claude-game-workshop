@@ -36,7 +36,7 @@ instead, and the pass names below do not apply to it.
 
    | Layer | Switch |
    | --- | --- |
-   | Directional shadow | `renderer.shadowMap.enabled`; on the light `castShadow`; on each mesh `castShadow` and `receiveShadow` |
+   | Directional shadow | For an off and on pair `light.shadow.intensity`, 0 and 1: nothing is rebuilt, and the shadow is still paid for (0.188.0). To save its cost as well, `castShadow` on the light; `castShadow` and `receiveShadow` choose the meshes. `renderer.shadowMap.enabled` counts before the first frame only: switched off later, `WebGLRenderer` leaves the last shadows standing where they were until every lit material gets `needsUpdate = true` (0.188.0) |
    | Contact darkening | A baked map on the material as `aoMap`. Up to r187 only: an ambient occlusion pass in the composer (`SSAOPass` or `GTAOPass`), switched with the pass's `enabled`. r188 removed both passes; do not import them on r188 or later. With no baked map: a contact patch, see below (0.188.0). |
    | Background or sky | `scene.background`: a `Color` or a texture; a panorama texture also needs `mapping = THREE.EquirectangularReflectionMapping` (0.188.0) |
    | Fill or hemisphere light | `visible` on the light, for example a `HemisphereLight` (0.188.0) |
@@ -127,6 +127,7 @@ Report which of these you checked and which you could not. A frame nobody saw is
 
 ## Common mistakes
 
+- Taking the off frame with `renderer.shadowMap.enabled = false` in a running game. The old shadows are still in it.
 - Importing `SSAOPass`, `GTAOPass` or `SSRPass` on r188 or later.
 - Proposing a replacement for a removed pass from memory.
 - Applying composer pass names to a project that renders with `WebGPURenderer`.

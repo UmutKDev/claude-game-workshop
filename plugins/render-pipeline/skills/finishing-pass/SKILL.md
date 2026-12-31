@@ -25,10 +25,11 @@ the comparison table row Color grading, and step 4 of the driving and flight tes
 | Anamorphic streaks | Horizontal streaks of light, here with black bands above and below. The look imitates a cinema lens and can be produced digitally. | A film look | The bands remove picture height; streaks cross the target |
 | Radial blur | A blur that spreads outwards from a chosen centre | The eye is pulled to the centre for a very short moment | It covers the surrounding detail for as long as it lasts |
 
-Bloom only acts on pixels that are already very bright. It needs the light, the emissive surfaces
-and the particles to exist first. That is one reason this pass comes last.
+Where the engine uses a threshold, bloom acts only on pixels that are already very bright. Unreal and Unity's
+HDRP have none by default: every pixel takes part, and the strength alone decides. Either way it needs the light,
+the emissive surfaces and the particles to exist first. That is one reason this pass comes last.
 
-The threshold compares brightness, not whether a surface emits light. A saturated ember can be darker
+A threshold compares brightness, not whether a surface emits light. A saturated ember can be darker
 than sunlit stone, and then no threshold picks the ember alone. In that case set the threshold just
 above the brightest lit surface, raise the emitters over it (emission above 1 in a floating-point
 image) for as long as bloom is on, and bring their hue back after the bloom, in the grading step,

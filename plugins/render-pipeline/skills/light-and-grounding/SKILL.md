@@ -2,8 +2,8 @@
 name: light-and-grounding
 description: >-
   Fixes objects that seem to float, in a fixed order (contact, directional shadow, contact
-  darkening), and sets environment light. Use when a car or character hovers, a shadow is missing or
-  starts away from the object, the scene is dark or flat, or a model does not match its
+  darkening), and sets environment light. Use when a car or character hovers, a shadow is missing,
+  flickers or starts away from the object, the scene is dark or flat, or a model does not match its
   surroundings. Not for fog, haze and clouds (atmosphere-depth).
 ---
 
@@ -63,7 +63,9 @@ light is changed, and tries environment light as the lighting change after it.
    project already has or one the user names; do not download one before the user has said yes to
    that download. Record its source and licence before using it: if the asset-pipeline plugin is
    installed, load `asset-pipeline:license-ledger`; if it is not, name it as a suggestion and
-   state source and licence in the report.
+   state source and licence in the report. A panorama with a full-strength sun in it, next to a directional
+   light, counts the sun twice, and the one in the picture throws no shadow: use an overcast panorama or one
+   without its sun.
 7. For a scene that is too dark, keep direction and camera fixed and change the light first, then
    the material. Check the vehicle's silhouette and the approaching obstacle in the same frame.
    For a model that does not match its surroundings, inspect its scale and texture at the same
@@ -80,6 +82,23 @@ light is changed, and tries environment light as the lighting change after it.
    `gamedev:threejs-materials-lighting`, `gamedev:godot-3d-essentials` or `gamedev:game-visuals`
    for the engine in use. If they are not installed, name them to the user as suggestions and
    continue.
+
+## Shadows that flicker or crawl
+
+Stop the game's time, then let one thing move at a time and compare two frames of each. The first step in
+which the edge of a shadow jumps names the cause.
+
+| What moves | Usual cause | Cure |
+| --- | --- | --- |
+| Nothing | Noise of an effect that works over several frames, wind in a shader, a layer that is switched on and off | Stop that first, then look again |
+| Only the camera | The area the shadow map covers changes its size or moves by parts of a shadow pixel. In patches on the ground: a contact patch at the same height as the ground | Keep the area one size and [move it in whole shadow pixels](https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps); lift the patch a little |
+| Only the sun | The grid of shadow pixels turns with the light. Whole steps do not cure this one | A slower sun, a softer edge, the scene near the origin of the world. Rare steps instead of a steady turn are a trade: players see the jump |
+| Only the object | It is thinner than a shadow pixel. Or it leaves the covered area | For the first a smaller area. For the second a larger one, or one that goes with the player |
+
+A shadow pixel is as wide as the covered area divided by the size of the map: 84 m on a map of 2048 make 4.1 cm.
+Shrink the area before raising the map, but no further than the screen can show: shadow pixels much finer than the
+screen's shimmer too. A turning sun changes every lit surface a little, so look at the edges only.
+The rows come from engine documentation and source; the sequence as a whole has not been tried on a game.
 
 ## Verify
 

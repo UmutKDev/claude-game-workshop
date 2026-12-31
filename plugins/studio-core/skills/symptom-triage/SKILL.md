@@ -4,7 +4,7 @@ description: >-
   Maps a symptom the player meets to the first thing to try, the sign that it worked and the skill
   that owns the next step. Use when a problem is described by how it looks or feels: a car that
   floats, corners that cannot be read, a slow forest, a hit that may not have landed. Not for a wish
-  with no symptom (technique-vocabulary).
+  with no symptom (make-it-better).
 ---
 
 # Symptom triage

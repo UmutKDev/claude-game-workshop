@@ -10,8 +10,9 @@ target frame and version 1.0 of `design/art-bible.md`. Where a rule comes from a
   (`studio-core:playable-slice`). One team that judged drawings found them noisy
   [in play](https://unity.com/blog/how-playside-studios-built-kill-knight-visual-identity). Another look was hard on the eyes
   [at full screen and in motion](https://blog.playstation.com/archive/2019/10/17/lucas-pope-on-return-of-the-obra-dinns-art-style).
-- The game already has art, or the user owns a pack they like: skip the options. Capture what exists on one sheet, write
-  the bible from it, and ask the user to confirm it.
+- The game already has art, or the user owns a pack they like: keep it and skip the three directions. Capture what exists on one
+  sheet, write the bible from it, and ask the user to confirm it. Do they still want it to look better, show two or three versions
+  of light, colour and air on the same frame: these are numbers, and nothing has to be made again.
 - A finished game that needs another look: name the reason first, and try one frame beside the present target before
   anything is rebuilt.
 

@@ -1,5 +1,5 @@
 {
-  "description": "Reads engine and version from project files at session start, turns vague quality words into named techniques, asks before an engine version change, and checks that the final report says what was actually verified. Four of the hooks stay silent outside game projects; version-guard does not use that test and speaks wherever an edit or a package command changes an engine or library version.",
+  "description": "Reads engine and version from project files at session start, points a wish in everyday words at the skill that answers it, asks before an engine version change, and checks that the final report says what was actually verified. Four of the hooks stay silent outside game projects; version-guard does not use that test and speaks wherever an edit or a package command changes an engine or library version.",
   "hooks": {
     "SessionStart": [
       { "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"], "timeout": 10 }] }

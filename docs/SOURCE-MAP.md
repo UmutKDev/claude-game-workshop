@@ -10,7 +10,7 @@ Skill names have the form `plugin:skill`. The ones in italics are actions that t
 | --- | --- | --- |
 | The user's goal and the existing project come first. Do not derive the engine, the genre, the platform or the frame rate from an example. | `studio-core:gamedev-method` | The SessionStart hook reads the engine and its version from the files and reports them. |
 | If project information is missing, ask only about the point that changes the solution. | `studio-core:gamedev-method` | none |
-| Pick two or three techniques that fit the goal. For each one: what the player will notice, how to apply it, how to test it. | `studio-core:technique-vocabulary` | The UserPromptSubmit hook reminds Claude of this on a general request. |
+| Pick two or three techniques that fit the goal. For each one: what the player will notice, how to apply it, how to test it. | `studio-core:technique-vocabulary`; for a user who names areas and no technique `studio-core:make-it-better`, which is not in the notes | The UserPromptSubmit hook points at the second one. |
 | First set up a small slice that can be tried from start to finish. Keep the existing controls. | `studio-core:playable-slice`, *`engine-web:new-slice`* | The template's own test and the `?selftest=1` check |
 | Report the tests you ran and the checks you could not try, separately. | `studio-core:verification-report` | The Stop hook, the `studio-core` agent `evidence-auditor` |
 | Use the catalog when you choose a skill. Separate the ones you can reach from the ones you suggest. | `studio-core:skill-routing` | *`studio-core:doctor`* lists the ones that can be reached. |

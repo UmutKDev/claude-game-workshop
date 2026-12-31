@@ -23,7 +23,7 @@ engine-neutral method. "Auditor" is `studio-core:evidence-auditor`.
 
 | Flow | Skills, first one first | Build with | Checked by another agent |
 | --- | --- | --- | --- |
-| `answer` | `studio-core:engine-version-check` | nobody: read only | none |
+| `answer` | `studio-core:engine-version-check`; for a wish in everyday words `studio-core:make-it-better` up to its answer | nobody: read only | none |
 | `facts` | `studio-core:engine-version-check`, `studio-core:one-variable-iteration` (its step 2: the baseline, unknown values `null`) | you | none |
 | `design` | `studio-team:team-roster`, `studio-team:design-documents` | the `studio-team` roles the roster names, one after the other | `studio-team:game-director` for conflicts |
 | `slice` | `studio-core:playable-slice`, `studio-core:restart-and-state-reset` | you, one owner | `engine-web:web-playtester` for a web build, else the auditor |

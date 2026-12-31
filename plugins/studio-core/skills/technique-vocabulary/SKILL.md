@@ -1,10 +1,10 @@
 ---
 name: technique-vocabulary
 description: >-
-  Turns a general wish such as "make it realistic" or "make the hit epic" into two or three named
-  techniques, each with what the player notices, how to apply it and how to test it. Use when a
-  request names a quality instead of a technique, or pastes a whole list of graphics terms. Not for
-  applying the plan step by step (one-variable-iteration).
+  Turns one quality such as "make the hit epic", or a pasted list of graphics terms, into two or
+  three named techniques, each with what the player notices, how to apply it and how to test it. Use
+  when a request wants one quality of one thing, or lists terms. Not for several areas or a general
+  "better" (make-it-better).
 ---
 
 # Technique vocabulary
@@ -30,8 +30,8 @@ one cost the frame time.
 Post 03 states that its first image was exaggerated on purpose, so its before-and-after pair does
 not measure a typical first result. Do not promise the user the same jump.
 
-The studio-core UserPromptSubmit hook points here when a short request in a game project uses a
-general quality word and names fewer than two techniques.
+The studio-core UserPromptSubmit hook points at `studio-core:make-it-better` first, which answers a
+user who names areas and no technique. It comes here for the terms of one of them.
 
 ## Do this
 
@@ -50,7 +50,8 @@ general quality word and names fewer than two techniques.
    | Hits, reactions, impact sound, freeze, shake, finishers | `references/glossary-hit-character-audio.md` |
    | File formats, tools, agents, MCP, licences | `references/glossary-files-agents-licences.md` |
 
-4. Choose two or three rows that serve the goal. Three is the ceiling for one plan. Leave out any
+4. Choose two or three rows that serve the goal. Three is the ceiling for one area in one round, not for
+   a message that names six areas. Leave out any
    technique that does not change what the player notices in the stated problem.
 5. Write three lines for each chosen technique, and cite the post and timecode from
    `references/source-index.md`:

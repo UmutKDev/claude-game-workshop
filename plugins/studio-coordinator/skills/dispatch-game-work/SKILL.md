@@ -26,7 +26,7 @@ The method itself was added at the owner's request.
 | A correction or a yes for work a thread has | Pass it to that thread, in the user's words |
 | New work with a result of its own | One new thread |
 | A list | One thread per result, not one per sentence. Different results on the same file run one after the other |
-| A wish without a technique ("more realistic", "it feels weak") | One thread, flow `look`, `feel` or `sound`, that names the technique first |
+| A wish in everyday words, for one area or several ("better animations, smarter enemies", "it feels cheap") | One thread, flow `answer`, that starts with `studio-core:make-it-better` and brings back its short answer and its one question. After the user's yes each round is an order of its own, one after the other |
 | A new game idea | The waves below |
 
 ## The waves of a game

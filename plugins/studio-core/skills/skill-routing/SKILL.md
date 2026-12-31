@@ -118,7 +118,8 @@ smaller ones come from the upstream marketplace.
 ## Verify
 
 - Every skill in the reply is marked as loaded in this session or as a suggestion.
-- One starting skill per need. A second skill has a separate need written next to it.
+- One starting skill per need. A second skill has a separate need written next to it. A message that names several areas has
+  several needs: `studio-core:make-it-better` takes them one after the other.
 - The check from the task row ran under the same conditions before and after, or is reported as
   not run.
 - No install command was run.

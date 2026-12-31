@@ -7,7 +7,8 @@ A Claude Code plugin marketplace for making games. It gives Claude the method to
 ## What does it provide?
 
 - **A working method.** Start from the player's problem. Pick two or three techniques by name. Change one thing at a time and compare the result in the same fixed frame. Report what you tested and what you could not test, separately.
-- **Hooks that enforce the method.** They read the engine and its version from the project files. They remind Claude to turn a general request such as "make it realistic" into named techniques. They ask you before a version upgrade and before a commit adds an asset that has no licence record. If game files changed and the reply mentions no check, they stop Claude once and ask for a report.
+- **An answer for people who do not know the terms.** Write "better animations, better graphics, smarter enemies". Claude looks at the running game, finds what each area is missing, tells you in a few lines and in your words what you will see, and asks only what is yours to decide.
+- **Hooks that enforce the method.** They read the engine and its version from the project files. They point Claude at the right skill when a request is a wish in everyday words. They ask you before a version upgrade and before a commit adds an asset that has no licence record. If game files changed and the reply mentions no check, they stop Claude once and ask for a report.
 - **One plugin per engine.** Everything about Godot, Unity, Unreal or three.js in the browser lives in that engine's plugin: the editor bridge and the editor loop where the engine has an editor, and the engine side of hit events, frame capture, visual layers and cutscenes. The method and the disciplines stay engine-neutral and work without an engine plugin.
 - **A studio roster.** Ten roles in three tiers, each keeping one design document in the game project.
 - **A studio that runs in threads.** In a Claude Code project a coordinator splits your request into work orders, cloud threads build and check them, and your computer gets one list of what only it and you can do. See [Run a game as a studio](#run-a-game-as-a-studio-a-claude-code-project).
@@ -97,7 +98,7 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 
 | Layer | Plugin | What is it for? | Hooks | Scripts |
 | --- | --- | --- | --- | --- |
-| Base | `studio-core` | The method, the symptom table, version checking, restart correctness, the verification report | 5 | `engine-detect` |
+| Base | `studio-core` | The method, the answer to a wish in everyday words, the symptom table, version checking, restart correctness, the verification report | 5 | `engine-detect` |
 | Base | `studio-team` | The studio roster: ten roles in three tiers, the design documents they keep under `design/`, and how a thread carries out a work order | none | none |
 | Base | `studio-coordinator` | For the project conversation of a Claude Code project: it splits the work and sends it to threads. Turn it on for your claude.ai account; see [Run a game as a studio](#run-a-game-as-a-studio-a-claude-code-project) | none | none |
 | Disciplines | `render-pipeline` | Adding visual layers in order: boxes, models, material, light, atmosphere, finishing pass; follow-camera readability; light and dark around a figure, measured in a screenshot | 1 | `frame-values` |

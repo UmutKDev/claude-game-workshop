@@ -43,13 +43,23 @@ test('session start mentions an existing baseline, and a records folder alone ma
   try { assert.match(s.hook('session-start').context, /A fixed test baseline exists at game-records\/baseline\.json/) } finally { s.done() }
 })
 
-test('a vague quality word in a game project gets the technique nudge, in Turkish and English', () => {
+test('a wish in everyday words in a game project gets the pointer, in Turkish and English', () => {
   const s = scenario(GODOT)
   try {
-    for (const prompt of ['arabayı daha gerçekçi yap', 'vuruşu epik yap', 'make the forest look better', 'make it more realistic']) {
+    for (const prompt of [
+      'arabayı daha gerçekçi yap', 'vuruşu epik yap', 'make the forest look better', 'make it more realistic',
+      'animasyonlar daha iyi olsun, daha iyi grafikler, yansımalar, daha iyi kaplamalar, daha iyi npc, daha iyi yapay zeka',
+      'oyun biraz daha hızlı olmalı, animasyonlar gelişmeli, yapay zeka gelişmeli, menü toparlanmalı',
+      'oyun daha güzel gözüksün', 'düşmanlar çok aptal', 'grafikler kötü', 'daha iyi yapay zekâ istiyorum', 'npc ler daha canlı olsun',
+      'make the graphics better, better animations, better NPCs, better AI', 'it feels cheap', 'the enemies are dumb', 'improve the game', 'I want better reflections and textures',
+      // As people type: no Turkish letters, capitals, decomposed text, plain complaints, and a first sentence about themselves.
+      'dusmanlar cok aptal', 'daha gercekci olsun', 'GRAFİKLER KÖTÜ', 'YAPAY ZEKA DAHA İYİ OLSUN', 'menüyü güzelleştir'.normalize('NFD'), 'kontroller çok kötü', 'oyunu geliştir',
+      'kod bilmiyorum ama grafikler daha iyi olsun', 'oyunu test ettim, grafikler çok kötü', 'I tested the game and the enemies are dumb', 'the graphics suck', 'the controls feel clunky',
+    ]) {
       const r = s.hook('vague-prompt', { hook_event_name: 'UserPromptSubmit', prompt })
       assert.equal(r.json?.hookSpecificOutput.hookEventName, 'UserPromptSubmit', prompt)
-      assert.match(r.context, /^claude-game-workshop: the request uses a general quality word/, prompt)
+      assert.match(r.context, /^claude-game-workshop: a wish for something better in everyday words/, prompt)
+      assert.match(r.context, /studio-core:make-it-better/, prompt)
       assert.match(r.context, /named techniques/, prompt)
     }
   } finally { s.done() }
@@ -62,6 +72,14 @@ test('the nudge stays quiet when it has nothing to add', () => {
     const ask = (s, prompt, options) => s.hook('vague-prompt', { prompt }, options).stdout
     assert.equal(ask(game, 'gerçekçi olsun: PBR malzeme ve shadow map ekle'), '', 'two techniques are already named')
     assert.equal(ask(game, 'add a 60 ms hit stop to the sword'), '', 'no vague word')
+    for (const prompt of [
+      'improve the error handling of the level loader', 'düşman sınıfının kodunu daha iyi hale getirme, sadece testleri çalıştır', 'which is better for the menu, one scene or two?',
+      'animasyonlar daha iyi oldu, devam', 'grafikler çok daha iyi görünüyor', 'the menu looks better now', 'the lighting is better, thanks', 'menüye ses ayarı ekle', 'add an enemy that patrols',
+      'enemies should use a behavior tree and a navmesh, that is better', 'commit this and push', 'bu daha iyi bir isim mi?',
+      'hangi oyun motoru daha iyi?', 'oyun geliştirmeye yeni başladım, nereden başlamalıyım?', 'use better-sqlite3 to store the levels', 'kötü karakter 3. bölümde çıksın', 'improve the code of the enemy spawner',
+      'the enemies are much smarter now, thanks', 'menü şimdi çok daha iyi', 'the old menu was better, revert it', 'şu düşmanı sil', 'a cheap trick is enough for the reflections', 'is there a better way to load the textures?',
+      'Order: enemy\nFlow: fix. Size: quick.\nThe user said: "the enemies are dumb"\nYours: src/ai/',
+    ]) assert.equal(ask(game, prompt), '', prompt)
     assert.equal(ask(game, 'epikriz raporu ekranı ekle'), '', '"epik" inside another word')
     assert.equal(ask(game, 'make it realistic ' + 'x'.repeat(700)), '', 'long pasted brief')
     assert.equal(ask(game, 'make it realistic', { prompt_coach: 'false' }), '', 'turned off')

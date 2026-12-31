@@ -18,8 +18,9 @@ Claude loads these on its own when the situation fits.
 | Skill | What it does |
 | --- | --- |
 | `gamedev-method` | Entry point: the ten rules, routing by situation, three task patterns. |
+| `make-it-better` | Answers a wish in everyday words, such as "better graphics, smarter enemies", for people who know no game terms: looks at the running game, finds what is missing in each area, answers in about 200 words, plans rounds you can see and asks only what is yours to decide. Six pages hold the orders for look, animation, enemies and NPCs, menus, feel and sound, places. |
 | `symptom-triage` | Seven player symptoms, each with a first attempt, a sign of success and the skill that owns the next step. |
-| `technique-vocabulary` | Turns "make it realistic" into two or three named techniques, each with what the player notices, how to apply it and how to test it. |
+| `technique-vocabulary` | Turns one quality, such as "make the hit epic", into two or three named techniques, each with what the player notices, how to apply it and how to test it. |
 | `engine-version-check` | Reads engine and version from project files and reports a difference from versions named elsewhere without acting on it. |
 | `skill-routing` | Chooses the skill for a task, here or in the linked `gamedev` and `threejs-skills` catalogs, and separates skills Claude can reach from skills it only recommends. |
 | `studio-roles` | Weighs whether a task needs roles from the upstream Claude Code Game Studios template. If it does, lists the upstream setup commands for you to run. This marketplace's own roster is the `studio-team` plugin. |
@@ -67,7 +68,7 @@ the versions in its row, wherever the file is. No hook makes a network request, 
 | Hook | Event | What it does |
 | --- | --- | --- |
 | `session-start` | SessionStart | Tells Claude the engine and version read from project files, and whether `game-records/baseline.json` exists. In the cloud, or with Remote Control on, one more sentence says what that changes. Above several clones it names each one. A value whose parts do not each look like a version (an operator, a tag such as `latest`, or a part holding a digit or `*`) is shown as "unreadable value". This narrows what a project file can put into the context; it does not make the value trusted. |
-| `vague-prompt` | UserPromptSubmit | When a request of at most 600 characters wishes for a general quality ("realistic", "epic", "make it look better") and names fewer than two techniques, reminds Claude to choose named techniques first. Approval ("looks good") and the product name "Epic" are left alone. |
+| `vague-prompt` | UserPromptSubmit | When a request of at most 600 characters wishes for something better in everyday words ("better animations", "the enemies are dumb", "it feels cheap", "make it realistic") and names fewer than two techniques, points Claude at `make-it-better`. Approval ("looks good"), the product name "Epic" and work on the code ("improve the error handling") are left alone. |
 | `version-guard` | PreToolUse | Asks you before an edit that changes a version in `package.json`, `*.uproject`, `ProjectVersion.txt`, `project.godot` or `Cargo.toml`, or a three.js pin in an `.html` file. Also before an npm, pnpm, yarn or bun command that moves a game library listed in the project's `package.json`: `npm install three@latest`, `npm update three`, or an update that names no package. For Bevy it asks before any `cargo update` that names `bevy`, without reading `Cargo.toml`; a bare `cargo update` is not seen. Switching the Godot renderer is not a version change. |
 | `track-work` | PostToolUse | Remembers which source files inside the project were edited and the last five check commands (tests, lint, playtest, measurement, `--headless`, `--check`). Prints nothing. |
 | `evidence-gate` | Stop | After game files were edited, checks that the final reply says what was run or what was not. "Nothing was run" passes. Otherwise it asks once for the three-part report. Edits made while writing that report are not asked about again. |
@@ -77,8 +78,8 @@ The gate recognises wording, not truth. The `verification-report` skill holds th
 upgrade command quoted inside a longer commit message can raise a question.
 
 Two hooks also recognise Turkish wording, for people who write to Claude in Turkish. `vague-prompt`
-matches the Turkish words for "realistic", "epic", "beautify" and "make it look better", and leaves
-the Turkish for "it looks better" alone as approval. `evidence-gate` accepts a Turkish report written
+matches the Turkish names of the areas of a game beside the words for "better", "should improve",
+"bad" or "stupid", in capitals and without the Turkish letters too, and leaves the Turkish for "it looks better" alone as approval. `evidence-gate` accepts a Turkish report written
 with finite verbs (ran, measured, could not test, was not checked) and does not take a verbal noun
 for one. The patterns are in `hooks/vague-prompt.mjs` and `hooks/evidence-gate.mjs`. Every hook
 message is in English.

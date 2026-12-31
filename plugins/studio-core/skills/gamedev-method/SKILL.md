@@ -3,8 +3,8 @@ name: gamedev-method
 description: >-
   Sets the working method for a game task: start from the player's problem and the project's files,
   name two or three techniques, change one thing at a time, report what was run. Use when a game
-  request fits no narrower skill, asks where to start, or asks for "better" with no target. Not for
-  one known symptom (symptom-triage).
+  request fits no narrower skill or asks where to start. Not for a wish for something better
+  (make-it-better) or one known symptom (symptom-triage).
 ---
 
 # Game development method
@@ -22,7 +22,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 | # | Rule | Carried by |
 | --- | --- | --- |
 | 1 | Start from the user's last message and the existing project. Never infer engine, genre, platform or target frame rate from an example. Ask only the one question whose answer changes the solution. | `studio-core:symptom-triage`, `studio-core:engine-version-check` |
-| 2 | Choose two or three named techniques. For each: what the player will notice, how it is applied, which test judges it. Cite the post number and, where one exists, the timecode. | `studio-core:technique-vocabulary` |
+| 2 | Choose two or three named techniques for each area in a round. For each: what the player will notice, how it is applied, which test judges it. Cite the post number and, where one exists, the timecode. | `studio-core:technique-vocabulary` |
 | 3 | When building is asked for, first make a small part that can be played end to end. Keep the existing controls. | `studio-core:playable-slice` |
 | 4 | Change one thing at a time against a fixed frame: same start position, camera, light, seed and route. | `studio-core:one-variable-iteration` |
 | 5 | Measure cost under the same conditions before and after. 16.7 ms and 33.3 ms are example budgets for 60 and 30 FPS; the target comes from the user. | `perf-budget:benchmark-route` |
@@ -37,9 +37,10 @@ step; post 03's prompt, which checks a screenshot at every step.
 | Situation | Start with | Then |
 | --- | --- | --- |
 | New prototype from an idea | `studio-core:playable-slice` | for a three.js build in the browser the user can run `/engine-web:new-slice` |
-| A wish for a quality: more realistic, more epic, more satisfying | `studio-core:technique-vocabulary` | a look: `render-pipeline:staged-scene-build`; a hit: `hit-feel:impact-layers`; the final blow: `hit-feel:finisher-conditions` |
+| Better graphics, animations, reflections, NPCs, AI, menus, sound: one area or six, in everyday words; "it feels cheap", "it feels unfinished", a general "better" | `studio-core:make-it-better` | the skill the page of the area names |
+| One quality of one thing: a more epic blow, a more realistic car | `studio-core:technique-vocabulary` | a look: `render-pipeline:staged-scene-build`; a hit: `hit-feel:impact-layers`; the final blow: `hit-feel:finisher-conditions` |
 | One named effect on a hit | a freeze: `hit-feel:hitstop-and-time`; a trail, a flash, sparks, shake: `hit-feel:impact-layers`; its sound: `game-audio:impact-sound-layers` | `hit-feel:hit-event-contract`, if one swing does not give one hit yet |
-| Existing game, "improve it" with no named problem or quality | ask the user to run `/studio-core:fix-one-thing`, or use the `studio-core:triage-lead` agent | `studio-core:symptom-triage` |
+| The user wants one thing repaired and leaves the choice open | ask the user to run `/studio-core:fix-one-thing`, or use the `studio-core:triage-lead` agent | `studio-core:symptom-triage` |
 | A read-only review of the whole project | the user can run `/studio-core:audit-game` | |
 | One bug or one symptom | `studio-core:symptom-triage` | the skill named in its table or in the short list below it; reproduce first, retest under the same conditions |
 | Find a model, a texture, a pack or an animation clip, or a voice in a language Kokoro does not speak, such as Turkish | `asset-pipeline:asset-sourcing` | `asset-pipeline:license-ledger` |
@@ -57,7 +58,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 | A trailer or a store video | `gen-media:trailer-with-hyperframes` | |
 | Many played runs in an editor, to check one claim | `studio-core:playtest-with-autopilot` | in a browser: `engine-web:web-real-input-playtest` |
 | Low frame rate | `perf-budget:frame-budget` | a hitch now and then: `perf-budget:benchmark-route` first. Otherwise it comes second, then `perf-budget:draw-calls-and-instancing` when draw calls are the cost |
-| Enemy behaviour, saving, publishing: no skill here | upstream `gamedev:game-ai`, `gamedev:save-systems`, `gamedev:steam-publish` or `gamedev:itch-publish` | any other topic: `gamedev:router` |
+| How an enemy decides and finds its way, saving, publishing: no skill here | upstream `gamedev:game-ai`, `gamedev:save-systems`, `gamedev:steam-publish` or `gamedev:itch-publish` | any other topic: `gamedev:router` |
 | Which skill fits, here or upstream | `studio-core:skill-routing` | nothing fits and the user wants one: `find-skills:find-skills` searches the open directory |
 | Find or undo an earlier change | `studio-core:one-variable-iteration` | its entries in `game-records/iterations.md`, then the project's git history |
 | Was it really tested, what was not checked | `studio-core:verification-report` | |
@@ -110,7 +111,8 @@ your own initiative. Use the one that matches what the user asked, and adapt it.
 3. If one essential fact is missing and it changes the solution, ask that one question. Otherwise go on.
 4. Pick the situation in the routing table and load that skill. When no row fits, take the skill in your skill list
    whose name says it, and keep it only if its "Use when" and "Not for" fit. A request that changes nothing in the game, such as a
-   question or a summary of the code, needs no skill: answer it and skip steps 5 and 6.
+   question or a summary of the code, needs no skill: answer it and skip steps 5 and 6. When the row leads to
+   `studio-core:make-it-better`, its form of answer takes the place of steps 5 and 7 and of the checks on the reply below.
 5. Name two or three techniques. Give each its three facts and its source.
 6. Work in single steps under the recorded baseline. Do not combine the source notes' examples into
    one game unless the user chose a project that calls for them.

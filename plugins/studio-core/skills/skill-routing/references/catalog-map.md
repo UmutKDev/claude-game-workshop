@@ -23,7 +23,7 @@ name (`godot:`, `disciplines:`, `workflows:` and so on) when a smaller upstream 
 | Skill | Hand over when |
 | --- | --- |
 | `router` | The task sits inside the catalog and no row below is an obvious match. It picks by engine and task. |
-| `game-loop` | The user wants a whole playable game from a short idea, or repeated build, play and improve passes. Here first: `studio-core:playable-slice`. |
+| `game-loop` | The user wants a whole playable game from a short idea, or repeated build, play and improve passes. Here first: `studio-core:playable-slice`; for a game that exists and a wish in everyday words `studio-core:make-it-better`. |
 | `prototype-fast` | One question needs a throwaway trial. Its output is a decision: keep, kill or retune. |
 | `game-jam` | There is a jam deadline. **(name)** |
 | `steam-publish` | The game is being shipped to Steam. **(name)** |
@@ -41,7 +41,7 @@ name (`godot:`, `disciplines:`, `workflows:` and so on) when a smaller upstream 
 | `performance-optimization` | A run measured with `perf-budget:benchmark-route` shows a miss and the engine is Godot, Unity, Unreal or Roblox. It carries no browser tooling. |
 | `procedural-gen` | Generated content must come out the same for the same seed, so a before and after can be compared. |
 | `create-game-assets` | Art has to be planned, generated or sourced. The record that is checked afterwards is `game-records/asset-ledger.json`. |
-| `game-visuals` | `studio-core:technique-vocabulary` has named the techniques and the question is lighting, material, particle or rendering choices for a look. |
+| `game-visuals` | `studio-core:make-it-better` or `studio-core:technique-vocabulary` has named the techniques and the question is lighting, material, particle or rendering choices for a look. |
 | `input-systems` | Named actions, deadzones, buffered presses or rebinding. First skill of the "command is lost" row. |
 | `physics-tuning` | Bodies jitter or tunnel: fixed timestep, continuous collision, damping, layer matrices, engine-neutral. |
 | `shader-programming` | A shader has to be written. Other skills send shader math and custom shaders here. |

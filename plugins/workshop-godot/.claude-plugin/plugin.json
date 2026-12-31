@@ -1,6 +1,6 @@
 {
   "name": "workshop-godot",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Installs the engine-neutral core of the claude-game-workshop marketplace together with engine-godot, the plugin that holds everything about Godot, and gdscript-lsp, which brings the GDScript errors of the open Godot editor to Claude. It has no content of its own.",
   "author": {
     "name": "Umut Kızıloğlu"

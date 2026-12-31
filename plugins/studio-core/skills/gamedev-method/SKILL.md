@@ -53,6 +53,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 | One layer of the look | dark or floating: `render-pipeline:light-and-grounding`; distance and fog: `render-pipeline:atmosphere-depth`; water, smoke, sparks: `render-pipeline:particles-and-water`; flat surfaces: `render-pipeline:surface-detail`; where rocks and trees stand: `render-pipeline:procedural-worlds`; a pixel-art object that turns: `render-pipeline:sprite-stacking` | `studio-core:one-variable-iteration` |
 | A second player online, in Unity | `engine-unity:unity-multiplayer-mirror` | for Godot and Roblox the `gamedev` catalog has the skill |
 | A character that answers what the player types, in Unity | `engine-unity:unity-local-dialogue` | written dialogue: `gamedev:dialogue-systems` |
+| An intro, an ending, a story scene, a camera flight that takes the controls | `cutscenes:cutscene-contract` | it asks first whether a cheaper form tells it; talk with choices: `gamedev:dialogue-systems` |
 | A trailer or a store video | `gen-media:trailer-with-hyperframes` | |
 | Many played runs in an editor, to check one claim | `studio-core:playtest-with-autopilot` | in a browser: `engine-web:web-real-input-playtest` |
 | Low frame rate | `perf-budget:frame-budget` | a hitch now and then: `perf-budget:benchmark-route` first. Otherwise it comes second, then `perf-budget:draw-calls-and-instancing` when draw calls are the cost |

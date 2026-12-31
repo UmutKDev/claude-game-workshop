@@ -1,6 +1,6 @@
 {
   "name": "game-workshop-full",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Installs the engine-neutral core of the claude-game-workshop marketplace, the engine-web plugin, the two linked skill catalogs, gamedev and threejs-skills, and typescript-lsp, the TypeScript and JavaScript language server plugin of Anthropic's official marketplace. It has no content of its own.",
   "author": {
     "name": "Umut Kızıloğlu"

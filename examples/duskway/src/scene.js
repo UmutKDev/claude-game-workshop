@@ -54,6 +54,8 @@ export function createScene({ canvas, options, route }) {
   function draw(moment, renderLayer) {
     const shot = shotFor({ ...moment, aspect: camera.aspect })
     put(shot.eye, camera.position)
+    const { fov = FIELD_OF_VIEW } = shot
+    if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix() }
     camera.lookAt(put(shot.aim, aim))
     if (options.shake) camera.position.add(cameraOffset)
     if (!renderLayer()) renderer.render(scene, camera)

@@ -395,3 +395,17 @@ Four more findings, from adding characters, a world and sound. No plugin was cha
 | 32 | `engine-web`, `perf-budget` | Nothing warns that a rigged model from a pack can be ten meshes. 33 of them would be over 600 draw calls with shadows | `tools/pack-assets.mjs` merges each into two meshes and drops the unused clips: 19 MB became 2.1 MB |
 | 33 | `render-pipeline` | `staged-scene-build` has no step for characters or for a world with regions, so the six stages ended before the game looked finished | Two stages between surface and atmosphere, and one mood for each region |
 | 34 | `asset-pipeline` | Worked as written: the licence was read before the download, one entry a file, and the checker passes | `game-records/asset-ledger.json` |
+
+## The opening, 2026-12-31
+
+The first use of the `cutscenes` plugin, by two builders who each made the same opening in a copy of the game. The one that
+stayed is `cutscenes/opening.json` with `src/cutscene.js`. What they stumbled over was changed in the plugin the same day.
+
+| # | What was missing or worked | Outcome |
+| --- | --- | --- |
+| 35 | "Drop the press" does not hold when the player presses five times: the later presses are new ones and reach the run | The skill asks for a skip key that does nothing in play. Here it is Enter, because Space is the swing |
+| 36 | The way in and out assumed a game that is running. An opening stands before the run and has nothing to give back | Said: its `finish()` is the call that starts the game |
+| 37 | The plan file had no field for where a figure walks | `from` and `to` in a cue |
+| 38 | No word on frame shapes, and none on a flash of one frame, which no still shows | Both are in the step that looks at pictures. Drawing every frame once found entry 67 of `game-records/iterations.md` in the run itself |
+| 39 | The check asked for a speaker when a narrator is the only voice, and the comparison printed whole objects | Both changed in `scene-check.mjs` |
+| 40 | Worked as written: the state after every early exit against the watched one, the list of clip names read out of the model files, and the end of the scene on the play camera | `tests/cutscene.test.mjs`, `tests/menu.test.mjs` |

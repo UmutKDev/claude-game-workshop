@@ -94,6 +94,7 @@ function showLanterns(ctx) {
 function showDrift(ctx) {
   const { pieces, leaves, glows, dummy, at, piece } = drift
   const seconds = ctx.airTime
+  const low = ctx.moment.phase === 'scene' // a leaf right before a camera near the ground would cover the face behind it
   const { position, color } = glows.geometry.attributes
   pieces.forEach((home, i) => {
     driftAt(home, seconds, ctx.view.runner.distance, ctx.route.regions, piece)
@@ -102,7 +103,8 @@ function showDrift(ctx) {
     const leaf = piece.kind === 'leaf'
     dummy.position.copy(at)
     dummy.rotation.set(piece.turn, piece.turn * 0.6, home.phase)
-    dummy.scale.setScalar(leaf ? 0.16 * home.size * piece.light : 0)
+    const clear = low ? Math.min(1, Math.max(0, at.distanceTo(ctx.camera.position) - 1.8)) : 1
+    dummy.scale.setScalar(leaf ? 0.16 * home.size * piece.light * clear : 0)
     dummy.updateMatrix()
     leaves.setMatrixAt(i, dummy.matrix)
     position.setXYZ(i, at.x, at.y, at.z)

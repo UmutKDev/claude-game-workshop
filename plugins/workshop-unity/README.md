@@ -5,7 +5,7 @@ marketplace and the Unity plugin in one step. It has no skills, agents, hooks or
 
 | Installed by this bundle | What it adds |
 | --- | --- |
-| `game-workshop` | the engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` |
+| `game-workshop` | the engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes` |
 | `engine-unity` | everything about Unity: the editor bridge through MCP for Unity, the editor loop, and the Unity side of hit events, frame capture and visual layers |
 | `csharp-lsp` | C# errors after an edit and go to definition, from Anthropic's official marketplace |
 

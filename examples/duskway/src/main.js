@@ -8,6 +8,7 @@ import { createRun, createRecord } from './run.js'
 import { demoPresses, demoExpected } from './demo.js'
 import { createInput } from './input.js'
 import { createScene } from './scene.js'
+import { createCutscene } from './cutscene.js'
 import { FOLLOW_DISTANCE, FOLLOW_HEIGHT, LOOK_AHEAD, FIELD_OF_VIEW } from './shot.js'
 import { loadAssets } from './assets.js'
 import { STAGES as STAGE_LIST, createStages } from './stages.js'
@@ -32,8 +33,12 @@ const view = createScene({ canvas: byId('game'), options, route })
 
 // The models arrive before the first frame, whatever the stage: the keys 1 to 8 switch at any time.
 const loading = byId('loading')
+const plan = fetch(new URL('../cutscenes/opening.json', import.meta.url)).then((answer) => { if (!answer.ok) throw new Error(`the server answered ${answer.status}`); return answer.json() })
+  .then((file) => createCutscene(file, { route, tuning, leave: () => { setPaused(false); run.restart('menu', { fresh: true }) } }))
+  .catch((error) => { console.error('The opening did not load: a run starts without it.', error); return null })
 const assets = await loadAssets((part) => { loading.textContent = `Loading ${Math.round(part * 100)} %` })
   .catch((error) => { console.error('The models did not load: the game goes no further than stage 3.', error); return null })
+const opening = await plan
 loading.hidden = true
 
 // Time outside a run: seconds of tick time in the title shot, and since a run ended. A recording and
@@ -43,6 +48,7 @@ let endedAt = null // run.record.clock when the run ended
 let fromTitle = null // how long the title had been on when the run in progress began, or null
 let paused = false
 const moment = () => {
+  if (opening?.on) return { runner: ctx.view.runner, phase: 'scene', seconds: opening.seconds, scene: opening, calm: options.calm }
   const { state, clock } = run.record
   const phase = run.started ? state.phase : 'title'
   return { runner: run.view.runner, phase, seconds: phase === 'title' ? idle : endedAt === null ? clock : clock - endedAt, fromTitle, calm: options.calm }
@@ -54,10 +60,10 @@ const ctx = {
   THREE: view.THREE, scene: view.scene, camera: view.camera, renderer: view.renderer,
   options, route, tuning,
   get state() { return run.record.state },
-  get view() { return run.view }, // the same between two steps: what is drawn reads this
+  get view() { return opening?.on ? opening.view(opening.seconds, run.view) : run.view }, // the same between two steps, or as a scene shows it: what is drawn reads this
   get clock() { return run.record.clock },
   get moment() { return moment() },
-  get airTime() { return idle + run.record.clock }, // runs on from the title into the first run, for what drifts and flickers
+  get airTime() { return idle + run.record.clock }, // runs on from the title through the opening into the first run, for what drifts and flickers
   assets,
   size: view.size,
   roadHeight: view.roadHeight,
@@ -96,13 +102,23 @@ const settings = createSettings({
   },
 })
 
+// The opening is shown where its whole cast is: at an early stage a run starts at once.
+const canPlay = () => Boolean(opening) && stages.layers().filter(({ id }) => ['warden', 'foes', 'scenery'].includes(id)).every((layer) => layer.entered)
+
 // Everything the screens may ask of the game. They change nothing in any other way.
 const game = {
-  start: () => { setPaused(false); run.restart('menu', { fresh: true }) },
+  start: () => {
+    setPaused(false)
+    if (run.started || opening?.on || !canPlay()) { run.restart('menu', { fresh: true }); return }
+    opening.start()
+    titleShown = false
+    menu.phase('scene')
+  },
+  skip: () => { setPaused(false); opening?.leave() },
   retry: () => { setPaused(false); run.restart('menu', { fresh: options.demo }) },
-  pause: () => { if (run.started && run.record.state.phase === 'running') setPaused(true) },
+  pause: () => { if (opening?.on || (run.started && run.record.state.phase === 'running')) setPaused(true) },
   resume: () => setPaused(false),
-  quit: () => { run.leave(); idle = 0; fromTitle = endedAt = null; setPaused(false); stages.restart(); menu.phase('title') },
+  quit: () => { run.leave(); opening?.stop(); idle = 0; fromTitle = endedAt = null; setPaused(false); stages.restart(); menu.phase('title') },
   get paused() { return paused },
   settings,
   sound: { get on() { return stages.isOn('sound') }, set: (on) => setLayer('sound', on) },
@@ -132,6 +148,7 @@ let recordAtStart = null // the run record as the last run-started found it, for
 run.subscribe((event) => {
   if (event.name === 'run-failed' || event.name === 'run-won') endedAt = run.record.clock
   if (event.name === 'run-started') {
+    opening?.stop()
     fromTitle = titleShown ? idle : null
     titleShown = false
     endedAt = null
@@ -156,7 +173,11 @@ createInput({
 
 // One tick: the run first, so every event of its steps has reached the stages, then the stages.
 const advance = (seconds) => {
-  if (!run.started && !options.demo) { idle += seconds; titleShown = true }
+  if (!run.started && !options.demo) { idle += seconds; titleShown = !opening?.on }
+  if (opening?.on) {
+    for (const sound of opening.tick(seconds)) stages.emit(Object.freeze({ name: 'scene-sound', sound }))
+    if (!canPlay()) opening.leave() // a stage without its cast has been switched on
+  }
   run.tick(seconds)
   stages.update(seconds)
   hud.update(ctx)
@@ -179,6 +200,7 @@ window.__duskway = {
   get recordAtStart() { return recordAtStart }, // what the last restart did give back, before its first step
   get runNumber() { return run.runNumber },
   get timeScale() { return run.timeScale },
+  get sceneSeconds() { return opening?.seconds ?? null }, // null when no scene is on
   get log() { return copy(run.log) }, // { events, presses }, each entry with its run number and step
   get stage() { return stages.stage },
   get layers() { return stages.layers() },

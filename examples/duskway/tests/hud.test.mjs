@@ -254,6 +254,17 @@ test('the corner names the stage while the game does not show all of it, and say
   assert.equal(page.toast.textContent, 'Sound off')
 })
 
+test('what is said in a scene comes up and goes out with its words in place, and nothing is said in a run', () => {
+  const page = hudOnPage()
+  const { state } = createRun(route).record
+  const say = (line, phase = 'scene') => { page.hud.update({ state, route, moment: { phase, seconds: 0, scene: { line: () => line } } }); return [page.found.words.textContent, page.found.words.classes.has('on')] }
+  assert.deepEqual(say(''), ['', false])
+  assert.deepEqual(say('There is only the road.'), ['There is only the road.', true])
+  assert.deepEqual(say(''), ['There is only the road.', false])
+  say('Again')
+  assert.deepEqual(say('Again', 'running'), ['', false], 'nothing stays for a screen reader')
+})
+
 test('index.html has no place for the HUD that hud.js does not know, and lists the options it takes', () => {
   assert.deepEqual(Object.keys(hudOnPage().found).sort(), [...names].sort())
   for (const word of ['?stage=<1 to 8>', '"warden"', '"scenery"', '"music"', '"steps"', 'N starts again from the first region']) assert.ok(html.includes(word), word)

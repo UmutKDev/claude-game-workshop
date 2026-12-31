@@ -50,6 +50,18 @@ A stage changes no rule. The same demo gives the same event digest at every stag
 | Archer | The runner's line, until 20 steps before it looses | Shows the line on the road, looses, reloads; stops when the runner is within 13 m | Step off the line, or strike the bolt |
 | Keeper | The side the runner is on | Comes again on the other side, then behind a shield, then down the middle | Follow it, and strike when the shield comes down |
 
+## The opening
+
+[decided] The owner asked for a short opening of 6 to 8 seconds that plays when the player starts from the title: the closed gate behind the warden, a husk getting up from the road, the warden, and one line of text. The player can skip it, and then the run begins.
+
+- [decided] `cutscenes/opening.json` is the plan and is what plays: `src/cutscene.js` reads the cues, `src/shot.js` the cameras. A time or a camera is changed there and nowhere else.
+- [decided] It shows and changes nothing. No step of the run is made while it is on. Its end and the skip are one call, `leave()`, which starts the run as the title did before.
+- [decided] The run goes on from its last picture: the camera ends on the follow camera, and the husk is brought as far up as the first step of a run finds it.
+- [assumed] It plays each time the player starts from the title, and never on a retry, on N, in the demo or in a recording. It needs its cast, so it plays at stages 5 to 8.
+- [assumed] Enter skips on the second press; the first one asks for it on the screen. Space does not skip, because it is the swing.
+- [assumed] The line: "There is no way back. There is only the road." No voice: the warden's face does not move.
+- [open] The owner has not seen the order and the timing of the four shots, and nobody has heard it.
+
 ## Level design by region
 
 | Region | Teaches | Tests | Rest |

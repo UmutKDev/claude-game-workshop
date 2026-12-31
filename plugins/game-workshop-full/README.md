@@ -6,7 +6,7 @@ Anthropic's official marketplace. It has no skills, agents, hooks or scripts of 
 
 | Installed by this bundle | Source |
 | --- | --- |
-| `game-workshop` (the engine-neutral core: two base plugins and five disciplines) | this repository |
+| `game-workshop` (the engine-neutral core: two base plugins and six disciplines) | this repository |
 | `engine-web` (everything about three.js games in the browser) | this repository |
 | `gamedev` (router and 82 skills for 12 engines) | gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0 |
 | `threejs-skills` (18 three.js skills for r188) | CloudAI-X/threejs-skills, MIT |

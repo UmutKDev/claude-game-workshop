@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { EVENT_NAMES } from '../src/demo.js'
 
-const PURE = ['options.js', 'route.js', 'state.js', 'run.js', 'demo.js', 'shot.js', 'cast/poses.js', 'visual/palette.js', 'visual/moods.js', 'world/ground.js', 'world/layout.js']
+const PURE = ['options.js', 'route.js', 'state.js', 'run.js', 'demo.js', 'shot.js', 'cutscene.js', 'cast/poses.js', 'visual/palette.js', 'visual/moods.js', 'world/ground.js', 'world/layout.js']
 const FORBIDDEN = [
   ['three.js', /\bthree\b|\bTHREE\b/],
   ['Math.random', /Math\s*\.\s*random/],

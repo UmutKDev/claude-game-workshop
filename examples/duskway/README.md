@@ -42,6 +42,11 @@ python3 -m http.server 8770 --bind 127.0.0.1
 
 Then open `http://localhost:8770/`. It needs a browser with WebGL 2.
 
+A run that starts from the title begins with an opening of eight seconds: the shut gate behind the warden, a
+husk that gets up from the road, the warden, and one line of text. Enter, and Enter again, skips it; Escape
+pauses it. It plays at stages 5 to 8, where its cast is there, and never on a retry, in the demo or in a
+recording.
+
 ## Play
 
 | Key | Action |
@@ -150,6 +155,7 @@ It keeps the clips and pieces in use and merges each character into two meshes: 
 | `assets/` | the packed models: five characters, one file of clips for all of them, and the world |
 | `src/route.js`, `src/state.js`, `src/run.js` | the road and its three regions; the rules in whole steps of 1/60 s; the one owner of the time scale, the freeze, the input buffer, checkpoints and restart. Pure |
 | `src/demo.js`, `src/options.js`, `src/shot.js` | the demo list, the address options, and where the camera stands. Pure |
+| `cutscenes/opening.json`, `src/cutscene.js` | the opening: its plan, with the shots, cues, sounds and the line as they play, and what the plan shows at a moment. Pure |
 | `src/cast/poses.js` | which clip each character plays, from the step count alone: a pose stands still in a hit stop and is the same in every recording. Pure |
 | `src/world/` | the ground, the surfaces, and where every piece of the world stands |
 | `src/stages.js`, `src/stages/` | the eight stages, their switches, and the contract every layer keeps |
@@ -198,8 +204,19 @@ Run, with its result:
 - Real key presses: the arrows, Enter and Escape went through every menu, changed a setting, paused a
   run, held it still and let it go on. A script moved the time on in between.
 
+Added on 2026-12-31 with the opening, on the same machine in a headless Chromium at 1280x720:
+
+- Node 24.22.0: `node --test` in this folder, 349 pass and 0 fail. `eventsDigest()` is still `1986168a` at every stage.
+- The opening left with real key presses on its first tick, on a cut, during the line, on its last tick, with
+  five presses, with keys held, from the pause, with the tab hidden and after a reload: the first step of the
+  run is the same as after watching it, in 931 values.
+- What `src/main.js` and `src/scene.js` do with the opening has no test in node: the tests stand on a copy of that wiring.
+  It was tried in the browser only, with 19 trials by real key presses.
+- Looked at: stills of every shot and of both sides of every cut, also at 390x844 and 1024x768 and with less motion.
+
 Not run:
 
+- Nobody has watched the opening with sound, and nobody has approved its order and timing.
 - No person has reported playing it from start to gate in real time, so difficulty, timing and the
   feel of the controls are unjudged by people.
 - Nobody has judged the sound and the music by ear.

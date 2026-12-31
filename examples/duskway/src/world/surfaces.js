@@ -222,6 +222,7 @@ export function blended(THREE, pictures, { borders, width, first, second, relief
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${BLEND}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
+  diffuseColor = clamp(diffuseColor, 0.0, 1.0); // with edge smoothing a vertex colour runs far out of its range on a triangle seen edge-on: one green pixel, and the bloom made a flash of it
   {
     float a = smoothstep(borders.x - borders.z, borders.x + borders.z, vRoute.y);
     float b = smoothstep(borders.y - borders.z, borders.y + borders.z, vRoute.y);

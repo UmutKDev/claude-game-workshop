@@ -102,6 +102,16 @@
       ]
     },
     {
+      "name": "cutscenes",
+      "source": "./plugins/cutscenes",
+      "description": "Cutscenes that hold as software: one plan file per scene, a checker for it, and one finish step, so that a watched, a skipped and a reloaded scene leave the same game. First asks whether a cheaper form tells the same.",
+      "category": "game-dev",
+      "tags": [
+        "cutscenes",
+        "story"
+      ]
+    },
+    {
       "name": "engine-godot",
       "source": "./plugins/engine-godot",
       "description": "Everything about Godot in one plugin: editor control through godot-mcp, wired to a server you build from the patched source, a run-and-fix loop, and the Godot side of hit events, frame capture and visual layers.",
@@ -171,7 +181,7 @@
     {
       "name": "game-workshop",
       "source": "./plugins/game-workshop",
-      "description": "Bundle: the engine-neutral core of this marketplace, two base plugins and five disciplines (studio-core, studio-team, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget). It installs no engine plugin.",
+      "description": "Bundle: the engine-neutral core of this marketplace, two base plugins and six disciplines (studio-core, studio-team, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget, cutscenes). It installs no engine plugin.",
       "category": "game-dev",
       "tags": [
         "bundle"

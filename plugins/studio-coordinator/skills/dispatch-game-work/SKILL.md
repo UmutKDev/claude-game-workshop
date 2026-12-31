@@ -38,7 +38,7 @@ Work runs in parallel only where it can be judged apart. Each wave starts from w
 | 1. Facts | one, flow `facts`: engine and version, controls, checks, baseline, what is missing, and whether the studio plugins load in a cloud thread. If they do not, the user runs `/studio-core:project-setup` and merges it before wave 2 | Everything later depends on it |
 | 2. Direction | one, flow `design`: vision, GDD, TDD; art, audio, plan and tests when the slice needs them | Each document reads the one before; the roles work inside this thread |
 | 3. Slice | one, flow `slice`: one action, one goal, one fail condition, fast retry | A core loop has one owner |
-| 4. Build out | several: `mechanic`, `feel`, `movement`, `look`, `sound`, `level`, `interface`, `assets`, `tools` | See the rules below |
+| 4. Build out | several: `mechanic`, `feel`, `movement`, `look`, `sound`, `level`, `interface`, `cutscene`, `assets`, `tools` | See the rules below |
 | 5. Prove | `playtest`, `performance`, `review`, then the user's session at the computer | A builder does not judge its own work |
 
 Skip a wave whose result exists. A small request in a finished game needs one thread and no wave.

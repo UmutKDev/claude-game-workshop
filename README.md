@@ -36,17 +36,18 @@ The final blow without the last two stages on the left and with them on the righ
 | Plugin | What it did in this build | Shown in `examples/duskway/` |
 | --- | --- | --- |
 | `studio-team` | The design documents the builders worked from, and the page that says what a finished game still needed | [design/finished-game.md](examples/duskway/design/finished-game.md) |
-| `studio-core` | The smallest playable loop first, then one change per entry: 65 entries with their check, result and decision | [game-records/iterations.md](examples/duskway/game-records/iterations.md) |
+| `studio-core` | The smallest playable loop first, then one change per entry: 67 entries with their check, result and decision | [game-records/iterations.md](examples/duskway/game-records/iterations.md) |
 | `engine-web` | The page started from the `new-slice` template, three.js stays pinned at 0.188.0, and every layer has an enter and an exit switch | [src/stages.js](examples/duskway/src/stages.js) |
 | `render-pipeline` | The scene as layers added one at a time and compared on the same frame, a mood for each region, and the follow camera | [src/stages/](examples/duskway/src/stages), [src/visual/moods.js](examples/duskway/src/visual/moods.js) |
 | `hit-feel` | One swing gives one hit event, and damage, trail, flash, sparks, shake, hit stop and sound all read it. One module owns the time scale, the freeze and the input buffer | [src/state.js](examples/duskway/src/state.js), [src/stages/7-feel.js](examples/duskway/src/stages/7-feel.js) |
 | `game-audio` | The contact sound in layers, steps, wind and music, all synthesised and measured for loudness | [src/audio.js](examples/duskway/src/audio.js) |
 | `perf-budget` | Rigged models merged into two meshes each and repeated pieces instanced: 152 draw calls at the median of the whole run, shadows included | [tools/pack-assets.mjs](examples/duskway/tools/pack-assets.mjs) |
+| `cutscenes` | The opening: four shots in one plan file that is checked and that the game plays, with one way out for watching and skipping | [cutscenes/opening.json](examples/duskway/cutscenes/opening.json), [src/cutscene.js](examples/duskway/src/cutscene.js) |
 | `asset-pipeline` | Three CC0 packs, their licences read first, and a ledger entry for each file | [game-records/asset-ledger.json](examples/duskway/game-records/asset-ledger.json) |
 
-- **Checked.** `npm run check` passes with the example's 331 tests in it. In one browser on one machine the scripted demo wins with the same events at all eight stages, and four independent reviews were worked through.
+- **Checked.** `npm run check` passes with the example's 349 tests in it. In one browser on one machine the scripted demo wins with the same events at all eight stages, and four independent reviews were worked through.
 - **Not checked.** No person has reported playing it from start to gate in real time, and nobody has judged the sound by ear. The full lists are in the [example's README](examples/duskway/README.md#what-was-verified-and-what-was-not).
-- **Findings.** Building it produced [34 findings about the plugins](examples/duskway/plugin-findings.md): gaps and unclear lines in skills, the template and the hit kit, and what was changed afterwards.
+- **Findings.** Building it produced [40 findings about the plugins](examples/duskway/plugin-findings.md): gaps and unclear lines in skills, the template and the hit kit, and what was changed afterwards.
 
 The characters and the pieces of the world are by [Kay Lousberg](https://www.kaylousberg.com) (KayKit, CC0).
 
@@ -69,7 +70,7 @@ claude plugin marketplace add ./
 claude plugin install game-workshop@claude-game-workshop
 ```
 
-`game-workshop` installs the engine-neutral core: the two base plugins and the five disciplines. It installs no engine plugin. To get the core and everything about your engine in one step, install an engine bundle instead; see [Install by engine](#install-by-engine). If you also want the linked catalogs, install `game-workshop-full`. Install the tools (`blender-bridge`, `gen-media`) one by one, according to the tool you use.
+`game-workshop` installs the engine-neutral core: the two base plugins and the six disciplines. It installs no engine plugin. To get the core and everything about your engine in one step, install an engine bundle instead; see [Install by engine](#install-by-engine). If you also want the linked catalogs, install `game-workshop-full`. Install the tools (`blender-bridge`, `gen-media`) one by one, according to the tool you use.
 
 Every installed skill and agent adds its description to every session. Before the layer restructure `claude plugin details` estimated about 4,900 tokens for `game-workshop`. The bundle's contents changed in the restructure and the estimate has not been measured again.
 
@@ -104,13 +105,14 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Disciplines | `game-audio` | Impact sound layers, loudness measurement, comparison at equal level | none | `audio-measure` |
 | Disciplines | `asset-pipeline` | Asset sources, the licence record, the import check | 2 | `asset-ledger` |
 | Disciplines | `perf-budget` | The frame budget, repeatable measurement, comparison under the same conditions | 1 | `perf-log` |
+| Disciplines | `cutscenes` | Whether a scene is needed and in which form, one plan file per scene, one finish step for watching, skipping and loading | none | `scene-check` |
 | Engines | `engine-godot` | Everything about Godot: the editor through godot-mcp, the run-and-fix loop, and the Godot side of hit events, frame capture and visual layers | none | none |
 | Engines | `engine-unity` | Everything about Unity: the editor through MCP for Unity, the editor loop, and the Unity side of hit events, frame capture and visual layers | none | none |
 | Engines | `engine-unreal` | Everything about Unreal: the editor through UnrealClaude, the editor loop, and the Unreal side of hit events, frame capture and visual layers | none | none |
 | Engines | `engine-web` | Everything about three.js in the browser: a starter template, playtesting with real input, and the web side of hit events, frame capture, visual layers and sound | none | the template and its self-test, `frame-probe`, `draw-count`, `wav` |
 | Tools | `blender-bridge` | Export checks from Blender to a game engine, and props from rules with Infinigen | none | none |
 | Tools | `gen-media` | Music, motion, a model from a picture, a rig, voices and trailers with tools you install, and a hardware preflight | none | `gpu-preflight` |
-| Bundles | `game-workshop` | The engine-neutral core: the two base plugins and the five disciplines | none | none |
+| Bundles | `game-workshop` | The engine-neutral core: the two base plugins and the six disciplines | none | none |
 | Bundles | `game-workshop-full` | `game-workshop`, `engine-web`, the two linked catalogs and `typescript-lsp` | none | none |
 | Bundles | `workshop-godot` | `game-workshop`, `engine-godot` and `gdscript-lsp` | none | none |
 | Bundles | `workshop-unity` | `game-workshop`, `engine-unity` and `csharp-lsp` | none | none |

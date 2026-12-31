@@ -16,7 +16,9 @@
 //                            so the frame after exit is the frame from before enter.
 //   update(ctx, tickSeconds) optional. Called once a tick, after the run has advanced.
 //   on(event, ctx)           optional. Called for each event of the run, in order, before the next
-//                            step runs. The event is frozen: read it, never change it.
+//                            step runs. The event is frozen: read it, never change it. Two events come
+//                            from main.js and not from the run: run-left, back to the title, and
+//                            scene-sound, a sound the opening asks for by name.
 //   resize(ctx)              optional. Called when ctx.size has changed.
 //   pause(on, ctx)           optional. Called when the game is paused and when it goes on, also while the layer
 //                            is off. No update runs between.
@@ -62,9 +64,10 @@
 //                                    times a second: positions, step and swing.age are carried on by the part
 //                                    of a step that has passed. Draw from view; decide from state.
 //   clock                            tick seconds since run-started (run.js counts it).
-//   airTime                          the same, but it runs on from the title into the first run.
-//   moment                           { runner, phase, seconds, fromTitle }: phase is 'title' before the first
-//                                    run, then the run's phase; seconds is the tick time spent in it.
+//   airTime                          the same, but it runs on from the title through the opening into the first run.
+//   moment                           { runner, phase, seconds, fromTitle, scene }: phase is 'title' before the
+//                                    first run, 'scene' while the opening is on (scene is its cutscene.js),
+//                                    then the run's phase; seconds is the tick time spent in it.
 //   assets                           the packed models (src/assets.js): warden, husk, stalker, keeper, clips
 //                                    by name, props by name. Clone before use; never change the original.
 //   size                             { width, height } of the frame in pixels.

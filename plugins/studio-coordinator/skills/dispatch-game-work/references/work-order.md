@@ -22,6 +22,8 @@ the lines in English, because the threads look for them; write the rest in any l
 | "The sound is late", "add music" | `sound` | `audio-direction.md` when a rule of it changes |
 | "The second area is empty", "too hard here", "I get lost" | `level` | `levels.md` |
 | "The menu is messy", "I cannot read the score", a key or touch wish | `interface` | `ux.md` |
+| "Make an intro", "show how it ends", "the boss should enter with a camera move", "tell it in comic panels" | `cutscene`; `Yours` names input, time scale, camera and retry, so no thread that owns one of them runs beside it | `narrative.md`, when the game has a story |
+| "After the scene I cannot move", "it freezes when I skip the ending" | `fix` | none |
 | "Find me a tree", "may we use this model", "make a voice, a trailer, a rig" | `assets` | none |
 | "I want to play with friends" | `mechanic`, split first: it touches nearly every system | `gdd.md`, `tdd.md` |
 | "It stutters", "it freezes", "make it faster" with frame time meant | `performance` | none |

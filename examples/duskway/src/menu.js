@@ -1,23 +1,23 @@
 // The menus: which screen of index.html is on top, where the focus is, and what a key or a click on
 // a choice does. DOM, no three.js. It changes the game through `game` (src/main.js) alone.
 //
-// The screens are a stack. At its foot stands the screen of the phase: the title before a run, the
-// pause while one waits, the plate at either end, and nothing while one runs. Settings, the page of
-// keys and the page of stages lie on top of it, and Back takes the top one off. Only the screen on
-// top is visible, so the focus cannot leave it.
+// The screens are a stack. At its foot stands the screen of the phase: the title before a run, the way
+// out of a scene while one is on, the pause while a scene or a run waits, the plate at either end, and
+// nothing while a run goes on. Settings, the page of keys and the page of stages lie on top of it, and
+// Back takes the top one off. Only the screen on top is visible, so the focus cannot leave it.
 const EARLY = { lost: 600, won: 1700 } // ms: a swing pressed a moment too late does not choose anything on a plate that is still coming up
 const STEP = 0.1 // of a slider, a press
 
 // root: #hud. game: what main.js lets a screen ask for.
 export function createMenu({ root, game }) {
   const screens = new Map([...root.querySelectorAll('[data-screen]')].map((one) => [one.dataset.screen, one]))
-  let phase = null // title, run, lost or won
+  let phase = null // title, scene, run, lost or won
   let over = [] // the screens that were opened on top, the last one visible
   const cameFrom = [] // the element that opened each of them, for the way back
   let shownAt = 0
   const now = () => performance.now()
 
-  const foot = () => (phase === 'title' ? 'title' : phase === 'run' ? (game.paused ? 'pause' : null) : 'plate')
+  const foot = () => (phase === 'title' ? 'title' : game.paused ? 'pause' : phase === 'scene' ? 'scene' : phase === 'run' ? null : 'plate')
   const top = () => over.at(-1) ?? foot()
   const choices = () => [...(screens.get(top())?.querySelectorAll('button, input') ?? [])].filter((one) => !one.disabled && one.getClientRects().length) // not the ones this plate has no use for
 
@@ -44,9 +44,10 @@ export function createMenu({ root, game }) {
   function show(focus = null) {
     root.dataset.phase = phase
     root.dataset.top = top() ?? 'run'
+    delete root.dataset.again
     shownAt = now()
     sync()
-    if (!top()) document.activeElement?.blur()
+    if (!top() || top() === 'scene') document.activeElement?.blur()
     else (focus ?? choices()[0])?.focus({ preventScroll: true })
   }
 
@@ -62,8 +63,14 @@ export function createMenu({ root, game }) {
     if (over.length) { over.pop(); show(cameFrom.pop()) }
     else if (game.paused) game.resume()
   }
+  // A press too many on the title must not lose the scene: there the first one asks for a second.
+  const skip = () => {
+    if (top() !== 'scene' || 'again' in root.dataset) { game.skip(); return }
+    root.dataset.again = ''
+    choices()[0]?.focus({ preventScroll: true }) // a screen reader says the button's new words
+  }
   const DO = {
-    start: () => game.start(), retry: () => game.retry(), fresh: () => game.start(),
+    skip, start: () => game.start(), retry: () => game.retry(), fresh: () => game.start(),
     pause: () => game.pause(), resume: () => game.resume(), quit: () => game.quit(), back,
   }
   function choose(one) {
@@ -106,6 +113,12 @@ export function createMenu({ root, game }) {
       const at = list.indexOf(document.activeElement)
       const one = list[at]
       if (/^Digit|^Numpad(?!Enter)|^F\d|^Tab$|^KeyM$|^Home$|^End$|^Page/.test(code)) return false
+      if (top() === 'scene') {
+        // Space skips nothing: it is the swing, and the press after the last would land in the run.
+        if (!repeat && /^(Numpad)?Enter$/.test(code)) choose(one ?? list[0])
+        else if (!repeat && (/^(Escape|KeyP)$/.test(code) || (code === 'Space' && one?.dataset.do === 'pause'))) game.pause()
+        return true
+      }
       if (code === 'ArrowUp' || code === 'KeyW') list[(at <= 0 ? list.length : at) - 1]?.focus()
       else if (code === 'ArrowDown' || code === 'KeyS') list[(at + 1) % list.length]?.focus()
       else if (/^(Arrow(Left|Right)|KeyA|KeyD)$/.test(code)) { if (one?.dataset.setting) change(one, code === 'ArrowRight' || code === 'KeyD' ? 1 : -1) }

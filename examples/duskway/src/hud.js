@@ -65,7 +65,7 @@ export function hintFor(state, route, used) {
 export function createHud({ plate, label, screen = () => {} }) {
   const root = plate.parentElement
   const find = (name) => root.querySelector(`[data-hud="${name}"]`)
-  const [head, line, stats, again, road, fill, marks, boss, bossLeft, banner, hint, hearts, heartsLeft, blow, toast] = ['head', 'line', 'stats', 'again', 'road', 'fill', 'marks', 'boss', 'boss-left', 'banner', 'hint', 'hearts', 'hearts-left', 'blow', 'toast'].map(find)
+  const [head, line, stats, again, road, fill, marks, boss, bossLeft, banner, hint, hearts, heartsLeft, blow, toast, words] = ['head', 'line', 'stats', 'again', 'road', 'fill', 'marks', 'boss', 'boss-left', 'banner', 'hint', 'hearts', 'hearts-left', 'blow', 'toast', 'words'].map(find)
   const make = (tag, className, ...children) => {
     const made = document.createElement(tag)
     made.className = className
@@ -118,7 +118,15 @@ export function createHud({ plate, label, screen = () => {} }) {
     },
     // Called once a tick, after the events of its steps.
     update(ctx) {
-      const { state, route } = ctx
+      const { state, route, moment } = ctx
+      // What is said in a scene. It fades out with the words still in it.
+      const told = moment?.phase === 'scene'
+      const line = told ? moment.scene.line(moment.seconds) : ''
+      if (changed('line', line)) {
+        words.classList.toggle('on', Boolean(line))
+        if (line) words.textContent = line
+      }
+      if (changed('told', told) && !told) words.textContent = '' // or a screen reader finds it at the start of the next one
       if (ended) { writeEnd(ended, ctx); ended = null }
       if (stop) { announce(stopAt(route, stop.at).title, stop.back ? 'Checkpoint reached. Hearts restored.' : ''); stop = null }
       if (changed('marks', route)) marks.replaceChildren(...route.checkpoints.slice(1).map((at) => { const mark = make('i', ''); mark.style.left = `${(at / route.length) * 100}%`; return mark }))

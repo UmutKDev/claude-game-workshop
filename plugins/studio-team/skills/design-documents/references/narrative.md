@@ -13,7 +13,8 @@ placeholders: set each to what is true of the statement you write.
 
 The slice shows one beat of the story, through the cheapest channel that carries it. The story
 never interrupts the core loop of `design/gdd.md`: a retry does not replay text the player has
-already read. The setting and the genre are never `[assumed]`.
+already read. The setting and the genre are never `[assumed]`. A scene that takes the controls is the dearest channel: it is
+listed with its reason, and the skill `cutscenes:cutscene-contract` holds how it is planned and built.
 
 ````markdown
 # Narrative: <working title>
@@ -37,7 +38,14 @@ Only those the slice shows.
 | Environment (what the level shows) | [assumed] <yes or no> | <props, placement> |
 | Text on screen | [assumed] <yes or no> | <a text box, a font, a language> |
 | Dialogue | [assumed] <yes or no> | <a dialogue system; voice or text> |
-| Cutscene | [assumed] <yes or no> | <...> |
+| A scene that takes the controls | [assumed] <yes or no> | <the scenes below> |
+
+## Scenes that take the controls
+<When the row above says no: write "none" and drop the rest of this part.> How many the project can afford: [open] <the user's number>
+
+| Moment | What the player knows afterwards | Why no other channel carries it | Form | Cut when time runs out |
+| --- | --- | --- | --- | --- |
+| [assumed] <opening> | <one sentence> | <reason> | <panels, held shots, directed scene> | <first, or last> |
 
 ## The one beat in the slice
 - [assumed] What the player learns: <...>

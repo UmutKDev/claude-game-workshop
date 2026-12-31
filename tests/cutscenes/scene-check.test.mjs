@@ -1,0 +1,217 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { checkScene, compareStates, wavSeconds } from '../../plugins/cutscenes/scripts/scene-check.mjs'
+
+const script = fileURLToPath(new URL('../../plugins/cutscenes/scripts/scene-check.mjs', import.meta.url))
+const formatPage = fileURLToPath(new URL('../../plugins/cutscenes/skills/cutscene-contract/references/scene-file.md', import.meta.url))
+
+// The example of the format page is the fixture: what the page shows is what the script accepts.
+const example = () => JSON.parse(/```json\n([\s\S]*?)```/.exec(readFileSync(formatPage, 'utf8'))[1])
+const sounds = { 'voice/drawbridge-01.wav': 1.9 }
+const after = (change, options = { sounds }) => { const scene = example(); change(scene); return checkScene(scene, options) }
+const has = (list, pattern) => assert.ok(list.some((one) => pattern.test(one)), `${pattern} not in ${JSON.stringify(list, null, 1)}`)
+const wav = (seconds, rate = 8000) => {
+  const data = Buffer.alloc(Math.round(seconds * rate))
+  const head = Buffer.alloc(44)
+  head.write('RIFF', 0, 'latin1'); head.writeUInt32LE(36 + data.length, 4); head.write('WAVEfmt ', 8, 'latin1')
+  head.writeUInt32LE(16, 16); head.writeUInt16LE(1, 20); head.writeUInt16LE(1, 22); head.writeUInt32LE(rate, 24); head.writeUInt32LE(rate, 28); head.writeUInt16LE(1, 32); head.writeUInt16LE(8, 34)
+  head.write('data', 36, 'latin1'); head.writeUInt32LE(data.length, 40)
+  return Buffer.concat([head, data])
+}
+
+test('the example of the format page has no error and no note', () => {
+  const { errors, notes, summary } = checkScene(example(), { sounds })
+  assert.deepEqual(errors, [])
+  assert.deepEqual(notes, [])
+  assert.equal(summary, 'drawbridge: 7 s, 3 shots (2.5, 2, 2.5 s), 1 line, 4 cues')
+})
+
+test('time without a camera is an error at the start, between two shots and at the end', () => {
+  has(after((s) => { s.shots[0].start = 0.4; s.shots[0].seconds = 2.1 }).errors, /no camera from 0 to 0.4 s, before chain/)
+  has(after((s) => { s.shots[1].start = 2.7; s.shots[1].seconds = 1.8 }).errors, /no camera from 2.5 to 2.7 s, before guard/)
+  has(after((s) => { s.shots[2].seconds = 2 }).errors, /no camera from 6.5 to 7 s, at the end/)
+  has(after((s) => { s.shots = [] }).errors, /no shot/)
+})
+
+test('shots may overlap by the length of a blend and no further', () => {
+  has(after((s) => { s.shots[1].start = 2; s.shots[1].seconds = 2.5 }).errors, /chain and guard overlap from 2 to 2.5 s/)
+  assert.deepEqual(after((s) => { Object.assign(s.shots[1], { start: 2, seconds: 2.5, blend: 0.5 }) }).errors, [])
+  has(after((s) => { Object.assign(s.shots[1], { start: 1.8, seconds: 2.7, blend: 0.5 }) }).errors, /overlap/)
+  has(after((s) => { Object.assign(s.shots[1], { start: 2, seconds: 2.5, blend: 3 }) }).errors, /"blend" has to be a time no longer than the shot/)
+  has(after((s) => { s.shots = [{ id: 'wide', start: 0, seconds: 7, subject: 'chain' }, { id: 'in', start: 1, seconds: 1, subject: 'guard' }, { id: 'late', start: 5, seconds: 2, subject: 'bridge' }] }).errors, /wide and late overlap from 5 to 7 s/)
+})
+
+test('times rounded to milliseconds at any common frame rate are no gap and no overlap, a missing frame is', () => {
+  const ms = (v) => Math.round(v * 1000) / 1000
+  for (const fps of [24, 25, 30, 60, 120]) {
+    const cuts = [0, 40, 73, 121, 187, 240]
+    const shots = cuts.slice(1).map((to, i) => ({ id: `s${i}`, start: ms(cuts[i] / fps), seconds: ms((to - cuts[i]) / fps), subject: 'chain' }))
+    const scene = (list) => ({ ...example(), seconds: ms(240 / fps), shots: list, lines: [], cues: [] })
+    assert.deepEqual(checkScene(scene(shots)).errors, [], `${fps} frames a second`)
+    has(checkScene(scene(shots.map((shot, i) => (i === 2 ? { ...shot, seconds: ms(shot.seconds - 1 / fps) } : shot)))).errors, /no camera from/)
+  }
+})
+
+test('a camera that cannot be read is an error', () => {
+  for (const [key, value] of [['eye', '4,1,3'], ['aim', [0, null, 0]], ['eyeEnd', [1, 2]], ['fov', 400], ['blend', '0.5'], ['with', 'guard']]) has(after((s) => { s.shots[1][key] = value }).errors, new RegExp(`guard: "${key}" has to be`))
+})
+
+test('what runs past the end is an error for a shot and a line, a note for a cue', () => {
+  has(after((s) => { s.shots[2].seconds = 3 }).errors, /bridge runs to 7.5 s, and the scene ends at 7 s/)
+  has(after((s) => { s.lines[0].seconds = 6 }).errors, /drawbridge-01 runs to/)
+  const { errors, notes } = after((s) => { s.cues[3].seconds = 5 })
+  assert.deepEqual(errors, [])
+  has(notes, /past the end/)
+})
+
+test('a name that is not in the cast, or that the project does not have, is an error', () => {
+  has(after((s) => { s.shots[0].subject = 'chane' }).errors, /chain: "chane" is not in "cast"/)
+  has(after((s) => { s.shots[0].with = ['ghost'] }).errors, /"ghost"/)
+  has(after((s) => { s.lines[0].speaker = 'gaurd' }).errors, /"gaurd"/)
+  has(after((s) => { s.cues[0].who = 'nobody' }).errors, /"nobody"/)
+  const names = ['chain', 'guard', 'bridge', 'Chain_Turn', 'Walk', 'Guard_Shout', 'Bridge_Lower', 'bridge-slam']
+  assert.deepEqual(after(() => {}, { sounds, names }).errors, [])
+  has(after(() => {}, { sounds, names: names.filter((n) => n !== 'Guard_Shout') }).errors, /the project has no "Guard_Shout"/)
+  has(after(() => {}, { sounds, names: names.filter((n) => n !== 'guard') }).errors, /cast: the project has no "guard"/)
+  const radio = after((s) => { s.cast.push('radio'); s.lines.push({ id: 'two', start: 5, seconds: 1, speaker: 'radio', text: 'Now!' }) }, { sounds, names })
+  assert.deepEqual([radio.errors, radio.notes], [[], []], 'a voice needs no model')
+})
+
+test('a voice longer than its line, an empty one, a missing file and an unknown length are told apart', () => {
+  has(after(() => {}, { sounds: { 'voice/drawbridge-01.wav': 2.4 } }).errors, /the voice lasts 2.4 s and the line 2 s/)
+  has(after(() => {}, { sounds: {} }).errors, /there is no file voice\/drawbridge-01.wav/)
+  has(after((s) => { s.lines[0].audio = 'constructor' }).errors, /there is no file constructor/)
+  has(after(() => {}, { sounds: { 'voice/drawbridge-01.wav': 0 } }).errors, /holds no sound/)
+  const unknown = after(() => {}, { sounds: { 'voice/drawbridge-01.wav': null } })
+  assert.deepEqual(unknown.errors, [])
+  has(unknown.notes, /was not read/)
+})
+
+test('a lasting change that finish forgets or contradicts is an error; the last cue decides', () => {
+  has(after((s) => { delete s.finish['bridge.down'] }).errors, /leaves bridge.down = true and "finish" does not set it: a player who skips never gets it/)
+  has(after((s) => { s.finish['bridge.down'] = false }).errors, /"finish" sets false/)
+  has(after((s) => { delete s.finish }).errors, /"finish" is missing/)
+  assert.deepEqual(after((s) => { s.cues[0].leaves = { 'bridge.down': false } }).errors, [], 'an earlier cue may leave another value')
+  has(after((s) => { s.cues[3].leaves = {}; s.finish = {} }).notes, /"finish" is empty/)
+})
+
+test('an object and its dotted name are the same change, and a tie between two cues is said', () => {
+  const two = (finish) => after((s) => { s.cues[0].leaves = { door: { open: true } }; s.cues[1].leaves = { door: { locked: false } }; s.finish = { 'bridge.down': true, ...finish } }).errors
+  assert.match(two({ door: 'shut' }).join(), /door is given a value, and so is its part door.open/)
+  assert.match(two({ door: { open: true, locked: false }, 'door.open': false }).join(), /gives one name twice/)
+  has(two({ door: { locked: false } }), /leaves door.open = true and "finish" does not set it/)
+  assert.deepEqual(two({ door: { open: true, locked: false } }), [])
+  assert.deepEqual(two({ 'door.open': true, 'door.locked': false }), [])
+  const tie = after((s) => { s.cues = [{ id: 'opens', start: 1.1, seconds: 2.2, leaves: { door: 'open' } }, { id: 'shuts', start: 3, seconds: 0.3, leaves: { door: 'shut' } }]; s.finish = { door: 'shut' } })
+  assert.deepEqual(tie.errors, [], '1.1 + 2.2 is not later than 3 + 0.3')
+  has(tie.notes, /opens and shuts end together/)
+  const frames = after((s) => { s.cues = [{ id: 'opens', start: 0.042, seconds: 1.042, leaves: { door: 'open' } }, { id: 'shuts', start: 0.083, seconds: 1, leaves: { door: 'shut' } }]; s.finish = { door: 'shut' } })
+  assert.deepEqual(frames.errors, [], 'both end on frame 26 of 24 a second, rounded to 1.084 and 1.083')
+})
+
+test('subtitle limits are notes, never errors', () => {
+  const long = after((s) => { s.lines[0].text = 'Lower the bridge now, before every one of them is over the wall and in the yard' })
+  assert.deepEqual(long.errors, [])
+  has(long.notes, /a row of \d+ characters/)
+  has(long.notes, /characters a second/)
+  has(after((s) => { s.lines[0].text = 'One\ntwo\nthree' }).notes, /3 rows/)
+  assert.deepEqual(after((s) => { delete s.lines[0].speaker }).notes, [], 'a narrator alone needs no name')
+  has(after((s) => { s.lines.push({ id: 'two', start: 5, seconds: 1, text: 'Now!' }) }).notes, /two: no "speaker"/)
+  assert.deepEqual(after((s) => { s.lines[0].text = `${'x'.repeat(38)}e\u0301\r\n`; s.lines[0].seconds = 2.3 }).notes, [], 'a row is counted as it is read')
+})
+
+test('two lines at once: an error for one voice, a note for two', () => {
+  const second = (speaker) => (s) => { s.lines.push({ id: 'two', start: 3.5, seconds: 1, speaker, text: 'Now!' }) }
+  has(after(second('guard')).errors, /one voice speaks both/)
+  for (const speaker of ['bridge', undefined]) {
+    const two = after((s) => { second(speaker)(s); if (!speaker) delete s.lines[0].speaker })
+    assert.deepEqual(two.errors, [])
+    has(two.notes, /on at the same time/)
+  }
+})
+
+test('a small turn between two shots of one subject is a note', () => {
+  const near = (s) => { s.shots[1].subject = 'chain'; Object.assign(s.shots[1], { eye: [4.2, 1.6, 2.4], aim: [0, 1.2, 0] }) }
+  const { errors, notes } = after(near)
+  assert.deepEqual(errors, [])
+  has(notes, /can read as a jump/)
+  const closer = after((s) => { near(s); s.shots[1].eye = [2, 1.6, 1.1] })
+  assert.deepEqual(closer.notes, [], 'a clear change of size is a cut')
+})
+
+test('a misspelt field, a missing field and a broken entry are said, not passed over', () => {
+  has(after((s) => { s.cues[0].leave = {} }).notes, /"leave" is no field/)
+  for (const key of ['id', 'tells', 'form', 'plays', 'skip', 'seconds', 'cast']) has(after((s) => { delete s[key] }).errors, new RegExp(`"${key}" is missing`))
+  has(after((s) => { s.shots[1].start = '2.5' }).errors, /guard: "start" and "seconds" have to be numbers/)
+  has(after((s) => { s.lines[0].seconds = 0 }).errors, /"seconds" above 0/)
+  has(after((s) => { s.cues[0].start = -1 }).errors, /numbers from 0 up$/)
+  has(after((s) => { s.cues[0].clip = 5 }).errors, /"clip" has to be a name/)
+  has(after((s) => { s.cues[0].start = 30 }).errors, /it never plays/)
+  has(after((s) => { delete s.shots[0].id }).errors, /shots\[0\] has no "id"/)
+  has(after((s) => { s.cues[0].id = 'guard' }).errors, /used twice/)
+  has(after((s) => { s.shots = {} }).errors, /"shots" is not a list/)
+  for (const value of [null, [], 'x', 3]) assert.equal(checkScene(value).errors.length, 1)
+})
+
+test('the length of a WAV file comes from its header, and other bytes give null', () => {
+  assert.equal(wavSeconds(wav(1.5)), 1.5)
+  const streamed = wav(1); streamed.writeUInt32LE(0xffffffff, 40)
+  assert.equal(wavSeconds(streamed), 1, 'a size nobody filled in: what is in the file counts')
+  const compressed = wav(1); compressed.writeUInt16LE(17, 20)
+  assert.equal(wavSeconds(compressed), null, 'a compressed file has no exact length by its byte rate')
+  for (const bytes of [Buffer.alloc(0), Buffer.from('OggS and more bytes'), wav(1).subarray(0, 30)]) assert.equal(wavSeconds(bytes), null)
+})
+
+test('two states are the same, or the difference is named by its path', () => {
+  const watched = { door: { open: true }, seen: ['opening'], clock: { now: 7 } }
+  assert.deepEqual(compareStates(watched, structuredClone(watched)), [])
+  assert.deepEqual(compareStates(watched, { ...watched, door: { open: false } }), [['door.open', true, false]])
+  assert.deepEqual(compareStates(watched, { ...watched, clock: { now: 1 } }, ['clock']), [])
+  assert.equal(compareStates(watched, { ...watched, clock: { now: 1 } }, ['clo']).length, 1, 'a path is a whole name')
+  assert.deepEqual(compareStates(watched, { ...watched, seen: [] }), [['seen.0', 'opening', undefined]])
+})
+
+test('the command line: exit codes, a linked folder, and no silent pass', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'scene-check-'))
+  const file = (name, value) => { writeFileSync(join(dir, name), typeof value === 'string' ? value : JSON.stringify(value)); return name }
+  const go = (...args) => { const r = spawnSync(process.execPath, [script, ...args], { cwd: dir, encoding: 'utf8' }); return { code: r.status, text: r.stdout + r.stderr } }
+  try {
+    const scene = example()
+    scene.lines[0].audio = 'line.wav'
+    writeFileSync(join(dir, 'line.wav'), wav(1.9))
+    const good = go(file('good.json', scene))
+    assert.equal(good.code, 0, good.text)
+    assert.match(good.text, /no error in the file/)
+    assert.match(good.text, /A person decides/)
+    writeFileSync(join(dir, 'line.wav'), wav(2.6))
+    assert.equal(go('good.json').code, 1, 'the sound file itself is read')
+    assert.equal(go('good.json', '--names', file('names.json', ['chain'])).code, 1)
+    assert.equal(go(file('broken.json', '{')).code, 1)
+    for (const args of [[], ['nowhere.json'], ['good.json', '--fast'], ['good.json', '--names'], ['compare', 'good.json']]) assert.equal(go(...args).code, 2, args.join(' '))
+
+    file('watched.json', { door: true, clock: 7 })
+    assert.equal(go('compare', 'watched.json', file('same.json', { door: true, clock: 7 })).code, 0)
+    const other = go('compare', 'watched.json', 'same.json', file('other.json', { door: false, clock: 1 }))
+    assert.equal(other.code, 1)
+    assert.match(other.text, /other.json: not the same as watched.json, differences: 2/)
+    assert.match(other.text, /door: watched true, left early false/)
+    assert.equal(go('compare', 'watched.json', file('late.json', { door: true, clock: 1 }), '--ignore', 'clock').code, 0)
+    assert.equal(go('compare', file('empty.json', {}), 'empty.json').code, 1, 'two empty dumps prove nothing')
+    assert.match(go('compare', 'watched.json', 'other.json', '--ignore', 'door,clock').text, /nothing can be compared/)
+    assert.equal(go('compare', file('mark.json', `\uFEFF${JSON.stringify({ door: true, clock: 7 })}`), 'same.json').code, 0, 'a byte order mark is no fault')
+    scene.lines[0].audio = '.'
+    assert.match(go(file('folder.json', scene)).text, /there is no file \./)
+
+    const long = go('compare', file('long.json', { save: `${'x'.repeat(200)}awake` }), file('long2.json', { save: `${'x'.repeat(200)}asleep` })).text
+    assert.match(long, /xawake"/)
+    assert.match(long, /xasleep"/)
+    symlinkSync(join(script, '..'), join(dir, 'linked'))
+    const linked = spawnSync(process.execPath, [join(dir, 'linked', 'scene-check.mjs')], { encoding: 'utf8' })
+    assert.equal(linked.status, 2)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})

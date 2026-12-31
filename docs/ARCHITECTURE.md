@@ -11,7 +11,7 @@ A plugin belongs to exactly one layer. The marketplace manifest lists the plugin
 | Layer | Plugins | Holds | Where does it live? |
 | --- | --- | --- | --- |
 | Base | `studio-core`, `studio-team`, `studio-coordinator` | The method, the hooks that enforce it, the studio roster and its design documents, and the coordinator of a Claude Code project | Under `plugins/`, in this repository |
-| Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` | Engine-neutral rules, tools and tests | Under `plugins/` |
+| Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes` | Engine-neutral rules, tools and tests | Under `plugins/` |
 | Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` | The editor bridge (an MCP server the user installs), the editor loop, and the engine-specific side of each discipline. `engine-web` has no editor bridge: it holds the three.js starter slice and the playtest instead. | Under `plugins/` |
 | Tools | `blender-bridge`, `gen-media` | Tools outside a game engine | Under `plugins/` |
 | Bundles | `game-workshop`, `game-workshop-full`, `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web` | One-step installs. A bundle has a manifest and a README and no content. | Under `plugins/` |
@@ -50,7 +50,7 @@ Two skills that sat in the web plugin were engine-neutral and moved the other wa
 
 | Bundle | Installs |
 | --- | --- |
-| `game-workshop` | The engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` |
+| `game-workshop` | The engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes` |
 | `workshop-godot` | `game-workshop`, `engine-godot`, `gdscript-lsp` |
 | `workshop-unity` | `game-workshop`, `engine-unity`, `csharp-lsp` from `claude-plugins-official` |
 | `workshop-unreal` | `game-workshop`, `engine-unreal`, `clangd-lsp` from `claude-plugins-official` |
@@ -123,7 +123,7 @@ The hooks share one rule: when they have nothing specific to say, they print not
 
 The Stop hook makes Claude continue at most once. Each group of edits is questioned only once, so the hook cannot put the session into a loop.
 
-All the hooks are in `studio-core` and in four of the five disciplines. `studio-team`, `studio-coordinator`, `game-audio`, the four engine plugins, the two tools and the bundles have no hook.
+All the hooks are in `studio-core` and in four of the six disciplines. `studio-team`, `studio-coordinator`, `game-audio`, `cutscenes`, the four engine plugins, the two tools and the bundles have no hook.
 
 ## Where does a session run?
 
@@ -210,6 +210,7 @@ All of them are scripts with no dependencies, and all of them have tests. They r
 | `game-audio/scripts/audio-measure.mjs` | Discipline | Measures loudness, high-band energy and sudden level jumps with FFmpeg. |
 | `asset-pipeline/scripts/asset-ledger.mjs` | Discipline | Finds assets that have no record and records with missing licence information, and produces the credits list. |
 | `perf-budget/scripts/perf-log.mjs` | Discipline | Records a measurement. Refuses to compare two measurements whose device, resolution, route, seed or scene content differs. Judges the budget with a 3% tolerance. |
+| `cutscenes/scripts/scene-check.mjs` | Discipline | Reads the plan file of a cutscene and reports time without a camera, overlaps, unknown names, a voice longer than its line and a lasting change that a skip would lose. `compare` holds two dumps of the game's state against each other. Gives no mark for the scene. |
 | `engine-web/skills/web-frame-capture/probe/frame-probe.mjs` | Engine | Times the gap between animation frames in a browser game and, when it is given the three.js renderer, counts draw calls and triangles per frame. Its frame times go to `perf-log.mjs`. It lived in `perf-budget` before the layer restructure; its test moved to `tests/engine-web/`. |
 | `engine-web/skills/web-frame-capture/probe/draw-count.mjs` | Engine | Counts the draw calls of a frame by wrapping the WebGL context, for a page whose renderer object cannot be reached. |
 | `engine-web/skills/web-audio/kit/wav.mjs` | Engine | Turns a rendered `AudioBuffer` into a WAV file that `audio-measure.mjs` reads. |
@@ -253,6 +254,7 @@ The layer restructure came after every row above it. The worked example came aft
 | Claude Code projects, on 2026-12-29: the hooks in worktrees, submodules, bare repositories and above several clones; `where.mjs` | Unit tests on repositories made with git, and two attacks by other agents that compared the hooks with `main` and the licence gate with what about 110 shell commands really committed | Before the change the licence gate said nothing for an unrecorded model in a worktree. The first version of the change lost hooks in other layouts; the attacks found 13 faults and then 20, and those that matter in a thread were fixed. 15 rare command forms still pass the gate in silence; the README of `asset-pipeline` names them |
 | The cloud setup script, on 2026-12-29 | Run twice with the real `claude` 2.1.356 in a separate configuration folder on macOS, and with stand-ins for `claude`, `npm`, `curl` and `apt-get` in the tests | It installs the core, an engine plugin and the catalogs with their dependencies, a second run changes nothing, a wrong plugin name is one warning, and a step that hangs is stopped at the deadline. The Godot download was not made; its file name was read from the release's list. Ubuntu was not tried |
 | A studio in threads, on 2026-12-29 | A rehearsal with nine agents on a copy of Duskway: one followed `project-setup`, one played the coordinator with a list of six wishes and no access to the repository, three carried out the orders it wrote in clones of their own, one merged and checked, two attacked the scripts and the texts | No two threads touched the same file, the three branches merged without a conflict, and `node --test` passed after each merge. One thread found that the wish existed already and built nothing. The rehearsal produced 118 notes, and the skills were rewritten from them. A second one with three agents tried the new texts: a game idea from its first message, a computer list with two branches in a folder that held an unfinished change of the user, and the four chains on paper. The user's change stayed as it was, and an answer of "I am not sure" was not taken as a yes. Its 20 notes were worked in and not rehearsed again. Not tried: a real project, a real cloud thread, a thread through Remote Control, the claude.ai account, and the whole path from an idea to a finished game |
+| The `cutscenes` plugin, on 2026-12-31 | Six agents made the same opening for a copy of Duskway, two with the skill and four without; 19 trials for each with real key presses in a headless Chromium on one macOS laptop; two reviews by other agents before that, whose 41 findings were worked through | After a skip the run was the same in all six. The two with the skill can be paused, do not let the attack key skip and ask before one press skips; none of the four does. Their text was corrected afterwards from their reports and has not been tried again. Two more reviews found 25 faults in the opening and the text, which were worked through. A first pair meant to use the skill did not, because its copy lay in the wrong folder; it is counted among the four. The skill was handed to the agents by its path, so whether its description loads it was not tried. Nothing was run in Godot, Unity or Unreal, and nobody has watched an opening with sound. |
 
 ## What was not tested?
 

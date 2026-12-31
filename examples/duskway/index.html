@@ -10,7 +10,8 @@
 
     Keys: Space or J swings, the arrows or A and D steer, Escape or P pauses, R retries from the last
     checkpoint, N starts again from the first region, M switches the sound, 1 to 8 switch the stage.
-    In a menu the arrows move, Enter chooses and Escape goes back.
+    In a menu the arrows move, Enter chooses and Escape goes back. In the opening Enter skips when it is
+    pressed twice, and Escape or P pauses.
 
     Options in the address, parsed in src/options.js:
       ?stage=<1 to 8>            the stages switched on, as 1 to n: 1 blockout, 2 light and grounding,
@@ -79,7 +80,7 @@
     /* A screen is there while #hud names it in data-top. It can take the focus at once and fades in; it fades out before it is gone. */
     .screen { position: absolute; inset: 0; box-sizing: border-box; opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s 0.25s; }
     #hud[data-top="title"] [data-screen="title"], #hud[data-top="pause"] [data-screen="pause"], #hud[data-top="settings"] [data-screen="settings"],
-    #hud[data-top="controls"] [data-screen="controls"], #hud[data-top="stages"] [data-screen="stages"], #hud[data-top="plate"] [data-screen="plate"],
+    #hud[data-top="controls"] [data-screen="controls"], #hud[data-top="stages"] [data-screen="stages"], #hud[data-top="plate"] [data-screen="plate"], #hud[data-top="scene"] [data-screen="scene"],
     #hud[data-phase="run"] #run { opacity: 1; visibility: visible; transition: opacity 0.35s; }
     #hud[data-phase="lost"][data-top="plate"] #plate { transition-delay: 0.45s; }
     #hud[data-phase="won"][data-top="plate"] #plate { transition-delay: 1.3s; } /* the camera turns round the warden first */
@@ -127,7 +128,18 @@
     .stages button[aria-current] { color: var(--amber); text-decoration: underline; text-underline-offset: 0.3em; }
 
     /* The run goes on behind a pause: the whole of it goes dark, not the left alone. */
-    #hud[data-phase="run"] .menu { background: linear-gradient(to right, rgba(var(--dark), 0.93) 0%, rgba(var(--dark), 0.84) 40%, rgba(var(--dark), 0.55) 100%); }
+    #hud[data-phase="run"] .menu, #hud[data-phase="scene"] .menu:not(#title) { background: linear-gradient(to right, rgba(var(--dark), 0.93) 0%, rgba(var(--dark), 0.84) 40%, rgba(var(--dark), 0.55) 100%); }
+
+    /* A scene: two dark bars, so that it is seen that nobody steers. The words stand in the lower one, clear of the picture; the way out in the upper one. */
+    #scene { --bar: max(12vh, 4.6rem); }
+    #scene::before, #scene::after { content: ""; position: absolute; left: 0; right: 0; height: var(--bar); background: rgb(var(--dark)); }
+    #scene::before { top: 0; }
+    #scene::after { bottom: 0; }
+    #scene p { position: absolute; z-index: 1; left: 1rem; right: 1rem; bottom: 0; height: var(--bar); display: grid; place-content: center; text-align: center; white-space: pre-line; font: italic clamp(1.15rem, 1.7vw, 1.6rem)/1.35 var(--serif); opacity: 0; transition: opacity 0.35s; }
+    #scene p.on { opacity: 1; }
+    #scene .ways { position: absolute; z-index: 1; top: 0.4rem; right: max(0.6rem, env(safe-area-inset-right)); display: flex; gap: 0.4rem; }
+    #hud:not([data-again]) .again, #hud[data-again] .once { display: none; }
+    #hud:not([data-phase="scene"]) #paused [data-do="skip"], #hud[data-phase="scene"] #paused [data-do="retry"] { display: none; }
 
     /* The road: how far the runner is, with a mark at each checkpoint and the gate at its end. */
     #road { position: absolute; top: 1.35rem; left: 50%; width: min(26rem, 42vw); height: 4px; margin-left: calc(min(26rem, 42vw) / -2); border-radius: 2px; background: rgba(var(--dark), 0.72); box-shadow: 0 0 0 1px rgba(var(--dark), 0.45); }
@@ -139,9 +151,10 @@
     #hearts svg { width: 1.7rem; height: 1.6rem; fill: var(--ember); stroke: rgb(var(--dark)); stroke-width: 1.5; filter: drop-shadow(0 1px 2px rgba(var(--dark), 0.8)); transition: fill 0.3s, transform 0.3s; }
     #hearts[data-left="2"] svg:nth-of-type(n + 3), #hearts[data-left="1"] svg:nth-of-type(n + 2), #hearts[data-left="0"] svg { fill: rgba(var(--dark), 0.7); stroke: var(--soft); transform: scale(0.82); }
 
-    #pause { position: absolute; top: 0.4rem; right: max(0.6rem, env(safe-area-inset-right)); display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.8rem; border: 0; border-radius: 0.5rem; font: 0.9rem/1 system-ui, sans-serif; color: var(--text); background: rgba(var(--dark), 0.55); cursor: pointer; pointer-events: auto; }
-    #pause:hover { background: rgba(70, 44, 40, 0.92); }
-    #pause kbd { font-size: 0.75rem; }
+    #pause { position: absolute; top: 0.4rem; right: max(0.6rem, env(safe-area-inset-right)); }
+    .corner { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.8rem; border: 0; border-radius: 0.5rem; font: 0.9rem/1 system-ui, sans-serif; color: var(--text); background: rgba(var(--dark), 0.55); cursor: pointer; pointer-events: auto; }
+    .corner:hover { background: rgba(70, 44, 40, 0.92); }
+    .corner kbd { font-size: 0.75rem; }
     #hud:not([data-top="run"]) #pause { visibility: hidden; }
 
     #boss { position: absolute; top: 2.3rem; left: 50%; width: min(26rem, 78vw); transform: translateX(-50%); padding: 0.35rem 0.9rem 0.6rem; box-sizing: border-box; text-align: center; background: radial-gradient(closest-side, rgba(var(--dark), 0.85) 40%, rgba(var(--dark), 0)); opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s; }
@@ -236,7 +249,7 @@
         <div data-hud="marks"></div>
         <i class="gate"></i>
       </div>
-      <button type="button" id="pause" data-do="pause" tabindex="-1"><span>Pause</span><kbd class="if-keys">Esc</kbd></button>
+      <button type="button" id="pause" class="corner" data-do="pause" tabindex="-1"><span>Pause</span><kbd class="if-keys">Esc</kbd></button>
       <div id="boss" data-hud="boss" role="status">
         <strong>The Keeper</strong> <span class="sr" data-hud="boss-left"></span>
         <div class="bar"><b></b><b></b><b></b><b></b></div>
@@ -266,10 +279,19 @@
       </div>
     </section>
 
+    <section id="scene" class="screen" data-screen="scene">
+      <div class="ways">
+        <button type="button" class="corner" data-do="skip"><span class="once">Skip</span><span class="again">Press again to skip</span><kbd class="if-keys">Enter</kbd></button>
+        <button type="button" class="corner" data-do="pause"><span>Pause</span><kbd class="if-keys">Esc</kbd></button>
+      </div>
+      <p data-hud="words" role="status"></p>
+    </section>
+
     <section id="paused" class="screen menu" data-screen="pause">
       <h2>Paused</h2>
       <div class="choices">
         <button type="button" data-do="resume">Go on</button>
+        <button type="button" data-do="skip">Skip to the run</button>
         <button type="button" data-do="retry">Back to the last checkpoint</button>
         <button type="button" data-open="controls">How to play</button>
         <button type="button" data-open="settings">Settings</button>

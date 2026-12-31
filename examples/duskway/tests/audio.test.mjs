@@ -397,6 +397,21 @@ test('an enemy that wakes rattles on its own side of the road and quieter the fa
   }
 })
 
+test('each sound the opening asks for is one this file has: heard in the middle, counted for no event, and gone when the run starts', () => {
+  const { cues } = JSON.parse(readFileSync(new URL('../cutscenes/opening.json', import.meta.url), 'utf8'))
+  const names = new Set(cues.map((cue) => cue.sound).filter(Boolean))
+  assert.ok(names.size)
+  const sound = createSound(fakeContext())
+  for (const name of names) {
+    const { made, seconds } = sounded(sound, { name: 'scene-sound', sound: name }, 0)
+    assert.ok(made.length > 0 && seconds > 0 && seconds < 2, name)
+  }
+  assert.deepEqual(sound.counts, UNHEARD)
+  const { sources } = sound.context
+  sound.on({ name: 'run-started' }, 0.01)
+  assert.ok(sources.filter((one) => one.startedAt < 0.01).every((one) => one.stopsAt < 0.1), 'a skip leaves none of them behind')
+})
+
 test('no random number at play time: the noise is filled once from a fixed seed, and a burst of events cannot pile up voices', () => {
   const [a, b] = [fakeContext(), fakeContext()]
   const sound = createSound(a)

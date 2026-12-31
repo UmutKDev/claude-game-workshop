@@ -1,7 +1,8 @@
 // Where the camera stands and what it looks at, as a pure function of the run: a slow title shot of
-// the warden, the follow camera, a push-in when the run is lost and a turn round the warden when it
-// is won. Every point is { distance, offset, height } on the road, so the shot follows the bends.
+// the warden, the cameras of a scene, the follow camera, a push-in when the run is lost and a turn round
+// the warden when it is won. Every point is { distance, offset, height } on the road, so the shot follows the bends.
 // Pure: no three.js and no clock. scene.js turns the points into world positions.
+import { lastOf } from './cutscene.js'
 
 const WIDE = 1.6 // the aspect the title is composed for
 const NARROW = 0.75 // up to it the menus stand above and below the warden, who is in the middle; above it they stand on the left (index.html)
@@ -22,6 +23,18 @@ const LOST = { ease: 1.1, closer: 0.3, aim: 0.8, head: 1.1, side: 1.3 } // the w
 
 const smooth = (t) => { const x = Math.min(1, Math.max(0, t)); return x * x * (3 - 2 * x) }
 const mix = (a, b, t) => Object.fromEntries(Object.keys(a).map((key) => [key, a[key] + (b[key] - a[key]) * t]))
+
+// A scene brings its own cameras, as [distance, offset, height] and an angle (cutscenes/opening.json). They
+// are composed for WIDE. A frame narrower than half of that gets a wider angle, so the subject stays in it; what
+// stands beside the subject, such as the gate behind the warden, can be outside a square or an upright frame.
+// A shot with no angle of its own is taken with the camera of a run, in every frame.
+const at = ([distance, offset, height]) => ({ distance, offset, height })
+function sceneShot(shots, seconds, aspect, calm) {
+  const { start, seconds: length, eye, aim, eyeEnd = eye, aimEnd = aim, fov } = lastOf(shots, seconds)
+  const t = calm ? 0 : smooth((seconds - start) / length)
+  const half = fov && Math.tan((fov * Math.PI) / 360) * Math.max(1, WIDE / 2 / aspect)
+  return { eye: mix(at(eye), at(eyeEnd), t), aim: mix(at(aim), at(aimEnd), t), ...(fov && { fov: (Math.atan(half) * 360) / Math.PI }) }
+}
 
 const shape = (aspect) => (aspect < 1 ? 'tall' : 'wide')
 export const followShot = ({ distance, offset }, aspect = WIDE) => ({
@@ -48,11 +61,13 @@ function wonShot({ distance, offset }, seconds, aspect) {
   }
 }
 
-// runner: { distance, offset }. phase: 'title' before the first run, then the run's own phase.
+// runner: { distance, offset }. phase: 'title' before the first run, 'scene' while `scene` (cutscene.js) is on,
+// then the run's own phase.
 // seconds: time in this phase. fromTitle: the seconds the title had been on when this run began, or
 // null when it did not begin there. aspect: width over height of the frame.
 // calm: no decorative move, for a player who has asked the system for less motion.
-export function shotFor({ runner, phase, seconds, fromTitle = null, aspect = WIDE, calm = false }) {
+export function shotFor({ runner, phase, seconds, fromTitle = null, scene = null, aspect = WIDE, calm = false }) {
+  if (phase === 'scene') return sceneShot(scene.shots, seconds, aspect, calm)
   const follow = followShot(runner, aspect)
   if (phase === 'title') return titleShot(runner, calm ? 0 : seconds, aspect)
   if (phase === 'won') {

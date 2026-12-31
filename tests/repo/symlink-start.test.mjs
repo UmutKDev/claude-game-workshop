@@ -15,6 +15,7 @@ const CASES = [
   ['plugins/game-audio/scripts/audio-measure.mjs', [], 2],
   ['plugins/asset-pipeline/scripts/asset-ledger.mjs', [], 2],
   ['plugins/gen-media/scripts/gpu-preflight.mjs', [], 0],
+  ['plugins/cutscenes/scripts/scene-check.mjs', [], 2],
   // What these three exit with depends on the state of the repo, so the linked start is compared with a direct one.
   ['scripts/validate.mjs', []],
   ['scripts/sync-shared.mjs', ['--check']],

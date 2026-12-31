@@ -64,8 +64,12 @@ export const strikeOf = (state, tuning) => (finishing(state, tuning) ? FINISH : 
 // The warden: { all, arms, lean, hurt }. all: a list for the whole body. arms: while a swing or a
 // flinch is on, a list that takes over the upper body alone, so the legs keep running. lean: -1 to
 // 1, how far the body leans into its turn. hurt: 0 to 1, how brightly the last blow still shows.
-// moment: { phase, seconds } of main.js. state: ctx.view.
-export function wardenPose({ phase, seconds }, state, tuning) {
+// moment: { phase, seconds, scene } of main.js. state: ctx.view.
+export function wardenPose({ phase, seconds, scene }, state, tuning) {
+  if (phase === 'scene') {
+    const { clip, time } = scene.warden(seconds)
+    return { all: [play(clip, time, { loop: true })], lean: 0, hurt: 0 }
+  }
   if (phase === 'title') return { all: [play('2H_Melee_Idle', seconds, { loop: true })], lean: 0, hurt: 0 }
   const { swing, runner } = state
   const at = (runner.distance / STRIDE) * RUN_SECONDS

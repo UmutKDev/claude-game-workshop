@@ -45,7 +45,7 @@ Content from another repository does not enter this one. The `gamedev` plugin ca
 - When you cover a topic that the linked repositories also cover, the skill gives the method and the check. For the detail of an engine API it points to the skill in the linked catalog.
 - Point to a skill of a linked catalog conditionally: "If the gamedev plugin is installed, also load `gamedev:camera-systems`; if it is not, name it to the user as a suggestion and continue."
 - Never have a skill tell Claude to install a plugin, package or MCP server.
-- Before you mention a new repository or site, add it to `references/registry.json`. The steps are in [references/README.md](references/README.md).
+- Before you send a reader to a new repository or site for a tool, a skill or an asset, add it to `references/registry.json`. The steps are in [references/README.md](references/README.md). A page that is only the source of a statement needs no entry: link it where the statement stands.
 
 ## Layers
 
@@ -54,7 +54,7 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Layer | Plugins | Holds |
 | --- | --- | --- |
 | Base | `studio-core`, `studio-team`, `studio-coordinator` | The method, the hooks, the studio roster and its design documents, and the coordinator of a Claude Code project |
-| Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget` | Engine-neutral rules, tools and tests |
+| Disciplines | `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes` | Engine-neutral rules, tools and tests |
 | Engines | `engine-godot`, `engine-unity`, `engine-unreal`, `engine-web` | The editor bridge (MCP), the editor loop, and the engine-specific side of each discipline |
 | Tools | `blender-bridge`, `gen-media` | Tools outside a game engine |
 | Bundles | `game-workshop`, `game-workshop-full`, `workshop-godot`, `workshop-unity`, `workshop-unreal`, `workshop-web` | One-step installs, no content |

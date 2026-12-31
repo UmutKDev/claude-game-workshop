@@ -197,6 +197,20 @@ export function createSound(context, switches = allOn()) {
     started.step++
   }
 
+  // Iron falls shut: a low thud, and bars that ring on in the hall.
+  function gate(when) {
+    play(bells, tone('sine', when, 92, 40, 0.16), when, { peak: 0.5, attack: 0.003, decay: 0.4 })
+    play(bells, hiss(), when, { peak: 0.4, attack: 0.002, decay: 0.09, through: filter('lowpass', 900), offset: pick(1, 11) })
+    bell(bells, when, 174.61, { peak: 0.13, decay: 1.6, partials: [[1, 1], [2.32, 0.5], [3.87, 0.2]] })
+  }
+  // What a scene asks for by name (cutscenes/opening.json): heard from near by, in the middle.
+  const SCENE = {
+    gate,
+    step: (when) => { if (switches.steps) step(started.step, 'forest', when) },
+    rattle: (when) => rattle({ enemyKind: 'husk' }, when),
+    staff: (when) => air({ swingId: 1, windupSteps: 12, activeSteps: 12 }, when),
+  }
+
   const sounding = (when) => effects.count(when) + bells.count(when)
   const room = (when) => sounding(when) + LARGEST_SOUND <= MAX_VOICES
   function startWind(when = context.currentTime) {
@@ -239,6 +253,8 @@ export function createSound(context, switches = allOn()) {
       } else if (event.name === 'run-left') {
         clear(when)
         ambience.under(false, when)
+      } else if (event.name === 'scene-sound') {
+        if (room(when)) SCENE[event.sound](when)
       } else if (SOUNDS[event.name] && room(when)) {
         const before = sounding(when)
         SOUNDS[event.name](event, when, state)
@@ -249,7 +265,7 @@ export function createSound(context, switches = allOn()) {
         if (music.playing) music.phrase(event.name === 'run-won' ? WON : LOST, when)
       }
     },
-    // Once a tick. phase: 'title', 'running', 'failed' or 'won'. state: the run's state.
+    // Once a tick. phase: 'title', 'scene', 'running', 'failed' or 'won'. state: the run's state.
     update(phase, state, when = context.currentTime) {
       const { distance } = state.runner
       const region = regionAt(distance).id

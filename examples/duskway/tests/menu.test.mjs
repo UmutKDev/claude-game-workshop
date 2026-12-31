@@ -12,6 +12,7 @@ import { STAGES } from '../src/stages.js'
 import { DEFAULTS, createSettings } from '../src/settings.js'
 import { createInput } from '../src/input.js'
 import { createMenu } from '../src/menu.js'
+import { createCutscene } from '../src/cutscene.js'
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
 const html = read('index.html')
@@ -84,6 +85,7 @@ function page({ phase = 'title', settings = createSettings({ storage: null }) } 
   // The same names as `game` in src/main.js. There a start reaches the menu with the first tick of the run.
   const game = {
     start: () => { calls.push('start'); setPaused(false); menu.phase('run') },
+    skip: () => { calls.push('skip'); setPaused(false); menu.phase('run') },
     retry: () => { calls.push('retry'); setPaused(false); menu.phase('run') },
     pause: () => { calls.push('pause'); setPaused(true) },
     resume: () => { calls.push('resume'); setPaused(false) },
@@ -118,7 +120,7 @@ function pageAt(foot, options) {
 test('every screen, choice and setting of index.html is known to menu.js, and the other way round', () => {
   const inHtml = (name) => [...new Set([...html.matchAll(new RegExp(`data-${name}="([\\w-]+)"`, 'g'))].map((m) => m[1]))].sort()
   const opened = inHtml('open')
-  assert.deepEqual(inHtml('screen'), [...Object.keys(FOOT), ...opened].sort(), 'a screen is the foot of the stack or some choice opens it')
+  assert.deepEqual(inHtml('screen'), [...Object.keys(FOOT), 'scene', ...opened].sort(), 'a screen is the foot of the stack or some choice opens it')
   for (const foot of Object.keys(FOOT)) assert.equal(pageAt(foot).menu.top, foot)
   assert.deepEqual(inHtml('setting'), [...Object.keys(DEFAULTS), 'sound'].sort())
   const known = /const DO = \{([\s\S]*?)\n {2}\}/.exec(read('src/menu.js'))[1].split(',').map((part) => /^\s*(\w+)/.exec(part)?.[1]).filter(Boolean)
@@ -449,4 +451,138 @@ test('a steer key held since before a restart from a menu does not count until i
   assert.equal(k.run.record.steer, 0)
   k.down('KeyD')
   assert.equal(k.run.record.steer, 1)
+})
+
+// ---- the opening: every way out of it leads to the same run
+
+const plan = JSON.parse(read('cutscenes/opening.json'))
+// As in main.js: the scene stands between the title and the run, and the run that starts ends it.
+function opening() {
+  const p = page()
+  const run = createRun(createRoute(), tuning)
+  const scene = createCutscene(plan, { route: run.record.state.route, tuning, leave: () => { p.game.resume(); run.restart('menu', { fresh: true }) } })
+  const { pause } = p.game
+  let starts = 0
+  Object.assign(p.game, {
+    start: () => { p.game.resume(); if (run.started || scene.on) run.restart('menu', { fresh: true }); else { scene.start(); p.menu.phase('scene') } },
+    retry: () => { p.game.resume(); run.restart('menu') },
+    skip: () => { p.game.resume(); scene.leave() },
+    pause: () => { if (scene.on || (run.started && run.record.state.phase === 'running')) pause() },
+    quit: () => { run.leave(); scene.stop(); p.game.resume(); p.menu.phase('title') },
+  })
+  run.subscribe((event) => { if (event.name === 'run-started') { starts++; scene.stop(); p.menu.phase('run') } })
+  const listeners = {}
+  createInput({ run, menu: p.menu, target: { addEventListener: (type, listener) => { listeners[type] = listener } }, onPause: () => p.game.pause() })
+  const down = (code, repeat = false) => listeners.keydown({ code, repeat, preventDefault() {} })
+  const o = {
+    ...p, run, scene, down,
+    up: (code) => listeners.keyup({ code }),
+    press(code) { down(code); listeners.keyup({ code }) },
+    tick(seconds = STEP) { if (p.game.paused) return; if (scene.on) scene.tick(seconds); run.tick(seconds) },
+    until(seconds) { while (scene.on && scene.seconds < seconds) o.tick(); return o },
+    // The first moment the player has the controls again: all that the run, the menu and a later press can read.
+    dump() {
+      for (let i = 0; !run.started && i < 2000; i++) o.tick()
+      assert.ok(run.started, 'the scene ends')
+      return JSON.parse(JSON.stringify({ record: run.record, runNumber: run.runNumber, starts, timeScale: run.timeScale, checkpoint: run.checkpoint, asked: run.asked, presses: run.log.presses, events: run.log.events, scene: scene.on, paused: p.game.paused, top: p.menu.top, data: p.root.dataset, focus: p.focus !== null }))
+    },
+  }
+  p.menu.phase('title')
+  o.press('Enter')
+  assert.deepEqual([o.menu.top, scene.on, run.started, p.focus], ['scene', true, false, null], 'the title leads to the scene')
+  return o
+}
+const skip = (o) => { o.press('Enter'); assert.ok(!o.run.asked, 'one press asks for a second'); o.press('Enter') }
+const watched = opening().dump()
+
+test('watched to the end, the scene leads to a run like one that began without it', () => {
+  const plain = createRun(createRoute(), tuning)
+  plain.restart('menu', { fresh: true })
+  plain.tick(STEP)
+  assert.deepEqual(watched.record, JSON.parse(JSON.stringify(plain.record)))
+  assert.deepEqual([watched.record.state.from, watched.starts, watched.top, watched.scene], [plan.finish['run.from'], 1, null, false])
+})
+
+test('the scene can be left at every moment, on every way, and the run is the same as after watching it', () => {
+  const [line] = plan.lines
+  const ways = {
+    'on its first tick': (o) => skip(o),
+    'in the first shot': (o) => skip(o.until(1)),
+    'on a cut': (o) => skip(o.until(plan.shots[2].start)),
+    'during the line': (o) => skip(o.until(line.start + 0.5)),
+    'on its last tick': (o) => skip(o.until(plan.seconds - STEP)),
+    'with Enter five times': (o) => { o.until(2); for (let i = 0; i < 5; i++) o.press('Enter') },
+    'with Enter held past the end': (o) => { o.until(plan.seconds - 0.2); o.down('Enter'); for (let i = 0; !o.run.started && i < 2000; i++) { o.tick(); o.down('Enter', true) } },
+    'with clicks on the button': (o) => { for (let i = 0; i < 2; i++) o.screen().querySelector('[data-do="skip"]').fire('click') },
+    'with a steer key held through it': (o) => { o.down('ArrowLeft'); skip(o.until(3)); o.down('ArrowLeft', true) },
+    'with a steer key held to the end': (o) => { o.until(3).down('ArrowRight'); for (let i = 0; !o.run.started && i < 2000; i++) { o.tick(); o.down('ArrowRight', true) } },
+    'with every key of the run pressed first': (o) => { for (const code of ['Space', 'KeyJ', 'KeyA', 'KeyR', 'KeyN', 'ArrowUp']) o.press(code) },
+    'paused, and skipped there': (o) => { o.until(3).press('Escape'); o.screen('pause').querySelector('[data-do="skip"]').fire('click') },
+    'paused, gone on, and skipped': (o) => { o.until(3).press('Escape'); o.press('Escape'); skip(o) },
+    'paused, and started again with N': (o) => { o.until(3).press('Escape'); o.press('KeyN') },
+    'by the title, and watched the second time': null,
+  }
+  for (const [name, way] of Object.entries(ways)) {
+    const o = opening()
+    if (way) way(o)
+    else {
+      o.until(3).press('Escape')
+      o.screen('pause').querySelector('[data-do="quit"]').fire('click')
+      assert.deepEqual([o.menu.top, o.scene.on], ['title', false])
+      o.press('Enter')
+      assert.deepEqual([o.scene.on, o.scene.seconds], [true, 0], 'it plays each time the player starts from the title')
+    }
+    const left = o.dump()
+    // The way back to the title counts as a run given up, and nothing but input.js compares that number.
+    assert.deepEqual(way ? left : { ...left, asked: watched.asked }, watched, name)
+  }
+})
+
+test('a pause holds the scene and shows the choices of a pause, and Escape is not the way out', () => {
+  const o = opening()
+  o.until(3).press('Escape')
+  const at = o.scene.seconds
+  for (let i = 0; i < 100; i++) o.tick()
+  assert.deepEqual([o.menu.top, o.scene.seconds, o.run.started], ['pause', at, false])
+  for (const button of ['skip', 'retry']) assert.ok(o.screen('pause').querySelector(`[data-do="${button}"]`), button)
+  assert.match(html, /#hud:not\(\[data-phase="scene"\]\) #paused \[data-do="skip"\], #hud\[data-phase="scene"\] #paused \[data-do="retry"\] \{ display: none; \}/, 'there is no checkpoint to go back to yet, and nothing to skip in a run')
+  o.press('KeyP')
+  assert.deepEqual([o.menu.top, o.scene.on], ['scene', true])
+  o.press('Enter')
+  assert.equal('again' in o.root.dataset, true)
+  o.press('Escape')
+  o.press('Escape')
+  assert.equal('again' in o.root.dataset, false, 'after a pause the first press asks again')
+})
+
+test('Space and a held Enter do not skip, and Space on the Pause button pauses', () => {
+  const o = opening()
+  for (let i = 0; i < 3; i++) o.press('Space')
+  o.down('Enter')
+  for (let i = 0; i < 30; i++) { o.tick(); o.down('Enter', true) }
+  assert.deepEqual([o.scene.on, o.run.asked], [true, 0])
+  assert.equal(document.activeElement.dataset.do, 'skip', 'the button that now says "Press again to skip" has the focus')
+  o.screen().querySelector('[data-do="pause"]').focus()
+  o.press('Space')
+  assert.equal(o.menu.top, 'pause')
+})
+
+test('Skip on the pause screen ends the pause also when the run was asked for a moment before', () => {
+  const o = opening()
+  skip(o.until(1))
+  o.press('Escape')
+  o.screen('pause').querySelector('[data-do="skip"]').fire('click')
+  o.tick()
+  assert.deepEqual([o.game.paused, o.run.started], [false, true])
+})
+
+test('a retry, N and a run after the end do not play the scene again', () => {
+  const o = opening()
+  skip(o)
+  o.tick()
+  for (const code of ['KeyR', 'KeyN']) { o.press(code); o.tick(); assert.deepEqual([o.scene.on, o.run.record.state.step], [false, 1], code) }
+  o.menu.phase('lost')
+  o.screen('plate').querySelector('[data-do="fresh"]').fire('click')
+  o.tick()
+  assert.deepEqual([o.scene.on, o.run.record.state.step], [false, 1])
 })

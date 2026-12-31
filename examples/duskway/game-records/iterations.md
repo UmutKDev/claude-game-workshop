@@ -1182,3 +1182,25 @@ hold the same moment, step 1269, before and after. "Looked at" means captured fr
 - Check: offline render measured with the script of game-audio.
 - Result: The whole demo run at -24.9 LUFS, true peak -3.3 dBTP. Not run: listening.
 - Decision: keep, until a person has listened
+
+## 66 · 2026-12-31 · the opening
+- Change: Between the title and the run, 7.9 seconds in four shots: through the bars of the shut gate, the
+  first husk getting up, the warden lifting the staff, and up from behind the warden into the follow camera.
+  cutscenes/opening.json, src/cutscene.js, a screen of its own with Skip and Pause, four sounds.
+- Player should notice: That there is no way back, and what is waiting on the road.
+- Check: scene-check of the cutscenes plugin on the plan; node: every way out leads to the same run; the same
+  with real key presses in a headless browser; stills at three frame shapes.
+- Result: The first cut of the shot of the warden began in the middle of the clip's hop, and a bar of the gate
+  stood before the warden: both moved. The same digest at all eight stages. The opening's loudest second is at
+  -10 dBFS in an offline render, below a hit of the run. Not run: a person who watches it with sound.
+- Decision: keep, until the owner has seen it
+
+## 67 · 2026-12-31 · a green flash on the ground
+- Change: The ground clamps its vertex colour (src/world/surfaces.js).
+- Player should notice: Nothing. Before, a green light flashed for one frame far down the road.
+- Check: every frame of the opening and of the whole demo run searched for green by a script, before and after,
+  at 1280x720 and the run also at 960x540.
+- Result: At 1280x720 two frames of the run flashed (steps 151 and 709) and two of the opening; after, none in 4,448
+  frames of the run and 470 of the opening. At 960x540 it never showed. With edge smoothing the colour ran out of its
+  range on a triangle seen edge-on, and the bloom spread that one pixel.
+- Decision: keep

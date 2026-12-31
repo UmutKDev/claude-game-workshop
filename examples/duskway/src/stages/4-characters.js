@@ -18,7 +18,7 @@ const SEEN = { ahead: 95, behind: 12 } // metres: outside them an enemy is not p
 // The tracks a swing takes over: the upper body, and the turn of the hips and of the whole figure, which carries half of the blow.
 const UPPER = /^(spine|chest|head|upperarm|lowerarm|wrist|hand)|^(hips|root)\.quaternion/
 // How a cape hangs: [how far it streams back, by what the wearer does]. The hem swings by itself on top.
-const CAPE = { title: 0.12, running: 0.62, failed: 0, won: 0.15, foes: 0.55 }
+const CAPE = { title: 0.12, scene: 0.2, running: 0.62, failed: 0, won: 0.15, foes: 0.55 }
 const TURN = { yaw: 0.38, bank: 0.17 } // radians the warden turns and leans into a full steer
 const BOLT_SCALE = 3.2
 const STAFF = { hand: 'handslotr', tip: 1.3 } // the staff lies along the hand joint's own +Y

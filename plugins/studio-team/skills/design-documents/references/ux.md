@@ -55,6 +55,8 @@ One row per event of the GDD.
 | Volume per bus | <...> | <effects and music apart> | [assumed] |
 | Colour is not the only cue | always | <shape or motion as the second cue> | [assumed] |
 | Text size | <...> | <...> | [assumed] |
+| Subtitles, when anyone speaks | on, or offered before the first scene | <size, background> | [assumed] |
+| Leaving a scene, when the game has one | always | <the input>; pause is another input and works there too | [assumed] |
 | Rebinding | <...> | <...> | [open] |
 
 ## Later

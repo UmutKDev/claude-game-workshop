@@ -206,14 +206,14 @@ test('the feet follow the road: one cycle of the run clip every STRIDE metres, w
 const walkAt = (enemy, state) => { const { plays: [{ clip, time }] } = foePose(enemy, state, tuning, { clock: 0 }); return { clip, part: time / secondsOf.get(clip) } }
 
 test('the feet of an enemy follow the road too: as far as it comes, so far its clip goes on, and two of a kind are not in step', () => {
-  for (const [id, mode, most] of [['husk-1', 'walk', 0.95], ['husk-2', 'walk', 0.95], ['stalker-1', 'run', 3.8], ['keeper', 'open', 1.7]]) {
+  for (const [id, mode, least, most] of [['husk-1', 'walk', 0.6, 0.85], ['husk-2', 'walk', 0.95, 1.05], ['stalker-1', 'run', 2.8, 3.8], ['keeper', 'open', 1.1, 1.5]]) { // husk-2 shambles: its clip covers 0.99 m
     const [enemy, state] = enemyAt(id, 300, { mode, wokeAt: 1, since: 200 })
     const before = walkAt(enemy, state)
     state.step += 60
     assert.deepEqual(walkAt(enemy, state), before, `${id}: one that is held up has still feet`)
     enemy.distance -= 1
     const metres = 1 / (walkAt(enemy, state).part - before.part)
-    assert.ok(metres > 0.6 && metres <= most, `${id}: ${metres.toFixed(2)} m a round`)
+    assert.ok(metres > least && metres <= most, `${id}: ${metres.toFixed(2)} m a round`)
   }
   const [one, three] = ['husk-1', 'husk-3'].map((id) => walkAt(...enemyAt(id, 300, { mode: 'walk', wokeAt: 1, since: 200 })))
   assert.equal(one.clip, three.clip)

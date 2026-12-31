@@ -1251,3 +1251,15 @@ hold the same moment, step 1269, before and after. "Looked at" means captured fr
   (1986168a, 132855b8, 0b25e4c5), the first at all eight stages. Left as they are: archers and stalkers rise from their bones with jumps of up to
   140 degrees, more than 40 m away; with the steer keys hammered the feet lag behind for some steps.
 - Decision: keep. The owner watched the old and the new run side by side, without sound, and asked for the pull request
+
+## 72 · 2027-01-01 · a calmer shamble
+- Change: The husks that shamble (every second one) cover 0.99 m in a round of their clip and not 0.8 (src/cast/poses.js). The upright
+  ones keep 0.81.
+- Player should notice: Half of the husks come on with slower steps at the same speed.
+- Check: how far a sole that lies flat slips, worked out from the clip at both strides; the three logs of entry 69 again;
+  strips of two husks from the side, old above new.
+- Result: 2.8 steps a second and not 3.5. At the end of a footfall the sole is 2.1 cm from where it began and not 7.6;
+  what the clip itself slips on the way stays (11 cm a footfall, a fifth less for each metre). The upright walk ends
+  within 0.3 cm at 0.81 m. The toe joint in the logs hardly changes: 4.9 cm a footfall and not 4.3, with fewer footfalls. The events of the three runs are the same. Not
+  run: a person who watches it.
+- Decision: keep, until the owner has seen it

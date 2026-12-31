@@ -1,10 +1,9 @@
 ---
 name: follow-camera-readability
 description: >-
-  Tunes a follow camera's distance, height, look-ahead and field of view in any engine so the next
-  turn or obstacle is on screen before the player must steer. Use when turns are read late, the vehicle hides the
-  road ahead, or corners got harder to see after fog was added. Not for rig smoothing, shake or
-  collision (gamedev:camera-systems).
+  Tunes a follow camera's distance, height, look-ahead and field of view in any engine so the next turn or
+  obstacle is on screen before the player must steer. Use when turns are read late, the hero is too small or too
+  large in the picture, or a phone held upright cuts the road. Not for walls, trembling or jumps (camera-faults).
 ---
 
 # Follow camera readability
@@ -29,7 +28,8 @@ from behind, and more distance alone can cover it more, because the line of sigh
 
 Lead time makes two settings comparable: the distance to the obstacle when it first becomes visible,
 divided by the speed. An obstacle first seen 14 units ahead at 7 units per second gives 2 seconds.
-The numbers are an example; measure them in the project.
+The numbers are an example; measure them in the project. Drivers look [1 to 3 s ahead](https://doi.org/10.1167/jov.23.7.12), and a fast side-view runner left its players
+[0.6 s](https://gamedeveloper.com/design/tuning-canabalt) at top speed. To begin with: a lead time of 2 to 3 s, and under 1 s is a warning (own judgement).
 
 ## The four values
 
@@ -42,6 +42,32 @@ The numbers are an example; measure them in the project.
 
 Find the four values in the project's own camera rig: a spring arm or boom length, an offset
 vector, a script constant.
+
+## Numbers to begin with
+
+**How large is the hero?** Choose the share of the picture's height first and work the distance out: `distance = height / (2 x share x tan(vertical angle / 2))`.
+The shares are calculated from the values of each camera; no study says which is right.
+
+| Camera | Share |
+| --- | --- |
+| Unity's starter set for third person (4 m, 40 degrees) | 62% |
+| Unreal 5's third-person template (4 m, 90 across) | 40 to 43% |
+| Super Mario 64 | 19 to 24% |
+| A kart of 1 m in SuperTuxKart, standing and at top speed | 29 and 15% |
+| 0 A.D., strategy | 1.6% |
+
+The closer the camera, the less ground and the fewer enemies: for jumps or a crowd begin with 15 to 30 percent (own judgement).
+
+**Where is the horizon?** Gone, as soon as the camera looks down by more than half its vertical angle: 30 degrees at 60. A steep view then needs another way to show the place as a
+whole: a short wide view at the start, a far goal in the picture, a map (own judgement).
+
+**Which angle?** Write it with its axis. 50 vertical in three.js, 75 vertical in Godot, 90 across in Unreal are 79, 108 and 90 across on a 16:9 screen. A wider angle usually looks
+faster; no source says by how much to widen it.
+
+**What does smoothing take away?** A follow that closes up at `rate` stays `speed / rate` behind, and the look-ahead is shorter by that much: 1 m at 7 m/s and a rate of 7.
+
+**Which shape has the picture?** With a fixed vertical angle a phone held upright shows a quarter to a third of the width of a 16:9 screen, and a 21:9 screen a third more. One value does not
+cure the phone: a little more distance, a little more angle, a narrower road. Look at 9:19.5, 16:9 and 21:9 before anything else is tuned.
 
 ## Do this
 
@@ -66,15 +92,17 @@ vector, a script constant.
    `studio-core:one-variable-iteration`, with the two lead times or the two frames
    (`game-records/frames/NN-<change>-before.png` and `NN-<change>-after.png`) under `Check` and `Result`.
    If someone else keeps the records, hand the entry over as that skill says.
-9. Hand over what is outside these four values. If the gamedev plugin is installed, also load
-   `gamedev:camera-systems` for the rig (smoothing, deadzone, eased look-ahead, clipping) and
+9. Hand over what is outside these four values: `render-pipeline:camera-faults` for walls, a hidden or
+   trembling hero, lock-on, cuts and comfort. If the gamedev plugin is installed, also load
+   `gamedev:camera-systems` for the rig (smoothing, deadzone, eased look-ahead, two dimensions) and
    `gamedev:level-design` for the layout; if it is not, name them to the user as suggestions and
    continue.
 
 ## Verify
 
 - Two observations of the same turn at the same speed exist, one per camera setting, taken at the
-  decision point (screenshots, or lead times in seconds).
+  decision point (screenshots, or lead times in seconds). A script can take the lead times of a whole
+  route, the hero's share and the horizon: `${CLAUDE_SKILL_DIR}/references/camera-log.md`.
 - With the chosen setting the next turn is visible before the decision point.
 - The vehicle is still fully in frame, with a margin at every edge larger than the biggest camera
   shake or offset the game applies, and the controls are unchanged. State the margin.

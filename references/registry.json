@@ -873,7 +873,8 @@
         "It needs Godot 4.4 or later since version 0.12 and is below version 1.0.",
         "A change of camera is a move of one second by default. A hard cut needs a tween duration of 0.",
         "Depth of field and exposure animated on its 3D camera play in the editor and not in the running game (issue 388, open).",
-        "In the editor it asks GitHub for new releases unless its updater mode is off."
+        "In the editor it asks GitHub for new releases unless its updater mode is off.",
+        "Since 0.12 its third-person mode makes its own shape cast and no longer uses SpringArm3D, though its page still says so. A wall still makes the camera jump (issues 281 and 522, open)."
       ]
     },
     {
@@ -987,6 +988,26 @@
         "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
         "The JavaScript packages moved into this repository; dimforge/rapier.js is archived.",
         "npm @dimforge/rapier3d-compat 0.21.0 of 2026-09-25 was the newest."
+      ]
+    },
+    {
+      "id": "camera-controls",
+      "name": "camera-controls",
+      "url": "https://github.com/yomotsu/camera-controls",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "e541737375d12851358bda940611872ec796fcf0",
+      "pinned_ref": "tag v3.1.2",
+      "commit_date": "2025-11-17T01:51:04Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the camera work; it was read on 2026-12-31, nothing was installed or run.",
+        "3.1.2 of 2025-11-17 was the newest release; the default branch last changed in February 2026.",
+        "Its wall test casts four parallel lines against the meshes in colliderMeshes, and its page warns of the cost. It has no lock-on and no answer to what hides the hero.",
+        "It does not take the shorter way round by itself: normalizeRotations() has to be called."
       ]
     },
     {

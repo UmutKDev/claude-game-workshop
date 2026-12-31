@@ -95,6 +95,8 @@ program.
 - Subtitles are on, or offered [before the first scene](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-104-subtitles-captions.md).
   The speaker is named when the speaker changes.
 - A player who asked for less motion or no camera shake gets it here too: cut between still cameras in place of moves.
+- The first frame of play shows the hero from the play camera with the way on in it. A direction that is held keeps the meaning it had in the last picture until it is let go, or the
+  hero runs back. How: `render-pipeline:camera-faults`, page `turning-and-cuts.md`, if that plugin is installed; if it is not, name it as a suggestion.
 - No flashing. There are [published limits](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-118-photosensitivity.md),
   and this plugin does not measure them. [IRIS](https://github.com/electronicarts/IRIS) by Electronic Arts (BSD-3-Clause, the user
   installs it) reads a recording and names flashes. It misses some, and a pass is no certificate. On a Mac its Python port

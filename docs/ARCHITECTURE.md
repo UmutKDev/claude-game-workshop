@@ -43,6 +43,7 @@ The engine side of each discipline:
 | Frame capture | `perf-budget:benchmark-route` | `engine-godot:godot-frame-capture` | `engine-unity:unity-frame-capture` | `engine-unreal:unreal-frame-capture` | `engine-web:web-frame-capture`, which holds the frame probe |
 | Cutscenes: a page `references/cutscene.md` in a skill that exists | `cutscenes:cutscene-contract` | `engine-godot:godot-run-fix-loop` | `engine-unity:unity-editor-loop` | `engine-unreal:unreal-editor-loop` | `engine-web:web-real-input-playtest` |
 | Voxels: a page `references/voxels.md` in the same skills | `game-genres:voxel-game` | `engine-godot:godot-run-fix-loop` | `engine-unity:unity-editor-loop` | `engine-unreal:unreal-editor-loop` | `engine-web:web-real-input-playtest` |
+| Cameras: a page `references/camera.md` in the same skills | `render-pipeline:camera-faults` | `engine-godot:godot-run-fix-loop` | `engine-unity:unity-editor-loop` | `engine-unreal:unreal-editor-loop` | `engine-web:web-real-input-playtest` |
 | Figures that move: a page `references/animation.md` in the same skills | `character-motion:figure-motion` | `engine-godot:godot-run-fix-loop` | `engine-unity:unity-editor-loop` | `engine-unreal:unreal-editor-loop` | `engine-web:web-real-input-playtest` |
 | Switching one visual layer on or off | `render-pipeline:staged-scene-build` | `engine-godot:godot-layer-switches` | `engine-unity:unity-layer-switches` | `engine-unreal:unreal-layer-switches` | `engine-web:web-layer-switches` |
 | Sound made or played by the game's own code | `game-audio:impact-sound-layers` | none | none | none | `engine-web:web-audio`, which holds the WAV encoder |
@@ -213,6 +214,7 @@ All of them are scripts with no dependencies, and all of them have tests. They r
 | `studio-core/scripts/engine-detect.mjs` | Base | Reads the engine and the installed version from the project files and the lock files. |
 | `hit-feel/skills/hit-event-contract/kit/hit-kit.mjs` | Discipline | The reference code of the hit contract: one swing, one damage; ownership of the time scale; the input buffer. |
 | `render-pipeline/scripts/frame-values.mjs` | Discipline | Measures light and dark around the figures of a screenshot and names the places to look at; with `--compare` shows what a layer changed between two frames. Reads PNG with Node alone. Decides nothing. |
+| `render-pipeline/scripts/camera-log.mjs` | Discipline | Reads what a camera did in each drawn frame: hero hidden or trembling, jumps, camera inside a thing, obstacle seen too late, another path at another frame rate. Decides nothing. |
 | `game-audio/scripts/audio-measure.mjs` | Discipline | Measures loudness, high-band energy and sudden level jumps with FFmpeg. |
 | `game-audio/scripts/audio-check.mjs` | Discipline | Finds broken sound files: a cut end, clipping, channels that cancel each other, and in loops a hole, a click or a wrong number of beats. Cannot tell whether a sound is good. |
 | `game-audio/scripts/blind-listen.mjs` | Discipline | Makes a page on which a person chooses between two versions of a sound without knowing which is new, and counts the answers. Plays nothing by itself. |

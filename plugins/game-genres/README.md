@@ -33,6 +33,7 @@ The pages of `genre-playbook`, about 100 lines each:
 | Thinking | `real-time-strategy`, `turn-based-tactics`, `auto-battler-and-lanes` |
 | Building and calm | `city-and-management`, `factory`, `idle`, `farming-and-cozy`, `job-simulator` |
 | Others | `online-with-others`, `rhythm` |
+| For all | `choose-the-view`: through the eyes, from behind, from above, from the side or fixed; what each gives, takes and costs |
 
 Platformer, roguelike, RPG, first-person shooter, tower defence, card game, visual novel, survival crafting and puzzle are not here on purpose: the
 linked `gamedev` catalog has a good skill for each, and `genre-playbook` sends Claude there.

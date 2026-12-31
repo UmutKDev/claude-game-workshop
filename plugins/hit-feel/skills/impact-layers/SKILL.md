@@ -35,6 +35,8 @@ Source notes: post 14 (00:05.9, 00:08.6, 00:11.3, 00:13.9, 00:16.4, 00:19, 00:21
 
 If the gamedev plugin is installed, also load `gamedev:game-feel` for shake and tween recipes and
 `gamedev:audio-design` for the mix; if it is not, name them to the user as suggestions and continue.
+Sizes and lengths to begin with, and what makes people sick: `render-pipeline:camera-faults`, page
+`comfort-and-effects.md`, if the `render-pipeline` plugin is installed; if it is not, name it as a suggestion.
 
 `game-audio` and `perf-budget` are separate plugins of this marketplace. If `game-audio` is
 installed, load `game-audio:impact-sound-layers` to build the layered sound and
@@ -54,7 +56,7 @@ report the cost as not measured.
 | Weapon trail (14, 00:13.9) | The path of the blade. A fast swing becomes easier to follow | Show the weapon's recent positions as a strip. Start it with the swing, not with the hit | It also plays on a miss, and nothing reads it as contact |
 | Spark particles (14, 00:16.4; 15, 00:14.2) | Where the hit landed and where the force came from | Emit short-lived particles at the event's contact point, moving along the event's direction | Swing left to right, then right to left: the sparks follow the blade both times |
 | Hit stop (14, 00:19; 15, 00:21.9) | The contact pose is held for a moment | `hitstop-and-time` | Compare 0, 30 and 60 ms on the same attack. The next command is not lost |
-| Camera shake (15, 00:21.9) | The force of the blow, through the camera | Offset the camera briefly. It moves the camera, not the characters' time | Turn shake off: the hit must still read |
+| Camera shake (15, 00:21.9) | The force of the blow, through the camera | Offset the camera briefly. It moves the camera, not the characters' time. In 3D turn it instead: a shift moves near things only. Sizes: `render-pipeline:camera-faults`, if installed. Add it last, on a copy that aiming and the next frame do not read | Turn shake off: the hit must still read. Ten hits in one second: the sum has a top. Shots land where they do without it |
 | Radial blur (14, 00:21.6) | The eye is drawn to the impact | A brief blur outward from the contact point on screen | It covers surrounding detail for a moment: the next threat stays readable. Measure its cost |
 | Emissive weapon (14, 00:24.2) | The blade and its trail glow | Raise the weapon material's emission. It is a weapon state, not a hit result | Whether it lights other objects depends on the renderer: look, do not assume |
 | Slow motion (14, 00:26.8) | The final blow lasts longer. Motion continues, unlike a freeze | `finisher-conditions`, through the time-scale owner in `hitstop-and-time` | Not on a normal hit. Time scale is 1 after restart |

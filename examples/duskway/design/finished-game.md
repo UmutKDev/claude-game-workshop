@@ -1,6 +1,6 @@
 # The finished game: what changed and who owns what
 
-Owner: producer · Scope: the second build of Duskway, 2026-12-29 · The first build is what the other pages of design/ describe up to that day. Where this page and an older one disagree, this page is right until the older one is revised.
+Owner: producer · Scope: the second build of Duskway, 2026-12-29 · The first build is what the other pages of design/ describe up to that day. Where this page and an older one disagree, this page is right until the older one is revised. The look has its own page again: [art-bible.md](art-bible.md), version 2.0.
 
 ## Why
 

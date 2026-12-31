@@ -30,6 +30,9 @@ If the need or the kind is missing, return one question and stop.
 
 1. Read the project first. Find the engine from its project files, the asset folders, the formats in
    use, and the ledger. An asset already recorded may meet the need; say so before looking outside.
+   If `design/art-bible.md` exists, read shape and size, surface and detail, palette and exceptions, and choose candidates by
+   them. A preview picture does not show size, roughness or texture density: those stay "not looked at" until the sample is
+   in the engine.
 2. Read `${CLAUDE_PLUGIN_ROOT}/skills/asset-sourcing/references/source-terms.md` for what each source
    is for and which facts about it were verified, and
    `${CLAUDE_PLUGIN_ROOT}/skills/license-ledger/references/ledger-format.md` for the entry format.
@@ -70,6 +73,7 @@ CANDIDATES:
 1. <title> | <item page URL>
    licence: <id, or "not read"> | read from: <page or file, with the words that state it> | on: <YYYY-MM-DD>
    obliges: <nothing | credit | not for a sold game | terms copied here>
+   look: <no art bible | fits: rule numbers | does not fit: rule and smallest repair | the bible does not say | not looked at>
    fits because: <one line> | unknown: <scale, format, level, anything not yet checked>
 FIRST SAMPLE: <which candidate to try first, and why>
 RUN: <lookups and commands actually run, with their results>

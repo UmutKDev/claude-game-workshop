@@ -13,6 +13,7 @@ import { loadAssets } from './assets.js'
 import { STAGES as STAGE_LIST, createStages } from './stages.js'
 import { createHud } from './hud.js'
 import { createMenu } from './menu.js'
+import { drawMask } from './mask.js'
 import { record } from './record.js'
 import { runSelftest, stageDigests } from './selftest.js'
 import { createSettings } from './settings.js'
@@ -211,7 +212,7 @@ if (options.selftest) {
 
 if (options.record) {
   advance(0) // run-started reaches the stages before the first frame
-  record(options, { canvas: view.renderer.domElement, advance, draw, step: () => run.record.state.step, ended: () => run.record.state.phase !== 'running' })
+  record(options, { canvas: view.renderer.domElement, advance, draw, drawMask: () => drawMask(view, ctx.objects, run.view), step: () => run.record.state.step, ended: () => run.record.state.phase !== 'running' })
     .catch((error) => { document.title = `record failed ${options.record.set}`; console.error(error) })
 } else {
   let last = performance.now()

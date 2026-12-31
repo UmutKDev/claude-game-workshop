@@ -11,7 +11,7 @@ import { createRoute } from '../src/route.js'
 import { createRun } from '../src/run.js'
 import { demoPresses, playList } from '../src/demo.js'
 
-// The read zone of design/art-bible.md: the road the runner covers in this many seconds.
+// The read zone of design/art-bible-first-build.md: the road the runner covers in this many seconds.
 export const READ_ZONE_SECONDS = 4
 
 export function capturePoints(route = createRoute(), tuning = startValues) {
@@ -40,7 +40,7 @@ export function capturePoints(route = createRoute(), tuning = startValues) {
   if (!shield.length) throw new Error('the keeper of the demo run raised no shield after its second hit: a capture point of this file has lost its moment')
   return [
     { point: 'P1', step: 1, what: 'the first step after run-started' },
-    { point: 'P2', step: hit('husk-11'), what: 'the hit on husk 11: the comparison frame of design/art-bible.md' },
+    { point: 'P2', step: hit('husk-11'), what: 'the hit on husk 11: the comparison frame of design/art-bible-first-build.md' },
     { point: 'P3', step: hit('husk-7'), what: 'the hit on husk 7, the middle of the first group of three' },
     { point: 'P4', step: keeperRead, what: 'the step the keeper\'s gap equals the read zone' },
     { point: 'P5', step: secondKeeperHit, what: 'the keeper\'s second hit' },

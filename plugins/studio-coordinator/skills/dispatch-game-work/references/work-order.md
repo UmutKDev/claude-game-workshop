@@ -18,6 +18,7 @@ the lines in English, because the threads look for them; write the rest in any l
 | "The hit is weak" | `feel` | none |
 | "It feels slow", "the jump floats", "the turn is stiff" | `movement` | `gdd.md`, the lines with that value |
 | "It looks flat", "more realistic", "I cannot see the turn" | `look` | `art-bible.md` when a rule of it changes |
+| "What should it look like", "let us choose a style", "write an art bible" | `look`, on the computer, once a first version can be played: up to three directions, the user picks | `art-bible.md` |
 | "The sound is late", "add music" | `sound` | `audio-direction.md` when a rule of it changes |
 | "The second area is empty", "too hard here", "I get lost" | `level` | `levels.md` |
 | "The menu is messy", "I cannot read the score", a key or touch wish | `interface` | `ux.md` |

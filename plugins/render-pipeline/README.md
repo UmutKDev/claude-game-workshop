@@ -61,7 +61,19 @@ suggestion and find the switch in the project's own code.
 | Agent | Tools | Use it for |
 | --- | --- | --- |
 | `technical-artist` | Read, Grep, Glob, Edit, Write, Bash | Implementing one layer behind a switch in its own context. It stops for the frame check and does not decide whether the layer is kept. |
-| `frame-reviewer` | Read, Grep, Glob, Bash (read-only) | Judging a before and after pair for readability: road edge, target silhouette, grounding, depth cue. It never rates prettiness, and it says which frame it could not see. |
+| `frame-reviewer` | Read, Grep, Glob, Bash (read-only) | Judging a before and after pair for readability: the readability rules of `design/art-bible.md`, or road edge, target silhouette, grounding and depth cue. It never rates prettiness, and it says which frame it could not see. |
+
+## Script
+
+`scripts/frame-values.mjs` measures light and dark in screenshots: how far the outline of a figure steps away from the ground
+beside it, and how much that ground varies by itself. It needs Node 18 and a mask of the figures, or a rough box.
+
+```
+node scripts/frame-values.mjs shot.png
+```
+
+It says where to look and writes a grey copy on request. It never says that a figure cannot be seen, and it sees no motion.
+How to capture a mask is in `skills/staged-scene-build/references/frame-values.md`.
 
 ## Hook
 
@@ -121,8 +133,8 @@ the game. It ignores documents (`.md`,
 ## Tests
 
 ```
-node --test tests/render-pipeline/hooks.test.mjs
+node --test tests/render-pipeline/*.test.mjs
 ```
 
-The tests cover the hook. The Canvas 2D sketch in `sprite-stacking` was written from general
+The tests cover the hook and the script. The Canvas 2D sketch in `sprite-stacking` was written from general
 knowledge and was not run; the skill says what to confirm against the installed version.

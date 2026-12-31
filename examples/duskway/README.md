@@ -84,6 +84,7 @@ and `window.__duskway.layers` lists every layer with its stage and whether it is
 | `?instancing=0` | the contact patches of stage 2 as separate meshes, to compare draw calls |
 | `?capture=<width>x<height>` | fixes the canvas to that size at pixel ratio 1 and hides the screens and the touch buttons |
 | `?record=<set>&post=<origin>` | record mode, see below |
+| `?mask=1` | record mode: after each frame its mask, sent as the set `<set>-mask`: standing enemies white; the runner, sleepers and the fallen grey; the rest black. The script of `render-pipeline` reads one frame at a time: `frame-values.mjs <set>/0000.png --mask <set>-mask/0000.png` |
 | `?fromStep=<s>`, `?frames=<n>`, `?every=<n>`, `?caption=<text>` | record mode: the first step shown, the number of frames sent, a frame every nth tick, a label drawn into each frame |
 
 The browser's reduced-motion setting turns off the shake and every decorative camera move. A value an

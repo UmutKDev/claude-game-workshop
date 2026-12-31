@@ -1,121 +1,95 @@
 # Art bible: Duskway
 
-> Written for the first build: six stages, 270 m, no outside assets. The second build is in [finished-game.md](finished-game.md), which is right where the two disagree.
+Owner: art-director · Version 2.0, 2026-12-31 · Scope: the finished game, stage 8 · Reads: design/finished-game.md, design/owner-answers.md
+First build: [art-bible-first-build.md](art-bible-first-build.md).
 
-Owner: art-director · Scope: the first playable slice and milestone 2, at the six stages · Reads: every document under design/ (design/owner-answers.md is the owner's word), the stage, visual and feel modules under src/, index.html, README.md, the four builders' reports and the lead's observations of 2026-12-28 · This page describes a built game and is no longer a plan: a [decided] line names the file that shows it. What it says about readability was judged on captured stills only, by the builders and the lead. No frame time was measured, nothing was watched in motion at stages 2 to 6, and nobody played the game as a person would.
+Before you find, make, place or judge something visible, read the rules it touches. Answer with one of: **fits**; **does not
+fit** (rule number, place, smallest repair); **the bible does not say** (propose one rule); **not looked at**.
+When two rules disagree, the order is: what the runner must strike or steer round, the road, the region's mood, decoration.
 
 ## Readability first
-What the player must always be able to see, whatever effect is on.
-
-| Must be readable | Against what | How it is kept |
-| --- | --- | --- |
-| [decided] A husk and the keeper: what to strike (pillar 2) | the road, fog, a cast shadow | The darkest upright shape on the road, with a lit mark at chest height (a husk's at 1.1 m): white in stages 1 and 2, an emitted ember from layer 5 on, the same in light and in shadow. It walks; stone never moves. A mark neither casts nor takes a shadow (src/stages/1-blockout.js; src/stages/2-light.js; src/stages/3-surface.js). |
-| [decided] The keeper's hit points | its own body, bloom, the flash | Three marks in a column at 1.15, 1.6 and 2.05 m. Each `hit` puts one out, from the top down, so the count is read from position, not from brightness; the flash leaves the marks alone. No number on the HUD (design/owner-answers.md, 12; src/stages/1-blockout.js; src/stages/5-feel.js). |
-| [decided] The runner and the staff | the road, the arc, sparks | The lightest body on the road. The camera stays over the centre line, so the runner keeps its place along the road and moves between the kerbs when steered: it is not at one fixed place in the frame, as the plan had it (src/scene.js). The staff is a thin line 2.4 m long, longer than the 1.8 m runner, and its angle shows the swing. |
-| [decided] The road edge | the verge, fog, the vignette | A pale dashed kerb on a strip raised 0.25 m: a value step and a level step. The strip ends at `tuning.roadWidth` / 2, where the road-edge rule of milestone 2 ends the run (src/stages/1-blockout.js; src/scene.js; src/state.js). |
-| [decided] A stone block: what to steer round | the road, a cast shadow, fog | Pale, 2.0 m wide and 0.9 m tall, flat on top, no mark, never moves. A shadow is dark and a block is pale, so neither is taken for the other (src/stages/1-blockout.js; placed by src/route.js). |
-| [decided] The gate | the sky, fog, bloom | The only shape that spans the road: two pillars and a lintel. The horizon band stands above it and never shows through its opening, as the plan had it: the 5 m gate lies wholly below the horizon of a camera 6.5 m up. Both ridges sink to 35% of their height at the gate's bearing, so the band stays open above it (src/scene.js; src/visual/placement.js). |
-| [decided] Plates, stage label and captions | a gray frame and a graded frame alike | Light text on a dark plate, the same in every stage (index.html; src/record.js). A README frame carries no plate, and a stage label only through `?caption=` (design/owner-answers.md, 13). |
-
-- [decided] Value ladder, in the same order at every stage, darkest first: enemy body, verge, road, fog, stone (kerb, block, gate), runner, staff, hit accent (`LADDER` in src/visual/palette.js; tests/visual.test.mjs holds the order for the grays and for the base colours). A mark is lighter than the body it sits on.
-- [decided] The ladder as sampled at points of a frame, not measured over a frame. Stage 1, step 1180, gray 0 to 255: enemy 37, verge 73, road 124, block front 178, block and kerb top 198, cloak 218 (core-2 builder). Stage 3 at P2, as L*: body 12.4, verge 21.1, road 30.5 in shadow and 37.4 lit, kerb 62 to 64, cloak 73.7, staff 77.5 (visual builder). One swap was found: on the flank turned away from the key light the cloak is at L* 58.7, below a lit kerb top (open question 1).
-- [assumed] Two lines that are still the art director's own; the owner confirmed the look (answer 11), not these. A layer that swaps two neighbours of the ladder inside the read zone is wrong, whatever it adds. The read zone is the road the runner covers in the next 4.0 s, 24 m at `tuning.runSpeed` 6; tools/capture-points.mjs (`READ_ZONE_SECONDS`) and the fog start of src/stages/4-atmosphere.js are built on it.
-- [decided] Framing: the follow camera is 8 m behind the runner and 6.5 m above the road, aims 10 m ahead with a field of view of 50 degrees, and stays over the centre line. Nearer than 8 m the runner's base leaves the frame, and farther the runner covers the husk in reach (src/scene.js; set on P2 one value at a time, design/owner-answers.md, 30). At P2 the horizon is 11.5% from the top (core-2 builder), and the frame shows about 5 degrees of sky.
+| Rule | Must be readable | Against what | Carried by | Rank |
+| --- | --- | --- | --- | --- |
+| R1 must | [decided] An enemy that stands on the road: what to strike (owner-answers.md, 11) | paving, fog, lantern light | a darker body, a warm light on it, motion | 1 |
+| R2 must | [decided] The bolt and the line an archer aims along (`BOLT`, `AIM` in src/stages/1-blockout.js) | paving | brightness, straight line | 1 |
+| R3 must | [decided] An obstacle: what to steer round (owner-answers.md, 11) | paving | height, a clear outline, no motion | 2 |
+| R4 must | [decided] The warden (assets/warden.glb) | road, enemies | the hat's outline, violet and magenta, a place low in the frame | 2 |
+| R5 must | [decided] The road edge (finished-game.md, rule 4) | grass, leaves | a pale raised kerb without gaps | 3 |
+| R6 should | [assumed] The gate and the arches | sky, fog | the only shapes that span the road | 4 |
 
 ## Style statement
-[decided] A plain dusk road built from primitives, where value tells the role before colour does: pale stone is what the player steers by, and a dark figure carrying a warm light is what the player strikes (design/owner-answers.md, 11: "yes", "with a pale teal runner").
-- [assumed] Three words, the art director's choice; each names something now in src/. Plain (pillar 3): every form is one primitive or a few joined ones, and no later stage changes an outline. Low-lit (pillar 2): one warm key light 24 degrees up, one long shadow per body under which the road keeps about two thirds of its value, a sky from indigo down to an amber band. Sparing (pillar 1): on the road only the marks and the hit accent emit light, every surface is matte and the lantern posts are unlit.
-- [decided] It is dusk, the road winds, the blocks are stone, husks are "slow figures", the warden carries a staff and the first stage is a "gray blockout" (user's goal, quoted in design/vision.md). Stage 1 may use several grays and carries the marks, the staff pose and the fallen pose (design/owner-answers.md, 11). The lead kept all eleven visual layers and all stage 5 layers as their builders report them (lead's observations, Decisions); a value the plan did not give is the builder's choice and is named in its row below.
+- S1 must [decided] Chunky toy figures with big heads run through a low-poly autumn evening lit by lanterns (assets/, finished-game.md).
+- S2 should [assumed] Warm, crooked, a little eerie: lantern light, leaning posts and stones, skulls with a friendly face.
+
+## Value and light
+- V1 must [decided] A standing enemy is darker than the paving under it, on most of its outline (owner-answers.md, 11). Pale stone is for steering.
+- V2 should [assumed] Darkest to lightest: standing enemy, grass, road, kerb, flames and hit accent.
+- V3 must [decided] The camera stands 7.8 m behind the warden and 6.3 m up, and aims 10 m ahead (src/shot.js). The key light is low, from behind the left shoulder (src/stages/2-light.js); its colour is the region's (src/visual/moods.js).
+- V4 must [decided] Fog starts 18 to 26 m from the camera (src/visual/moods.js), inside the next four seconds of road: V1 holds there too.
 
 ## Palette
-[decided] Where a cell holds two values, the first is the gray of stages 1 and 2 and the second is the base colour from layer 5 on, before light, fog and grade (`GRAY` and `BASE` in src/visual/palette.js; `GRAY` in src/stages/1-blockout.js).
+Colour is never the only cue: every role also differs by outline or by motion.
 
-| Role | Colour | Used on | Mark |
+| Rule | Role | Colour, as set in the file | Used on |
 | --- | --- | --- | --- |
-| Background: sky | flat #9c9c9c in stage 1; from layer 2 a panorama: #f0a55c up to 1.6 degrees above the horizon, #6b3f6f at 6, #1b1a3a from 22 | the sky. While layer 14 is on, an added band of the horizon colour at 1.2 times makes the horizon brighter than #f0a55c | [decided] src/visual/palette.js; src/stages/6-finishing.js |
-| Background: verge | #3a3a3a; #2f2b47 | the ground beside and below the road | [decided] src/visual/palette.js |
-| Background: stage 4 pieces | ridges #7a5f7e (far) and #4b3b5e (near); lantern posts #4a3f52 with a head #2c2835; dust #8f879a at half strength, added to the picture | beyond the verge, on the verge, low over the road. Ridges and dust take no fog | [decided] src/stages/4-atmosphere.js; the visual builder's colours |
-| Road | #777777; #6f6878 | the road strip | [decided] src/visual/palette.js |
-| Fog | none before layer 7; #84708a, linear from 38 m to 420 m from the camera | distance, beyond the read zone. Its value sits beside the road's, so fog pulls every role towards the road | [decided] src/stages/4-atmosphere.js |
-| Light | stage 1: a white flat fill and one white light, no shadow; layer 2: sky light #c9bfe2 from above and #9d92a6 from below; layer 3: key light #ffc890 | every lit surface | [decided] src/stages/1-blockout.js; src/stages/2-light.js |
-| Stone | #c4c4c4; #cdbfa6 | kerb, stone block (a hazard), gate | [decided] src/visual/palette.js |
-| Player | runner #e4e4e4; #b4e3da. Staff #ffffff; #f3ead6 | cloak and head: a pale teal, a hue nothing else in the frame has. The staff is pale wood and never emits light | [decided] src/visual/palette.js; design/owner-answers.md, 11 |
-| Hazard: enemy body | #1c1c1c; #1d1820. The keeper's iron bar: #1c1c1c; #29252f | husk and keeper | [decided] src/visual/palette.js |
-| Hazard: enemy mark | #ffffff; from layer 5 black with #ff7a2e as its emitted colour, 2.6 times as strong while layer 14 is on | one mark on a husk, three on the keeper | [decided] src/stages/3-surface.js; src/stages/6-finishing.js |
-| Goal | the stone colour | the gate. The horizon band is above it, not in its opening | [decided] src/stages/1-blockout.js |
-| Hit accent | none before stage 5; #fff3d0, drawn unlit | the arc (at 75% opacity), the flash and the sparks, and nothing else | [decided] src/feel/values.js; src/stages/5-feel.js |
-| Interface | text #f4efe6 on a plate #14121c at 75% opacity; the system font, no font file | plates, stage label, options line, touch buttons and the `?caption=` label | [decided] index.html; src/record.js |
+| C1 must | [decided] Warden | violet hat, magenta cape (assets/warden.glb) | kept for the warden |
+| C2 must | [decided] Hit | warm gold: sparks #fff3d0, flash #f0d49c, arc added as light (src/feel/values.js) | a blow only |
+| C3 should | [assumed] Flame | orange, above the bloom threshold | lanterns, candles, eyes; never a surface |
+| C4 should | [decided] Interface | #f4efe6 on #14121c (index.html) | text and plates |
 
-Colour is never the only cue: [decided] every role keeps its place on the ladder in the gray stages, where there is no hue (the stage 1 samples above); shape and motion are the further cues, and the fail and win plates differ by their words (src/hud.js).
+## Shape and size
+- F1 must [decided] As filled outlines: the warden is a wide hat over a small body, a husk a round skull, stalker and archer pointed hoods, the keeper horned and twice a husk's height (assets/).
+- F2 must [decided] Height as drawn: warden 2.2 m with hat, husk 1.8, stalker 1.9, archer 2.0, keeper 3.6 with horns (assets/, `SCALE` in src/stages/4-characters.js).
+- F3 must [decided] Facets are large and flat. A model with more or finer detail than the KayKit sets in assets/ does not fit.
 
-## Shape language
-| Thing | Shape | Why it reads |
-| --- | --- | --- |
-| [decided] Player: runner | A cone-shaped cloak 1.0 m across at the ground under a small round head, 1.8 m tall, seen from behind and above (`RUNNER` in src/stages/1-blockout.js, as are the names below). | The only figure that widens downwards. |
-| [decided] Player: staff | A thin cylinder 2.4 m long, held 0.5 m from its butt. At rest it crosses the runner's outline on a diagonal. It is drawn back in the windup and is at full extension in the first step of the active window: the hand reaches 1.1 m forward, so the tip is `tuning.swingReach` (3.0 m) ahead, in place of a longer staff (`STAFF`, `staffPose`). | What looks in reach is in reach. The pose shows the swing in every stage, with no effect on. |
-| [decided] Hazard: husk | A narrow upright slab 1.7 m tall, 0.8 m at the shoulders and 0.45 m at the foot, head sunk towards the runner, leaning 0.12 rad towards the runner; one mark 0.24 m across (`HUSK`, `LEAN`). | Upright, top-heavy and leaning: the opposite of the runner and of stone. |
-| [decided] Hazard: keeper | The husk's shape, 2.6 m tall and 2.4 m at the shoulders, three times a husk's, with an iron bar 3.2 m long across the shoulders: a T (`KEEPER`). It is wider than one 2.0 m line; no rule breaks, because the keeper bars the road (design/gdd.md, "Offsets of enemies"). | The largest figure and the only T. |
-| [decided] A fallen enemy | The same volume lying flat along the road, away from the runner, with its marks out, from the step of the `hit` whose `felled` is true (`show`). A felled husk therefore takes its flash and its hit stop lying down (feel builder). | Flat and unlit: no longer something to strike. |
-| [decided] Hazard: stone block | A box 2.0 m wide, 0.9 m tall and 1.0 m deep, square to the road, lower than a husk's shoulder (`tuning.blockWidth`, `BLOCK_HEIGHT`, `tuning.blockDepth`). | Low, square and still. |
-| [decided] Goal: gate | Two pillars 1.2 m square, 0.8 m outside the road width, and a lintel; 5 m tall (`GATE`). | The only opening to pass through. |
-| [decided] Road and kerb | A strip 6.0 m wide, raised 0.25 m above the verge, with pale dashes 1.6 m long every 3.2 m along each edge (`KERB`; `tuning.roadWidth`). | The dashes pass at running speed and draw the bends ahead. |
-| [decided] Off the road, from layer 8 | 31 lantern posts, each a pole 2.6 m tall and 0.14 m wide with a head, every 12 m on alternating sides, 2.2 m beyond the kerb, none within 9 m of the gate; two ridge outlines 760 m and 1150 m away (src/visual/placement.js; src/stages/4-atmosphere.js). | Dark, thin and unlit: neither stone nor something to strike. |
+## Surface and detail
+- M1 must [decided] Rough, never metallic (`roughness`, `metalness` in the stage files). No mirror, no photo texture.
+- M2 should [assumed] The paving stays calmer than what stands on it: stones and joints differ by less than an enemy's outline step.
+- M3 should [assumed] Detail lives beside the road, not on it.
 
-- [decided] No shape the rules know changes its outline after stage 1: stages 2 to 6 change materials and lights and add pieces of their own (src/stages/3-surface.js, header; pillar 3). Nothing pale and upright, and nothing with a warm light, stands off the road: the posts are dark and emit nothing.
+## Regions
+| Rule | Region | Light, fog and drift (src/visual/moods.js) | How an enemy stays apart there |
+| --- | --- | --- | --- |
+| G1 should | [decided] The Ember Wood | late gold, plum fog, falling leaves | dark hoods on cobbles; husks: question 1 |
+| G2 should | [decided] The Quiet Rows | blue hour, cold thick fog, wisps | dark hoods on pale slabs; husks: question 1 |
+| G3 should | [decided] The Broken Court | red dusk, dusty fog, embers | dark hoods on pale slabs; husks: question 1 |
 
-## Material rules
-- [decided] Geometry is three.js primitives, with three forms built in code where a primitive cannot do the job: the road is one strip along the centre line with uv (across, distance in metres), because a box cannot follow a bend and the joints need continuous uv, each ridge is one strip, and so is the staff arc (`roadGeometry` in src/stages/1-blockout.js; src/stages/4-atmosphere.js; src/feel/arc.js). Textures are drawn on a canvas in code (src/visual/textures.js). No asset comes from outside the project (user's goal). three.js 0.188.0 and its addons load through the import map of index.html (design/owner-answers.md, 15).
-- [decided] How surfaces differ: by roughness and pattern, never by gloss; metalness is 0 everywhere (`SURFACE` in src/stages/3-surface.js). Road 0.9 with a joint across the direction of travel every 4 m; stone 0.95 with coarse joints; verge 1 with soft grain; enemy body 1 with vertical streaks; iron 0.8 with grain; cloak 0.55 and staff 0.75 with no pattern. A texture is a gray multiplier on the role colour: it can only darken, and one picture serves both palettes.
-- [decided] The 10-point rule: no texture pixel moves its role colour by more than 10 points of lightness (L*). It is held by a node test on the multiplier arithmetic for both palettes (tests/visual.test.mjs), not on rendered pixels.
-- [decided] What emits light: the sky, the enemy marks and the hit accent, and while layer 14 is on the horizon band; the dust is added to the picture at half strength (src/stages/4-atmosphere.js; src/stages/6-finishing.js). What is never used, and none was found in the stage, visual and feel modules: a mirror-like or metallic surface, transparency on anything the rules know (the contact patch and the arc are see-through and are no thing of the rules), a texture file or font file, depth of field, motion blur, a full-screen flash, and noise or grain that changes every frame.
-- [decided] Every picture comes from a seed and from the run's own time: textures 7343 to 7347, ridges 7348 and 7349, dust 7350, and the effect generator 7342, which `run-started` resets (src/stages/3-surface.js; src/stages/4-atmosphere.js; src/main.js). The dust is placed from the run's clock and the runner's distance alone, and `run-started` clears arc, sparks, flash and shake (src/stages/5-feel.js). One limit, found by the feel builder: the dust drifts in tick time and a hit stop adds ticks, so a stage 4 set and a stage 5 set differ in the dust on every frame after the first hit; with `&off=9` on both, the frames before the hit are byte-identical.
-- [decided] README media (tools/make-media.mjs): `gif` and `side` use one palette and an ordered dither, 128 colours by default and 256 for `side`; `hold`, for stills shown in turn, uses a palette for each frame; a label is drawn by the game, not by ffmpeg. The lead made stages.gif, stages.jpg, final-blow.gif and run.gif (64 colours) from recorded sets (lead's observations).
+## Settings that decide the look
+- P1 must [decided] Flat shading on stone; smooth texture filtering (src/stages/5-world.js, src/world/surfaces.js).
+- P2 must [decided] No tone mapping. Bloom 0.42 above 0.85, one colour grade, a vignette of 30% (src/visual/finish.js).
 
 ## Order of visual layers
-One row per layer, in the order it is added. Each is added alone and compared on the same frame.
+The ids are those of `?off=`. Each layer must keep R1 to R6.
 
-- [decided] Six stages in the owner's order, each a module: 1 blockout, 2 light and grounding, 3 surface, 4 atmosphere, 5 hit feel and sound, 6 finishing (user's goal). They switch as 1 to N only, and inside a stage every layer has its own switch (design/owner-answers.md, 7): a row number below is the layer id of `?off=` and `setLayer`, and row 1 has no switch (src/stages.js). A stage switched on in mid-run builds its look from the current state (answer 9). Without `?stage=` the page opens at stage 6 (index.html).
-- [assumed] render-pipeline:staged-scene-build is a suggestion to hold this order against; it was not read for this revision. The owner's order stands, and outlines are set in stage 1, so this game has no models stage.
-- [decided] Comparison frame: capture point P2, the `hit` on husk 11, at 1280 by 720 and pixel ratio 1, with husks 12, 13 and 14 on the left, right and centre lines and bend 3 in the read zone (tools/capture-points.mjs; design/owner-answers.md, 17 and 20). The builders and README.md give its step as 1487; this revision did not run the tool. At stages 5 and 6 the lead's captioned still is the third frame of that step's hit stop, so its sparks are two ticks old.
-- [decided] The hit stop is the layer `hit-stop` and has no picture of its own: 3 ticks on a husk, 4 on the keeper, 6 on the final blow. The slow motion on the final blow (0.3 for 0.7 s) lives in the same layer and has no switch of its own (design/owner-answers.md, 28; src/stages/5-feel.js; src/feel/values.js). Sound: design/audio-direction.md.
-- [decided] If a layer has to yield for frame time, the order is the vignette, then the dust, then the bloom, then the size of the shadow map (design/owner-answers.md, 17). Nothing has yielded, because no frame time was measured.
-- [decided] Checked, all with the scripted demo as input (synthetic), on one machine and one browser pane. Rows 2 to 9 and 14 to 16 were each recorded at P2 off and on, and the visual builder looked at every pair. Rows 10 to 13 and the hit stop were recorded as clips with and without the layer by the audit of 2026-12-29 (game-records/iterations.md, entries 38 and 44 to 47); the feel builder had recorded stage 4 against stage 5 and the miss at P7. The lead recorded P2 at stages 1 to 6 and looked at all six: "On every stage both kerbs and the next husks stay readable." Going from stage 6 down to 1 in mid-run, with `?off=hit-stop`, gave from the switch on, byte for byte, the frames a fresh `?stage=1` gives (269 of them), and P2 recorded twice at stage 4 and at stage 6 was identical (`make-media.mjs compare`). `npm run check` exits 0 with 430 tests (entry 50). The last column of each row says what was seen.
-- [open] Not measured, not judged (lead's observations): "Frame times. [...] No `perf-log.jsonl` line exists. Draw calls are the only cost figures, as the builders report them." "Nobody listened to the sound. Nobody played the game as a person would." "Other browsers, other machines, Node 18 and 20."
-- [open] Not verified (builders' reports): "Readability was judged by me on stills, with a few sampled pixels"; render-pipeline:frame-reviewer has judged stage frames of P2 only (answer 18; game-records/iterations.md, entries 29 and 33 to 35). "Nothing was watched in motion at stages 2 to 6: dust drift, the shadow edge while running, posts passing." The posts beyond the read zone were not looked at in each stretch in which one meets a husk (entry 33). "Layer 5's 'frame turned to gray' was not produced as a picture". "`?instancing=0` and `?shadows=0` were looked at on P2 only." "Byte identity holds for this machine and the app's browser pane only." "All FEEL values are untried by a person". "Not run: a comparison with a camera that follows the offset." The reduced-motion setting was not changed in a browser. Off and on pairs of rows 2 to 12 and 14 to 16 are filed in game-records/frames/; row 13 and the hit stop have none.
+| Stage | Layers | The player notices |
+| --- | --- | --- |
+| 1 | [decided] 1 | gray volumes |
+| 2 | [decided] 2 sky, 3 key light and shadow, 4 contact patches | time of day; things stand on the ground |
+| 3 | [decided] 5 colours, 6 textures | materials |
+| 4 | [decided] warden, foes | who runs and who comes |
+| 5 | [decided] ground, scenery | a place |
+| 6 | [decided] 7 air, 8 sky and ridges, lanterns, 9 drift | mood by region |
+| 7 | [decided] 10 arc, 11 flash, 12 sparks, 13 shake, dust, bones, hit-stop, sound | the hit |
+| 8 | [decided] 14 bloom, 15 grade, 16 vignette | one evening over everything |
 
-| # | Layer | The player notices | Stays readable when on |
-| --- | --- | --- | --- |
-| 1 | [decided] S1 Gray volumes on the value ladder under a flat fill and one white light with no shadow; kerbs, blocks, staff pose, marks, fallen pose and gate included (src/stages/1-blockout.js) | whether road, kerb, enemy, block and gate can be read at running speed | This row sets the ladder that every later row keeps. Seen at P2 by two builders and the lead: "road edge and targets read". |
-| 2 | [decided] S2 Sky gradient as a panorama drawn on a canvas, and a sky light from above and below in place of stage 1's flat fill (src/stages/2-light.js) | the time of day | Sides that face the camera keep the ladder order: sampled on the first version; the final strength was looked at, not sampled again. |
-| 3 | [decided] S2 Warm key light 24 degrees up from behind the runner's left shoulder, with one directional shadow from a 2048 map over 84 m that follows the runner; `?shadows=0` leaves the shadow out | forms turn, and long shadows lie across the road, falling away from the camera | A shadow keeps 0.66 to 0.69 of the road's value, far more than an enemy body has. The road never turns towards the light on this route. At P3 block 3 stays pale against its own shadow. |
-| 4 | [decided] S2 Contact darkening: one soft black patch at 0.6 under runner, enemies, blocks and gate pillars, exactly as wide as the body and 0.5 m longer along the road, because a patch of the body's own footprint is hidden under it; a fallen enemy's lies along it (src/visual/placement.js) | things stand on the road | Never wider than the body (node test). The join shows under runner and husks in 3x to 5x crops; marks and kerbs are unchanged. |
-| 5 | [decided] S3 Base colours of the palette; the mark turns black with the ember as its emitted colour (src/stages/3-surface.js) | stone, cloak and enemy differ by hue, and every mark is an ember | The ladder holds on the lit sides, by L* sampled at points. No frame turned to gray was made. The cloak's shaded flank falls below lit stone (open question 1). |
-| 6 | [decided] S3 Canvas textures and roughness | speed from the road joints; surfaces differ | The 10-point rule, in node only. The first verge grain read as static and was replaced. |
-| 7 | [decided] S4 Distance fog, linear from 38 m to 420 m; the sky is not fogged (src/stages/4-atmosphere.js) | depth; the far road fades | The read zone ends about 33 m from the camera, before the fog starts. At P3 block 3, 19.7 m ahead of the runner, stays pale; at P4 the gate, 56 m from the camera, still spans the road. |
-| 8 | [decided] S4 Two far ridge outlines, sinking where the gate stands, and the lantern posts, which have no row and no switch of their own | the bends have a backdrop, and posts pass at the roadside | Both ridges are darker than the sky behind them and the band is open above the gate. No post covers a mark at P1, P2, P3, P4, P6 or P8, and inside the read zone none meets an enemy or a block at any step of the demo run (tests/visual.test.mjs). Beyond it posts do: at P2 one touches the foot of husk 15, 41 m ahead. The lead saw a post near the camera in the lower right corner of the frame from stage 4 on (open question 2). |
-| 9 | [decided] S4 Drifting dust: 140 points from 1.5 m to 60 m ahead of the runner, 7 m to each side, below 0.9 m | air and speed | Specks of 1 to 2 pixels, gray-lilac, none over the runner or a mark at P2. Always ahead of the runner and under the lowest mark at 1.1 m (node test). |
-| 10 | [decided] S5 Staff arc, from `swing-started`: the path of the staff's tip into the first step that can strike, with nothing for the windup or the follow-through. A strip 0.35 m wide across the road, not in the plane of the swing, which the follow camera sees edge on; it runs with the runner and lasts 0.14 s (src/feel/arc.js) | the swing has a path, hit or miss | Gone long before the 0.4 s recovery ends. A `swing-missed` gets the arc and nothing else: on the miss clip there is no flash, no spark and no held frame (pillar 1). |
-| 11 | [decided] S5 Flash, from `hit`: torso, head and the keeper's bar take the accent for 0.1 s; the marks keep their own material | which target was struck | On the target only, never the whole screen; shorter than `tuning.knockbackTime` (15 steps, 0.25 s). On the P2 clip frames 7 to 13 differ on the husk's body alone. |
-| 12 | [decided] S5 Sparks, from `hit`: 14 from the struck body's chest at `point`, thrown along `direction` at 8 to 13 m/s for 0.18 to 0.34 s (src/feel/values.js) | where the staff met the body | They fly away from the runner and reach 4.42 m at most, under the 6 m to the next husk. On the P2 clip none reaches husk 12. |
-| 13 | [decided] S5 Camera shake, from `hit`: an offset across the road and up at 17 Hz that dies away over 0.2 s; 0.05 m for a husk, 0.1 m for the keeper, 0.18 m for the final blow | the weight of the hit | Off with `?shake=0` and with the browser's reduced-motion setting (design/owner-answers.md, 10): the offset stays zero and no other layer changes. Whether kerb and keeper stay in the frame at P5 was not recorded. |
-| 14 | [decided] S6 Bloom, threshold 0.85, strength 0.42, radius 0.5. Lit stone and cloak are brighter than the ember and the horizon colour, so no threshold alone picks the emitters: the layer raises the marks and adds the horizon band above white, and the last pass brings such a pixel back to its own hue (src/stages/6-finishing.js; src/visual/finish.js) | embers, the flash and the horizon glow | No lit surface throws a halo of its own: the lightest is at about 0.55. The halo of a flash does lie over the upper half of the staff and reaches the runner's head, but no kerb and no other husk (game-records/iterations.md, entry 35). At P4 the keeper's three marks are counted by position in a 6x crop. With any stage 6 layer on, edges are also smoothed. |
-| 15 | [decided] S6 Colour grade, the same on every frame: shadows towards indigo, lights towards amber, colour raised by 12% | one dusk tone over the whole picture | The ladder holds after the grade on the lit sides, as L* sampled with all layers on: verge 19.3, road 32 in shadow and 42 lit, kerb 62, cloak 74.6. |
-| 16 | [decided] S6 Vignette, the same on every frame: up to 30% darker towards the corners | the eye stays on the road | The kerb nearest the frame's side keeps its step: L* 57.7 against the road at 34.3 and the verge at 17.1. The first layer to yield. |
+## Target and near misses
+| Frame | Shows | Mark |
+| --- | --- | --- |
+| game-records/frames/art-target-quiet-rows.png, 2026-12-31, step 2295 | R1 and V1 kept | [assumed] the owner approved the look, not this frame |
+| game-records/frames/art-near-miss-ember-wood.png, step 1019 | almost right, but V1: pale skulls on pale cobbles | [assumed] |
+
+## Exceptions
+- X1 [decided] An enemy struck this moment is one flat pale colour (layer 11, src/feel/values.js).
+- X2 [assumed] A fallen or sleeping enemy may sink into the road: there is nothing to strike.
 
 ## References
-| Reference | Shows | Source | Licence | Mark |
-| --- | --- | --- | --- | --- |
-| The owner's description and answer 11 | dusk, a winding road, stone blocks, husks, keeper, gate, staff, six stages; the look in one sentence | the user's goal, quoted in design/vision.md; design/owner-answers.md | the owner's own words; no licence applies | [decided] |
-| The P2 frames of stages 1 to 6 and the README media | the look as built | the lead's recorded sets `p2-s1` to `p2-s6` and docs/media/duskway/, both outside the project folder: named by the lead, not opened in this revision | the project's own output; the repository's licence was not read | [open] |
-| three.js 0.188.0 and five of its postprocessing addons | the primitives, materials, lights and passes the look is built from | the import map of index.html, which names cdn.jsdelivr.net; no copy in the project (design/owner-answers.md, 15) | not read: the project holds no licence file for it, and the network was not used | [open] |
-
-- [decided] No picture, film or game is a reference: none was looked at. The project folder holds no model, texture, font or sound file, its only pictures are the captures in game-records/frames/, and game-records/asset-ledger.json is an empty list.
+| Reference | Taken from it | Not taken | Source, licence, read on |
+| --- | --- | --- | --- |
+| KayKit Adventurers, Skeletons, Halloween Bits | figures, props, their palette | more detail than theirs | [decided] game-records/asset-ledger.json: CC0-1.0 |
 
 ## Open questions
-1. [open] Must the cloak stay above stone on its shaded side too? At stage 3 the flank turned away from the key light is at L* 58.7, below a lit kerb top at 62 to 64 (visual builder). Yes means a stronger sky light or a lighter cloak, and rows 2, 3 and 5 are captured again.
-2. [open] Do the lantern posts stay as they stand? One is in the lower right corner of the frame near the camera from stage 4 on (lead), beyond the read zone a post meets a husk in five stretches of the demo run (game-records/iterations.md, entry 33), and they have no row and no switch of their own. A switch needs a new layer id in src/stages.js.
-3. [open] Do the 4.0 s read zone and the stage 5 start values (flash 0.1 s, arc 0.14 s, 14 sparks, the shake sizes) read at running speed? Only a person who plays can say, and nobody has.
-- [decided] No longer open: the look, and several grays with marks and poses in stage 1 (design/owner-answers.md, 11); stages as 1 to N (7); the keeper's hit points on its body only (12); the `three/addons/` entry (15; index.html; the visual builder loaded the five addons in the page); the camera (30; src/scene.js). The earlier question on how far ahead a block must be recognised is now part of question 3.
+1. [open] How shall the husks keep V1 in all three regions? Darker bones or a dark cloth, calmer paving where they stand, or a stronger rim light.
+2. [open] What colour does a thing to pick up have? The game has none yet, and orange already means flame and eyes.
 
 ## Next
-[assumed] render-pipeline:frame-reviewer, named by the owner (design/owner-answers.md, 18), judges the frames of P1 to P8 at each stage with the lead, of which it has seen P2, and needs the readability table, the sampled ladder and open questions 1 and 2. A person then plays with real keys at stages 1 and 6 (question 3). perf-budget:perf-analyst measures frame time with stages 1 to N on and needs the yield order. The caller did not say which plugins are installed, so each specialist is a suggestion.
+The owner answers question 1; then `render-pipeline:technical-artist` changes that one thing.

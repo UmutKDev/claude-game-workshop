@@ -47,7 +47,7 @@ you                        the goal; the choice of engine, platform, genre and t
 | `game-director` | `design/vision.md` | 60 lines | player fantasy, three pillars, audience, what the game is not, the first playable slice |
 | `producer` | `design/production-plan.md` | 120 lines | milestones that start with the slice, cut list, risks, dependencies between roles |
 | `technical-director` | `design/tdd.md` | 180 lines | the technical design document, also called a software design document or SDD: engine and version as read, architecture, save format, hit-event flow, owners of time and input, budget, tests, build |
-| `art-director` | `design/art-bible.md` | 120 lines | style statement, palette, shape language, material rules, layer order, references with licences |
+| `art-director` | `design/art-bible.md` | 120 lines | at most 1,200 words: numbered rules for readability, value and light, palette, shape and size, surface and detail, regions; the target frame; references with licences |
 | `audio-director` | `design/audio-direction.md` | 120 lines | sonic palette, events mapped to sounds, music needs, sources and licences, the loudness check |
 | `game-designer` | `design/gdd.md` | 180 lines | the game design document: core loop first, mechanics, tunable values, what is left for later |
 | `level-designer` | `design/levels.md` | 120 lines | blockout plan, readability goals, the repeatable test route |

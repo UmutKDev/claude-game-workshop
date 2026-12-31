@@ -47,6 +47,8 @@ controls: a change to either is a question for the user.
    For each beat write what the player does and what must be visible before the decision, for
    example the next turn before the point where the driver has to decide.
 7. Scale: name the rows of the GDD's tunables table. Do not restate their values.
+   If `design/art-bible.md` exists, read what must be readable, value and light, shape and size, and the row of this
+   region. A level need that a rule forbids goes under CONFLICTS with the rule's number.
 8. Readability goals: each with where it is read from and a check that can be observed.
 9. Repeatable test route: scene, start position and heading, the steps with inputs, landmarks and
    duration, the seed of anything random, where to fail on purpose, the expected length of a run.

@@ -64,7 +64,7 @@ const LEADS = [
   },
   {
     role: 'art-director', file: 'design/art-bible.md', limit: 120,
-    holds: 'the art bible: what must always stay readable; a style statement tied to things that are visible; a palette by role; the shape language of player, hazard and goal; material rules; the order of visual layers from plain volumes to finishing effects, one layer per row; the reference list with each source and its licence as read from the source (open if you could not read it); open questions; who acts next.',
+    holds: 'the art bible, at most 1,200 words, as numbered rules, each a must or a should: what must always stay readable, ranked; a style statement tied to things that are visible; the order from dark to light and the main light; a palette by role; shape and size of player, threat and goal; surface and detail; one row per region; the settings that decide the look; the order of visual layers from plain volumes to finishing effects, one layer per row; the reference list with each source and its licence as read from the source (open if you could not read it); open questions; who acts next. If the game has no art and no approved look yet, the look stays assumed, version 0.1, and the user chooses it later in the running game. Write one sentence a rule.',
   },
   {
     role: 'audio-director', file: 'design/audio-direction.md', limit: 120,
@@ -181,5 +181,5 @@ const engines = [...new Set(report.documents.map((d) => d.engine))]
 if (report.failedRoles.length) log(`No result for: ${report.failedRoles.join(', ')}. Those documents were not written by this run.`)
 if (over.length) log(`Over the line limit: ${over.join(', ')}.`)
 if (engines.length > 1) log(`The roles did not report the engine in the same words: ${engines.join(' | ')}. Compare them before anything is built.`)
-log(`${written.length} of 7 documents written or left unchanged, ${report.openQuestions.length} open questions, ${report.conflicts.length} conflicts reported. Not part of this run: levels, narrative and UX. Nothing was built, played or measured.`)
+log(`${written.length} of 7 documents written or left unchanged, ${report.openQuestions.length} open questions, ${report.conflicts.length} conflicts reported. Not part of this run: levels, narrative and UX. Nothing was built, played or measured. Count the words of design/art-bible.md with wc -w: at most 1,200.`)
 return report

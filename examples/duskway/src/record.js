@@ -34,7 +34,8 @@ function drawCaption(pen, text, height) {
 
 // options: the checked options. canvas: the WebGL canvas. draw(): draws the current state now.
 // Resolves with the number of frames sent, after the server has taken `done`.
-export async function record(options, { canvas, advance, draw, step, ended }) {
+// With ?mask=1 each frame is followed by its mask, sent as the set "<set>-mask" (src/mask.js).
+export async function record(options, { canvas, advance, draw, drawMask, step, ended }) {
   const { set, post } = options.record
   const copy = document.createElement('canvas')
   copy.width = canvas.width
@@ -51,6 +52,10 @@ export async function record(options, { canvas, advance, draw, step, ended }) {
       pen.drawImage(canvas, 0, 0) // in the same task as the draw, so the canvas still holds the frame
       if (options.caption) drawCaption(pen, options.caption, copy.height)
       await send(`frame/${set}/${index}`, await new Promise((done) => copy.toBlob(done, 'image/png')))
+      if (!options.mask) return
+      drawMask()
+      pen.drawImage(canvas, 0, 0)
+      await send(`frame/${set}-mask/${index}`, await new Promise((done) => copy.toBlob(done, 'image/png')))
     },
   })
   await send(`done/${set}`)

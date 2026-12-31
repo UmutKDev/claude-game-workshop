@@ -13,7 +13,7 @@ const gray = (value) => { const byte = Math.round(value * 255); return [byte, by
 const smooth = (edge0, edge1, x) => { const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0))); return t * t * (3 - 2 * t) }
 
 // The surface textures are gray multipliers: white leaves the role colour as it is and a darker
-// pixel darkens it. The floor of each keeps the 10-point rule of design/art-bible.md for the roles
+// pixel darkens it. The floor of each keeps the 10-point rule of design/art-bible-first-build.md for the roles
 // that use it (tests/visual.test.mjs works the lightness out for both palettes).
 export const FLOOR = Object.freeze({ road: 0.86, stone: 0.9, verge: 0.82, streak: 0.64, grain: 0.84 })
 

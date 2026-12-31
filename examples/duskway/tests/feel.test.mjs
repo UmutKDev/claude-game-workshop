@@ -129,7 +129,7 @@ test('stage 7 reads no clock and no Math.random, imports no three.js and never s
   }
 })
 
-test('the stage 7 values end by themselves and keep the limits of design/art-bible.md', () => {
+test('the stage 7 values end by themselves and keep the limits of design/art-bible-first-build.md', () => {
   for (const seconds of [...Object.values(FEEL.hitStop), FEEL.slow.seconds, FEEL.flash, FEEL.arc.seconds, FEEL.shake.seconds, ...FEEL.sparks.life]) assert.ok(seconds > 0 && seconds < 1, `${seconds} s`)
   assert.ok(FEEL.slow.scale > 0 && FEEL.slow.scale < 1, 'slow motion moves: a scale of 0 would be a second freeze')
   assert.ok(FEEL.flash < tuning.knockbackTime * STEP, 'row 11: the flash is shorter than the knockback')

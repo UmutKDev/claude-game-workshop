@@ -1,4 +1,4 @@
-// The colours of design/art-bible.md, "Palette", and the lightness the value ladder is read by.
+// The colours of design/art-bible-first-build.md, "Palette", and the lightness the value ladder is read by.
 // Pure: no three.js and no DOM, so node can test the ladder and the 10-point texture rule.
 
 // The grays of stages 1 and 2, as 1-blockout.js sets them.

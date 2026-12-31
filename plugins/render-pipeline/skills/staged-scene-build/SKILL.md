@@ -49,6 +49,10 @@ so a weather step is often a roughness change and belongs with `surface-detail`.
 2. Fix the frame before the first change: start position, light, camera distance and the random
    seed, recorded in `game-records/baseline.json` (the user can run `/studio-core:baseline`). Replay the
    same route after every change.
+   If `design/art-bible.md` exists, read it: its rules say what must stay readable, how light and dark are ordered and which
+   layers come in which order. A step that breaks a **must** is not taken without the user. No look chosen yet: if
+   `studio-team` is installed, `studio-team:design-documents` holds the way to choose one in the running game; if it is not,
+   name it as a suggestion and continue.
 3. If the scene already exists, find its stage: the first row whose "do not move on until" check
    fails. Start there, not at stage 1.
 4. Turn the request into steps. A list of terms the user gave becomes an ordered list with one
@@ -63,6 +67,8 @@ so a weather step is often a roughness change and belongs with `surface-detail`.
    Capture it from the baseline view, save it under `game-records/frames/` as `NN-<change>-before.png`
    and `NN-<change>-after.png` (`NN` is the entry number), and compare the two. If you cannot see
    the frame in this session, say so and ask the user to look. Do not describe a frame you did not see.
+   When figures must stand out from their ground, `references/frame-values.md` tells how to capture a mask and
+   measure it. The numbers show where to look; they decide nothing.
 7. Keep shape and material apart. When one step changes both silhouette and surface, the gain
    cannot be credited to either (post 03, 00:07.9). When a slope affects driving, check the
    collision surface in the same step as the shape.

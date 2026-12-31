@@ -5,7 +5,7 @@ import { readOptions, STAGES, RECORD_SIZE } from '../src/options.js'
 
 const DEFAULTS = {
   stage: STAGES, off: [], demo: false, selftest: false, shake: true, shakeAsked: false, calm: false, sound: true, shadows: true, instancing: true,
-  capture: null, record: null, caption: '', fromStep: 0, frames: null, every: 1, problems: [],
+  capture: null, record: null, mask: false, caption: '', fromStep: 0, frames: null, every: 1, problems: [],
 }
 
 test('no options: the finished game in a window-sized canvas, with nothing recorded', () => {

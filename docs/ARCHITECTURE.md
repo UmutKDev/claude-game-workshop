@@ -170,7 +170,7 @@ The tools keep their records in the game project, in the `game-records/` folder.
 | Directors | `studio-team:game-director` | `design/vision.md` | 60 lines | Player fantasy, three pillars, audience, what the game is not, the first playable slice |
 | Directors | `studio-team:producer` | `design/production-plan.md` | 120 lines | Milestones from the slice onward, cut list, risks, dependencies between roles |
 | Directors | `studio-team:technical-director` | `design/tdd.md` | 180 lines | The technical design document, also called a software design document or SDD |
-| Directors | `studio-team:art-director` | `design/art-bible.md` | 120 lines | Style, palette, shape language, material rules, layer order, references with licences |
+| Directors | `studio-team:art-director` | `design/art-bible.md` | 120 lines, 1,200 words | Numbered rules for what must be read, value and light, palette, shape and size, surface, regions; the target frame; references with licences. Every role that finds, makes, places or judges something visible reads it |
 | Directors | `studio-team:audio-director` | `design/audio-direction.md` | 120 lines | Sonic palette, events mapped to sounds, music needs, sources, the loudness check |
 | Designers | `studio-team:game-designer` | `design/gdd.md` | 180 lines | The game design document: core loop, mechanics, tunable values, what is left for later |
 | Designers | `studio-team:level-designer` | `design/levels.md` | 120 lines | Blockout plan, readability goals, the repeatable test route |
@@ -206,6 +206,7 @@ All of them are scripts with no dependencies, and all of them have tests. They r
 | --- | --- | --- |
 | `studio-core/scripts/engine-detect.mjs` | Base | Reads the engine and the installed version from the project files and the lock files. |
 | `hit-feel/skills/hit-event-contract/kit/hit-kit.mjs` | Discipline | The reference code of the hit contract: one swing, one damage; ownership of the time scale; the input buffer. |
+| `render-pipeline/scripts/frame-values.mjs` | Discipline | Measures light and dark around the figures of a screenshot and names the places to look at. Reads PNG with Node alone. Decides nothing. |
 | `game-audio/scripts/audio-measure.mjs` | Discipline | Measures loudness, high-band energy and sudden level jumps with FFmpeg. |
 | `asset-pipeline/scripts/asset-ledger.mjs` | Discipline | Finds assets that have no record and records with missing licence information, and produces the credits list. |
 | `perf-budget/scripts/perf-log.mjs` | Discipline | Records a measurement. Refuses to compare two measurements whose device, resolution, route, seed or scene content differs. Judges the budget with a 3% tolerance. |

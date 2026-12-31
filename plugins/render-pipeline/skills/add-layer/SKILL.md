@@ -60,7 +60,8 @@ A layer that cannot be switched off cannot be compared again later.
 3. Load `game-records/baseline.json`. If it is missing, stop and record one first: the user can run
    `/studio-core:baseline`, or you write the file as step 2 of `studio-core:one-variable-iteration`
    describes. Without fixed start, camera, light, seed and route there is nothing to compare against.
-4. Read the skill in the "Read first" column for this layer. Then state, before any edit: the one
+4. Read the skill in the "Read first" column for this layer, and the rules of `design/art-bible.md` it touches, if the
+   project has that file. Then state, before any edit: the one
    change, what the player should notice, and the named check.
 5. Capture "before" from the baseline view. Save it as `game-records/frames/NN-<change>-before.png`.
    `NN` is the number the new entry in `game-records/iterations.md` will have, and `<change>` is a short

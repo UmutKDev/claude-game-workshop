@@ -103,7 +103,7 @@ Also installs: `studio-core@claude-game-workshop`
 
 | Skill | Kind | What it does |
 | --- | --- | --- |
-| `studio-team:design-documents` | Knowledge | Defines the ten design documents the studio roles keep under design/ in a game project: owner, page limit, the decided, assumed and open marks, and one template each. |
+| `studio-team:design-documents` | Knowledge | Defines the ten design documents the studio roles keep under design/ in a game project: owner, limit, marks, template. |
 | `studio-team:kickoff` | Action (the user starts it) | Takes a game idea through vision, GDD, TDD, art and audio direction, production plan and test plan, each scoped to the first playable slice. |
 | `studio-team:team-roster` | Knowledge | Maps a task to the smallest set of studio roles: ten agents in three tiers, the design document and decision each owns, and the specialists in the other plugins. |
 | `studio-team:thread-work-order` | Knowledge | Carries out one work order in a thread of a Claude Code project: picks the flow, loads its skills, gives the parts to the right agents, has another agent check the result and reports back. |
@@ -112,7 +112,7 @@ Also installs: `studio-core@claude-game-workshop`
 
 | Agent | What it is for |
 | --- | --- |
-| `studio-team:art-director` | Writes the art bible (design/art-bible.md): style statement, palette, shape language, material rules, the order of visual layers and references with licences. |
+| `studio-team:art-director` | Writes the art bible (design/art-bible.md): numbered rules for readability, value, light, palette, shape, detail and regions, and the target frame. |
 | `studio-team:audio-director` | Writes the audio direction (design/audio-direction.md): sonic palette, game events mapped to sounds, music needs, sources with licences and how loudness is checked. |
 | `studio-team:game-designer` | Writes the game design document (design/gdd.md): the core loop first (one action, one goal, one fail condition, fast retry), then mechanics, a table of tunable values and what is left for later. |
 | `studio-team:game-director` | Writes the one-page vision (design/vision.md): player fantasy, three pillars, audience, what the game is not and the first playable slice. |
@@ -173,7 +173,7 @@ Also installs: `studio-core@claude-game-workshop`
 
 | Agent | What it is for |
 | --- | --- |
-| `render-pipeline:frame-reviewer` | Judges a before and after screenshot pair for readability only (road edge, target silhouette, grounding, depth cue) and says which frame it could not see. |
+| `render-pipeline:frame-reviewer` | Judges a before and after screenshot pair for readability only, by the art bible's readability rules or four fixed items, and says which frame it could not see. |
 | `render-pipeline:technical-artist` | Implements exactly one visual layer (a shadow map, fog, a normal map, bloom) behind a switch and stops for the frame check. |
 
 #### Hooks
@@ -268,7 +268,7 @@ Also installs: `studio-core@claude-game-workshop`
 | --- | --- | --- |
 | `asset-pipeline:asset-sourcing` | Knowledge | Chooses where a missing model, texture, HDRI or sound comes from: file type and acceptable licences first, then one sample in the engine before a pack is taken. |
 | `asset-pipeline:credits` | Action (the user starts it) | Generates the credits list from the licence ledger, shows it, and writes it to CREDITS.md at the project root: one line per third-party or generated asset. |
-| `asset-pipeline:import-checklist` | Knowledge | Checks the first sample of a new model, texture or sound in the engine before the rest is imported: format, scale, axes, pivot, polygon density, texture size, materials and sound level. |
+| `asset-pipeline:import-checklist` | Knowledge | Checks the first sample of a new model, texture or sound in the engine before the rest is imported: format, scale, axes, pivot, polygons, textures, materials, fit with the look, sound level. |
 | `asset-pipeline:ledger-check` | Action (the user starts it) | Runs the licence ledger checker over the project and explains every line it prints: asset files with no record, incomplete entries and licence warnings. |
 | `asset-pipeline:license-ledger` | Knowledge | Keeps the licence ledger at game-records/asset-ledger.json: source, author, licence and the date the terms were read, one entry per asset. |
 | `asset-pipeline:record-asset` | Action (the user starts it) | Adds one entry to game-records/asset-ledger.json for a file or folder, after reading its licence at the source, and quotes in the entry where the licence was read. |

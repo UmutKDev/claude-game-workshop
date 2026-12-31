@@ -1,10 +1,10 @@
 ---
 name: import-checklist
 description: >-
-  Checks the first sample of a new model, texture or sound in the engine before the rest is
-  imported: format, scale, axes, pivot, polygon density, texture size, materials and sound level.
-  Use when an imported model is the wrong size, lies on its side, floats or looks grey, or before
-  importing a pack. Not for choosing the source (asset-sourcing).
+  Checks the first sample of a new model, texture or sound in the engine before the rest is imported:
+  format, scale, axes, pivot, polygons, textures, materials, fit with the look, sound level. Use when
+  a model has the wrong size, lies on its side, floats or looks grey or out of place, or
+  before importing a pack. Not for choosing the source (asset-sourcing).
 ---
 
 # Import checklist
@@ -52,6 +52,7 @@ for 02 and 13 (model and environment do not match); and the sound decision under
 | Polygon density | Frame time rising when many copies are on screen | the triangle count the engine reports, beside comparable assets already in the project | it is in line with them, or its cost was measured before and after on the same route |
 | Texture size | A blurred surface up close, or memory and load time spent on detail nobody sees | the pixel size of each map, against how large the surface appears in the fixed frame | the smallest size that shows no blur in that frame |
 | Material mapping | A surface that is flat grey, too shiny, or lit from the wrong side | which map sits in which slot: colour, normal, roughness, metalness | it answers the scene light like the assets around it |
+| Fit with the look | One thing that seems to come from another game, also when it is better made than the rest | the sample beside one or two accepted assets of the same role, in the game's own light: size, pixel, voxel or polygon size, roughness, amount of detail, colour | it keeps the rules of `design/art-bible.md`; without that file, it does not stand out from its neighbours |
 | Sound level | A new sound that buries the mix or vanishes in it, or a hit that sounds late | the sound played against an existing one of the same family, at the same output volume | it sits with its family without the master volume being touched, and it starts at the start of the file |
 
 Notes on single checks:
@@ -62,6 +63,9 @@ Notes on single checks:
 - **Material.** A wet surface shines because its roughness is low. That does not make it metal.
   Poly Haven ships normal maps in two conventions, `nor_dx` and `nor_gl`; the wrong one makes the
   surface look lit from the wrong side.
+- **Fit.** Answer with the rule, the place and the smallest repair, in this order: scale, tint, roughness, texture size,
+  replace. More detail than the neighbours have is a reason not to fit. If the art bible does not cover it, say so and
+  propose one rule. People agree on fit only in clear cases, so a doubtful one is shown to the user.
 - **Cost.** Similar models drawn many times are a case for instancing. Any frame budget quoted in
   the source notes is an example, not a target.
 - **Sound.** Keep the output levels of the two sounds close while comparing. Silence before the
@@ -82,7 +86,7 @@ installed, name it to the user as a suggestion and continue with the check as wr
   it under `game-records/frames/` with the name `studio-core:one-variable-iteration` gives; files there
   are records and need no ledger entry.
 - The import log shows no error or warning for the file.
-- Each of the eight checks has a result, or is marked "not checked" with the reason.
+- Each of the nine checks has a result, or is marked "not checked" with the reason.
 - The ledger entry's `notes` hold the findings, and
   `node "${CLAUDE_PLUGIN_ROOT}/scripts/asset-ledger.mjs" check` exits 0.
 

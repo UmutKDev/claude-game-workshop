@@ -99,7 +99,7 @@ A plugin belongs to exactly one layer. Content that is about one engine lives in
 | Base | `studio-core` | The method, the symptom table, version checking, restart correctness, the verification report | 5 | `engine-detect` |
 | Base | `studio-team` | The studio roster: ten roles in three tiers, the design documents they keep under `design/`, and how a thread carries out a work order | none | none |
 | Base | `studio-coordinator` | For the project conversation of a Claude Code project: it splits the work and sends it to threads. Turn it on for your claude.ai account; see [Run a game as a studio](#run-a-game-as-a-studio-a-claude-code-project) | none | none |
-| Disciplines | `render-pipeline` | Adding visual layers in order: boxes, models, material, light, atmosphere, finishing pass; follow-camera readability | 1 | none |
+| Disciplines | `render-pipeline` | Adding visual layers in order: boxes, models, material, light, atmosphere, finishing pass; follow-camera readability; light and dark around a figure, measured in a screenshot | 1 | `frame-values` |
 | Disciplines | `hit-feel` | One swing, one damage; impact layers; hit stop and slow motion | 1 | `hit-kit` |
 | Disciplines | `game-audio` | Impact sound layers, loudness measurement, comparison at equal level | none | `audio-measure` |
 | Disciplines | `asset-pipeline` | Asset sources, the licence record, the import check | 2 | `asset-ledger` |

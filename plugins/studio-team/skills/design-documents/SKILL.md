@@ -2,9 +2,9 @@
 name: design-documents
 description: >-
   Defines the ten design documents the studio roles keep under design/ in a game project: owner,
-  page limit, the decided, assumed and open marks, and one template each. Use when writing or
-  reviewing a vision, GDD, TDD, art bible, audio direction or test plan. Not for measured records
-  under game-records/ (studio-core:one-variable-iteration).
+  limit, marks, template. Use when writing or reviewing a vision, GDD, TDD, art bible, audio or test
+  plan, or when a game's look or art style is still open. Not for measured records under
+  game-records/ (studio-core:one-variable-iteration).
 ---
 
 # Design documents
@@ -29,7 +29,7 @@ of Markdown. The limit counts every line of the file.
 | `design/vision.md` | `studio-team:game-director` | 60 lines | player fantasy, three pillars, audience, what the game is not, the first playable slice | `references/vision.md` |
 | `design/production-plan.md` | `studio-team:producer` | 120 lines | milestones from the slice onward, cut list, risks, dependencies between roles | `references/production-plan.md` |
 | `design/tdd.md` | `studio-team:technical-director` | 180 lines | the technical design document, also called a software design document or SDD | `references/tdd.md` |
-| `design/art-bible.md` | `studio-team:art-director` | 120 lines | style, palette, shape language, material rules, layer order, references with licences | `references/art-bible.md` |
+| `design/art-bible.md` | `studio-team:art-director` | 120 lines | at most 1,200 words: numbered rules for what must be read, value and light, palette, shape and size, surface and detail, regions; the target frame; references | `references/art-bible.md` |
 | `design/audio-direction.md` | `studio-team:audio-director` | 120 lines | sonic palette, events mapped to sounds, music needs, sources, the loudness check | `references/audio-direction.md` |
 | `design/gdd.md` | `studio-team:game-designer` | 180 lines | the game design document: core loop, mechanics, tunable values, what is left for later | `references/gdd.md` |
 | `design/levels.md` | `studio-team:level-designer` | 120 lines | blockout plan, readability goals, the repeatable test route | `references/levels.md` |
@@ -37,11 +37,13 @@ of Markdown. The limit counts every line of the file.
 | `design/ux.md` | `studio-team:ux-designer` | 120 lines | control map, HUD, menus, feedback, accessibility options | `references/ux.md` |
 | `design/test-plan.md` | `studio-team:qa-lead` | 120 lines | what "works" means per feature, test tables, playtest protocol, exit criteria, evidence rules | `references/test-plan.md` |
 
-The templates are in `${CLAUDE_SKILL_DIR}/references/`. Each holds one block to copy and fill.
+The templates are in `${CLAUDE_SKILL_DIR}/references/`. Each holds one block to copy and fill. Two more files there belong to
+the look: `references/look-options.md` is the way to choose it, with up to three directions in the running game, and
+`references/style-families.md` says what makes voxel, low poly, pixel art and other families hold or break.
 
 ## The marks
 
-Every statement in a document starts with one of three marks.
+Every statement in a document starts with one of three marks. In the art bible the rule number comes first.
 
 | Mark | Means | Needs |
 | --- | --- | --- |
@@ -82,7 +84,9 @@ or `[open]` statement: the baseline takes a value from a project file or from th
 3. Read what exists in `design/` and `game-records/`. Update an existing document in place and keep
    its `[decided]` statements that still hold. If `design/` holds files another tool wrote, for example a
    `design/gdd/` folder from a project template, read them as input and leave them unchanged.
-4. Read the template of the document, copy its block and fill it. Keep the headings and their order.
+4. Read the template of the document, copy its block and fill it. Keep the headings and their order. In a game with
+   no art and no approved look, keep the look of the art bible `[assumed]`, and choose it by `references/look-options.md` as
+   soon as the blockout can be played.
 5. Scope every section to the first playable slice (`studio-core:playable-slice`). What goes beyond
    it gets one line and no design in the document's later section, if its template has one
    (`gdd.md`, `levels.md`, `narrative.md`, `ux.md`). In any other document it is left out and named
@@ -91,7 +95,7 @@ or `[open]` statement: the baseline takes a value from a project file or from th
 7. Ask the user only a question whose answer changes the document, and at most one when a single
    document is written. A kickoff, which the user runs as `/studio-team:kickoff`, asks its own short
    list once for all its documents. Record the rest as `[open]`, the one that changes the most first.
-8. Check the limit with `wc -l design/<file>.md`. Over the limit, cut the later section first; a
+8. Check the limit with `wc -l design/<file>.md`, and the words of the art bible with `wc -w`. Over the limit, cut the later section first; a
    document without one loses detail the slice does not touch. Never cut a mark or an open question
    to fit.
 9. End the document with its "Next" line: the role or specialist that acts on it, and what it needs.
@@ -104,7 +108,7 @@ or `[open]` statement: the baseline takes a value from a project file or from th
 
 | Check | Expected |
 | --- | --- |
-| `wc -l design/*.md` | every file is within its limit |
+| `wc -l design/*.md`, `wc -w design/art-bible.md` | every file is within its limit |
 | `grep -c "\[decided\]\|\[assumed\]\|\[open\]" design/<file>.md` and a read of the file | every statement carries exactly one mark |
 | `grep -n "\[assumed\]" design/*.md` | no line assumes an engine, a platform, a genre or a target frame rate |
 | Read each `[decided]` line | it names the user's words or a project file |

@@ -41,6 +41,8 @@ not, name it to the user as a suggestion.
    For a game asset, read the engine and version from the project
    (`studio-core:engine-version-check`), build at real size in metres from stage 1, and run
    `blender-export-check` on one sample after stage 2.
+   If the game project has `design/art-bible.md`, read shape and size, surface and detail, and palette before stage 2, and name
+   the rule numbers a model keeps. Where the page does not say, propose one rule.
 3. Inspect before creating. Summarise what is already in the file, keep its names, collections and
    existing objects, and ask the user to save.
 4. Stage 1. Place primitives at real-world size, with one object whose size the user knows as a

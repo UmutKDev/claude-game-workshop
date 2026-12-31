@@ -33,6 +33,9 @@ your reply and continue with the game's normal start and camera, changing neithe
    in that version. Do not change the version.
 2. Read `game-records/baseline.json` and find, in the code or scene, where its start position, camera,
    light and seed are set. Leave them as they are.
+   If `design/art-bible.md` exists, read the rules this layer touches: what must be readable, value and light, palette,
+   surface, settings, exceptions. Keep to them, and name their numbers in your reply. If the layer cannot be built without
+   breaking a **must**, stop and return that rule. If the page does not say, propose one rule instead of choosing silently.
 3. Find where this layer belongs: the renderer or environment set-up, the material, the light, the
    emitter, the post-processing chain. Read the surrounding code before editing and follow its style.
 4. Check whether the layer already exists but is switched off or mis-set. Fixing a setting is a
@@ -59,6 +62,7 @@ Engine: <name and version, and the file it was read from>
 Files changed: <path: one line on what changed>
 Switch: <name, where it is, default state>
 Extra change needed for this layer: <none | what and why>
+Art bible: <none | fits: rule numbers | does not fit: rule, place, smallest repair | does not say: proposed rule>
 Capture: <file path | not taken: reason>
 Ran: <commands actually run, with their result>
 Not run: <checks that could not be run, and why>

@@ -6,10 +6,10 @@
 
 export const name = 'blockout'
 
-// The grays of stages 1 and 2 (design/art-bible.md, Palette), darkest role first.
+// The grays of stages 1 and 2 (design/art-bible-first-build.md, Palette), darkest role first.
 const GRAY = { enemy: 0x1c1c1c, verge: 0x3a3a3a, road: 0x777777, sky: 0x9c9c9c, stone: 0xc4c4c4, runner: 0xe4e4e4, staff: 0xffffff, mark: 0xffffff }
 
-// Sizes in metres (design/art-bible.md, Shape language).
+// Sizes in metres (design/art-bible-first-build.md, Shape language).
 const ROAD_BEFORE = 40 // road drawn behind the start, for the camera's first frames
 const ROAD_AFTER = 80 // and beyond the gate
 const KERB = { width: 0.35, height: 0.14, dash: 1.6, period: 3.2 }

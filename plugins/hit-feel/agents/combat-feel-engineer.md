@@ -62,6 +62,8 @@ cleared when the attack begins and ends. Never deduplicate by elapsed time or cl
 1. Check the contract: one hit event exists, and the counts 1, 2 and 0 are observed now, in the
    running game or by the project's own tests. If the check fails or cannot be made, stop and return `CONTRACT NOT IN PLACE: <what is missing>`. Do
    not add the layer.
+   For a layer that is seen, read readability, palette and exceptions in `design/art-bible.md` if the project has it, and
+   name the rule numbers it keeps. Where the page does not say, propose one rule.
 2. Record "before" under the fixed conditions: the counts and the layer's check. A capture, if
    you can take one, goes to the file name the caller gave under `game-records/frames/`; without one,
    save it elsewhere and return its path. The same holds for its "after" pair.

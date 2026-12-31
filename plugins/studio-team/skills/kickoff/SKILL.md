@@ -27,7 +27,7 @@ The idea given by the user, if any: `$ARGUMENTS`
 | 1 | `design/vision.md` | game director | the idea, the project | 60 lines |
 | 2 | `design/gdd.md` | game designer | the vision | 180 lines |
 | 3 | `design/tdd.md` | technical director | the vision, the GDD, project files | 180 lines |
-| 4 | `design/art-bible.md` | art director | the vision | 120 lines |
+| 4 | `design/art-bible.md` | art director | the vision, the GDD | 120 lines, 1,200 words |
 | 5 | `design/audio-direction.md` | audio director | the vision, the events of the GDD | 120 lines |
 | 6 | `design/production-plan.md` | producer | all five | 120 lines |
 | 7 | `design/test-plan.md` | QA lead | the GDD, the TDD | 120 lines |
@@ -63,11 +63,13 @@ the full kickoff, not a quota.
    the genre, the engine, the platform or a frame rate from a source post.
 5. Write the documents in the order of the table, one at a time. For each: copy the block of its
    template, fill it, keep the headings and their order, and mark every statement.
+   If the game has no art and no approved look yet, the look in the art bible stays `[assumed]`: the user chooses it later in the running game, by `references/look-options.md` of
+   that skill. Say so in the report.
 6. Scope each document to the first playable slice: one player action, one goal, one fail condition
    and a fast retry (`studio-core:playable-slice`). Anything beyond it gets one line in the
    document's later section if its template has one (of these seven only `gdd.md`); otherwise it
    is left out of the document and goes into the cut list of the production plan.
-7. After each document run `wc -l` on it. Over the limit, cut the later section first; a document
+7. After each document run `wc -l` on it, and `wc -w` on the art bible. Over the limit, cut the later section first; a document
    without one loses detail the slice does not touch. Never cut a mark or an open question to fit.
 8. If the four parts of the slice are still `[open]` after the vision, stop and ask: no later
    document can be written without them.

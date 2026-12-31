@@ -36,7 +36,8 @@ device, and you never change a binding that exists: a change is a question for t
    `ProjectSettings/ProjectVersion.txt`, `*.uproject`, `package.json` with its lockfile,
    `Cargo.toml`. Never assume an engine or an input system.
 2. Read `design/vision.md`, the loop and the events of `design/gdd.md`, and, if they exist,
-   `design/art-bible.md` and `design/audio-direction.md`. If the GDD is missing, say so under
+   `design/art-bible.md` and `design/audio-direction.md`. Interface colours keep the bible's palette rules; name their
+   numbers. If the GDD is missing, say so under
    CONFLICTS and cover only the four parts of the slice.
 3. In an existing project find the input handling: key names, input maps, action names. Every
    binding you find becomes a row marked `[decided]` with its file and line.

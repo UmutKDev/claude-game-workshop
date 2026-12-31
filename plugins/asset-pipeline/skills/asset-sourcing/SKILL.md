@@ -24,6 +24,7 @@ or sound missing" (13 and 16).
    and `game-records/asset-ledger.json`. An asset already recorded there may meet the need.
 2. Write the need in one line from the player's side: what is missing and where it is seen or heard.
    "A rock near the flight path that gives scale" is a need. "Some nature assets" is not.
+   If `design/art-bible.md` exists, add the rules the asset must keep: size per role, surface, detail, palette.
 3. If it is not known, ask one question: will the game be sold or monetised? The answer decides which
    licences are acceptable. Do not infer it from the project.
 4. Fix the file type before searching (first table).

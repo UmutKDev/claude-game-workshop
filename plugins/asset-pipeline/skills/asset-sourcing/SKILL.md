@@ -84,9 +84,16 @@ before taking one.
 | Source | Use it for | Licence | Where the terms are |
 | --- | --- | --- | --- |
 | Poly Haven | 3D models, textures, HDRIs | CC0 for every asset on the site | the site's licence page |
-| Freesound | sound effects and ambience | set per sound: CC0, CC BY or CC BY-NC, and an older Sampling Plus licence on some uploads. Its API needs a key | the licence line on the sound's own page |
+| Freesound | sound effects and ambience | set per sound: CC0, CC BY or CC BY-NC (not in a game that is sold), and an older Sampling Plus licence on some uploads. Its API needs a key | the licence line on the sound's own page |
 | Quaternius animation libraries, KayKit Character Animations, Mesh2Motion | walking, fighting, talking and sitting clips for a humanoid; the first and the last also for animals | CC0 for these; some newer packs of Quaternius differ | the pack's own page |
-| itch.io game assets | 2D, 3D, UI, music and sound packs | set per pack by its creator. The structured licence field is optional | the "Asset license" row under "More information". If it is absent: the description, then the archive |
+| Kenney, KayKit, Quaternius | whole sets for a place: dungeon, town, nature, village | CC0 for Kenney, for KayKit's free packs and for most of Quaternius, also in a game that is sold | the licence file in the pack |
+| itch.io game assets | 2D, 3D, UI, music and sound packs | set per pack by its creator. Free of charge does not mean free for a game that is sold. The structured licence field is optional | the "Asset license" row under "More information". If it is absent: the description, then the archive |
+
+For a place built from packs (which may lie in a public repository, how two packs are made to match, how a kit is tested) load
+`level-building:level-building` and its page on ready pieces, if that plugin is installed; if it is not, name it as a suggestion.
+
+Read the weight of a model from the file: add up `count` of the index accessors of all meshes in the `.gltf` or `.glb` and divide by
+three. A site's number can be far off; for one tree of Poly Haven it was twelve times too low.
 
 Three needs have their own skill in other plugins. If the blender-bridge plugin is installed and the
 scene is being built in Blender, load `blender-bridge:polyhaven-in-blender` for the Poly Haven route.

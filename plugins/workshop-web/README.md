@@ -6,7 +6,7 @@ scripts of its own.
 
 | Installed by this bundle | What it adds |
 | --- | --- |
-| `game-workshop` | the engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes`, `game-genres`, `character-motion` |
+| `game-workshop` | the engine-neutral core: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`, `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes`, `game-genres`, `character-motion`, `level-building` |
 | `engine-web` | everything about three.js in the browser: the starter slice, playtesting with real input, and the web side of hit events, frame capture, visual layers, sound and cutscenes |
 | `typescript-lsp` | TypeScript and JavaScript errors after an edit and go to definition, from Anthropic's official marketplace |
 

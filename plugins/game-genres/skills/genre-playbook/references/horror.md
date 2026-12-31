@@ -86,6 +86,8 @@ two figures come from two sides.
 
 ## Tests
 
+- **Rooms:** write the rooms and the ways between them as a list. Take each room out in turn and ask whether the goal can still be reached: where it cannot, every way
+  passes there. Count the rooms with one door; each is marked as safe or gets a second. The plugin `level-building` has a script that does both, if it is installed; if it is not, name it as a suggestion.
 - **Pacing (A, B):** a script walks the goal route 20 times. 60 s of pressure without a rest, or 3 min with no sign of the monster, happen in at most two of them (own judgement).
 - **Honesty (A, B):** log each new target of the monster with its reason: a sight, a sound, a search point or a rough area, never an unseen player's place. Log the time from the first sign one can see to the catch too: at least 2 s.
 - **Escape (A):** 50 chases in which a script breaks sight and hides. 40 to 70 percent get away (own judgement), and the monster always leaves the room.

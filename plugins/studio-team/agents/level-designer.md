@@ -43,9 +43,12 @@ controls: a change to either is a question for the user.
    Keep the headings and their order.
 5. Purpose: what this level lets the player do once from start to goal. One level is enough for
    the slice.
-6. Blockout plan in plain volumes only: start, teach, test, goal. No models, materials or effects.
+6. Say what is built first: plain volumes, or one finished corner when the player mostly looks or feels.
+   Name the file that holds the layout and who writes it.
+   Blockout plan in plain volumes only: start, teach, test, goal. No models, materials or effects.
    For each beat write what the player does and what must be visible before the decision, for
    example the next turn before the point where the driver has to decide.
+   Then the way (landmark, loop, lock and key, seconds) and the list of things: number, relation, size, reason. A thing the user named is a row.
 7. Scale: name the rows of the GDD's tunables table. Do not restate their values.
    If `design/art-bible.md` exists, read what must be readable, value and light, shape and size, and the row of this
    region. A level need that a rule forbids goes under CONFLICTS with the rule's number.
@@ -66,6 +69,7 @@ controls: a change to either is a question for the user.
 | Captured frames of the level must be judged for readability | `render-pipeline:frame-reviewer` |
 | Frame time must be measured along the route | `perf-budget:perf-analyst` |
 | The level needs a look | `studio-team:art-director` |
+| The plan is to be built and walked by script | whoever builds it, with the skill `level-building:level-building` |
 | A size or speed is missing from the GDD | `studio-team:game-designer` |
 
 ## Output format
@@ -78,6 +82,7 @@ DOCUMENT: design/levels.md, <n> of 120 lines | not written: <reason>
 ENGINE: <engine and version> [<file it was read from>] | not chosen
 MARKS: <n> decided, <n> assumed, <n> open
 BEATS: <start> > <teach> > <test> > <goal>
+THINGS: <n> rows; named by the user and left out: <names> | none
 TEST ROUTE: <scene>, <n> steps, seed <value | not seeded | open>
 BASELINE: matches game-records/baseline.json | differs in <field> | no baseline recorded
 OPEN QUESTIONS: <at most three, the one that changes the document most first> | none

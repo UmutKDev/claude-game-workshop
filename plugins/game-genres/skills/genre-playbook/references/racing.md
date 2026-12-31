@@ -81,7 +81,7 @@ and pure grip racers skip 4.
 | The parked car trembles | slip is a division by speed, so near zero small noise becomes a large force | below 1 to 3 m/s (own judgement) blend to a plain rule that removes sideways speed |
 | The parked car creeps down a slope, or ignores the reverse key | a car on springs that is never allowed to sleep slides on; one that sleeps does not hear the wheels (seen in Rapier) | with all wheels on the ground, no key held and below walking pace: speed to zero and let it sleep. In the step in which a key is pressed: speed to zero again, then wake it, or it hops |
 | "On my computer it drives differently" | force or grip is applied for each drawn frame | all driving in the fixed step, grip as a loss per second, smoothing only in the picture |
-| Everybody hits the wall in the same corner | the straight before it is too fast, or a rise hides it | an easier bend in front, a wider exit, signs on the outside |
+| Everybody hits the wall in the same corner | the straight before it is too fast, or a rise hides it | an easier bend in front, a wider exit. Then a road that differs clearly from the ground beside it and an inner edge with nothing on it; signs on the outside come last |
 
 ## Tests
 

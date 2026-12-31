@@ -1326,6 +1326,162 @@
         "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
         "Its command line writes a sheet and the times of its frames without a window. Read, not run."
       ]
+    },
+    {
+      "id": "tiled",
+      "name": "Tiled",
+      "url": "https://github.com/mapeditor/tiled",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "level-building",
+      "pin": "16425af0e532cfdc64b067a6e05ffbcbe035cd45",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-20T11:30:07Z",
+      "license": "GPL for the editor, BSD for its library and viewers (COPYING)",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on levels; it was read on 2026-12-31, nothing was installed or run.",
+        "An editor for maps of tiles. The newest release is 1.12.2 of 2026-05-27. Its maps can be saved as JSON.",
+        "Phaser reads such a map only with the tile set inside the file."
+      ]
+    },
+    {
+      "id": "ldtk",
+      "name": "LDtk",
+      "url": "https://github.com/deepnight/ldtk",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "level-building",
+      "pin": "2b7b5512f2f88fa281cb6492debbb26ead7838d4",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-10-06T08:42:18Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on levels; it was read on 2026-12-31, nothing was installed or run.",
+        "An editor for 2D levels. The newest release is 1.5.3 of 2024-01-15.",
+        "Tiles set by its rules are stored as results. After a change from outside, delete `autoLayerTiles` of that layer, then open and save the file in the editor."
+      ]
+    },
+    {
+      "id": "trenchbroom",
+      "name": "TrenchBroom",
+      "url": "https://github.com/TrenchBroom/TrenchBroom",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "level-building",
+      "pin": "ef0c20b6ccbbcbcf87763714421fea4154673751",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-31T17:16:07Z",
+      "license": "GPL-3.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on levels; it was read on 2026-12-31, nothing was installed or run.",
+        "An editor for rooms made of blocks. The newest release is v2026.2 of 2026-08-21. The licence is that of the program and not of the maps.",
+        "The importer for Godot deletes everything under its map node when it builds."
+      ]
+    },
+    {
+      "id": "ambientcg",
+      "name": "ambientCG",
+      "url": "https://docs.ambientcg.com/license/",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "level-building",
+      "license": "CC0 for all assets",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on levels; it was read on 2026-12-31, nothing was installed or run.",
+        "Textures and surfaces. The terms were read on the page this entry names."
+      ]
+    },
+    {
+      "id": "kenney",
+      "name": "Kenney",
+      "url": "https://kenney.nl",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": [
+        "asset-pipeline",
+        "level-building"
+      ],
+      "license": "CC0 for the packs",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on levels; its terms were read on 2026-12-31, nothing was downloaded.",
+        "Whole sets for a dungeon, a city, nature and 2D tiles. The city builder kit runs on 15 models and one small colour picture."
+      ]
+    },
+    {
+      "id": "kaykit",
+      "name": "KayKit",
+      "url": "https://kaylousberg.itch.io/",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": [
+        "asset-pipeline",
+        "level-building"
+      ],
+      "license": "CC0 for the free packs",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on levels; its terms were read on 2026-12-31, nothing was downloaded.",
+        "The copies on GitHub are old versions; GitHub does not recognise their licence, the text says CC0."
+      ]
+    },
+    {
+      "id": "quaternius",
+      "name": "Quaternius",
+      "url": "https://quaternius.com/",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": [
+        "asset-pipeline",
+        "level-building"
+      ],
+      "license": "CC0 for 82 of 84 packs",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on levels; its terms were read on 2026-12-31, nothing was downloaded.",
+        "Two newer packs of characters forbid passing the files on. The page of the pack decides."
+      ]
+    },
+    {
+      "id": "megascans-fab",
+      "name": "Megascans on Fab",
+      "url": "https://www.fab.com/",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "level-building",
+      "license": "Fab Standard License. Its summary was read, not its full text",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on levels; its terms were read on 2026-12-31, nothing was downloaded.",
+        "Free again since 2026-11-05, for any engine. The files may not lie in a public repository."
+      ]
+    },
+    {
+      "id": "unity-asset-store",
+      "name": "Unity Asset Store",
+      "url": "https://assetstore.unity.com/",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "level-building",
+      "license": "Unity Asset Store Terms of Service and EULA",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on levels; its terms were read on 2026-12-31, nothing was downloaded.",
+        "Only as part of a work with substantial content of one's own. The terms forbid assets as input for AI programs without consent; whether that covers an agent that reads the file is unclear."
+      ]
     }
   ],
   "cited_only": [

@@ -167,7 +167,7 @@ Also installs: `studio-core@claude-game-workshop`
 | `render-pipeline:finishing-pass` | Knowledge | Applies bloom, colour grading, anamorphic streaks and radial blur last, one at a time, and keeps each only if the road edge and the target stay visible. |
 | `render-pipeline:follow-camera-readability` | Knowledge | Tunes a follow camera's distance, height, look-ahead and field of view in any engine so the next turn or obstacle is on screen before the player must steer. |
 | `render-pipeline:grounding-check` | Action (the user starts it) | Diagnoses one floating object in order (contact, directional shadow, contact darkening) and reports the first failing step. |
-| `render-pipeline:light-and-grounding` | Knowledge | Fixes objects that seem to float, in a fixed order (contact, directional shadow, contact darkening), and sets environment light. |
+| `render-pipeline:light-and-grounding` | Knowledge | Fixes objects that seem to float (contact, directional shadow, contact darkening) and lights places such as night, a cave or a room. |
 | `render-pipeline:particles-and-water` | Knowledge | Sets particle direction and lifetime so smoke, mud and sparks read as what they are, and weighs screen-space reflections, a wave spectrum and ray-marched vapour by their limits. |
 | `render-pipeline:procedural-worlds` | Knowledge | Fills a world by rule: noise as a placement mask, ridged terrain, foliage by slope and density, a rule-built city, and a fixed seed so runs repeat. |
 | `render-pipeline:sprite-stacking` | Knowledge | Draws a pixel-art object as a stack of horizontal slices so it reads as a solid volume while it rotates, without a 3D model. |

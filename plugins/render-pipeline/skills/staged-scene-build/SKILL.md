@@ -67,6 +67,8 @@ so a weather step is often a roughness change and belongs with `surface-detail`.
    Capture it from the baseline view, save it under `game-records/frames/` as `NN-<change>-before.png`
    and `NN-<change>-after.png` (`NN` is the entry number), and compare the two. If you cannot see
    the frame in this session, say so and ask the user to look. Do not describe a frame you did not see.
+   `node "${CLAUDE_PLUGIN_ROOT}/scripts/frame-values.mjs" --compare <before> <after>` says where the step changed
+   the picture, thin layers included; `references/frame-values.md` tells how to get it drawn and how to read it.
    When figures must stand out from their ground, `references/frame-values.md` tells how to capture a mask and
    measure it. The numbers show where to look; they decide nothing.
 7. Keep shape and material apart. When one step changes both silhouette and surface, the gain

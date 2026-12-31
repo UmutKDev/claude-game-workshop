@@ -33,13 +33,20 @@ project's editor version or its render pipeline.
    | Layer | Switch |
    | --- | --- |
    | Directional shadow | Shadow type on the Light component; cast and receive settings on the Mesh Renderer |
-   | Contact darkening | URP: the screen space ambient occlusion renderer feature. HDRP: an ambient occlusion override on a Volume. |
+   | Contact darkening | URP: the Screen Space Ambient Occlusion renderer feature, switched on and off as a whole. Its settings sit on the feature up to 6.6 and in a Volume override since 6.7. HDRP: the ambient occlusion override on a Volume, intensity 0. |
    | Environment light | Environment lighting and skybox in the Lighting window |
    | Fog | Fog in the Lighting window's environment settings (`RenderSettings.fog` from code); HDRP: a fog override on a Volume |
    | Instancing | The GPU instancing option on the material |
-   | Bloom, tone mapping, colour adjustments, depth of field, motion blur, chromatic aberration | Volume overrides. Each override has an active checkbox, which is the toggle. |
+   | Bloom, tone mapping, colour adjustments, depth of field, motion blur, chromatic aberration | Volume overrides. Off is the neutral value of the override (mode None or Off, or intensity 0) and not the active checkbox: see below. |
    | Particles | The Particle System component, or a VFX Graph asset |
 
+   Unticking the active checkbox of an override does not switch its layer off. The layer falls back to the
+   other Volumes and then to the default profile, and there it may be on: HDRP ships a default profile with
+   tone mapping, bloom and motion blur, and in URP 6.7 ambient occlusion and screen-space reflections are on
+   by default as long as their renderer feature is there. For the off frame, override the neutral value in
+   the Volume with the highest priority. Put the old value back afterwards, and a renderer feature that was
+   switched off as well: it belongs to the renderer asset, which every camera and scene shares. This paragraph and the
+   version numbers above were read in Unity's manual and public source on 2026-12-31 and not run.
 4. Confirm the name against the installed version before relying on it. Search the project and the
    installed packages for it. If it is not there, do not guess a replacement: load the upstream
    skill named in step 6, or ask the user. Looking a name up online is the user's decision; ask
@@ -68,4 +75,5 @@ Report which of these you checked and which you could not. A frame nobody saw is
 - Naming a Volume override before knowing whether the project uses URP or HDRP.
 - Guessing a renamed setting instead of searching the installed version for it.
 - Upgrading the editor or switching the render pipeline to get a layer.
+- Unticking the active checkbox and taking that frame for the one without the layer.
 - Flipping two switches for one comparison.

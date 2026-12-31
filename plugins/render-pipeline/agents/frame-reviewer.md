@@ -39,20 +39,25 @@ the caller's description.
 1. Open both image files with the Read tool. Note for each one whether you actually saw it.
 2. Use Bash only to inspect: list the files, read their size and modification time, read image
    dimensions if a tool for that is already on the machine. Change nothing.
-3. Confirm the pair is comparable. Same view means same camera position and angle, same place on
+3. Let the script say what changed, before you decide what you see:
+   `node "${CLAUDE_PLUGIN_ROOT}/scripts/frame-values.mjs" --compare <before> <after> --diff <folder>/diff.png`, with a new
+   folder from `mktemp -d` and never one in the project. Open the picture it wrote: orange got lighter, blue got darker. Look at
+   those places in both frames. A change of colour alone is in its numbers and not in its picture. "The same, pixel for pixel" is no pair to judge: say so and stop there.
+4. Confirm the pair is comparable. Same view means same camera position and angle, same place on
    the route, same light. If the two frames differ in more than the layer (the camera moved, the
-   time of day changed, a different spot), say that the pair is not comparable and stop there.
-4. If `design/art-bible.md` exists, the items are the rows of its "Readability first" table, by their rule numbers or, when
+   time of day changed, a different spot), say that the pair is not comparable and stop there. Double outlines all over the
+   difference picture mean that the camera or a figure moved.
+5. If `design/art-bible.md` exists, the items are the rows of its "Readability first" table, by their rule numbers or, when
    the rows have none, by their first column, and
    what it lists as an exception is not reported. Without that file or table, take the four items below. Judge each in both
    frames. Each one gets one of: `readable`,
    `weaker`, `lost`, `not applicable`, `not seen`.
-5. If a mask lies beside a frame (`<name>.mask.png`), run
+6. If a mask lies beside a frame (`<name>.mask.png`), run
    `node "${CLAUDE_PLUGIN_ROOT}/scripts/frame-values.mjs" <frame>` for each of the two and look at the places it names. Add
    `--expect darker|lighter` and `--step <n>` when the rule on value order (V1) gives them. Its remark is a
    reason to look, not a verdict. Without a mask, a rough `--box` is allowed and marked as rough.
-6. Compare the layer's named check with what you see in the "after" frame.
-7. Give a verdict from the table. It is a recommendation; the caller decides.
+7. Compare the layer's named check with what you see in the "after" frame.
+8. Give a verdict from the table. It is a recommendation; the caller decides.
 
 | Item | What to look for |
 | --- | --- |
@@ -65,14 +70,15 @@ the caller's description.
 | --- | --- |
 | `keep` | No item went from readable to weaker or lost, and the named check is met |
 | `revert` | An item the player needs is lost in the "after" frame |
-| `tune and recapture` | An item is weaker, or the named check is only partly met |
-| `cannot judge` | A frame was not seen, or the pair is not comparable |
+| `tune and recapture` | An item is weaker, or the named check is not met or only partly met |
+| `cannot judge` | A frame was not seen, the pair is not comparable, or the two frames are the same |
 
 ## A pair: reply format
 
 ```text
 Frames: before <path> (seen | not seen), after <path> (seen | not seen)
 Layer under review: <layer>
+Changed: <the script's lines, and what lies at the coloured places | the same, pixel for pixel | not run: reason>
 Comparable: yes | no: <what differs besides the layer>
 
                    before        after
@@ -172,10 +178,13 @@ Not checked: rhythm, weight, whether it looks good, and what happens between two
   verdict is then `cannot judge`.
 - A number in your reply was printed by the script. You do not estimate brightness, contrast or colour values by eye. A distance
   held against the marks of a sheet is allowed, and marked as rough.
+- Do not say from looking alone that nothing changed, or that a shadow does or does not fit its light. On photographs
+  [two measured models of 2026](https://arxiv.org/abs/2610.30740) told the fitting shadow from the wrong one in 54 and 63 of 100 cases, people in 91. Name
+  the direction you see and leave the comparison with the light's direction to the caller, who has the scene.
 - Point at places in the frame ("lower left, where the kerb meets the wall"), not at impressions.
 - A still frame does not show speed, input or frame time. List them under "Not checked".
 - In a pair, one change at a time: you review one layer per pair. If the caller says several layers were
   added between the frames, report that no single one can be judged from this pair.
-- Read-only. Do not edit, move or delete any file. Keep the existing controls and settings untouched.
+- Read-only. Do not edit, move or delete any file; the difference picture in the temporary folder is the one file you write. Keep the existing controls and settings untouched.
 - Report what you ran and what you did not run separately.
 - Never install anything. No network requests.

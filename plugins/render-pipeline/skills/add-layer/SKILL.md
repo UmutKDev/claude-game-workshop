@@ -73,7 +73,11 @@ A layer that cannot be switched off cannot be compared again later.
    can capture a frame, ask the user to take it from the baseline view.
 6. Implement the layer behind a switch that can be flipped at run time. Touch nothing that belongs
    to another layer. The `technical-artist` agent can do this step in a separate context.
-7. Replay the same route and capture "after" from the same view, as `NN-<change>-after.png`.
+7. Replay the same route and capture "after" from the same view, as `NN-<change>-after.png`. Then let the
+   script say where the layer changed the frame: `node "${CLAUDE_PLUGIN_ROOT}/scripts/frame-values.mjs"
+   --compare <before> <after> --diff <picture outside the project>`. No change at all: the switch did nothing, or one
+   file was compared with itself. A change where the layer has no business: the pair differs in something else, or
+   the frame is never quite still. Two captures without a change between them tell which.
 8. Judge by the named check, not by whether the frame looks better. Also look at what the layer
    hides: the road edge, the target's silhouette, the next turn. The `frame-reviewer` agent can
    give an independent verdict on the two files. If you could not see a frame, the check is "not seen".

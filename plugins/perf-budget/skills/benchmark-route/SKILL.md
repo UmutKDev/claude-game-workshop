@@ -130,7 +130,8 @@ device is reported as not run.
   frame rate, and frame time stops reflecting the change under test.
 - Measuring in the editor, or on the development machine, and reporting it for the target device.
 - Reading a vsync-capped run as proof of no gain. With vsync on, frame time cannot fall below the
-  display's refresh interval. Draw calls still show the change.
+  display's refresh interval. Draw calls still show a change in what is drawn. They do not show an effect that
+  only got cheaper for each pixel, such as fog or bloom at half resolution: that takes the GPU time.
 - Mixing decimal commas and decimal points in one file. The tool refuses it as ambiguous, as it does
   a file whose only value is `16,7`. A file with one decimal-comma value per line is read as
   decimals, but a comma-joined list (`16,7,16,6`) is read as four frames. Write decimal points.

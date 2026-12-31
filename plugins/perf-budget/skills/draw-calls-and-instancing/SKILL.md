@@ -51,6 +51,8 @@ this project.
 - Culling can get worse. In three.js (`InstancedMesh`) and in Godot (`MultiMesh`) a batch is culled
   as one object. One batch that spans the whole map is drawn in full whenever any part of it is in
   view, so triangles can rise while draw calls fall. Record both counters.
+- Trees can vanish while they are in view: three.js keeps the bounding sphere of a batch after copies were added or moved, Godot renews
+  its box by itself. The call that mends it is in `engine-web:web-layer-switches`, if that plugin is installed; if it is not, name it.
 
 ## Do this
 

@@ -37,9 +37,9 @@ name (`godot:`, `disciplines:`, `workflows:` and so on) when a smaller upstream 
 | `game-feel` | `hit-feel:hit-event-contract` holds and the question is how to build shake, hit-stop, tweens, squash and stretch or knockback. |
 | `audio-design` | `game-audio:loudness-measurement` has given numbers and the question is bus layout, loudness, ducking or sound variation. |
 | `camera-systems` | The frame is fixed in `game-records/baseline.json` and the question is follow, deadzone, look-ahead, orbit or bounds. Here first: `render-pipeline:follow-camera-readability` for what is seen in time, `render-pipeline:camera-faults` for walls, jumps, trembling, lock-on and cuts. |
-| `level-design` | A layout needs blocking out, player metrics, gating or pacing. Second skill of the "turn cannot be seen" row. |
+| `level-design` | A layout needs a pacing list, a graph of keys or a jump measured in Godot. Here first: `level-building:level-building`, which walks the level by script. Second skill of the "turn cannot be seen" row. |
 | `performance-optimization` | A run measured with `perf-budget:benchmark-route` shows a miss and the engine is Godot, Unity, Unreal or Roblox. It carries no browser tooling. |
-| `procedural-gen` | Generated content must come out the same for the same seed, so a before and after can be compared. |
+| `procedural-gen` | Generated content must come out the same for the same seed, so a before and after can be compared. Its grid with random offsets keeps no least distance unless the offset is limited, and child seeds come from the place, not from the order of the visit. |
 | `create-game-assets` | Art has to be planned, generated or sourced. The record that is checked afterwards is `game-records/asset-ledger.json`. |
 | `game-visuals` | `studio-core:make-it-better` or `studio-core:technique-vocabulary` has named the techniques and the question is lighting, material, particle or rendering choices for a look. |
 | `input-systems` | Named actions, deadzones, buffered presses or rebinding. First skill of the "command is lost" row. |

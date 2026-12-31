@@ -35,12 +35,12 @@ The probe is `${CLAUDE_SKILL_DIR}/probe/frame-probe.mjs`, a module with no depen
 In a browser the module also sets `window.__frameProbe = { start, stop, report }`, so a capture can
 be driven from the console or from a tool that evaluates expressions in the page.
 
-`renderer.info.render.calls` is the number of draw calls and `renderer.info.render.triangles` the
-number of triangles. By default three.js resets both at every `renderer.render()` call
-(`renderer.info.autoReset`). A post-processing chain calls `render()` several times per frame, so
-the value left after a frame describes only the last pass. While capturing, the probe turns
-`autoReset` off, lets the counters add up over the whole frame, and resets them itself once per
-frame. `drawCalls` and `triangles` in the report are the mean per frame over the capture, rounded.
+With `WebGLRenderer`, `renderer.info.render.calls` is the number of draw calls and `render.triangles` the number of triangles
+(`WebGPURenderer` keeps a frame's draw calls in `render.drawCalls`, and its `calls` counts `render()` since the start, read in r188;
+the probe reads `calls`, so it is wrong there). By default three.js resets both at every `renderer.render()` call
+(`renderer.info.autoReset`). A post-processing chain calls `render()` several times per frame, so the value left after a frame
+describes only the last pass. While capturing, the probe turns `autoReset` off, lets the counters add up over the whole frame, and
+resets them itself once per frame. `drawCalls` and `triangles` in the report are the mean per frame over the capture, rounded.
 
 The count includes the shadow passes (seen on 0.188.0). A mesh or an instanced batch that casts a
 shadow is counted once in the main pass and once more for each directional light that casts shadows.

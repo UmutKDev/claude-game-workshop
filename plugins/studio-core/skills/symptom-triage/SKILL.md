@@ -46,6 +46,8 @@ Symptoms the document has no row for, and the skill that owns each:
 | The game hangs, or the controls or the camera stay away, after a cutscene was watched or skipped | `cutscenes:cutscene-contract` |
 | A world of cubes is slow, has holes or cracks at chunk borders, stops at every dig, or lets the player fall through | `game-genres:voxel-game` |
 | Feet slide, a figure jumps between two moves, flashes a stiff pose or stands frozen in one | `character-motion:figure-motion` |
+| The player gets stuck in a pit, falls through a gap in the ground, cannot reach the goal or misses a jump that looks easy | `level-building:level-building` |
+| A place looks bare or like a toy box, things hang in the air or stand in one another | `level-building:level-building` |
 | Time is wrong after pause and resume | `hit-feel:hitstop-and-time` |
 | A fast body passes through a wall, crates fly off, or things fall faster or slower on another computer | `engine-web:web-physics`, `engine-unreal:unreal-physics`; other engines upstream `gamedev:physics-tuning` |
 | In a browser game things hop on flat ground or fall through it, or a figure cannot walk on a lift | `engine-web:web-physics` |

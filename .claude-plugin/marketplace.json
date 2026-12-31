@@ -132,6 +132,16 @@
       ]
     },
     {
+      "name": "level-building",
+      "source": "./plugins/level-building",
+      "description": "Levels and places: sizes measured from the figure, ways that can be read, places that look lived in, ready pieces and their terms, and a script that walks the level and reports traps, holes, tight jumps and things in the air.",
+      "category": "game-dev",
+      "tags": [
+        "levels",
+        "environment"
+      ]
+    },
+    {
       "name": "engine-godot",
       "source": "./plugins/engine-godot",
       "description": "Everything about Godot in one plugin: editor control through godot-mcp, wired to a server you build from the patched source, a run-and-fix loop, and the Godot side of hit events, frame capture, visual layers and cutscenes.",
@@ -201,7 +211,7 @@
     {
       "name": "game-workshop",
       "source": "./plugins/game-workshop",
-      "description": "Bundle: the engine-neutral core of this marketplace, two base plugins and eight disciplines (studio-core, studio-team, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget, cutscenes, game-genres, character-motion). It installs no engine plugin.",
+      "description": "Bundle: the engine-neutral core of this marketplace, two base plugins and nine disciplines (studio-core, studio-team, render-pipeline, hit-feel, game-audio, asset-pipeline, perf-budget, cutscenes, game-genres, character-motion, level-building). It installs no engine plugin.",
       "category": "game-dev",
       "tags": [
         "bundle"

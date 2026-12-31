@@ -1,6 +1,6 @@
 {
   "name": "studio-team",
-  "version": "0.5.5",
+  "version": "0.6.0",
   "description": "A studio roster for game projects: ten roles in three tiers, each owning one short design document under design/ in the game project, scoped to the first playable slice. A role count is not a workforce, and a task uses only the roles it needs.",
   "author": {
     "name": "Umut Kızıloğlu"

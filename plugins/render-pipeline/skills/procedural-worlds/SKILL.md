@@ -22,9 +22,10 @@ A frame-rate complaint starts with a measurement (step 6).
 
 | Technique | How it works | What the player notices | Limit |
 | --- | --- | --- | --- |
-| Noise as a placement mask | A numeric field that changes in a controlled way across space. It can be the mask that says where grass thickens. | Rock, grass and plants in uneven clusters instead of an even carpet | Noise says where, not what |
+| Noise as a placement mask | A numeric field that changes in a controlled way across space. It can be the mask that says where grass thickens. | Rock, grass and plants in uneven clusters instead of an even carpet | Noise says where, not what, and keeps nothing apart: give each kind a least distance too, and leave clearings on purpose |
 | Ridged fractal terrain | Irregularities at several scales, combined so that sharp ridges form | The canyon's silhouette: sharp crests instead of flat brown slopes | It changes the outline, so collision must follow where the ground is driven on (`surface-detail`) |
 | Procedural foliage | Plants placed by rules such as slope, height or density. The same method can mix tree species. | A dense forest with varied colour and height | Rules must keep the road and the sight line clear |
+| Ground cover | Grass, leaves and patches of earth as a layer of their own, thick at the edge of the path and at the foot of trees and rocks, none on the path | A meadow instead of a green carpet, before one tree is added | It costs frames, most of all inside dense grass. Measure there |
 | Procedural city | Roads, buildings, floors and windows derived from rules | Many different facades | Windows are not proof of interior rooms (see below) |
 | Instancing | The same geometry and material drawn many times with different transforms | Nothing in the picture. The forest looks the same. | It can reduce draw calls for similar trees. The gain has to be measured. |
 | Fixed seed | The start value of the random distribution is recorded | Nothing in the picture. Two runs become comparable. | Every random call used for placement must draw from it |
@@ -63,7 +64,8 @@ visual technique is needed).
 4. Decide what is placed by hand: what the player steers by or remembers, and small numbers. Rules place what fills an
    area, and they keep clear of the pieces placed by hand. Write placement as rules, one per line, before writing code. Example: no tree above a slope
    limit, none inside the road corridor, density taken from the noise mask, species chosen by
-   height. Each rule can then be checked by counting its violations.
+   height, no trunk nearer to another than the least distance of its kind. A grid with random offsets keeps that distance only if
+   the offset is limited. Each rule can then be checked by counting its violations.
 5. Place the content and capture the frame from the baseline view. Add one rule or one content
    type per step, with the loop in `studio-core:one-variable-iteration`.
 6. Record the "before" run first: frame time and draw calls on the baseline route. Write down the
@@ -81,6 +83,9 @@ visual technique is needed).
    profiling, `gamedev:performance-optimization`. If the threejs-skills plugin is installed, load
    `threejs-skills:threejs-geometry` for instanced meshes and `threejs-skills:threejs-performance`
    for render statistics. If they are not installed, name them as suggestions and continue.
+
+Whether a rule or a hand should make it, how a wood's edge and a riverbank are built, and a script that says when a tree closes the way:
+`level-building:level-building`, if that plugin is installed; if it is not, name it as a suggestion.
 
 For the single pieces the rules place, such as boulders or furniture in many variations: if the `blender-bridge`
 plugin is installed, load `blender-bridge:prop-with-infinigen`; if it is not, name it as a suggestion.
@@ -103,7 +108,8 @@ Report which of these you ran and which you could not. A frame time you did not 
 - Placing with an unseeded random function, so the scene cannot be produced again.
 - Saying that instancing made the forest faster without a measurement. Post 04 does not show that
   its forest kept the frame rate.
-- Scattering evenly at random. The result is a carpet. Use a mask.
+- Scattering evenly at random. The result is a carpet. Use a mask, a least distance for each kind and clearings.
+- Adding trees to a plain whose ground is bare. The ground comes first.
 - Letting foliage rules ignore the route, so trees hide the next turn.
 - Expecting noise or displacement to decide what stands where. They give a field of numbers. The
   rules give the meaning.

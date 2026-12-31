@@ -1,0 +1,23 @@
+{
+  "name": "level-building",
+  "version": "0.1.0",
+  "description": "Levels and places: sizes measured from the figure, ways that can be read, a place that looks lived in from few free pieces, and a script that walks the level and reports traps, holes, jumps without time, things in the air and landmarks out of sight. Holds what was measured with players apart from what is only said.",
+  "author": {
+    "name": "Umut Kızıloğlu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "level-design",
+    "environment",
+    "blockout",
+    "playtest",
+    "game-development"
+  ],
+  "network": {
+    "hosts": []
+  },
+  "dependencies": [
+    "studio-core@claude-game-workshop"
+  ]
+}

@@ -242,7 +242,8 @@ if (process.env.HELPER) {
   setInterval(() => { mkdirSync(dir, { recursive: true }); writeFileSync(dir + '/late', '') }, 5)
   setTimeout(() => process.exit(), 5000)
 } else {
-  spawn(process.execPath, [__filename, ...process.argv.slice(2)], { env: { ...process.env, HELPER: '1' }, stdio: 'ignore' })
+  // One in the browser's process group and one in a group of its own, as Chromium's crash handler is.
+  for (const detached of [false, true]) spawn(process.execPath, [__filename, ...process.argv.slice(2)], { env: { ...process.env, HELPER: '1' }, stdio: 'ignore', detached })
   setInterval(() => {}, 1000)
 }
 `, { mode: 0o755 })

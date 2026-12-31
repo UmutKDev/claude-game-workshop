@@ -73,7 +73,7 @@ to look for. They are not a complete list, and each one still needs step 4 in th
 | --- | --- |
 | `gamedev:threejs-materials-lighting` | r188 removed `SSAOPass`, `SAOPass`, `GTAOPass`, `SSRPass`, `TAARenderPass`, `Refractor` and `Water2`; `UnrealBloomPass`, `OutputPass`, `Reflector` and `Water` remain |
 | `gamedev:threejs-scene-setup` | `THREE.Timer` replaces `THREE.Clock`, which is deprecated from r183 |
-| `gamedev:threejs-scene-setup` | the `postprocessing` package 6.39.6 requires three below 0.188 |
+| `gamedev:threejs-scene-setup` | the `postprocessing` package 6.39.6 requires three below 0.188. Out of date since 6.39.7 of 2026-12-31, which declares support for 0.188 |
 
 The source document links the `SSRPass` documentation for screen-space reflections, and the r188
 guidance reports that class as removed. Reading the revision first is what catches a conflict like

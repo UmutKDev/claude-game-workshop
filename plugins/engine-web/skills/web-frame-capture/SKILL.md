@@ -135,9 +135,9 @@ target device is reported as not run.
 
 ## Limits
 
-- The browser paces animation frames to the display. A frame time never falls below the refresh
-  interval, so a change that only frees headroom shows as `no measurable change`. Draw calls and
-  triangles still show it. The display's refresh rate is part of the device.
+- The browser paces animation frames to the display, whose refresh rate is part of the device. A frame time never
+  falls below the refresh interval, so a change that only frees headroom shows as `no measurable change`. Draw calls
+  and triangles still show fewer objects, but not cheaper pixels (bloom at half size): that takes GPU time.
 - Browsers round timer values, and how coarsely depends on the browser and its privacy settings.
   Single frames are approximate. Read percentiles over a few hundred frames. The 3 percent budget
   tolerance of perf-budget's recording tool absorbs rounding to 0.1 ms. With a timer rounded to

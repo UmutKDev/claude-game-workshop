@@ -15,7 +15,9 @@ to flip.
 
 Editor names, written against Unreal Engine 5 without one minor version in hand. They were written
 from general knowledge of the engine and were not run against any project while this skill was
-written. None of them is a reason to change the project's engine version.
+written. The two rows on contact darkening were run in 5.9.0 on one Mac on 2026-12-31, in the
+post-process settings of a scene capture. None of them is a
+reason to change the project's engine version.
 
 Source notes: step 4 of the driving and flight test route (turn the effect off and compare with the
 same frame).
@@ -27,7 +29,8 @@ Most full-screen layers are settings of a Post Process Volume.
 | Layer | Switch |
 | --- | --- |
 | Directional shadow | Cast Shadows on the light; Cast Shadow on the mesh component |
-| Contact darkening | Ambient Occlusion settings in the Post Process Volume |
+| Contact darkening while Lumen global illumination is on, the default of new projects | Ambient Occlusion Intensity in the Post Process Volume, under Global Illumination > Lumen Global Illumination, among the advanced settings; 0 is off. The setting came with 5.8. For one pair without touching a volume: `r.Lumen.ScreenProbeGather.ShortRangeAO 0` in the console, and `1` to go back |
+| Contact darkening while it is off | Ambient Occlusion settings in the Post Process Volume, under Rendering Features. With Lumen global illumination on they change nothing |
 | Environment light | Sky Light; Sky Atmosphere for the sky itself |
 | Fog | Exponential Height Fog actor, with its Volumetric Fog option |
 | Clouds | Volumetric Cloud actor |
@@ -37,11 +40,17 @@ Most full-screen layers are settings of a Post Process Volume.
 | Bloom, lens flares, depth of field, colour grading, chromatic aberration, motion blur | Post Process Volume settings |
 | Particles | Niagara systems |
 
+A scene capture (`SceneCapture2D`, and tools that use one) is not the player's picture: it renders without Lumen unless
+its own post-process settings ask for it, and it ignores the `ShowFlag` commands of the console (5.9.0).
+
 ## Do this
 
 1. Read the engine version from the project's `.uproject` first
    (`studio-core:engine-version-check`). Keep the existing controls.
-2. Find the row of the one layer in hand and flip only that switch.
+2. Find the row of the one layer in hand and flip only that switch. For contact darkening read first
+   whether Lumen is on: Method under Global Illumination in the Post Process Volume, and Dynamic Global
+   Illumination Method in the Project Settings. At the quality level Low for Global Illumination it is off,
+   whatever these say, and Low for Post Processing switches the other ambient occlusion off as well (5.9).
 3. Confirm every name against the installed version before relying on it. Search the project and
    the installed copy of the engine for the name. If it is not there, do not guess a replacement:
    load the upstream skill named in step 5, or ask the user. Looking a name up online is the

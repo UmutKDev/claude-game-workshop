@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Measures light and dark around a figure in game screenshots: how far its outline steps away from the ground beside it, and how
 // much that ground varies by itself. It says where to look. It never says that a figure can or cannot be seen: motion, colour
-// and sound are not in a still. Values are L* from 0 (black) to 100 (white). No dependency, no network; it writes only --sheet.
-import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+// and sound are not in a still. Values are L* from 0 (black) to 100 (white). No dependency, no network; it writes only --sheet and --diff.
+// With --compare it holds two frames of the same moment against each other, a layer off and on: where they differ and in which direction.
+import { existsSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { deflateSync, inflateSync } from 'node:zlib'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -11,6 +12,7 @@ const SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])
 const MAX_PIXELS = 40_000_000 // about two 5K frames; keeps a broken header from claiming gigabytes
 const MIN_FIGURE = 12 // pixels; smaller spots of a mask are counted, not measured
 const EVEN = 0.5 // L*; below it two values are the same for this script, which also swallows rounding noise
+const CHANGED = 1 // L*; two pixels that differ by more count as changed. About the smallest step seen side by side; no source gives a limit
 const REACH = 3 // pixels to either side of the outline that are averaged; steps over the smoothed edge itself
 
 const LINEAR = Float64Array.from({ length: 256 }, (_, i) => { const c = i / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 })
@@ -69,7 +71,7 @@ export function decodePng(file) {
   if (bpp === 4) for (let i = 3; i < out.length; i += 4) if (out[i] < 255) { notes.push('see-through pixels were read by their colour; how see-through they are was ignored'); break }
   const light = new Float64Array(width * height)
   for (let i = 0; i < light.length; i++) light[i] = 0.2126 * LINEAR[out[i * bpp]] + 0.7152 * LINEAR[out[i * bpp + 1]] + 0.0722 * LINEAR[out[i * bpp + 2]]
-  return { width, height, light, notes }
+  return { width, height, light, notes, bytes: out, bpp }
 }
 
 const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0 })
@@ -191,6 +193,50 @@ export function sheet({ width, height, light }) {
   return encodePng(width * 2, height, 1, bytes)
 }
 
+const sameSize = (a, b) => { if (a.width !== b.width || a.height !== b.height) throw new Error(`the frames differ in size: ${a.width} x ${a.height} and ${b.width} x ${b.height}`) }
+const full = ({ bytes, bpp, light }, channel) => { let count = 0; for (let i = channel; i < bytes.length; i += bpp) if (bytes[i] === 255) count++; return count / light.length }
+
+// What changed from frame a to frame b. Shares are parts of the whole frame, `box` holds every pixel whose light changed.
+export function compare(a, b) {
+  sameSize(a, b)
+  const { width, height, light } = a
+  let touched = 0, lighter = 0, darker = 0, sum = 0, most = 0, x0 = width, x1 = -1, y0 = height, y1 = -1
+  for (let i = 0; i < light.length; i++) {
+    if ([0, 1, 2].every((c) => a.bytes[i * a.bpp + c] === b.bytes[i * b.bpp + c])) continue
+    touched++
+    const step = lightness(b.light[i]) - lightness(light[i])
+    if (Math.abs(step) <= CHANGED) continue
+    if (step > 0) lighter++
+    else darker++
+    sum += step
+    if (Math.abs(step) > Math.abs(most)) most = step
+    const x = i % width
+    const y = (i - x) / width
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y)
+  }
+  const changed = lighter + darker
+  return {
+    width, height, touched: touched / light.length, lighter: lighter / light.length, darker: darker / light.length,
+    mean: changed ? sum / changed : 0, most, box: changed ? [x0, y0, x1 - x0 + 1, y1 - y0 + 1] : null,
+    full: ['red', 'green', 'blue'].map((channel, c) => ({ channel, before: full(a, c), after: full(b, c) })),
+  }
+}
+
+// The second frame, dark and grey, with every change of light on top: orange where it got lighter, blue where it got darker, full strength
+// from 20 L* on. The two colours differ in more than red and green.
+export function diffPicture(a, b) {
+  sameSize(a, b)
+  const bytes = Buffer.alloc(a.light.length * 3)
+  for (let i = 0; i < a.light.length; i++) {
+    const step = lightness(b.light[i]) - lightness(a.light[i])
+    const ground = toByte(b.light[i]) * 0.35
+    const strength = Math.abs(step) <= CHANGED ? 0 : Math.min(1, 0.35 + Math.abs(step) / 30)
+    const colour = step > 0 ? [255, 150, 0] : [60, 160, 255]
+    for (let c = 0; c < 3; c++) bytes[i * 3 + c] = Math.round(ground * (1 - strength) + colour[c] * strength)
+  }
+  return encodePng(a.width, a.height, 3, bytes)
+}
+
 export function boxMask(width, height, boxes) {
   const light = new Float64Array(width * height)
   for (const [x, y, w, h] of boxes) {
@@ -216,7 +262,10 @@ ground, grey (another figure, for example the player in front) is neither.
   --step <n>               the L* step the art bible asks for between figure and ground
   --expect darker|lighter  what the art bible says about the figure against its ground
   --sheet <out.png>        write a grey copy beside a blurred grey copy (one frame only; works without a mask)
-  --json                   the figures as JSON`
+  --json                   the figures as JSON
+Or: frame-values.mjs --compare <before.png> <after.png> [--diff <out.png>] [--json]
+What changed between two frames of the same frozen moment, a layer off and on. No mask. --diff writes the second frame in dark grey
+with the changes on top: orange got lighter, blue got darker. A change of colour alone is counted and not drawn.`
 
 export function parse(argv) {
   const out = { frames: [], boxes: [] }
@@ -224,7 +273,8 @@ export function parse(argv) {
     const a = argv[i]
     if (!a.startsWith('--')) { out.frames.push(a); continue }
     if (a === '--json') { out.json = true; continue }
-    if (!['--mask', '--box', '--step', '--expect', '--sheet'].includes(a)) throw new Error(`unknown option ${a}`)
+    if (a === '--compare') { out.compare = true; continue }
+    if (!['--mask', '--box', '--step', '--expect', '--sheet', '--diff'].includes(a)) throw new Error(`unknown option ${a}`)
     const value = argv[++i]
     if (value === undefined || value.startsWith('--')) throw new Error(`${a} needs a value`)
     if (a === '--box') {
@@ -239,20 +289,60 @@ export function parse(argv) {
       out.expect = value
     } else out[a.slice(2)] = value
   }
+  if (out.compare) {
+    if (out.frames.length !== 2) throw new Error('--compare takes two frames, the one without the layer first')
+    if (out.mask || out.boxes.length || out.step || out.expect || out.sheet) throw new Error('--compare goes with --diff and --json only')
+    return out
+  }
+  if (out.diff) throw new Error('--diff belongs to --compare')
   if (!out.frames.length) throw new Error('name at least one frame')
   if (out.frames.length > 1 && (out.mask || out.boxes.length || out.sheet)) throw new Error('--mask, --box and --sheet take one frame')
   if (out.mask && out.boxes.length) throw new Error('give a mask or boxes, not both')
   return out
 }
 
+// By file and not by name: a link, another letter case or /tmp for /private/tmp would reach an input under a second name.
+const sameFile = (a, b) => {
+  if (resolve(a) === resolve(b)) return true
+  if (!existsSync(a) || !existsSync(b)) return false
+  const [x, y] = [statSync(a, { bigint: true }), statSync(b, { bigint: true })]
+  return x.dev === y.dev && x.ino === y.ino
+}
+const read = (file) => { try { return decodePng(readFileSync(file)) } catch (e) { throw new Error(`${file}: ${e.message}`) } }
+
+export function runCompare({ frames, diff }) {
+  const [a, b] = frames.map(read)
+  const result = { before: frames[0], after: frames[1], notes: [a, b].flatMap(({ notes }, i) => notes.map((note) => `${frames[i]}: ${note}`)), ...compare(a, b) }
+  if (diff) {
+    if (frames.some((file) => sameFile(file, diff))) throw new Error('--diff would overwrite an input file')
+    writeFileSync(diff, diffPicture(a, b))
+  }
+  return result
+}
+
+const percent = (share) => { const p = share * 100; return p > 0 && p < 0.01 ? 'under 0.01%' : `${p.toFixed(2)}%` }
+export function reportCompare(r) {
+  const changed = r.lighter + r.darker
+  const signed = (value) => { const v = value.toFixed(1); return v === '-0.0' ? '0.0' : value > 0 ? `+${v}` : v }
+  const lines = [`${r.before} to ${r.after}, ${r.width} x ${r.height}`, ...r.notes.map((note) => `  note: ${note}`)]
+  if (!r.touched) lines.push('  the two frames are the same, pixel for pixel: the switch changed nothing here, or one file was compared with itself')
+  else {
+    lines.push(`  ${percent(r.touched)} of the pixels differ at all, ${percent(changed)} by more than ${CHANGED} L*: ${percent(r.lighter)} got lighter, ${percent(r.darker)} got darker`)
+    if (changed) lines.push(`  those changed by ${signed(r.mean)} L* on average, ${signed(r.most)} at most, all inside ${r.box[2]} x ${r.box[3]} px at ${r.box[0]},${r.box[1]}`)
+    else lines.push('  the change is in colour or too small to see in light and dark')
+    for (const { channel, before, after } of r.full) if (Math.abs(after - before) >= 0.001) lines.push(`  ${channel} at its limit of 255: ${percent(before)} before, ${percent(after)} after`)
+  }
+  lines.push('', 'It says where and how much, not whether it is better. Two untouched captures of the same moment show how much changes by itself.')
+  return lines.join('\n')
+}
+
 export function run(options) {
   return options.frames.map((path) => {
-    const read = (file) => { try { return decodePng(readFileSync(file)) } catch (e) { throw new Error(`${file}: ${e.message}`) } }
     const frame = read(path)
     const maskPath = options.mask ?? path.replace(/\.png$/i, '.mask.png')
     const rough = options.boxes.length > 0
     if (options.sheet) {
-      if ([path, maskPath].some((file) => resolve(file) === resolve(options.sheet))) throw new Error('--sheet would overwrite an input file')
+      if ([path, maskPath].some((file) => sameFile(file, options.sheet))) throw new Error('--sheet would overwrite an input file')
       writeFileSync(options.sheet, sheet(frame))
       if (!rough && !options.mask && !existsSync(maskPath)) return { path, width: frame.width, height: frame.height, sheetOnly: true, rough, small: 0, bare: 0, notes: frame.notes, figures: [] }
     }
@@ -291,8 +381,8 @@ const startedDirectly = () => { try { return realpathSync(fileURLToPath(import.m
 if (startedDirectly()) {
   try {
     const options = parse(process.argv.slice(2))
-    const results = run(options)
-    console.log(options.json ? JSON.stringify(results, null, 2) : report(results))
+    const results = options.compare ? runCompare(options) : run(options)
+    console.log(options.json ? JSON.stringify(results, null, 2) : options.compare ? reportCompare(results) : report(results))
   } catch (e) {
     console.error(`${e.message}\n\n${USAGE}`)
     process.exitCode = 2

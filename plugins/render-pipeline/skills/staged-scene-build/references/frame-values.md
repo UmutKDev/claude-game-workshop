@@ -14,6 +14,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/frame-values.mjs" shots/p2.png shots/p5.png
 | `--box x,y,w,h` | no mask at hand. The answer is rough, because the box also holds ground |
 | `--step <n>`, `--expect darker\|lighter` | rule V1 of `design/art-bible.md`, when the page gives them |
 | `--sheet <out.png>` | a grey copy beside a blurred grey copy: what is left when colour and detail are gone. Works without a mask |
+| `--compare <off> <on>`, `--diff <out.png>` | what a layer changed between two frames, see below |
 
 It reads 8-bit RGB and RGBA PNG and refuses other files with the reason. How see-through a pixel is does not count. A figure
 with no ground beside it is counted and not measured.
@@ -32,6 +33,29 @@ with no ground beside it is counted and not measured.
   one of the thirteen reads well to the eye, a dark red hood on cobbles.
 - Quote only numbers the script printed. A model that looks at a picture does not measure it.
 
+## What a layer changed
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/scripts/frame-values.mjs" --compare off.png on.png --diff <folder outside the project>/diff.png
+```
+
+Two frames of the same frozen moment, the one without the layer first. It needs no mask. It prints how much of the picture changed,
+how much of that got lighter and darker, by how much, in which rectangle, and a colour channel that newly runs into its limit
+of 255. `--diff` writes the second frame in dark grey with the changes on top: orange got lighter, blue got darker. A change of colour alone, as a grade makes it, is counted and not drawn.
+
+- **It finds what the eye skips.** Contact patches under the ten figures of this marketplace's example game changed 0.13% of the
+  pixels. In the difference picture there is a blue line at every foot.
+- **"The same, pixel for pixel"** means that the switch did nothing, or that one file was compared with itself. A shadow switch of
+  three.js that only freezes the shadows gave itself away like this.
+- **Compare two untouched captures first.** What differs between them is noise: grain, temporal smoothing, wind, a clock that still
+  runs. A layer can only be judged above it.
+- **Take the frames at full size and as PNG.** Scaling down averages thin changes away.
+- **It says where and how much, never whether it is better.** In the one pair looked at, the brightness of the whole frame did
+  not tell an approved frame of the example game from a rejected one.
+
+Tried on 2026-12-31 on seven recorded layer pairs of that game and on test scenes in three.js 0.188.0. "Changed" means more than
+1 L*, which is this plugin's own choice.
+
 ## The mask
 
 White is every figure that is measured, black is the ground and everything else, and grey is a figure that is neither, for example
@@ -46,7 +70,7 @@ Read in documentation and engine source on 2026-12-30. Nothing was run in Godot,
 | --- | --- | --- |
 | Godot | a `SubViewport` on the same world with a camera at the same place; a flat unshaded `material_override` on every mesh; read the image after `frame_post_draw` | pausing stops the tree but [not shader `TIME`](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html): set the time scale to 0 as well |
 | Unity | in the Editor, [`ObjectIdRequest`](https://docs.unity3d.com/ScriptReference/Rendering.ObjectIdRequest.html) gives the object of each pixel without touching the frame; in a build, a render pass with an override material | film grain and temporal anti-aliasing change with every frame, also when paused |
-| Unreal | custom depth with stencil on the figures, shown as a buffer; [automation screenshots](https://dev.epicgames.com/documentation/unreal-engine/API/Developer/FunctionalTesting/FAutomationScreenshotOptions) can switch noisy effects off | that option also switches the tone curve off, so use it for the mask and not for the frame; Lumen needs several frames after a change |
+| Unreal | custom depth with stencil on the figures, shown as a buffer; [automation screenshots](https://dev.epicgames.com/documentation/unreal-engine/API/Developer/FunctionalTesting/FAutomationScreenshotOptions) can switch noisy effects off | that option switches automatic exposure and edge smoothing off, so use it for the mask and not for the frame; the tone curve stays on in 5.9.0, except while a buffer is shown (read in source); Lumen needs several frames after a change |
 | three.js | swap every material for a flat `MeshBasicMaterial`, white or black, clear to black, no tone mapping, render once more without the composer, put the materials back | instanced and skinned meshes keep working; sprites and points are left out |
 
 Switch off temporal anti-aliasing, automatic exposure, film grain and motion blur for the frame when the engine shifts it by a

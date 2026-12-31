@@ -29,7 +29,7 @@ iteration entries and the frame captures) are defined in `studio-core:one-variab
 | --- | --- | --- |
 | `staged-scene-build` | knowledge | The six stages from blockout to finishing, what the player notices at each, and the check that closes each stage. |
 | `surface-detail` | knowledge | Displacement, normal map or collision change: which one delivers an outline, fine relief, or something the vehicle feels. Metalness and roughness; wet is low roughness, not metal. |
-| `light-and-grounding` | knowledge | The floating-object fix in order: wheel contact, directional shadow, contact darkening. Environment light from an HDRI. Scale and texture first for a model that does not match its surroundings. |
+| `light-and-grounding` | knowledge | The floating-object fix in order: wheel contact, directional shadow, contact darkening. Environment light from an HDRI. What to look for in night scenes and caves when the camera turns, and how to find why a shadow flickers. Scale and texture first for a model that does not match its surroundings. |
 | `atmosphere-depth` | knowledge | Scattering, aerial perspective, fog, volumetric clouds and god rays, each with a readability test for driving and flight. |
 | `procedural-worlds` | knowledge | Noise as a placement mask, ridged terrain, foliage rules, a rule-built city, and a fixed seed so a run can be repeated. Instancing only after a recorded "before" run. |
 | `particles-and-water` | knowledge | Particle direction and lifetime, screen-space reflections, wave spectrum and ray-marched vapour, with the limit of each. |
@@ -70,10 +70,13 @@ beside it, and how much that ground varies by itself. It needs Node 18 and a mas
 
 ```
 node scripts/frame-values.mjs shot.png
+node scripts/frame-values.mjs --compare before.png after.png --diff diff.png
 ```
 
 It says where to look and writes a grey copy on request. It never says that a figure cannot be seen, and it sees no motion.
-How to capture a mask is in `skills/staged-scene-build/references/frame-values.md`.
+With `--compare` it holds two frames of the same moment against each other, a layer off and on: how much changed, where, and
+whether it got lighter or darker. That needs no mask. It does not say which frame is better.
+How to capture a mask and how to read a comparison are in `skills/staged-scene-build/references/frame-values.md`.
 
 ## Hook
 

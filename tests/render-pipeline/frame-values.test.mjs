@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { linkSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { deflateSync } from 'node:zlib'
-import { boxMask, decodePng, encodePng, figuresOf, lightness, measure, parse, report, run, sheet } from '../../plugins/render-pipeline/scripts/frame-values.mjs'
+import { boxMask, compare, decodePng, diffPicture, encodePng, figuresOf, lightness, measure, parse, report, reportCompare, run, runCompare, sheet } from '../../plugins/render-pipeline/scripts/frame-values.mjs'
 
 const script = fileURLToPath(new URL('../../plugins/render-pipeline/scripts/frame-values.mjs', import.meta.url))
 const W = 80
@@ -156,5 +156,82 @@ test('the command line names what is missing and never fails a frame', () => {
     shot('full.mask.png', () => 255)
     shot('full.png', stones)
     assert.match(report(run(parse([join(dir, 'calm.png'), join(dir, 'full.png')]))), /1 with no ground beside it, not measured/)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+const colour = (paint) => { const b = Buffer.alloc(W * H * 3); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) b.set(paint(x, y), (y * W + x) * 3); return decodePng(encodePng(W, H, 3, b)) }
+
+test('a comparison names the place, the share and the direction of a change', () => {
+  const plain = decodePng(png(() => 120))
+  const patch = compare(plain, decodePng(png((x, y) => (inFigure(x, y) ? 90 : 120))))
+  assert.deepEqual(patch.box, [30, 20, 15, 25])
+  assert.equal(patch.darker, (15 * 25) / (W * H))
+  assert.equal(patch.touched, patch.darker)
+  assert.equal(patch.lighter, 0)
+  assert.ok(patch.mean < -10 && Math.abs(patch.mean - patch.most) < 1e-9)
+  const both = compare(plain, decodePng(png((x) => (x < 8 ? 60 : x >= 72 ? 200 : 120))))
+  assert.equal(both.lighter, both.darker)
+  assert.deepEqual(both.box, [0, 0, W, H])
+})
+
+test('the same frame twice is said to be the same, a change of colour alone is not', () => {
+  const plain = colour(() => [120, 120, 120])
+  assert.equal(compare(plain, plain).touched, 0)
+  const tinted = compare(plain, colour(() => [131, 117, 113]))
+  assert.equal(tinted.touched, 1)
+  assert.equal(tinted.box, null, 'light and dark stayed')
+  const say = (r) => reportCompare({ before: 'a', after: 'b', notes: [], ...r })
+  assert.match(say(compare(plain, plain)), /the same, pixel for pixel/)
+  assert.match(say(tinted), /100\.00% of the pixels differ at all, 0\.00% by more than 1 L\*[\s\S]*in colour or too small/)
+})
+
+test('one colour channel that runs full is reported, although the picture is far from white', () => {
+  const r = compare(colour(() => [200, 80, 40]), colour((x) => [x < 40 ? 255 : 200, 80, 40]))
+  assert.deepEqual(r.full[0], { channel: 'red', before: 0, after: 0.5 })
+  assert.match(reportCompare({ before: 'a', after: 'b', notes: [], ...r }), /red at its limit of 255: 0\.00% before, 50\.00% after/)
+  assert.doesNotMatch(reportCompare({ before: 'a', after: 'b', notes: [], ...r }), /green at its limit/)
+})
+
+test('frames with and without an alpha channel can be compared, frames of two sizes cannot', () => {
+  const rgb = colour(() => [10, 20, 30])
+  const rgba = { ...rgb, bpp: 4, bytes: Buffer.from(Array.from({ length: W * H }, () => [10, 20, 30, 7]).flat()) }
+  assert.equal(compare(rgb, rgba).touched, 0)
+  assert.throws(() => compare(rgb, decodePng(png(() => 0, 40, 30))), /differ in size: 80 x 60 and 40 x 30/)
+  assert.throws(() => diffPicture(rgb, decodePng(png(() => 0, 40, 30))), /differ in size/)
+})
+
+test('the picture of a comparison shows lighter in orange, darker in blue and the rest in grey', () => {
+  const { bytes, bpp } = decodePng(diffPicture(decodePng(png(() => 120)), decodePng(png((x) => (x < 10 ? 60 : x >= 70 ? 220 : 120)))))
+  const at = (x) => [...bytes.subarray((30 * W + x) * bpp, (30 * W + x) * bpp + 3)]
+  const [darker, same, lighter] = [at(2), at(40), at(75)]
+  assert.ok(darker[2] > darker[0] + 60)
+  assert.ok(lighter[0] > lighter[2] + 60)
+  assert.equal(new Set(same).size, 1)
+})
+
+test('--compare takes two frames, writes only where it is told to and judges nothing', () => {
+  assert.throws(() => parse(['--compare', 'a.png']), /takes two frames/)
+  assert.throws(() => parse(['--compare', 'a.png', 'b.png', '--step', '5']), /with --diff and --json only/)
+  assert.throws(() => parse(['a.png', '--diff', 'd.png']), /--diff belongs to --compare/)
+  const dir = mkdtempSync(join(tmpdir(), 'frame-compare-'))
+  try {
+    const [before, after, out] = ['before.png', 'after.png', 'diff.png'].map((name) => join(dir, name))
+    writeFileSync(before, png(() => 120))
+    writeFileSync(after, png((x, y) => (inFigure(x, y) ? 90 : 120)))
+    const text = execFileSync('node', [script, '--compare', before, after, '--diff', out], { encoding: 'utf8' })
+    assert.match(text, /7\.81% got darker/)
+    assert.match(text, /inside 15 x 25 px at 30,20/)
+    assert.match(text, /not whether it is better/)
+    assert.equal(readFileSync(out).readUInt32BE(16), W)
+    assert.equal(JSON.parse(execFileSync('node', [script, '--compare', before, after, '--json'], { encoding: 'utf8' })).box[0], 30)
+    assert.throws(() => runCompare(parse(['--compare', before, after, '--diff', after])), /would overwrite an input file/)
+    const untouched = readFileSync(after)
+    symlinkSync(after, join(dir, 'second-name.png'))
+    linkSync(after, join(dir, 'hard-link.png'))
+    for (const name of ['second-name.png', 'hard-link.png']) {
+      assert.throws(() => runCompare(parse(['--compare', before, after, '--diff', join(dir, name)])), /would overwrite an input file/, name)
+      assert.throws(() => run(parse([after, '--sheet', join(dir, name)])), /would overwrite an input file/, name)
+    }
+    assert.ok(readFileSync(after).equals(untouched), 'the input is untouched')
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })

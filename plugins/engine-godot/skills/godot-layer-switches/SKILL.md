@@ -13,8 +13,8 @@ This skill lists where the off and on switch of each visual layer usually is in 
 test of a layer, the same frame captured with the layer off and on, then has something to flip.
 
 Written against Godot 4. Godot 3 uses other node and property names; do not carry these over to a
-Godot 3 project. The names below were written from general knowledge of the engine. They were not
-run against any project while this skill was written. None of them is a reason to change the
+Godot 3 project. The names, off values and renderers below were read in the manual, the class reference
+and the source of Godot 4.8 on 2026-12-31. They were not run. None of them is a reason to change the
 project's engine version.
 
 Source notes: step 4 of the driving and flight test route (turn the effect off and compare with the
@@ -23,21 +23,41 @@ same frame).
 ## Where the switches are
 
 Most full-screen layers are properties of the `Environment` resource used by the scene's
-`WorldEnvironment` node. Which of them are available depends on the rendering method the project
-uses.
+`WorldEnvironment` node. The rendering method decides which of them draw at all: a layer outside its
+column is left out of the picture, with one warning in the log of a debug build for most of them. A web export always uses Compatibility.
 
-| Layer | Switch |
-| --- | --- |
-| Directional shadow | `shadow_enabled` on the `DirectionalLight3D`; `cast_shadow` on each mesh instance |
-| Contact darkening | `ssao_enabled` on the `Environment` |
-| Environment light | The sky and ambient light settings of the `Environment` |
-| Fog | `fog_enabled` and `volumetric_fog_enabled` on the `Environment` |
-| Normal map, metalness, roughness | `normal_enabled` with `normal_texture`, `metallic`, `roughness` on `StandardMaterial3D` |
-| Instancing | `MultiMeshInstance3D` with a `MultiMesh` resource |
-| Screen-space reflections | `ssr_enabled` on the `Environment` |
-| Bloom | `glow_enabled` on the `Environment` |
-| Tone mapping and grading | `tonemap_mode` and `adjustment_enabled` on the `Environment` |
-| Particles | `GPUParticles3D` or `CPUParticles3D`; `emitting` is the switch, `lifetime` sets how long a particle lives |
+| Layer | Switch; off is `false` unless named | Forward+ | Mobile | Compatibility |
+| --- | --- | --- | --- | --- |
+| Shadow of a light | `shadow_enabled` on the light | yes | yes | yes |
+| Shadow of one mesh | `cast_shadow` on the instance; off is `SHADOW_CASTING_SETTING_OFF` | yes | yes | yes |
+| Contact shadow of the sun, new in 4.8 | `shadow_contact_shadows_allow` on the light; the project setting `rendering/lights_and_shadows/contact_shadow/enabled` is off by default | yes | no | no |
+| Contact darkening | `ssao_enabled` | yes | no | since 4.6 |
+| Environment light | `ambient_light_source` and `reflected_light_source`; off is `AMBIENT_SOURCE_DISABLED` and `REFLECTION_SOURCE_DISABLED` | yes | yes | yes |
+| Fog | `fog_enabled` | yes | yes | yes |
+| Fog that catches light | `volumetric_fog_enabled` | yes | no | no |
+| Bounced light at run time | `sdfgi_enabled`, `ssil_enabled`; for a `VoxelGI` node `visible` | yes | no | no |
+| Baked light | `light_data` on the `LightmapGI`; off is `null` | yes | yes | yes |
+| Reflection of a room | `visible` on the `ReflectionProbe` | yes | yes | yes |
+| Screen-space reflections | `ssr_enabled` | yes | no | no |
+| Bloom | `glow_enabled` | yes | yes | simpler |
+| Tone mapping | `tonemap_mode`; off is `TONE_MAPPER_LINEAR`, the default | yes | yes | yes |
+| Grading | `adjustment_enabled` | yes | yes | yes |
+| Automatic exposure | `auto_exposure_enabled` on the `CameraAttributes`; keep it off in both frames of a pair | yes | no | no |
+| Normal map, metalness, roughness | `normal_enabled` with `normal_texture`, `metallic`, `roughness` on `StandardMaterial3D` | yes | yes | yes |
+| Instancing | `MultiMeshInstance3D` with a `MultiMesh` resource; `visible` | yes | yes | yes |
+| Particles | `visible` on the `GPUParticles3D` or `CPUParticles3D`. `emitting` stops new ones only; those in the air stay for up to `lifetime` | yes | yes | yes |
+| 2D light | `enabled` on the `Light2D`; a `CanvasModulate` node darkens the scene for it | yes | yes | yes |
+
+Four switches change more than their layer in 4.8:
+
+- **A shadow in Compatibility.** Where ambient light or another lamp also falls, a surface gets brighter when a light's
+  shadow is switched on. A web build therefore looks brighter than the same scene in Forward+. Judge light in the
+  rendering method the game ships with; `--rendering-driver opengl3` shows Compatibility on a desktop.
+- **Fog under a sky.** `fog_enabled` also changes the reflections and the ambient light that come from the sky. With
+  `fog_sky_affect` at 0 in both frames the pair is clean.
+- **Bloom, contact darkening and grading in Compatibility.** The first of them that is switched on moves the tone curve
+  behind the light passes, so what lamps with shadows light changes too, unless the tone curve is Linear.
+- **`cast_shadow`.** A mesh that casts no shadow still throws contact shadows where those are on.
 
 ## Do this
 
@@ -66,7 +86,7 @@ uses.
 | Check | Expected |
 | --- | --- |
 | The name of the switch | found in the project or in the installed engine before it was used |
-| Switch off, same view | the layer is gone and nothing else in the frame changed |
+| Switch off, same view | the layer is gone. Anything else that changed is explained by one of the four cases above, or the pair is not clean |
 | Switch on, same view | the layer is back |
 | `project.godot` | the engine version and the rendering method are unchanged |
 
@@ -76,8 +96,8 @@ not seen.
 ## Common mistakes
 
 - Carrying a Godot 4 name over to a Godot 3 project.
-- Promising a layer before reading the rendering method. Not every `Environment` property is
-  available in every method.
+- Promising a layer before reading the rendering method. Volumetric fog, screen-space reflections and
+  bounced light at run time draw in Forward+ only.
 - Guessing a replacement when a name is missing from the installed version.
 - Taking the off and on frames from two different views.
 - Expecting the editor bridge to take the frame. None of its tools captures the screen.

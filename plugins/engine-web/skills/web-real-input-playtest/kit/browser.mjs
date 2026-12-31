@@ -12,12 +12,12 @@
 //
 // The browser, its profile and the server are gone when play() returns, also after an error. For the
 // project's own pages only: some of the switches below lower the browser's protection.
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { homedir, tmpdir } from 'node:os'
-import { dirname, extname, join, resolve, sep } from 'node:path'
+import { basename, dirname, extname, join, resolve, sep } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 
 const ANSWER_LIMIT = 30000 // ms: a page stuck in an endless loop never answers
@@ -151,9 +151,14 @@ function start(path, args) {
     }
   })
 
-  const kill = () => { try { if (ownGroup) process.kill(-child.pid, 'SIGKILL'); else child.kill('SIGKILL') } catch { /* it has already ended */ } }
-  // Chromium's crash handler has a group of its own and may still write while it ends, which brings
-  // the folder back. So the folder has to stay away. Nothing can be awaited while a process exits.
+  const kill = () => {
+    try { if (ownGroup) process.kill(-child.pid, 'SIGKILL'); else child.kill('SIGKILL') } catch { /* it has already ended */ }
+    // Chromium's crash handler has a group of its own and may still write when the browser is gone, on a busy
+    // machine after the folder was removed. It is found by the folder's name, which no other process carries.
+    if (ownGroup) spawnSync('pkill', ['-KILL', '-f', basename(profile)], { stdio: 'ignore' })
+  }
+  // Without pkill the handler may bring the folder back, so the folder has to stay away. Nothing can be
+  // awaited while a process exits.
   const remove = () => {
     for (let away = 0, tries = 0; away < 2 && tries < 20; tries++) {
       rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })

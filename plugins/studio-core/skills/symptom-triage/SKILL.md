@@ -45,6 +45,7 @@ Symptoms the document has no row for, and the skill that owns each:
 | A press is lost or counts twice around a hit | `hit-feel:input-through-freeze` |
 | The game hangs, or the controls or the camera stay away, after a cutscene was watched or skipped | `cutscenes:cutscene-contract` |
 | A world of cubes is slow, has holes or cracks at chunk borders, stops at every dig, or lets the player fall through | `game-genres:voxel-game` |
+| Feet slide, a figure jumps between two moves, flashes a stiff pose or stands frozen in one | `character-motion:figure-motion` |
 | Time is wrong after pause and resume | `hit-feel:hitstop-and-time` |
 | An arrow or another fast body passes through a wall | upstream `gamedev:physics-tuning` |
 | A target takes damage after it died, or from an attacker that died | `hit-feel:hit-event-contract` |

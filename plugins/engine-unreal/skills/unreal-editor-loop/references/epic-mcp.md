@@ -59,6 +59,8 @@ The steps of the loop, each with its toolset:
 | Save | `EditorToolset.AssetToolset` `SaveAsset`, `EditorToolset.LevelToolset` `SaveCurrentLevel`. Nothing is saved by itself |
 | Python | `editor_toolset.toolsets.python_scripting.PythonScriptingTools` `execute_python` with `{"script": {"content": "...", "language": "Python"}}`. Call `read_me` of the same toolset once before: it explains `await call_tool(...)` inside a script; `search_symbols` looks up the API |
 
+- For figures: `AnimBlueprintToolset` reads and edits the graph of an Animation Blueprint, the IK Rig plugin has tools for retargeting.
+  `AnimationAssistantToolset` is about Control Rig and Sequencer only (all read, not run; `animation.md`).
 - An object is named as `{"refPath": "/Game/Dir/Name.Name"}`.
 - Some calls fail as a success with an empty answer. Read back after writing.
 - Send writes one after another. Epic's page says that calls must not overlap.
@@ -80,7 +82,7 @@ Give it a port of its own (that option is read, a port in the `.ini` file was ru
 land in the editor the user has open. Before `ExitEditor`, ask for the current level and make sure that it is the editor you started.
 
 On the Mac it was run on, the first start took a call after about a minute, later ones after 14 to 29 s. Nothing is drawn, so no
-capture works.
+capture works, and joints of a figure are probably not refreshed either (`animation.md`; read in the source, not run).
 Save, then leave with `ExitEditor`: the console command `QUIT_EDITOR` drops unsaved work without a word. Ask the user before you start an
 editor, and never close one that you did not start.
 

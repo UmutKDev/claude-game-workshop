@@ -49,6 +49,9 @@ texture or sound missing" (posts 13 and 16), and the tools-table row for Poly Ha
 For axes, units, normal-map convention, PBR input names and file format per engine, read
 `${CLAUDE_SKILL_DIR}/references/engine-conventions.md`. Read the rows for the target engine only.
 
+A figure that moves has more to check: clips that are missing, begin late or stand still, and how a script writes clips
+that survive the export. Read `${CLAUDE_SKILL_DIR}/references/clips.md` before the first key is set.
+
 ## The seven checks
 
 | Check | In Blender, before export | In the engine, after import | What the player notices when it is wrong |
@@ -94,3 +97,4 @@ check: if the engine was not opened, every "after import" row is unrun, and the 
 - Expecting procedural shader nodes to arrive in the engine. Only image textures travel.
 - Choosing texture size by the largest download instead of by size on screen.
 - Writing "import verified" from Blender values alone.
+- Setting keys before the frames for each second are set. A new scene stands at 24.

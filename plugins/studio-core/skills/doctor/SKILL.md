@@ -58,7 +58,7 @@ not a reason to stop.
    number of entries, captures or lines.
 5. Skills of this marketplace: look at your own available skill list. For each plugin report whether
    any of its skills is listed: `studio-core`, `studio-team`, `render-pipeline`, `hit-feel`,
-   `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes`, `game-genres`, `engine-godot`, `engine-unity`,
+   `game-audio`, `asset-pipeline`, `perf-budget`, `cutscenes`, `game-genres`, `character-motion`, `engine-godot`, `engine-unity`,
    `engine-unreal`, `engine-web`, `blender-bridge`, `gen-media`. A discipline without the engine plugin for the
    project's engine still works; say that the engine's own form of its skills is not reachable.
 6. Upstream skills: in the same list look for names that start with `gamedev:` and `threejs-skills:`.

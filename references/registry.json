@@ -1119,6 +1119,213 @@
         "Not named in the source document. It was added with the voxel work; it was read on 2026-12-31, nothing was installed or run.",
         "Over 400 city models in .vox. The figures have no bones. Unchanged since 2018."
       ]
+    },
+    {
+      "id": "mesh2motion",
+      "name": "Mesh2Motion",
+      "url": "https://github.com/Mesh2Motion/mesh2motion-app",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": [
+        "asset-pipeline",
+        "gen-media"
+      ],
+      "pin": "342da14956893dab0d2a4687588c2ce09f423e01",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-11-29T15:22:23Z",
+      "license": "MIT for the code, CC0 for its models, rigs and clips",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
+        "A tool in the browser, also as a program: https://mesh2motion.org. Skeletons for people and several animals, over 170 clips, GLB and FBX out.",
+        "Its README names GLB and glTF only; FBX stands in the news of its site."
+      ]
+    },
+    {
+      "id": "kinesia",
+      "name": "Kinesia",
+      "url": "https://github.com/flyaurelien/kinesia",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "asset-pipeline",
+      "pin": "cbeb50c8517973ce2237d2328ba399c4b990011b",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-20T09:01:02Z",
+      "license": "CC0 for its own code; the models keep their licences",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
+        "Motion from one video. Inside runs SAM 3D Body of Meta, under the SAM License of 2025-11-19: sold products allowed, military use not.",
+        "Apple chips with 32 GB or more; slower there and not measured by its author."
+      ]
+    },
+    {
+      "id": "ardy-macos-tools",
+      "name": "ardy-macos-tools",
+      "url": "https://github.com/trev222/ardy-macos-tools",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "asset-pipeline",
+      "pin": "2ac0d51b3d7df28a1b5f9339017cade32cb47531",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-08-22T13:38:44Z",
+      "license": "Read in its README: weights of ARDY under the NVIDIA Open Model terms, code Apache-2.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
+        "Motion from text on Apple chips. Writes JSON, no GLB and no FBX, and leaves out the step that reduces sliding feet.",
+        "Its author measured 1.9 to 3.6 s for 4 seconds of motion on an M5 Max with 128 GB, and 146 to 260 s for the first call."
+      ]
+    },
+    {
+      "id": "kaykit-character-animations",
+      "name": "KayKit Character Animations",
+      "url": "https://kaylousberg.itch.io/kaykit-character-animations",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "asset-pipeline",
+      "license": "CC0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
+        "161 clips on two rigs, FBX and glTF. The Blender files are a paid tier."
+      ]
+    },
+    {
+      "id": "100style",
+      "name": "100STYLE",
+      "url": "https://www.ianxmason.com/100style/",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "asset-pipeline",
+      "license": "CC BY 4.0",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
+        "Over 4 million frames of walking and running in 100 manners, BVH, one actor. Clips begin and end in a T-pose."
+      ]
+    },
+    {
+      "id": "animatica",
+      "name": "Animatica Choreographer",
+      "url": "https://animatica.ai/",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "asset-pipeline",
+      "license": "Terms of the service",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
+        "A Blender add-on that makes motion with Kimodo in its cloud. 10 generations a month on the free plan; sold games allowed on every plan by its terms."
+      ]
+    },
+    {
+      "id": "rokoko",
+      "name": "Rokoko",
+      "url": "https://www.rokoko.com/",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "asset-pipeline",
+      "license": "Terms of the service",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
+        "Free plan: 30 seconds of video and 5 text clips a month, with FBX export."
+      ]
+    },
+    {
+      "id": "cascadeur",
+      "name": "Cascadeur",
+      "url": "https://cascadeur.com/",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "asset-pipeline",
+      "license": "Commercial program",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
+        "The free plan is non-commercial and saves only its own files. Indie is for users below 100,000 USD of revenue or funding a year."
+      ]
+    },
+    {
+      "id": "three-zoo",
+      "name": "three-zoo",
+      "url": "https://github.com/jango-git/three-zoo",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "1de9d3679654a4131fa259e74dfad23c84697168",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-22T12:54:02Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
+        "Foot placement and leg solvers for three.js. Version 0.18.0 declares three below 0.188."
+      ]
+    },
+    {
+      "id": "three-vrm",
+      "name": "three-vrm",
+      "url": "https://github.com/pixiv/three-vrm",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-web",
+      "pin": "d381848d37a6342b9e4b0c1dc94a91e0d0b95648",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-22T07:53:11Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
+        "Only its package three-vrm-springbone is named, for hair and cloth. Made for VRM figures; it keeps state and needs a reset."
+      ]
+    },
+    {
+      "id": "godot-vertex-animation-textures",
+      "name": "Godot Vertex Animation Textures",
+      "url": "https://github.com/antzGames/Godot_Vertex_Animation_Textures_Plugin",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "7659ea7eca6b4df443dc2c2b9b6367020fdab60f",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-10-05T00:03:00Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
+        "Crowds with baked clips."
+      ]
+    },
+    {
+      "id": "aseprite",
+      "name": "Aseprite",
+      "url": "https://github.com/aseprite/aseprite",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "character-motion",
+      "pin": "7a2e5d1f9af0169a8ba1eb0fdd831247c7fb6487",
+      "pinned_ref": "HEAD of the default branch on 2026-12-31",
+      "commit_date": "2026-12-28T19:57:30Z",
+      "license": "Commercial program; games made with it may be sold",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on animation; it was read on 2026-12-31, nothing was installed or run.",
+        "Its command line writes a sheet and the times of its frames without a window. Read, not run."
+      ]
     }
   ],
   "cited_only": [

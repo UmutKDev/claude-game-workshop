@@ -84,9 +84,14 @@ Why each part is there. Each one changes the count or the place of the effect:
 
 ## Active frames
 
-Call `begin_attack()` at the first active frame and `end_attack()` at the last. A Call Method track
-in the attack's `AnimationPlayer` animation keeps both tied to the animation. If the attack can be
-interrupted (stagger, death, scene change), call `end_attack()` there too.
+Call `begin_attack()` at the first active frame and `end_attack()` at the last, from the attack's own
+count of physics steps. If the attack can be interrupted (stagger, death, scene change), call
+`end_attack()` there too. A Call Method track in the attack's animation can call both, with three
+traps (read in the source of 4.8): a clip that is fading out still calls it, so an attack that was
+broken off can open the hitbox again; the call comes at the end of the step; and near the end of a
+clip that does not loop, in an `AnimationTree`, a key can come twice at a low frame rate
+([issue 112860](https://github.com/godotengine/godot/issues/112860)). So let the method ask whether
+this attack still runs, and ignore every other call.
 
 The swing sound and the weapon trail start in `begin_attack()`, as SKILL.md step 7 says.
 

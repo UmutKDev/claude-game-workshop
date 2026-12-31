@@ -16,6 +16,7 @@ contract, frame capture, the switches of the visual layers and cutscenes. It shi
 | Godot side of `render-pipeline` | `godot-layer-switches`; `references/camera.md` of `godot-run-fix-loop` for cameras, read and not run |
 | Godot side of `cutscenes` | `references/cutscene.md` of `godot-run-fix-loop`, with a scene player and a skip test in GDScript |
 | Godot side of `game-genres` | `references/voxels.md` of `godot-run-fix-loop`: games made of cubes, read in the documentation and not run |
+| Godot side of `character-motion` | `references/animation.md` of `godot-run-fix-loop`: figures that move, read in the source of 4.8 and not run |
 
 None of the discipline plugins is needed for these skills. When one is installed, the skill loads
 its engine-neutral method; when it is not, the skill names it as a suggestion and continues.

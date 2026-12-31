@@ -36,6 +36,7 @@ contents are not sent. `unity analytics opt-out` and `DO_NOT_TRACK=1` switch it 
 | Play mode | `unity command editor.playmode start`, `... stop` |
 | A key | `unity command runtime simulate_key --key Enter --action down`, then `--action up` |
 | A still | `unity command capture game_view --output-path game-records/frames/x.png`. Overlay UI is in it only in play mode |
+| Clips and controllers | the `animation.clip` and `animation.animator` commands read and write both. None for blend trees, masks, IK Pass or Write Defaults (`animation.md`) |
 | Tests | `unity command test run --mode playmode --async-tests true --wait`. The project needs the Test Framework |
 
 A still at a scene time, put together from the parameter tables and not run:

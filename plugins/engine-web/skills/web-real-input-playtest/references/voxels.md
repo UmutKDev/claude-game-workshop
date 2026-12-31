@@ -51,8 +51,8 @@ A small closed world needs no worker: a chunk of 32 takes one or two millisecond
 - The player: a box against the numbers. No physics library.
 - Loose pieces: [Rapier](https://github.com/dimforge/rapier) (Apache-2.0), npm `@dimforge/rapier3d-compat`, has a collider made of voxels: `ColliderDesc.voxels(cells, size)`,
   `collider.setVoxel(x, y, z, filled)`. **In 0.20.0 and 0.21.0 a ball that crosses the border of such a collider ends the physics with `RuntimeError: unreachable`** (run in Node;
-  [open report](https://github.com/dimforge/rapier/issues/1046)). Boxes, capsules and convex hulls ran through. So take 0.19.3, where the same balls ran through (its file for an import map is `rapier.mjs`; from
-  0.20.0 on it is `dist/rapier.mjs`), or give no body a `ball` collider. Neighbouring voxel colliders need `combineVoxelStates` once and `propagateVoxelChange` after each `setVoxel`, or
+  [open report](https://github.com/dimforge/rapier/issues/1046)). Boxes, capsules and convex hulls ran through. So give a round piece `ColliderDesc.capsule(0, r)` in place of `ball(r)`. In 0.19.3 the balls ran through (its file for an import map is
+  `rapier.mjs`; from 0.20.0 on it is `dist/rapier.mjs`), but every loose piece there needs `setCcdEnabled(true)`: without it 32 of 60 boxes thrown down at 20 m/s fell through a layer of 10 cm cubes. More in `engine-web:web-physics`. Neighbouring voxel colliders need `combineVoxelStates` once and `propagateVoxelChange` after each `setVoxel`, or
   bodies trip at the border. Splitting off pieces is your own work.
 - Fixed steps, and a cap on the time of one frame: a tab that was in the background comes back with one very long frame. When a step itself is slow, do one and let the game run slower: catching up with
   three slow steps makes the next frame slower still.
@@ -79,4 +79,4 @@ materials. A `.glb` made beforehand is smaller and keeps the names.
 [Voxel geometry](https://threejs.org/manual/#en/voxel-geometry), [freeing objects](https://threejs.org/manual/pages/how-to-dispose-of-objects.html), [BatchedMesh](https://threejs.org/docs/pages/BatchedMesh.html) and
 [what WebGPU makes of it](https://github.com/mrdoob/three.js/pull/35259), [WebGPURenderer](https://threejs.org/manual/pages/webgpurenderer.html),
 [VOXLoader](https://github.com/mrdoob/three.js/blob/dev/examples/jsm/loaders/VOXLoader.js); [SharedArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer);
-[changes of rapier.js](https://github.com/dimforge/rapier.js/blob/master/CHANGELOG.md); a voxel survival game on three.js to look at: [Highvale](https://discourse.threejs.org/t/highvale-a-voxel-survival-game-on-three-js-webgpu-playable-in-the-browser/95701).
+[changes of rapier.js](https://github.com/dimforge/rapier/blob/master/bindings/typescript/CHANGELOG.md); a voxel survival game on three.js to look at: [Highvale](https://discourse.threejs.org/t/highvale-a-voxel-survival-game-on-three-js-webgpu-playable-in-the-browser/95701).

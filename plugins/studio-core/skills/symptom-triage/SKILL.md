@@ -47,7 +47,8 @@ Symptoms the document has no row for, and the skill that owns each:
 | A world of cubes is slow, has holes or cracks at chunk borders, stops at every dig, or lets the player fall through | `game-genres:voxel-game` |
 | Feet slide, a figure jumps between two moves, flashes a stiff pose or stands frozen in one | `character-motion:figure-motion` |
 | Time is wrong after pause and resume | `hit-feel:hitstop-and-time` |
-| An arrow or another fast body passes through a wall | upstream `gamedev:physics-tuning` |
+| A fast body passes through a wall, crates fly off, or things fall faster or slower on another computer | `engine-web:web-physics`, `engine-unreal:unreal-physics`; other engines upstream `gamedev:physics-tuning` |
+| In a browser game things hop on flat ground or fall through it, or a figure cannot walk on a lift | `engine-web:web-physics` |
 | A target takes damage after it died, or from an attacker that died | `hit-feel:hit-event-contract` |
 | The phone gets hot or the battery drains | `perf-budget:frame-budget` |
 | Shadows flicker | `render-pipeline:light-and-grounding` |

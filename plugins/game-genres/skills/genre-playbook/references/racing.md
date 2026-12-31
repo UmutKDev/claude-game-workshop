@@ -60,7 +60,7 @@ and pure grip racers skip 4.
 | Turning circle, radius | kart: 2 m standing, 7.5 m at 10 m/s, 15 m at 25 m/s, 30 m at 45 m/s (over 25 only with a boost). Car: 19 m at 28 m/s, 71 m at 55 m/s, in a slide at that speed 30 to 56 m | kart: the same, its medium and heavy karts turn 15 and 30 percent wider; car: worked out from the rule of the trial game with 55 m/s |
 | Keys, from straight to full steering | about 0.09 s to half, another 0.14 s to full (0.23 s in all), 0.1 s back | SuperTuxKart, worked out from its rule |
 | Slide of a kart that pays a boost | 1.0 s of slide gives +4.5 m/s for 3 s; 3.0 s gives +6.5 m/s for 4 s. With three stages the boosts themselves last about 0.6, 1.7 and 2.6 s | SuperTuxKart; the three lengths from Mario Kart 8 Deluxe, a wiki of players after a Nintendo tutorial. How long one must slide for each was not found |
-| Spring and damper of a wheel | 35,000 N/m and 4,500 N s/m for a car of 1,500 kg; scale both with the mass | defaults published by the maker of Unity; they hold wherever units are metres and kilograms |
+| Spring and damper of a wheel | 35,000 N/m and 4,500 N s/m for a car of 1,500 kg; scale both with the mass. Rapier, cannon-es, Bullet and Godot (4.8) multiply by the mass themselves: there enter about 23 and 3, whatever the car weighs | defaults published by the maker of Unity; the second pair is the first divided by 1,500 kg |
 | Track | 14 m wide for six cars that touch (own judgement); for one line a lane 1.6 cars wide, shoulder 0.5 to 0.75 cars; a lap of 40 to 70 s, a side path less than 1 s faster or slower | widths: a designer's analysis of Maximum Tune, Initial D, Daytona USA and Gran Turismo; laps: SuperTuxKart's guide for track makers |
 | Wished distance of rivals | in a race of three minutes: the first from 95 m ahead to 14 ahead, the last from 10 ahead to 45 behind, the others between them, over 80 percent of the race. Then help fades to zero. Pure's are too wide for so short a race: front group 500 m ahead to 0, middle 250 ahead to 250 behind, back 0 to 500 behind | the trial game with the help of 13 percent; Pure, published by its developer |
 | Medals | gold 106, silver 120, bronze 150 percent of the time driven by the maker of the track | Trackmania's editor, a wiki of players |
@@ -77,14 +77,16 @@ and pure grip racers skip 4.
 | The player says or does | Cause | Cure |
 | --- | --- | --- |
 | "It tips over in every corner" | centre of mass too high | lower it to the height of the wheel centres, press the car down more with speed |
-| Bumps throw the car into the air | springs too stiff for the mass, or the mass was left at 1 | a real mass, the springs above scaled to it, then more damping until one bounce is left |
+| Bumps throw the car into the air | springs too stiff for the mass, or the mass was left at 1 | a real mass, the springs from the table above, then more damping until one bounce is left |
 | The parked car trembles | slip is a division by speed, so near zero small noise becomes a large force | below 1 to 3 m/s (own judgement) blend to a plain rule that removes sideways speed |
+| The parked car creeps down a slope, or ignores the reverse key | a car on springs that is never allowed to sleep slides on; one that sleeps does not hear the wheels (seen in Rapier) | with all wheels on the ground, no key held and below walking pace: speed to zero and let it sleep. In the step in which a key is pressed: speed to zero again, then wake it, or it hops |
 | "On my computer it drives differently" | force or grip is applied for each drawn frame | all driving in the fixed step, grip as a loss per second, smoothing only in the picture |
 | Everybody hits the wall in the same corner | the straight before it is too fast, or a rise hides it | an easier bend in front, a wider exit, signs on the outside |
 
 ## Tests
 
-- Play one recorded list of inputs at 30 and at 144 drawn frames per second: lap times differ by less than 0.01 s.
+- Play one recorded list of inputs at 30 and at 144 drawn frames per second: lap times differ by less than 0.01 s. Record each input with the number of the
+  fixed step; recorded by the second, the same list moved a crate half a metre differently and gave a false alarm.
 - Hold full steering at 40, 70 and 100 percent of the top speed, without a slide: the radius grows with speed and is within 10 percent of the table in
   the project.
 - Drive the gates in order, backwards, with one left out, and stand still across the line: only the first gives a lap.

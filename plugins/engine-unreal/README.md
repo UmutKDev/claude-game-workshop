@@ -2,7 +2,7 @@
 
 The home of everything about Unreal Engine in this marketplace: a one-change editor loop over MCP, and
 the Unreal side of each discipline, which is the hit contract, frame capture, the switches of the visual layers
-and cutscenes.
+and cutscenes, and physics that a script can try without a window.
 
 | Your engine | The way to the editor | What you do |
 | --- | --- | --- |
@@ -33,6 +33,7 @@ Either way `studio-core` comes with it: every skill here starts from `studio-cor
 | --- | --- |
 | Editor bridge (MCP) | the `unrealclaude` server, configured in `plugin.json` |
 | Editor loop | `unreal-editor-loop` |
+| Physics | `unreal-physics`: the same behaviour at every frame rate, fast balls, crates, restart, the settings that nothing reads, and `kit/physics_trial.py`, which ran in 5.9.0 on macOS |
 | Unreal side of `hit-feel` | `unreal-hit-overlaps`, with the weapon component and the hit point and normal |
 | Unreal side of `perf-budget` | `unreal-frame-capture` |
 | Unreal side of `render-pipeline` | `unreal-layer-switches`; `references/camera.md` of `unreal-editor-loop` for cameras. What ran is marked |

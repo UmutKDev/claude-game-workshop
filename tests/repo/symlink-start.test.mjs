@@ -13,6 +13,8 @@ const CASES = [
   ['plugins/studio-core/scripts/engine-detect.mjs', [], 0],
   ['plugins/perf-budget/scripts/perf-log.mjs', [], 2],
   ['plugins/game-audio/scripts/audio-measure.mjs', [], 2],
+  ['plugins/game-audio/scripts/audio-check.mjs', [], 2],
+  ['plugins/game-audio/scripts/blind-listen.mjs', [], 2],
   ['plugins/asset-pipeline/scripts/asset-ledger.mjs', [], 2],
   ['plugins/gen-media/scripts/gpu-preflight.mjs', [], 0],
   ['plugins/cutscenes/scripts/scene-check.mjs', [], 2],

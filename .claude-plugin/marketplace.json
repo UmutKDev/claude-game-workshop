@@ -72,7 +72,7 @@
     {
       "name": "game-audio",
       "source": "./plugins/game-audio",
-      "description": "Impact sound layering, loudness and high-band measurement with FFmpeg, level-matched A/B listening, and a check that the contact sound lands on the contact frame.",
+      "description": "Impact sound layering, loudness measurement with FFmpeg, a check for broken sound files, blind A/B listening at equal loudness, and a check that the contact sound lands on the contact frame.",
       "category": "game-dev",
       "tags": [
         "audio",

@@ -1,8 +1,8 @@
 ---
 name: measure-audio
 description: >-
-  Measures one audio or video file with the plugin's script and explains loudness, level above 1.8
-  kHz and the loudest moments in plain words. Writes no file.
+  Measures one audio or video file, looks for faults such as a cut end or clipping, and explains the
+  loudness and the loudest moments in plain words. Writes no file.
 disable-model-invocation: true
 argument-hint: "<file> [segments]"
 ---
@@ -32,11 +32,14 @@ example `2-5.8,6-11.25`. Decimals take a dot; the comma separates segments.
    a `--highpass` that is not a number above 0 and below 12000): show the script's one-line message
    and stop. Exit code 2 means wrong usage, for example `unknown option --hihgpass for measure`:
    correct the arguments and run once more.
-4. Show the output as printed, then explain it with the table below.
-5. State the limits in the same reply. Use the four sentences under "Always say".
-6. If the user wants a before and after, measure both files with the same segments and subtract
+4. For a sound file of the game, not a recording of play, look for faults as well:
+   `node "${CLAUDE_PLUGIN_ROOT}/scripts/audio-check.mjs" "<file>"`, with `--loop` for one that repeats. Exit code 1 with a line
+   `fault` means the file is broken. Each line says what is wrong and what helps.
+5. Show the output as printed, then explain it with the table below.
+6. State the limits in the same reply. Use the four sentences under "Always say".
+7. If the user wants a before and after, measure both files with the same segments and subtract
    row from row. For a decision between two versions, tell the user they can run
-   `/game-audio:ab-compare <a> <b>`.
+   `/game-audio:ab-compare <now> <new>`.
 
 The band edge can be moved with `--highpass <Hz>` and the result printed as JSON with `--json`. Use
 them only when the user asks; the default edge is 1800 Hz, the value the source notes used.
@@ -46,23 +49,26 @@ them only when the user asks; the default edge is 1800 Hz, the value the source 
 Example output, from a synthetic three-second test capture. Its numbers are not targets.
 
 ```text
-capture.wav  (3.00 s, measured at 24000 Hz mono)
-  loudness -15.45 LUFS   range 1.5 LU   true peak -1.27 dBTP
-  loudest 100 ms window starts at 1.00 s (-8.9 dBFS RMS)
-  0.00-3.00 s   all -19.6 dBFS   above 1800 Hz -29.0 dBFS   high-band peak (50 ms) at 1.00 s
-  0.90-1.40 s   all -14.8 dBFS   above 1800 Hz -24.3 dBFS   high-band peak (50 ms) at 1.00 s
+capture.wav  (3.00 s, measured at 24000 Hz)
+  loudness -19.73 LUFS   range 1.2 LU (rough: under a minute)   true peak -1.65 dBTP
+  loudest 0.4 s -15.2 LUFS (maximum momentary)
+  loudest 100 ms window starts at 1.00 s (-11.9 dBFS RMS)
+  0.00-3.00 s   all -22.0 dBFS   above 1800 Hz -34.3 dBFS   high-band peak (50 ms) at 1.00 s
+  0.90-1.40 s   all -18.1 dBFS   above 1800 Hz -29.5 dBFS   high-band peak (50 ms) at 1.00 s
 ```
 
 | In the output | Say it like this |
 | --- | --- |
 | `loudness ... LUFS` | How loud the whole file is to a listener, as one number. Closer to zero is louder. |
-| `range ... LU` | How far the loudness moves between the quiet and the loud parts. |
+| `loudest 0.4 s ... LUFS` | How loud the loudest moment is. For a single hit or click this is the figure to compare, not the loudness of the whole file. |
+| `range ... LU` | How far the loudness moves between the quiet and the loud parts. Below a minute it is rough. |
 | `true peak ... dBTP` | The highest peak, estimated. Zero is the ceiling; a value at or above it means clipping is likely. |
 | `loudest 100 ms window starts at` | Where the densest tenth of a second begins. A file shorter than that is measured whole. |
 | `all ... dBFS` | The average level of that time span, everything in it together. |
 | `above 1800 Hz ... dBFS` | The average level of the bright part only. It rises sharply when a metallic or sharp sound is present. |
 | `high-band peak (50 ms) at` | Where the brightest twentieth of a second begins inside that span. |
-| `no loudness figure: ...` as the last line, with no `loudness` line | The file is too short or too quiet for a loudness figure (about 0.4 s of signal is needed). The other figures still hold. |
+| `no loudness figure` in place of the `loudness` line | The file is too short or too quiet for one (about 0.4 s of signal is needed). The other figures still hold. |
+| `no known fault` | The file is not broken in any way the script knows. It does not say that the sound is good. |
 | `-inf` | Silence in that span, or a segment that lies outside the file. |
 
 ## Always say
@@ -77,7 +83,7 @@ capture.wav  (3.00 s, measured at 24000 Hz mono)
 
 | Check | Expected |
 | --- | --- |
-| The command's exit code | 0, with a header line that ends in `measured at 24000 Hz mono)`. |
+| The command's exit code | 0, with a header line that ends in `measured at 24000 Hz)`. |
 | Duration in the header | The length the user expects for that file. |
 | Segments | One row per segment asked for, after the whole-file row. |
 | The reply | Holds the printed output, the plain-words reading and the four limits. |

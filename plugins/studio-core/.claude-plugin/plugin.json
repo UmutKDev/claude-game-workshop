@@ -1,6 +1,6 @@
 {
   "name": "studio-core",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "The working method for making games with Claude: start from the player's problem, name two or three techniques, change one thing at a time against a fixed frame, and report what was actually verified. Reads engine and version from project files and guards them.",
   "author": {
     "name": "Umut Kızıloğlu"

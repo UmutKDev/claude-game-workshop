@@ -65,8 +65,10 @@ or by you once the user has said yes to that fetch.
 5. Name the kind of sound to look for and what to check on its page. The user downloads. Do not
    create accounts or API keys for the user.
 6. Try one sample in the project's engine before adopting a set: import it, start it from its event
-   or place, and measure its level. Write the level down. The command needs FFmpeg:
+   or place, measure its level, and look for a cut end, clipping or a bad loop (`--loop` for ambience, `--loop --bpm <tempo>` for
+   music). Write the level down. Both commands need FFmpeg:
    `node "${CLAUDE_PLUGIN_ROOT}/scripts/audio-measure.mjs" measure <file>`
+   `node "${CLAUDE_PLUGIN_ROOT}/scripts/audio-check.mjs" <file>`
 7. Record the file's source and licence before it is committed. If the asset-pipeline plugin is
    installed, load `asset-pipeline:license-ledger`, which keeps `game-records/asset-ledger.json`; if it
    is not, name it to the user as a suggestion and list source, author, licence and changes per
@@ -87,7 +89,7 @@ or by you once the user has said yes to that fetch.
 | Each effect: fire its event three times, then cause a miss or a non-event | Three sounds, then none. |
 | Ambience: stay in the place through several events, then restart | It continues through the events. After the restart it plays once. |
 | Music on and off, same hit | The contact sound is heard on the contact both times (`game-audio:ab-listening`). |
-| The sample tried in step 6 | Its measured level and its licence are written down. |
+| The sample tried in step 6 | Its measured level and its licence are written down, and `audio-check.mjs` prints no `fault` for it. |
 
 Report which checks were run and which were not. A licence nobody read is "not checked", not "free".
 

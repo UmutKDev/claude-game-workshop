@@ -6,7 +6,7 @@ import { run, gameDir, real, sessionState } from './lib/hook-io.mjs'
 import { gameProject, isGame } from './lib/project.mjs'
 
 const SOURCE = new Set(['.js', '.mjs', '.ts', '.jsx', '.tsx', '.gd', '.gdshader', '.tscn', '.tres', '.cs', '.shader', '.hlsl', '.shadergraph', '.unity', '.prefab', '.cpp', '.h', '.hpp', '.usf', '.rs', '.lua', '.luau', '.py', '.glsl', '.vert', '.frag', '.wgsl', '.html', '.css', '.gml'])
-const CHECK = /(?:^|\s)--(?:headless|check)\b|\b(test|tests|playtest|playwright|vitest|jest|pytest|gut|lint|tsc|perf-log|audio-measure|asset-ledger|benchmark)\b/i
+const CHECK = /(?:^|\s)--(?:headless|check)\b|\b(test|tests|playtest|playwright|vitest|jest|pytest|gut|lint|tsc|perf-log|audio-measure|audio-check|asset-ledger|benchmark)\b/i
 // `cat tests/a.js` or `git add test/` names a test without running one.
 const PLAIN = /^\s*(ls|cat|mkdir|cd|git|rm|mv|cp|echo|grep|rg|find|head|tail|touch|sed|wc)\b/
 // `npm install --save-dev vitest` names a test runner without running a test.

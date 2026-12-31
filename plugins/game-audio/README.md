@@ -1,8 +1,8 @@
 # game-audio
 
 Impact sound for games, with measurements that say what they are. This plugin helps Claude build a
-contact sound from layers, bind it to the hit event, compare two versions at matched level, and
-check that the sound lands on the contact. It ships a script that measures recordings with FFmpeg.
+contact sound from layers, bind it to the hit event, find broken sound files, and check that the sound
+lands on the contact. A person chooses between two versions blind, on a page a script makes.
 
 It is part of the `claude-game-workshop` marketplace and follows that marketplace's method: start from
 what the player notices, change one thing at a time, and report separately what was run and what
@@ -22,24 +22,24 @@ Installing this plugin installs `studio-core` too: every skill here starts from
 
 | Need | For | If it is missing |
 | --- | --- | --- |
-| FFmpeg and FFprobe on PATH | `measure-audio`, `ab-compare`, `contact-sync-check`, and every `audio-measure.mjs` command | The skills say so and stop. Nothing is estimated and nothing is installed. |
-| Node.js 18 or newer | Running the script | The script does not start. |
+| FFmpeg and FFprobe on PATH | `measure-audio`, `ab-compare`, `contact-sync-check`, and every command of the three scripts except `blind-listen.mjs score` | The skills say so and stop. Nothing is estimated and nothing is installed. |
+| Node.js 18 or newer | Running the scripts | They do not start. |
 | A person who can listen | `ab-listening`, `ab-compare` | The result is reported as "measured only, not listened". No decision is recorded until someone has listened. |
 | A screen recording with game audio | `contact-sync-check`, `ab-compare` | Only the code and sound-file checks are done. |
 
-The plugin reaches no network host, and its script needs no packages.
+The plugin reaches no network host, its scripts need no packages, and none of them plays a sound.
 
 ## Skills
 
 | Skill | Kind | What it does |
 | --- | --- | --- |
 | `impact-sound-layers` | knowledge | Builds a contact sound from a short attack, a low body and a tail. The swing sound stays with the swing; the contact layers play only on the hit event. |
-| `loudness-measurement` | knowledge | Measures a file with the script and explains LUFS, LRA, dBTP and RMS dBFS: how they are arrived at and what they cannot tell. Carries the source notes' tables as worked examples. |
-| `ab-listening` | knowledge | The listening method: same animation, base hit against the added layer, close output levels, one pass on the sound and one on the screen. |
+| `loudness-measurement` | knowledge | Measures a file and explains LUFS, LRA, dBTP and RMS dBFS: how they are arrived at and what they cannot tell. Finds broken files: cut ends, clipping, holes and clicks in loops. Carries the source notes' tables as worked examples. |
+| `ab-listening` | knowledge | The listening method: two versions at equal loudness, a page that does not say which is new, eight turns, one question, and what the count is worth. |
 | `sfx-ambience-music` | knowledge | An effect belongs to an event, ambience to a place, music is a third need. Names where each can come from and sends every file to the licence ledger. |
 | `contact-sync-check` | knowledge | Compares level jumps in a recording's audio with the contact frame in its video, and reports the offset with its resolution. |
-| `measure-audio` | action, user-triggered | `/game-audio:measure-audio <file> [segments]` runs the measurement and explains it in plain words. |
-| `ab-compare` | action, user-triggered | `/game-audio:ab-compare <a> <b>` gives the gain, writes a level-matched copy, guides the two listening passes and records the outcome in `game-records/iterations.md`. |
+| `measure-audio` | action, user-triggered | `/game-audio:measure-audio <file> [segments]` runs the measurement, looks for faults and explains both in plain words. |
+| `ab-compare` | action, user-triggered | `/game-audio:ab-compare <now> <new>` makes the blind page, counts the answers and records the outcome in `game-records/iterations.md`. |
 
 Knowledge skills load when Claude judges them relevant. Action skills run only when the user types
 them.
@@ -54,31 +54,36 @@ them.
 
 None. The plugin has no hooks and no user settings.
 
-## The script
-
-`scripts/audio-measure.mjs` has three commands:
+## The scripts
 
 ```text
 audio-measure.mjs measure <file> [--segments 2-5.8,6-11.25] [--highpass 1800] [--json]
 audio-measure.mjs onsets  <file> [--highpass 1800] [--rise 12] [--json]
 audio-measure.mjs match   <a> <b> [--json]
+audio-check.mjs   <file...> [--loop [--bpm 120]] [--json]
+blind-listen.mjs  make  <folder> --pair <now> <new> [--pair <now> <new>] [--trials 8] [--words words.json]
+blind-listen.mjs  score <folder>.key.json <digits>
 ```
 
-`measure` prints integrated loudness, loudness range and true peak, the loudest 100 ms window, and
-the RMS level of the whole file and of each segment, both full band and above the high-pass cutoff.
-`onsets` lists the times where the level jumps. `match` gives the gain that brings B to A's
-loudness. The script works on a 24 kHz mono copy for RMS and uses FFmpeg's `loudnorm` for loudness,
-the way the source notes measured their recordings.
+`measure` prints integrated loudness, loudness range and true peak, the loudest 0.4 s and the loudest 100 ms window, and
+the RMS level of the whole file and of each segment, both full band and above the high-pass cutoff. `onsets` lists the
+times where the level jumps. `match` gives the gain that brings B to A's loudness; with less than 3 s of sound in one of
+them it compares their loudest 0.4 s and says so. A mono file and the same sound on two channels read alike.
 
-Times are on the recording's clock: a video's late audio stream is padded with silence, so no
-`start_time` correction applies. An attack at the very start of a file is listed as `0.000`.
-`--highpass` and `--rise` take a number with a decimal point; a decimal comma, a non-number or a
-cutoff outside 0 to 12000 Hz is refused with exit code 1. An option the command does not have, or a
-mistyped one (`--rize 3`), is a usage error with exit code 2. The script never prints `NaN`.
+`audio-check.mjs` looks for a cut end, clipping, channels that cancel each other, a wave off zero, and in loops for a
+hole, a dip, a click, a jump in level and a wrong number of beats. It exits with 1 when a file has a `fault`. What each
+line means, and on which files the limits were tried, is in `skills/loudness-measurement/references/file-check.md`.
 
-Known limits: a file with less than about 0.4 s of signal has no loudness figure; `measure` says so
-and still prints the RMS figures, and `match` exits with code 1. A sound shorter than a 50 ms or
-100 ms window is measured whole. A steady music bed can hide hits from `onsets`.
+`blind-listen.mjs make` writes a page with copies of both versions at equal loudness, in an order that lies in a key
+file beside the folder. `score` counts the listener's digits against it: 7 or 8 of 8 for the new version keep it, 0 or 1 take it back, anything
+between is no choice.
+
+Times are on the recording's clock: a video's late audio stream is padded with silence, so no `start_time` correction
+applies. An attack at the very start of a file is listed as `0.000`. Numbers take a decimal point. A value that is not
+one is refused with exit code 1, an option a command does not have with exit code 2. No script prints `NaN`.
+
+Known limits: a file with less than about 0.4 s of signal has no integrated loudness. A steady music bed can hide hits
+from `onsets`. A hard cut in a noise loop mostly passes `audio-check.mjs`. No script can tell whether a sound is good.
 
 ## Records in the game project
 
@@ -95,7 +100,7 @@ entry.
 
 - It does not set loudness targets, bus layouts or ducking. That is engine mixing; the upstream
   `gamedev:audio-design` skill covers it.
-- It does not claim to hear. Listening results come from a person.
+- It does not claim to hear, and does not pass on an AI model's opinion of a sound as listening. Listening results come from a person.
 - It does not state a threshold in milliseconds for a late sound. The source gives none.
 - It does not measure hit-stop time. An audio measurement of a mixed recording cannot do that.
 - It does not copy a reference video's loudness into a game.

@@ -236,7 +236,7 @@ Also installs: `studio-core@claude-game-workshop`
 
 ### game-audio
 
-Impact sound for games: build a contact sound from layers, bind it to the hit event, and decide by level-matched A/B listening. Measures recordings with FFmpeg (loudness, level above 1.8 kHz, level jumps) and states what those numbers cannot tell.
+Impact sound for games: build a contact sound from layers, bind it to the hit event, and let a person choose blind between two versions at equal loudness. Measures recordings, finds broken sound files and states what those numbers cannot tell.
 
 Install: `/plugin install game-audio --marketplace UmutKDev/claude-game-workshop`
 
@@ -246,12 +246,12 @@ Also installs: `studio-core@claude-game-workshop`
 
 | Skill | Kind | What it does |
 | --- | --- | --- |
-| `game-audio:ab-compare` | Action (the user starts it) | Compares two captures of the same hit at matched level: gives the gain, writes a level-matched copy, guides the two listening passes and appends the outcome to game-records/iterations.md. |
-| `game-audio:ab-listening` | Knowledge | Judges an impact sound change by playing the same animation with and without the added layer at matched level, one pass following only the sound and one only the screen. |
+| `game-audio:ab-compare` | Action (the user starts it) | Makes a blind listening page from two versions of a sound at equal loudness, counts the answers and appends the outcome to game-records/iterations.md. |
+| `game-audio:ab-listening` | Knowledge | Lets a person choose between two versions of a sound without knowing which is new: a page with both at equal loudness, eight turns, one question, and a count that says whether the choice means anything. |
 | `game-audio:contact-sync-check` | Knowledge | Checks from a screen recording whether the contact sound lands on the contact frame, and reports the offset with the resolution of the comparison. |
 | `game-audio:impact-sound-layers` | Knowledge | Builds a contact sound from a short attack, a low body and a tail, bound to the hit event so it plays only on a real hit. |
-| `game-audio:loudness-measurement` | Knowledge | Measures a sound file or a capture with the plugin's script and explains what LUFS, LRA, dBTP and RMS dBFS can and cannot tell. |
-| `game-audio:measure-audio` | Action (the user starts it) | Measures one audio or video file with the plugin's script and explains loudness, level above 1.8 kHz and the loudest moments in plain words. |
+| `game-audio:loudness-measurement` | Knowledge | Measures a sound file or a capture and explains what LUFS, dBTP and RMS dBFS can and cannot tell; finds broken files: cut ends, clipping, a loop with a hole. |
+| `game-audio:measure-audio` | Action (the user starts it) | Measures one audio or video file, looks for faults such as a cut end or clipping, and explains the loudness and the loudest moments in plain words. |
 | `game-audio:sfx-ambience-music` | Knowledge | Sorts each sound a game needs into effect, ambience or music, names where it can come from, and sends every file to the licence ledger. |
 
 #### Agents

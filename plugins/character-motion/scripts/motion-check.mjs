@@ -19,6 +19,7 @@ const TURN = 15 // degrees a joint may turn in one step before it is looked at, 
 const TIMES = 3 // how many times what it turns in the steps before and after makes it a jump: a fast blow is fast for several steps
 const FLASH = 30 // degrees there and back: one odd frame
 const CLOSED = 5 // degrees between the last and the first pose of a loop. Real loops of one pack closed within 1; deaths, dodges and spawns stayed open by 64 or more
+const FLAT = 0.1 // share of all steps in which a sole has to lie flat before the others are left out: walks of one pack have 26 to 30 percent, runs 2 to 3
 const FAR = 45 // degrees in one step that no walk or idle has, whatever its speed
 const LATE = 0.25 // seconds after a change of state in which a jump still belongs to the change: that is where a broken blend ends
 const SOON = ', a moment later'
@@ -196,15 +197,18 @@ export function groundSpeed(figure, clip, { size = height(figure) } = {}) {
   if (feet.length < 2) return { what: 'no two joints are named foot, toe, ankle, paw or hoof' }
   const n = Math.min(480, Math.max(48, Math.round(long * 120))), step = long / n
   const frames = Array.from({ length: n + 1 }, (_, i) => { const { world } = poseAt(figure, clip, clip.first + i * step); return feet.map(({ points }) => points.map((p) => p(world))) })
-  const low = Math.min(...frames.flat(2).map((p) => p[1])), near = size * NEAR
-  const down = [], share = feet.map(() => 0)
-  for (let i = 0; i < n; i++) feet.forEach((_, f) => {
-    const [a, b] = [frames[i][f], frames[i + 1][f]], lowest = Math.min(...a.map((p) => p[1]))
-    if (lowest > low + near) return
-    share[f]++
+  const near = size * NEAR, heights = (points) => points.map((p) => p[1]), slope = (points) => Math.max(...heights(points)) - Math.min(...heights(points))
+  const all = frames.slice(0, n).flatMap((one, i) => one.map((a, f) => ({ i, f, a, b: frames[i + 1][f], lowest: Math.min(...heights(a)) })))
+  const onGround = (steps) => { const ground = Math.min(...steps.map(({ lowest }) => lowest)); return steps.filter(({ lowest }) => lowest <= ground + near) }
+  // The toe that pushes off dips under the ground and goes faster than the body. So the ground is where a whole sole lies, and
+  // where a clip has enough of that only those steps are read: a walk has, a run touches with its toes.
+  const { world } = poseAt(figure), level = Math.max(...feet.map(({ points }) => slope(points.map((p) => p(world))))) + size * 0.01
+  const touching = onGround(all), flat = onGround(all.filter(({ a }) => slope(a) <= level))
+  const down = (flat.length > all.length * FLAT ? flat : touching).map(({ i, a, b, lowest }) => {
     const under = a.map((_, k) => k).filter((k) => a[k][1] < lowest + near * 0.7)
-    down.push({ i, v: [0, 2].map((axis) => under.reduce((s, k) => s + b[k][axis] - a[k][axis], 0) / under.length / step) })
+    return { i, v: [0, 2].map((axis) => under.reduce((s, k) => s + b[k][axis] - a[k][axis], 0) / under.length / step) }
   })
+  const share = feet.map((_, f) => touching.filter((one) => one.f === f).length)
   if (share.some((s) => s > n * 0.92 || s < n * 0.02)) return { what: 'a foot never leaves the ground, or never comes down' }
   const travel = rootTravel(figure, clip).map((x) => x / long), moving = down.map(({ i, v }) => ({ i, v: [travel[0] - v[0], travel[1] - v[1]] }))
   // Of the feet on the ground the one that goes back fastest carries the body: the other may be dragged. The way ahead is

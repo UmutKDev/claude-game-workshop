@@ -10,11 +10,11 @@ Numbers first, then pictures of the places they name, then a person.
 | --- | --- |
 | `loop` | `closes` when no joint is more than 5 degrees off between the last and the first pose. Walks, runs and idles of one pack closed within 1 degree, and so did blows that return to their stance; deaths, dodges and spawns stayed open by 64 or more |
 | `root m` | how far the clip carries the figure. 0: it walks on the spot, and code moves the body |
-| `m/s under the feet` | the speed of the foot that carries the body. The body has to go exactly this fast at rate 1 |
+| `m/s under the feet` | the speed at which a sole that lies flat goes back; in a run, which only touches with the toes, theirs. The body has to go exactly this fast at rate 1. The toe that pushes off at the end of a step may go faster: it is left out |
 | `rate for ... m/s`, `steps/s` | what to set, and how hurried it will look. Up to about 5 steps a second (own judgement) a rate outside 0.75 to 1.25 is still better than sliding. Above that take another clip, or swing the thighs farther |
 | `goes about 60 degrees to the left` | the way in which these feet hold the ground. A sidestep clip under a body that goes straight on slides, at every rate |
 
-Distance for one round = metres a second under the feet x seconds. "Its speed cannot be told" is an answer: a shamble that drags a foot has no single speed. Then try a few rates in the
+Distance for one round = metres a second under the feet x seconds. "Its speed cannot be told" is an answer: feet that go back unevenly have no single speed. Then try a few rates in the
 game and take the one with the least slide in the log.
 Limits: a jump in speed at the seam of a loop is not looked at, and a clip that is played too slowly cannot be known from the file. Compare its
 seconds with what the maker says: a well-known library was once shipped at 24 instead of 30 frames a second.

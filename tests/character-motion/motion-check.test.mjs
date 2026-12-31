@@ -94,6 +94,15 @@ test('a foot that touches only with a creeping tip gives no speed, although it g
   assert.match(groundSpeed(figure, clip).what, /only at the end of a step/)
 })
 
+test('the speed is that of a sole that lies flat, not that of the toe that pushes off and dips under the ground', (t) => {
+  // Half a round flat on the ground at 1.2 m/s, then a push off the toe at 2 m/s, 4 cm under the ground, then through the air
+  const at = (part) => { const p = part % 1; return p < 0.5 ? [0.08, 0.3 - 1.2 * p, 0] : p < 0.6 ? [0.1, -0.3 - 2 * (p - 0.5), 30] : [0.3, -0.5 + 2 * (p - 0.6), 30 * (1 - (p - 0.6) / 0.4)] }
+  const times = each((u) => u), foot = (side, phase) => [{ node: `foot_${side}`, path: 'translation', times, values: each((u) => { const [y, z] = at(u + phase); return [side === 'l' ? 0.1 : -0.1, y - 1, z] }) }, { node: `foot_${side}`, path: 'rotation', times, values: each((u) => around(0, at(u + phase)[2])) }]
+  const nodes = [{ name: 'root', children: [1] }, { name: 'hips', translation: [0, 1, 0], children: [2, 3, 4] }, { name: 'foot_l', translation: [0.1, -0.92, 0], children: [5] }, { name: 'foot_r', translation: [-0.1, -0.92, 0], children: [6] }, { name: 'head', translation: [0, 0.8, 0] }, { name: 'toe_l', translation: [0, -0.08, 0.15] }, { name: 'toe_r', translation: [0, -0.08, 0.15] }]
+  const { figure, clips: [clip] } = opened(t, [{ name: 'Walk', tracks: [...foot('l', 0), ...foot('r', 0.5)] }], { nodes })
+  about(groundSpeed(figure, clip).speed, 1.2, 0.03, 'speed')
+})
+
 test('a walk to the side is named as one, with the speed of its feet', (t) => {
   const side = walk({ stride: 0.6 }); for (const k of [0, 1]) side.tracks[k].values = side.tracks[k].values.map(([x, y, z]) => [x + z, y, 0])
   const toes = [{ name: 'root', children: [1] }, { name: 'hips', translation: [0, 1, 0], children: [2, 3, 4] }, { name: 'foot_l', translation: [0.1, -1, 0], children: [5] }, { name: 'foot_r', translation: [-0.1, -1, 0], children: [6] }, { name: 'head', translation: [0, 0.8, 0] }, { name: 'toe_l', translation: [0, 0, 0.15] }, { name: 'toe_r', translation: [0, 0, 0.15] }]
@@ -138,8 +147,10 @@ test('the packed characters of Duskway are read, and their clips get the speed t
   const figure = figureOf(readModel(duskway('husk'))), clips = clipsOf(readModel(duskway('clips')))
   assert.equal(clips.length, 30)
   const one = (name) => checkClip(figure, clips.find((clip) => clip.name === name), { scale: 0.84, speed: 1.4 })
-  about(one('Walking_A').pace, 0.87, 0.03); about(one('Walking_A').rate, 1.6, 0.05)
-  assert.equal(one('Walking_D_Skeletons').pace, null, 'a shamble that drags a foot has no speed that can be told')
+  // Drawn at these speeds a flat foot stays at its mark on the sheet. The runs touch with their toes alone.
+  about(one('Walking_A').pace, 0.62, 0.03); about(one('Walking_A').rate, 2.25, 0.1)
+  about(one('Walking_D_Skeletons').pace, 0.62, 0.03, 'a shamble, whose dragged foot is not read')
+  about(one('Running_A').pace, 4.44, 0.1)
   for (const { faults } of clips.map((clip) => checkClip(figure, clip))) assert.deepEqual(faults, [])
 })
 

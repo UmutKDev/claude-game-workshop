@@ -845,9 +845,9 @@
       "kind": "extra-not-in-source-document",
       "link": "guide-only",
       "used_by": "engine-godot",
-      "pin": "4a6d1707640e78fdb2d4cdf1b0397e8bf613829a",
-      "pinned_ref": "HEAD of the default branch on 2026-12-31",
-      "commit_date": "2026-12-29T22:59:34Z",
+      "pin": "48d7f71bb4607bbba5a04ec5303ccc2713d8f9cf",
+      "pinned_ref": "tag v4.3.0",
+      "commit_date": "2026-12-19T10:44:33Z",
       "license": "MIT",
       "in_source_document": false,
       "posts": [],
@@ -856,7 +856,10 @@
         "Version 4 needs Godot 4.6 or later; 3.10 is the line for 4.4 and 4.5.",
         "It writes and runs dialogue. It has no timeline: cameras, clips and the playing of voices stay with the project.",
         "skip_mutations() exists from 4.3.0 on. It stops waiting for actions that run and does not end them, and it reaches every dialogue that is on.",
-        "In the editor it asks GitHub for new releases unless check_for_updates is off."
+        "In the editor it asks GitHub for new releases unless check_for_updates is off.",
+        "Read again on 2027-01-02 at the tag v4.3.0. The old form of a condition, [if x] without the slash, is no error there: the answer is always allowed and the brackets stand on the button. Random lines that begin with % do the same.",
+        "The id of a line is its place in the file, so a save in the middle of a talk breaks when a line is added above. A written [ID:...] and the path of the file give a way back.",
+        "The example balloons of 4.3.0 do not set visible_characters_behavior, so words jump to the next line while letters appear. Read in the code, not run."
       ]
     },
     {
@@ -2298,6 +2301,84 @@
       "caveats": [
         "Not named in the source document. It came with the technique cards; it was read on 2026-12-31, nothing was installed or run.",
         "For Unreal 5.9 and called experimental; both releases are marked as previews. It chooses and blends the views, while the baking is left to Unreal's own Impostor Baker."
+      ]
+    },
+    {
+      "id": "godot-quest-system",
+      "name": "QuestSystem",
+      "url": "https://github.com/shomykohai/quest-system",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-godot",
+      "pin": "4a065d0b04ff49792d3725a3c868296ae1e3a5a3",
+      "pinned_ref": "tag 2.0.3.4_4",
+      "commit_date": "2026-12-03T22:23:19Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on talk and quests; the repository was read on 2027-01-02, nothing was installed or run.",
+        "serialize() writes names and descriptions into the save and puts them back, so corrected or translated texts turn old again.",
+        "Restoring a save removes entries from the list it walks through; with two active quests the second can be skipped.",
+        "One objective per quest, true or false."
+      ]
+    },
+    {
+      "id": "yarnspinner-unity",
+      "name": "Yarn Spinner for Unity",
+      "url": "https://github.com/YarnSpinnerTool/YarnSpinner-Unity",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unity",
+      "pin": "f9f24dcc8378d916d948b25fcd11d6c77e98808c",
+      "pinned_ref": "tag v3.3.2",
+      "commit_date": "2026-11-17T04:40:42Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on talk and quests; the repository was read on 2027-01-02, nothing was installed or run.",
+        "Decimals in commands are read by the language of the computer (issue 191, open).",
+        "visited() and visited_count() may return nothing in 3.3.2; repaired on the main branch.",
+        "The makers' website refuses automated reading, and the editions for Godot and Unreal carry other terms (YSPL 1.0): nothing is copied from them."
+      ]
+    },
+    {
+      "id": "dlgsystem",
+      "name": "Not Yet: Dialogue (DlgSystem)",
+      "url": "https://github.com/NotYetGames/DlgSystem",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unreal",
+      "pin": "5d82243a4f1a946acc2cbfa5324d9436dbea76a0",
+      "pinned_ref": "HEAD of the default branch on 2027-01-02, version 18.0.8",
+      "commit_date": "2026-11-28T14:51:41Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on talk and quests; the repository was read on 2027-01-02, nothing was installed or run.",
+        "For Unreal 5.7 to 5.9. Dialogues can be exported to JSON and read back."
+      ]
+    },
+    {
+      "id": "suqs",
+      "name": "Steve's Unreal Quest System (SUQS)",
+      "url": "https://github.com/sinbad/SUQS",
+      "kind": "extra-not-in-source-document",
+      "link": "guide-only",
+      "used_by": "engine-unreal",
+      "pin": "26273bf85915010d8a9ba57392434859b03c9bc3",
+      "pinned_ref": "HEAD of the default branch on 2027-01-02",
+      "commit_date": "2026-12-16T13:01:06Z",
+      "license": "MIT",
+      "in_source_document": false,
+      "posts": [],
+      "caveats": [
+        "Not named in the source document. It was added with the work on talk and quests; the repository was read on 2027-01-02, nothing was installed or run.",
+        "Marked beta in its descriptor; Unreal 5.9 is not named.",
+        "Quest tables loaded by folder are missing from a packaged game until the folder is entered under Additional Asset Directories To Cook.",
+        "Changing the id of a quest or task, or deleting a quest, breaks old saves."
       ]
     }
   ],

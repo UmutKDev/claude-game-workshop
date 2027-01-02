@@ -20,7 +20,7 @@ over (`studio-core:where-work-runs`). For Unity 6 there is a second way in, Unit
 `${CLAUDE_SKILL_DIR}/references/unity-cli.md`. A cutscene: `${CLAUDE_SKILL_DIR}/references/cutscene.md`.
 Voxels: `${CLAUDE_SKILL_DIR}/references/voxels.md`. Figures that move: `${CLAUDE_SKILL_DIR}/references/animation.md`.
 A camera: `${CLAUDE_SKILL_DIR}/references/camera.md`.
-Menus, settings, pause and HUD: `${CLAUDE_SKILL_DIR}/references/interface.md`.
+Menus, settings, pause and HUD: `${CLAUDE_SKILL_DIR}/references/interface.md`. Talk and quests: `${CLAUDE_SKILL_DIR}/references/talk.md`.
 
 Source notes: post 02 (00:10) for one thing per step, and the "Watch for version mismatch"
 paragraph for keeping the installed version. MCP for Unity is not in the source notes; this plugin

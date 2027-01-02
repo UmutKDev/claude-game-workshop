@@ -21,7 +21,7 @@ the rest over (`studio-core:where-work-runs`).
 `unreal_` tools below are for 5.7 with UnrealClaude. A cutscene: `${CLAUDE_SKILL_DIR}/references/cutscene.md`.
 Voxels: `${CLAUDE_SKILL_DIR}/references/voxels.md`. Figures that move: `${CLAUDE_SKILL_DIR}/references/animation.md`.
 A camera: `${CLAUDE_SKILL_DIR}/references/camera.md`.
-Menus, settings, pause and HUD: `${CLAUDE_SKILL_DIR}/references/interface.md`.
+Menus, settings, pause and HUD: `${CLAUDE_SKILL_DIR}/references/interface.md`. Talk and quests: `${CLAUDE_SKILL_DIR}/references/talk.md`.
 
 Source notes: post 16 (00:16.8), post 02 (00:10), and the tools-table row for UnrealClaude.
 

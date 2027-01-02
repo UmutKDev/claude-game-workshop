@@ -60,6 +60,7 @@ step; post 03's prompt, which checks a screenshot at every step.
 | Menus, settings, a pause, a title screen: new or to be changed | `game-interface:screens-and-settings` | its look: `game-interface:menu-of-this-game`; proof: `game-interface:interface-check` |
 | What stands on the screen during play: health, hints, notices, warnings, a shop | `game-interface:play-display` | the engine's interface page, which it names |
 | Playing online with others | `game-genres:genre-playbook`, its page `online-with-others.md` | the engine's form: Unity `engine-unity:unity-multiplayer-mirror`; for Godot and Roblox the `gamedev` catalog has the skill |
+| Quests, missions, people who talk: new, more of them, or something they say or ask for is wrong | `studio-core:make-it-better`, "Quests and people who talk" | the key in a browser game: `engine-web:web-talk`; dialogue files: `gamedev:dialogue-systems` |
 | A character that answers what the player types, in Unity | `engine-unity:unity-local-dialogue` | written dialogue: `gamedev:dialogue-systems` |
 | An intro, an ending, a story scene, a camera flight that takes the controls | `cutscenes:cutscene-contract` | it asks first whether a cheaper form tells it; talk with choices: `gamedev:dialogue-systems` |
 | A trailer or a store video | `gen-media:trailer-with-hyperframes` | |

@@ -46,6 +46,10 @@ Symptoms the document has no row for, and the skill that owns each:
 | The game hangs, or the controls or the camera stay away, after a cutscene was watched or skipped | `cutscenes:cutscene-contract` |
 | A world of cubes is slow, has holes or cracks at chunk borders, stops at every dig, or lets the player fall through | `game-genres:voxel-game` |
 | Feet slide, a figure jumps between two moves, flashes a stiff pose or stands frozen in one | `character-motion:figure-motion` |
+| A talk opens again right after it closed, or an answer was taken before anybody read it | `engine-web:web-talk`; other engines: the page on talk of the engine's loop skill |
+| The hero swings, jumps or shoots when a talk is closed | the same pages |
+| A person says something that is no longer true, or greets the hero as a stranger again | `studio-core:make-it-better`, "Quests and people who talk" |
+| A quest hangs, or the game cannot be finished or never shows its ending | the same section; after a cutscene: `cutscenes:cutscene-contract` |
 | The player gets stuck in a pit, falls through a gap in the ground, cannot reach the goal or misses a jump that looks easy | `level-building:level-building` |
 | A place looks bare or like a toy box, things hang in the air or stand in one another | `level-building:level-building` |
 | Time is wrong after pause and resume | `hit-feel:hitstop-and-time` |

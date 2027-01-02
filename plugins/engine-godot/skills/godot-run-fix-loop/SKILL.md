@@ -20,7 +20,7 @@ version; what has to be seen is handed over (`studio-core:where-work-runs`). A c
 `${CLAUDE_SKILL_DIR}/references/cutscene.md`. A world or things made of cubes: `${CLAUDE_SKILL_DIR}/references/voxels.md`.
 A camera: `${CLAUDE_SKILL_DIR}/references/camera.md`.
 Figures that move, feet that slide, clips and trees: `${CLAUDE_SKILL_DIR}/references/animation.md`.
-Menus, settings, pause and HUD: `${CLAUDE_SKILL_DIR}/references/interface.md`.
+Menus, settings, pause and HUD: `${CLAUDE_SKILL_DIR}/references/interface.md`. Talk and quests: `${CLAUDE_SKILL_DIR}/references/talk.md`.
 
 Source notes: post 16 (00:08.6), post 02 (00:10), and the tools-table row for Godot MCP.
 

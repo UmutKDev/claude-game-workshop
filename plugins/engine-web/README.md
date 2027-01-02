@@ -24,6 +24,7 @@ Claude loads these on its own when the situation fits.
 | --- | --- |
 | `web-real-input-playtest` | The playtest method: start, fail on purpose and restart with real key or touch input, then score, control state and console errors. Keeps real input, synthetic checks and unrun checks apart, lists the template's URL parameters, and says where a web build leaks state across a restart. With no browser tool its `kit/browser.mjs` plays the build in an installed Chromium. Its `references/cutscene.md`, with `kit/scene.js`, says how a cutscene is played, left and reviewed in three.js, `references/voxels.md` how a voxel game is built and tried, `references/animation.md` how figures move, with code that ran, and `references/camera.md` a camera behind the hero that ran at four frame rates. |
 | `web-interface-check` | Menus, settings and the display in play: `kit/interface-check.mjs` walks every screen with real keys at seven window sizes, measures letters and contrast, reads the settings again after a new start and tries the pause, a controller and the messages. `references/interface.md` says what browsers do with Escape, the mouse, fullscreen, storage and controllers. |
+| `web-talk` | Conversations and shops: `kit/press-gate.mjs` keeps fast presses from answering unread, opening a talk again or swinging a sword; letters that appear without words jumping; how the key is measured. |
 | `web-version-facts` | Reads the installed three.js revision from the lockfile or the import map, keeps it, and checks every API taken from guidance for another revision before it is used. Its `references/language-server.md` says how to add a language server for TypeScript and JavaScript errors after an edit. |
 | `web-physics` | Physics for a browser game: an engine or own lines, which Rapier version has which fault, a walking figure for stairs, lifts and crates, and two scripts, one that tries the project's own Rapier file and one that plays the game without a picture. |
 | `web-hit-events` | The web side of the hit contract: a per-frame box overlap test feeds a per-swing ledger, so one swing gives one hit event. The ledger kit itself is in the `hit-feel` plugin. |
@@ -110,6 +111,24 @@ listed. On 2026-12-31 it was tried on one Mac on `examples/duskway/`, on the sli
 sight in a low window; both are mended. Of 14 faults planted one at a time in copies of Duskway it found all, one of them only after a correction.
 Then another agent wrote 31 small pages against it, most of them sound but unusual: the first version walked past faded and shrunken letters and past everything behind a title that changes after the first
 run, and raised false alarms on dialogs, tabs and grids. The version here is the one mended after that. It does not see what is drawn in the canvas.
+
+## The talk key
+
+`skills/web-talk/kit/press-gate.mjs` is some ten lines that a game copies. On 2027-01-02 it was put into copies of three small games made by agents, and the talk key was pressed by script at 6, 3, 2 and 0.8 presses a second on one Mac, beside two people in
+each game.
+
+| Game | Without it | With it |
+| --- | --- | --- |
+| a village with prices | an answer taken at every speed, 29 gold down to 4 or 5 | no answer, 29 gold at every speed |
+| a space station | a talk opened up to 11 times in 7 s, two answers taken unread | opened once at 6 and 3, no answer; at 2 a second two answers and up to 5 talks |
+| an island | opened up to 10 times, an answer at 6 a second | opened once at 6 and 3, no answer; at 2 a second one answer and 4 talks |
+
+Then two agents built it into a game on their own. In the first, refused presses gave no sign and every action was held back, not only talks; both readers called that the worst fault of the game. The gate and the text were narrowed. In
+the second game both readers still noted, as a small fault and as an annoying one, that somebody who taps every half second could not speak to the same person again. The wait was cut from 0.6 to 0.4 s, and the table was measured after that; no reader has
+seen this last form. No person has pressed it, and the forms for Godot and Unity were not run in their engines.
+
+A skill for auditing talk and quests, with a script that walks every state of a story, was written at the same time and is not here. In two games the agents with it found 27 faults and those without it 25, and it cost more time: agents
+write such a script by themselves.
 
 ## What was checked in a real browser
 

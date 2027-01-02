@@ -40,7 +40,7 @@ Step by step: in step 2 a threat from behind takes the place of the running spee
 | 4 | Forgiving edges and hit areas (coyote time, small hitbox) | Last-moment jumps work, and grazing something is fine. | The hit area is as large as the picture. With edges to fall from: at the start speed a press 50 ms after the edge never jumps. | Set the allowance after the edge as a time and not as a length, or it vanishes at high speed. Make the hit area clearly smaller than the picture, and low obstacles very flat. |
 | 5 | Pieces made by hand, chosen by rules (chunks, budget) | It looks designed, and new tricks come one after another. | Log the pieces of a 2 minute run: the same one three times running, or a hard one in the first 10 seconds. | Give each piece a cost and a lowest speed. A growing budget decides what may come. Forbid repeats and bad pairs. After a hard stretch comes an easy one. A new kind of piece comes alone at first, and it or a sign for it is seen a full second ahead (own judgement). |
 | 6 | Coins that show the way and tempt off it | The arc of coins teaches the jump; the greedy line is riskier. | A bot that takes every coin lives as long as one that takes none. | Put most coins on the path of a good jump and a few on the harder line (own judgement). |
-| 7 | Goals beyond distance (missions, a mark at the record) | A reason for one more run on a bad day. | After three runs a tester cannot name anything they were working towards. | A flag in the track where the own record was; on the first run it stands where the next surroundings begin. Then three small open tasks at a time, shown after each death with what is still missing, and only then things to buy (own judgement). |
+| 7 | Goals beyond distance (missions, a mark at the record) | A reason for one more run on a bad day. | After three runs a tester cannot name anything they were working towards. | A flag in the track where the own record was; on the first run it stands where the next surroundings begin. Then three small open tasks at a time, an easy, a middling and a hard one, shown after each death with what is still missing. Before a task is dealt, ask whether this player can do it now, with the figure, the powers and the distance they have. One may be swapped without paying. That comes first, and only then things to buy (own judgement). |
 
 ## Numbers to begin with
 
@@ -73,6 +73,7 @@ Step by step: in step 2 a threat from behind takes the place of the running spee
 | Flies over the landing place at high speed | the jump always lasts the same time while the speed rises | widen the pieces with the speed, or fix the length of the jump and let it grow gently |
 | "I pressed and it did not jump" | a press just before landing is dropped, or a swipe is read when the finger lifts | remember a press for about 0.1 s (jump buffer, own judgement); read the swipe while the finger moves |
 | Feels a hitch every few seconds | a whole piece is built in one frame | build ahead, spread over frames, and use pieces and coins again |
+| Nothing moves on, the same three tasks again and again | none of the three can be done just now, and none can be swapped. [A player of Ski Safari](https://apps.apple.com/us/app/id503092422) was stuck like that: two needed what was not there yet, the third was too hard | ask before dealing whether it can be done; one free swap |
 | Never sees the result | the jump pressed in panic starts the next run | ignore the button for 0.3 to 1.2 s; a tap on the restart button counts at once. The dinosaur game does this with 1.2 s |
 
 ## Tests
@@ -82,6 +83,7 @@ Step by step: in step 2 a threat from behind takes the place of the running spee
   10 minutes: its median time of death shows the difficulty; 30 to 60 s suit a first-time player (own judgement). Keep the spread and compare after
   each change. A fixed delay shows nothing: that bot dies at the first obstacle or never.
 - **Same seed, same presses** at 30, 60 and 120 frames a second: the distance at the end differs by less than 1 percent.
+- **Every task can be done.** Deal each one to a beginner's record and to one in the middle of the game, and let the bot play 200 runs for it: a task that is never finished, or already finished when it is dealt, is mended or left out.
 - **30 minutes without death,** with a switch for testing: memory stays flat and the picture steady.
 - **Three people, ten minutes, no word said.** Each starts again at least 5 times (own judgement). Fewer: work on steps 1 to 3, not on coins.
 

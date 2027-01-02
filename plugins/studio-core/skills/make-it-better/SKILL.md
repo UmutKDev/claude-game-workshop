@@ -1,10 +1,10 @@
 ---
 name: make-it-better
 description: >-
-  Answers a broad wish in everyday words, such as better graphics, animations, reflections, NPCs or
-  AI, or a game that feels cheap: looks at the running game, finds the first missing step in each
-  area and plans rounds the user can see. Use when a request names areas or a general "better" and
-  no technique. Not for one known fault (symptom-triage).
+  Answers a wish in everyday words, such as better graphics, animations, reflections, NPCs or AI,
+  new quests, more talk, or a game that feels cheap: looks at the running game, finds the first
+  missing step in each area and plans rounds to look at. Use when a request names areas or a
+  general "better" and no technique. Not for a known fault (symptom-triage).
 ---
 
 # Make it better
@@ -39,6 +39,7 @@ Source notes: none; added at the owner's request. The sources behind each order 
    | menus, buttons, texts, display in play, "messy" | `menus.md` |
    | controls, hits, "weak", "floaty", sound, music | `feel-and-sound.md` |
    | places, levels, "empty", "boring", "unfinished", a general "better" with no area | `world-and-unfinished.md` |
+   | quests, missions, story, people who should talk more or say something else | no page: "Quests and people who talk" below |
 
 4. Decide how far each wish goes: from the first missing step down to the one where this user would say "yes, that is what I meant". The
    first missing step alone is a repair, and they asked for more. Someone whose menu "looks cheap" wants one that looks made
@@ -57,6 +58,21 @@ Source notes: none; added at the owner's request. The sources behind each order 
 10. Stop after the round and show the same place before and after, or both recordings. Now name the term, on the thing they see: "the
     dark edge under the crate is called contact shadow; say more or less of it". Offer three everyday answers ("too dark", "too
     slow", "looks odd") and the next round. One plain sentence says what was tried and what nobody has checked yet. If the user said to do everything, go on through all rounds and show them together.
+
+## Quests and people who talk
+
+Somebody who asks for more wants more to do and more to hear. Write that richly first, then go through the faults:
+
+1. Everybody has something to say from the start, on what just happened, on each other, on what the player did, and a question the player may ask.
+2. A quest has a trail to read, a choice with a result, or a place that is different afterwards. Take, walk, bring back is an errand.
+3. A line asks what is so now: known already, owned, heard of, done, still there, day or night. Most untrue lines lack a condition. They are found in a table made with the game's own code: each person, each stage, each state of the side quests, and what is said and
+   asked there. Read alone in the script they all look right.
+4. A reward and its mark "taken" are written in the same step and saved at once, also while the talk is still open.
+5. What was given back, sold, refused or lost can be had again or is no longer needed. No ending hangs on one timer that a talk can block. A word before the last chance.
+6. Fast presses answer nothing unread, and a choice that can be made only once is not selected beforehand: `engine-web:web-talk`, or the page on talk in
+   `engine-godot:godot-run-fix-loop`, `engine-unity:unity-editor-loop`, `engine-unreal:unreal-editor-loop`, if installed.
+7. Afterwards open every screen once, also those you did not mean to touch: map, journal, shop, ending. In one trial a comment had swallowed the line that draws the map.
+8. Tell the user that no person has read the lines yet. There is no advice on style here: the card that was tried made readers choose the other version.
 
 ## The answer
 

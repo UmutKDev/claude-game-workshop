@@ -25,7 +25,7 @@ Source notes: none; added at the owner's request. The studies are linked at the 
 | A value with a limit that kills | a number; hearts on the figure do as well. Where 24 players had to flee at 20 % health, [70 to 76 % got away with a number, 70 % with hearts on the figure, 49 to 59 % with hearts at the edge, 46 to 47 % with a bar](https://www.yorku.ca/mack/ec2018.pdf) | a bar alone; red edges alone, which did worse than the number |
 | A trend | a bar | the number beside it |
 | What changes with each press: shots left, dash ready | on the figure or the weapon, readable without counting. Shots written on the gun were noticed [about 26 % sooner](https://www.yorku.ca/mack/ec2018.pdf) than signs in the corner (20 players) | |
-| Where to go | the way itself: light, a line on the ground, a small map in a maze | an arrow where walls stand between |
+| Where to go | the way itself: light, a line on the ground. In a hurry, in a place the player knows already, an arrow at the goal is enough, also through walls: in a [maze learnt before](https://arxiv.org/html/2603.17238v1) 42 people in VR were about 1 s of 14 faster with it than with a map fixed to north | an arrow through walls as the only help in a building the player does not know yet (judgement) |
 | Where the blow came from | a mark near the middle, on the side it came from, for a second or two | |
 | The goal | one line when it changes, and on the pause screen | a permanent text |
 | What ends the run when it is used up: lives, time, the things to hand out | from the first second, small and countable | hiding it until the first loss: then nobody knew that it could run out |

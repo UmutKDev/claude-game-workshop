@@ -16,6 +16,7 @@ contract, frame capture, the switches of the visual layers and cutscenes. It shi
 | Godot side of `render-pipeline` | `godot-layer-switches`; `references/camera.md` of `godot-run-fix-loop` for cameras, read and not run |
 | Godot side of `cutscenes` | `references/cutscene.md` of `godot-run-fix-loop`, with a scene player and a skip test in GDScript |
 | Godot side of `game-interface` | `references/interface.md` of `godot-run-fix-loop`: what breaks menus, settings, pause and HUD in 4.8, read in the source and not run |
+| Talk and quests in Godot | `references/talk.md` of `godot-run-fix-loop`: the talk key, pause and letters, Dialogue Manager 4.3.0 and QuestSystem 2.0.3, read in the source and not run |
 | Godot side of `game-genres` | `references/voxels.md` of `godot-run-fix-loop`: games made of cubes, read in the documentation and not run |
 | Godot side of `character-motion` | `references/animation.md` of `godot-run-fix-loop`: figures that move, read in the source of 4.8 and not run |
 
